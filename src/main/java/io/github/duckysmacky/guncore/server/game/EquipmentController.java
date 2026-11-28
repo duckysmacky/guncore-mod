@@ -13,7 +13,6 @@ import io.github.duckysmacky.guncore.common.config.catalog.guns.GunEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.items.BaseItemEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.items.ItemEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.kits.KitEntry;
-import io.github.duckysmacky.guncore.common.game.CommandExecutor;
 import io.github.duckysmacky.guncore.common.game.EquipmentMode;
 import io.github.duckysmacky.guncore.common.game.EquipmentType;
 import io.github.duckysmacky.guncore.common.game.LoadoutSystem;
@@ -21,6 +20,9 @@ import io.github.duckysmacky.guncore.common.game.ServerSoundPlayer;
 import io.github.duckysmacky.guncore.common.network.PacketHandler;
 import io.github.duckysmacky.guncore.common.network.packets.SyncSelectionPacket;
 import io.github.duckysmacky.guncore.common.util.TextUtils;
+import io.github.duckysmacky.guncore.server.kits.KitGiver;
+import io.github.duckysmacky.guncore.server.kits.KitManager;
+import io.github.duckysmacky.guncore.server.kits.data.Kit;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.init.Items;
@@ -60,7 +62,7 @@ public final class EquipmentController {
         return true;
     }
 
-    /** Marks a stack as handed out by the equipment menu (CSG kit contents are not marked) */
+    /** Marks a stack as handed out by the equipment menu (kit contents are not marked) */
     private static ItemStack tag(ItemStack stack) {
         if (stack.isEmpty()) return stack;
 
@@ -335,11 +337,19 @@ public final class EquipmentController {
     public static void equipKit(EntityPlayerMP player, KitEntry kit) {
         if (isLocked(player) || isWrongMode(player, EquipmentMode.KITS) || isDenied(player, null, kit.getRarity())) return;
 
-        String command = String.format("csg_kit give %s %s", kit.getKitId(), player.getName());
-        CommandExecutor.execute(command);
+        Optional<Kit> contents = KitManager.instance().find(kit.getKitId());
+        if (!contents.isPresent()) {
+            GuncoreMod.LOGGER.error("Kit '{}' of catalog entry '{}' is not defined in kits.json", kit.getKitId(), kit.getName());
+            deny(player, "Kit '" + kit.getKitId() + "' does not exist");
+            return;
+        }
 
-        // the kit replaces the whole inventory, the selected weapons and gadget are given back on top
-        EquipmentManager.instance().getEquipment(player).setKit(kit);
+        // the selection is given back on top of the kit, the previous kit's slots are emptied first
+        EquipmentManager.PlayerEquipment equipment = EquipmentManager.instance().getEquipment(player);
+        removeSelection(player);
+        clearKit(player, equipment.getKit());
+        KitGiver.give(player, contents.get());
+        equipment.setKit(kit);
         giveSelection(player);
         syncInventory(player);
         confirm(player, "Selected kit: &f" + kit.getName(), SoundEvents.ENTITY_PLAYER_LEVELUP);
@@ -378,7 +388,7 @@ public final class EquipmentController {
         reportRarityScore(player);
     }
 
-    /** Clears the inventory (the kit's items are not tracked) and gives back the selected weapons and gadget */
+    /** Empties the kit's slots and gives back the selected weapons, gadget and attachments */
     public static void deselectKit(EntityPlayerMP player) {
         if (isLocked(player) || isWrongMode(player, EquipmentMode.KITS)) return;
 
@@ -388,12 +398,22 @@ public final class EquipmentController {
             return;
         }
 
-        player.inventory.clear();
+        removeSelection(player);
+        clearKit(player, equipment.getKit());
         equipment.setKit(null);
         giveSelection(player);
         syncInventory(player);
         send(player, "&7Kit deselected");
         reportRarityScore(player);
+    }
+
+    /** Empties the kit's slots, or the whole inventory if the kit is no longer defined */
+    private static void clearKit(EntityPlayerMP player, KitEntry kit) {
+        if (kit == null) return;
+
+        Optional<Kit> contents = KitManager.instance().find(kit.getKitId());
+        if (contents.isPresent()) KitGiver.clear(player, contents.get());
+        else player.inventory.clear();
     }
 
     // Whole selection (build-a-class)

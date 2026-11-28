@@ -102,7 +102,7 @@ public class KitEntry extends CatalogEntry {
                 String line = TextFormatting.WHITE + "- " + variantId;
                 loreList.appendTag(new NBTTagString(line));
             }
-            loreList.appendTag(new NBTTagString(TextFormatting.GRAY + "Variant selection available via '/csg_kit give <variant_id>' command."));
+            loreList.appendTag(new NBTTagString(TextFormatting.GRAY + "Variant selection available via '/guncore kits give <variant_id>' command."));
             loreList.appendTag(new NBTTagString(""));
         }
 
