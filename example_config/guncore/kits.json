@@ -1,0 +1,3600 @@
+[
+  {
+    "id": "grapple",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_pulse",
+        "amount": 16
+      },
+      "0:4": {
+        "id": "cgm:stun_grenade",
+        "amount": 6
+      },
+      "0:6": {
+        "id": "grapplemod:grapplinghook",
+        "amount": 1,
+        "nbtData": "{doublehook:0b,motor:0b,phaserope:0b,attract:0b,rocket:0b,hookgravity:1.0d,repelforce:1.0d,attractradius:3.0d,pullbackwards:1b,smartmotor:0b,detachonkeyrelease:0b,angle:20.0d,crc32:2252267022L,rocket_vertical_angle:0.0d,rocket_force:1.0d,rocket_refuel_ratio:15.0d,motorwhencrouching:0b,motorwhennotcrouching:1b,motordampener:0b,rocket_active_time:0.5d,throwspeed:2.0d,motoracceleration:0.2d,enderstaff:0b,oneropepull:0b,sneakingverticalthrowangle:0.0d,smartdoublemotor:1b,repel:0b,sneakingangle:10.0d,motormaxspeed:4.0d,playermovementmult:1.0d,reelin:1b,sticky:0b,verticalthrowangle:0.0d,maxlen:30.0d}"
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_flare",
+        "amount": 16
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "2:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "3:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:astronaut_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:astronaut_chest",
+        "amount": 1
+      },
+      "boots": {
+        "id": "mw:astronaut_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "rush",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_electric",
+        "amount": 16
+      },
+      "0:4": {
+        "id": "cgm:stun_grenade",
+        "amount": 12
+      },
+      "0:6": {
+        "id": "usefulbackpacks:backpack",
+        "amount": 1,
+        "nbtData": "{RepairCost:0,display:{color:3847130,Name:\"Speed Boost\"},Items:[{Slot:5b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s},{Slot:6b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s},{Slot:7b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s},{Slot:8b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s},{Slot:9b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s}]}"
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 63
+      },
+      "1:3": {
+        "id": "techguns:explosive_charge",
+        "amount": 8
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:umbrella_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:umbrella_chest",
+        "amount": 1
+      },
+      "leggings": {
+        "id": "minecraft:leather_leggings",
+        "amount": 1,
+        "nbtData": "{ench:[{lvl:3s,id:34s}],display:{color:1908001},ntm_armor_mods:{mod_slot_4:{id:\"hbm:servo_set\",Count:1b,Damage:0s}}}"
+      },
+      "boots": {
+        "id": "mw:umbrella_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "nano",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_smart",
+        "amount": 8
+      },
+      "0:4": {
+        "id": "cgm:stun_grenade",
+        "amount": 12
+      },
+      "0:6": {
+        "id": "minecraft:ender_pearl",
+        "amount": 10
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 63
+      },
+      "1:3": {
+        "id": "hbm:grenade_if_he",
+        "amount": 2
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:3}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:3}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:tactical_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:hecu_chest",
+        "amount": 1,
+        "nbtData": "{ntm_armor_mods:{mod_slot_7:{id:\"hbm:armor_polish\",Count:1b,Damage:0s}}}"
+      },
+      "boots": {
+        "id": "mw:hecu_boots",
+        "amount": 1,
+        "nbtData": "{ench:[{lvl:1s,id:23s}],ntm_armor_mods:{mod_slot_3:{id:\"hbm:pads_slime\",Count:1b,Damage:0s}}}"
+      }
+    }
+  },
+  {
+    "id": "toxic",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_shrapnel",
+        "amount": 8
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_green\"}"
+      },
+      "0:6": {
+        "id": "hbm:gun_hk69",
+        "amount": 1,
+        "nbtData": "{isReloading:0,magazineType:4,reload:-1,isMouseDown:0,wear:30,magazine:0,dlay:0}"
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_if_he",
+        "amount": 2
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_green\"}"
+      },
+      "1:6": {
+        "id": "hbm:ammo_grenade_toxic",
+        "amount": 8
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_green\"}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_green\"}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "hbm:gas_mask_m65",
+        "amount": 1,
+        "nbtData": "{hfrFilter:{id:\"hbm:gas_mask_filter_radon\",Count:1b,Damage:0s}}"
+      },
+      "chestplate": {
+        "id": "mw:ncr_chest",
+        "amount": 1,
+        "nbtData": "{ntm_armor_mods:{mod_slot_6:{id:\"hbm:insert_steel\",Count:1b,Damage:0s}}}"
+      },
+      "boots": {
+        "id": "mw:ncr_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "stealth",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_pulse",
+        "amount": 16
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "0:6": {
+        "id": "usefulbackpacks:backpack",
+        "amount": 1,
+        "nbtData": "{RepairCost:0,display:{color:4673362,Name:\"Stealth Devices\"},Items:[{Slot:5b,id:\"hbm:stealth_boy\",Count:1b,Damage:0s},{Slot:6b,id:\"hbm:stealth_boy\",Count:1b,Damage:0s},{Slot:7b,id:\"hbm:stealth_boy\",Count:1b,Damage:0s},{Slot:8b,id:\"hbm:stealth_boy\",Count:1b,Damage:0s},{Slot:9b,id:\"hbm:stealth_boy\",Count:1b,Damage:0s}]}"
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_mirv",
+        "amount": 4
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "1:7": {
+        "id": "healingitems:energydrink",
+        "amount": 3
+      },
+      "2:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "3:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:jpnvg18_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:merc_chest",
+        "amount": 1
+      },
+      "boots": {
+        "id": "mw:merc_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "recon",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_smart",
+        "amount": 8
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "0:6": {
+        "id": "usefulbackpacks:backpack",
+        "amount": 1,
+        "nbtData": "{RepairCost:0,display:{color:8439583,Name:\"Satellite Radar Setup\"},Items:[{Slot:0b,id:\"hbm:machine_satlinker\",Count:1b,Damage:0s},{Slot:1b,id:\"hbm:sat_radar\",Count:1b,Damage:0s},{Slot:2b,id:\"hbm:sat_interface\",Count:1b,Damage:0s},{Slot:5b,id:\"hbm:launch_pad\",Count:1b,Damage:0s},{Slot:6b,id:\"hbm:missile_carrier\",Count:1b,Damage:0s},{Slot:7b,id:\"hbm:battery_creative\",Count:1b,Damage:0s},{Slot:9b,id:\"minecraft:written_book\",Count:1b,tag:{pages:[\"{\\\"text\\\":\\\"Set Radar Survey Satellite and Control Interface to the same frequency using the ID manager\\\\n\\\\nThen set up the launch pad, put carrier rocket in the first slot, satellite in the second and battery in the third\\\\n\\\\nNow you can launch it\\\"}\",\"{\\\"text\\\":\\\"using designator (shift right click on the launch pad) \\\\n\\\\nUse the Control Interface to see radar view of the map\\\"}\"],author:\"MrDuckyRU\",title:\"Guide\"},Damage:0s},{Slot:10b,id:\"hbm:detonator\",Count:1b,tag:{x:157,y:46,z:38},Damage:0s}]}"
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_breach",
+        "amount": 2
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "1:6": {
+        "id": "army_equip:artilery_walkie_talkie",
+        "amount": 1
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "2:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "2:6": {
+        "id": "securitycraft:portable_radar",
+        "amount": 3
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      },
+      "3:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:jpnvg18_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:spec_ops_chest",
+        "amount": 1
+      },
+      "boots": {
+        "id": "mw:spec_ops_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "pyro",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_if_incendiary",
+        "amount": 8
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_red\"}"
+      },
+      "0:6": {
+        "id": "techguns:flamethrower",
+        "amount": 1,
+        "nbtData": "{ammo:100s,ammovariant:\"default\",camo:0b}"
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "usefulbackpacks:backpack",
+        "amount": 1,
+        "nbtData": "{RepairCost:0,display:{color:11546150,Name:\"Molotovs\"},Items:[{Slot:1b,id:\"army_equip:molotov\",Count:1b,Damage:0s},{Slot:2b,id:\"army_equip:molotov\",Count:1b,Damage:0s},{Slot:3b,id:\"army_equip:molotov\",Count:1b,Damage:0s},{Slot:6b,id:\"army_equip:molotov\",Count:1b,Damage:0s},{Slot:7b,id:\"army_equip:molotov\",Count:1b,Damage:0s},{Slot:8b,id:\"army_equip:molotov\",Count:1b,Damage:0s},{Slot:11b,id:\"army_equip:molotov\",Count:1b,Damage:0s},{Slot:12b,id:\"army_equip:molotov\",Count:1b,Damage:0s},{Slot:13b,id:\"army_equip:molotov\",Count:1b,Damage:0s}]}"
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_red\"}"
+      },
+      "1:6": {
+        "id": "techguns:itemshared",
+        "amount": 1,
+        "damage": 27
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "1:8": {
+        "id": "usefulbackpacks:backpack",
+        "amount": 1,
+        "nbtData": "{RepairCost:0,display:{color:16351261,Name:\"Fire Resistance\"},Items:[{Slot:0b,id:\"minecraft:potion\",Count:1b,tag:{Potion:\"minecraft:long_fire_resistance\"},Damage:0s},{Slot:1b,id:\"minecraft:potion\",Count:1b,tag:{Potion:\"minecraft:long_fire_resistance\"},Damage:0s},{Slot:2b,id:\"minecraft:potion\",Count:1b,tag:{Potion:\"minecraft:long_fire_resistance\"},Damage:0s},{Slot:3b,id:\"minecraft:potion\",Count:1b,tag:{Potion:\"minecraft:long_fire_resistance\"},Damage:0s},{Slot:4b,id:\"minecraft:potion\",Count:1b,tag:{Potion:\"minecraft:long_fire_resistance\"},Damage:0s}]}"
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_red\"}"
+      },
+      "2:8": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:1}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:1}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_red\"}"
+      },
+      "3:8": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:1}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:1}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:ncr_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:ncr_chest",
+        "amount": 1
+      },
+      "boots": {
+        "id": "mw:ncr_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "medic",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_if_bouncy",
+        "amount": 8
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "0:6": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:healing_vapor\"}"
+      },
+      "0:7": {
+        "id": "healingitems:tightbandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 10
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_mirv",
+        "amount": 4
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "1:6": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:healing_vapor\"}"
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 5
+      },
+      "1:8": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:1}"
+      },
+      "1:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:1}"
+      },
+      "2:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:choke_smoke\"}"
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "2:6": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:healing_vapor\"}"
+      },
+      "2:8": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      },
+      "3:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:choke_smoke\"}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "3:6": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:healing_vapor\"}"
+      },
+      "3:8": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:santa_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:scpguard_chest",
+        "amount": 1
+      },
+      "boots": {
+        "id": "mw:scpguard_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "tech",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_mirv",
+        "amount": 6
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "0:6": {
+        "id": "hbm:gun_emp",
+        "amount": 1
+      },
+      "0:7": {
+        "id": "minecraft:potion",
+        "amount": 1,
+        "nbtData": "{Potion:\"minecraft:strong_regeneration\"}"
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "securitycraft:claymore",
+        "amount": 8
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "1:6": {
+        "id": "hbm:gun_emp_ammo",
+        "amount": 6
+      },
+      "1:7": {
+        "id": "minecraft:potion",
+        "amount": 1,
+        "nbtData": "{Potion:\"minecraft:strong_regeneration\"}"
+      },
+      "2:3": {
+        "id": "securitycraft:ims",
+        "amount": 4
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "2:6": {
+        "id": "securitycraft:projector",
+        "amount": 5
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:scpguard_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:swat_chest",
+        "amount": 1
+      },
+      "boots": {
+        "id": "mw:swat_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "smoke",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_strong",
+        "amount": 10
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_purple\"}"
+      },
+      "0:6": {
+        "id": "usefulbackpacks:backpack",
+        "amount": 1,
+        "nbtData": "{display:{color:16383998},Items:[{Slot:0b,id:\"gaspunk:grenade\",Count:1b,tag:{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:choke_smoke\"},Damage:0s},{Slot:1b,id:\"gaspunk:grenade\",Count:1b,tag:{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:choke_smoke\"},Damage:0s},{Slot:2b,id:\"gaspunk:grenade\",Count:1b,tag:{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"},Damage:0s},{Slot:3b,id:\"gaspunk:grenade\",Count:1b,tag:{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"},Damage:0s},{Slot:4b,id:\"gaspunk:grenade\",Count:1b,tag:{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"},Damage:0s},{Slot:5b,id:\"gaspunk:grenade\",Count:1b,tag:{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:choke_smoke\"},Damage:0s}]}"
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "securitycraft:ims",
+        "amount": 2
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_purple\"}"
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "1:8": {
+        "id": "hbm:syringe_metal_stimpak",
+        "amount": 8
+      },
+      "2:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_purple\"}"
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_purple\"}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "3:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_purple\"}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_purple\"}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:scpguard_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:stars_chest",
+        "amount": 1,
+        "nbtData": "{ntm_armor_mods:{mod_slot_6:{id:\"hbm:insert_steel\",Count:1b,Damage:73s}}}"
+      },
+      "boots": {
+        "id": "mw:ncr_boots",
+        "amount": 1,
+        "nbtData": "{ntm_armor_mods:{mod_slot_3:{id:\"hbm:pads_slime\",Count:1b,Damage:0s}}}"
+      }
+    }
+  },
+  {
+    "id": "missile",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_strong",
+        "amount": 6
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "0:6": {
+        "id": "usefulbackpacks:backpack",
+        "amount": 1,
+        "damage": 1,
+        "nbtData": "{RepairCost:0,display:{color:11546150,Name:\"Missiles\"},Items:[{Slot:0b,id:\"hbm:missile_generic\",Count:1b,Damage:0s},{Slot:1b,id:\"hbm:missile_generic\",Count:1b,Damage:0s},{Slot:2b,id:\"hbm:missile_generic\",Count:1b,Damage:0s},{Slot:3b,id:\"hbm:missile_generic\",Count:1b,Damage:0s},{Slot:4b,id:\"hbm:missile_buster\",Count:1b,Damage:0s},{Slot:5b,id:\"hbm:missile_buster\",Count:1b,Damage:0s},{Slot:6b,id:\"hbm:missile_cluster\",Count:1b,Damage:0s},{Slot:7b,id:\"hbm:missile_cluster\",Count:1b,Damage:0s},{Slot:8b,id:\"hbm:missile_rain\",Count:1b,Damage:0s},{Slot:9b,id:\"hbm:designator_range\",Count:1b,Damage:0s},{Slot:10b,id:\"hbm:designator_range\",Count:1b,Damage:0s},{Slot:11b,id:\"hbm:designator_range\",Count:1b,Damage:0s},{Slot:18b,id:\"hbm:detonator\",Count:1b,Damage:0s},{Slot:19b,id:\"hbm:detonator\",Count:1b,Damage:0s},{Slot:20b,id:\"hbm:detonator\",Count:1b,Damage:0s},{Slot:27b,id:\"hbm:battery_creative\",Count:1b,Damage:0s},{Slot:28b,id:\"hbm:battery_creative\",Count:1b,Damage:0s},{Slot:29b,id:\"hbm:battery_creative\",Count:1b,Damage:0s},{Slot:36b,id:\"hbm:launch_pad\",Count:1b,Damage:0s},{Slot:37b,id:\"hbm:launch_pad\",Count:1b,Damage:0s},{Slot:38b,id:\"hbm:launch_pad\",Count:1b,Damage:0s}]}"
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_shrapnel",
+        "amount": 8
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:nazisanta_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:spec_ops_chest",
+        "amount": 1,
+        "nbtData": "{ntm_armor_mods:{mod_slot_6:{id:\"hbm:insert_esapi\",Count:1b,Damage:0s}}}"
+      },
+      "boots": {
+        "id": "mw:spec_ops_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "jetpack",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_pulse",
+        "amount": 16
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_smart",
+        "amount": 6
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "2:8": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      },
+      "3:3": {
+        "id": "hbm:jetpack_fly",
+        "amount": 1,
+        "nbtData": "{fuel:500}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "3:8": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:umbrella_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:astronaut_chest",
+        "amount": 1
+      },
+      "boots": {
+        "id": "mw:scpguard_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "nuclear",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_pulse",
+        "amount": 8
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      },
+      "0:6": {
+        "id": "hbm:gun_fatman",
+        "amount": 1
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_if_incendiary",
+        "amount": 6
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      },
+      "1:6": {
+        "id": "hbm:ammo_nuke",
+        "amount": 1
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "2:3": {
+        "id": "hbm:grenade_poison",
+        "amount": 6
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      },
+      "2:6": {
+        "id": "hbm:hadron_plating_striped",
+        "amount": 64
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:scpguard_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "hbm:hazmat_plate_grey",
+        "amount": 1
+      },
+      "leggings": {
+        "id": "hbm:hazmat_legs_grey",
+        "amount": 1
+      },
+      "boots": {
+        "id": "hbm:hazmat_boots_grey",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "juggernaut",
+    "inventory": {
+      "0:1": {
+        "id": "mw:m134",
+        "amount": 1,
+        "nbtData": "{IUuidLeast:-5261996906064568180L,IUuidMost:-4573076414268618121L,Instance:[B;-32B,83B,21B,-112B,-126B,43B,-31B,45B,117B,49B,126B,79B,17B,126B,62B,-127B,0B,0B,0B,9B,-64B,-119B,43B,58B,-4B,-51B,74B,119B,-74B,-7B,-95B,-79B,116B,-47B,32B,-116B,0B,0B,36B,40B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,3B,75B,99B,82B,108B,-118B,-87B,-71B,14B,-97B,-92B,100B,-74B,-111B,106B,61B,-40B,0B,0B,0B,0B,21B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,37B,84B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,63B,-128B,0B,0B,127B,-1B,-1B,-1B,63B,-128B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B],display:{Lore:[\"§aIncluded ammo: §f2x 1000rnd 7.62x51mm Magazine\",\"\",\"§4§lMYTHIC\"],Name:\"§f§lM138 Minigun\"}}"
+      },
+      "0:3": {
+        "id": "hbm:grenade_gascan",
+        "amount": 12
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 15
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:1": {
+        "id": "mw:m134mag",
+        "amount": 2,
+        "nbtData": "{Ammo:1000}"
+      },
+      "1:3": {
+        "id": "securitycraft:claymore",
+        "amount": 8
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:mkvidefault_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:spec_ops_chest",
+        "amount": 1
+      },
+      "boots": {
+        "id": "mw:spec_ops_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "breach",
+    "inventory": {
+      "0:3": {
+        "id": "techguns:explosive_charge",
+        "amount": 12,
+        "damage": 1
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "0:6": {
+        "id": "techguns:advanced_shield",
+        "amount": 1
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_cluster",
+        "amount": 6
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "1:8": {
+        "id": "hbm:syringe_metal_medx",
+        "amount": 5
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:hecu_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:hecu_chest",
+        "amount": 1,
+        "nbtData": "{ntm_armor_mods:{mod_slot_7:{id:\"hbm:morning_glory\",Count:1b,Damage:0s}}}"
+      },
+      "boots": {
+        "id": "mw:hecu_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "demoman",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_pulse",
+        "amount": 16
+      },
+      "0:4": {
+        "id": "hbm:gun_quadro",
+        "amount": 1
+      },
+      "0:6": {
+        "id": "hbm:memespoon",
+        "amount": 1
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_porkchop",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_gas",
+        "amount": 4
+      },
+      "1:4": {
+        "id": "hbm:ammo_rocket_canister",
+        "amount": 64
+      },
+      "1:7": {
+        "id": "healingitems:energydrink",
+        "amount": 3
+      },
+      "2:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      },
+      "3:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "techguns:t2_combat_helmet",
+        "amount": 1,
+        "nbtData": "{ench:[{lvl:4s,id:3s}]}"
+      },
+      "chestplate": {
+        "id": "mw:stars_chest",
+        "amount": 1,
+        "nbtData": "{ench:[{lvl:4s,id:3s}],ntm_armor_mods:{mod_slot_6:{id:\"hbm:insert_steel\",Count:1b,Damage:0s}}}"
+      },
+      "boots": {
+        "id": "mw:stars_boots",
+        "amount": 1,
+        "nbtData": "{ench:[{lvl:4s,id:3s}],ntm_armor_mods:{mod_slot_3:{id:\"hbm:pads_slime\",Count:1b,Damage:0s}}}"
+      }
+    }
+  },
+  {
+    "id": "engineer",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_smart",
+        "amount": 8
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "0:6": {
+        "id": "usefulbackpacks:backpack",
+        "amount": 1,
+        "nbtData": "{Items:[{Slot:0b,id:\"minecraft:paper\",Count:1b,tag:{RepairCost:0,display:{Name:\"Right Click with Chip to activate\"}},Damage:0s},{Slot:1b,id:\"hbm:turret_chip\",Count:1b,tag:{},Damage:0s},{Slot:5b,id:\"hbm:turret_light\",Count:2b,Damage:0s},{Slot:6b,id:\"hbm:turret_flamer\",Count:1b,Damage:0s},{Slot:10b,id:\"hbm:turret_light_ammo\",Count:16b,Damage:0s},{Slot:11b,id:\"hbm:turret_flamer_ammo\",Count:8b,Damage:0s}]}"
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "securitycraft:bouncing_betty",
+        "amount": 8
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "1:6": {
+        "id": "securitycraft:portable_radar",
+        "amount": 1
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:1}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:swat_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:swat_chest",
+        "amount": 1
+      },
+      "boots": {
+        "id": "mw:swat_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "soldier",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_strong",
+        "amount": 8
+      },
+      "0:4": {
+        "id": "cgm:stun_grenade",
+        "amount": 4
+      },
+      "0:6": {
+        "id": "minecraft:golden_pickaxe",
+        "amount": 1
+      },
+      "0:7": {
+        "id": "minecraft:potion",
+        "amount": 1,
+        "nbtData": "{Potion:\"minecraft:strong_regeneration\"}"
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:bread",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_gas",
+        "amount": 4
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:smoke\"}"
+      },
+      "1:6": {
+        "id": "securitycraft:portable_radar",
+        "amount": 2
+      },
+      "1:7": {
+        "id": "minecraft:potion",
+        "amount": 1,
+        "nbtData": "{Potion:\"minecraft:strong_regeneration\"}"
+      },
+      "1:8": {
+        "id": "hbm:syringe_metal_psycho",
+        "amount": 5
+      },
+      "1:9": {
+        "id": "minecraft:water_bucket",
+        "amount": 1
+      },
+      "2:3": {
+        "id": "securitycraft:claymore",
+        "amount": 6
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:smoke\"}"
+      },
+      "2:7": {
+        "id": "minecraft:potion",
+        "amount": 1,
+        "nbtData": "{Potion:\"minecraft:strong_regeneration\"}"
+      },
+      "2:8": {
+        "id": "hbm:geiger_counter",
+        "amount": 1
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      },
+      "3:4": {
+        "id": "hbm:gas_mask",
+        "amount": 1,
+        "nbtData": "{hfrFilter:{id:\"hbm:gas_mask_filter\",Count:1b,Damage:0s}}"
+      },
+      "3:8": {
+        "id": "flashlight:flashlight",
+        "amount": 1,
+        "nbtData": "{batteryLifeTime:12000}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:spec_ops_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:spec_ops_chest",
+        "amount": 1
+      },
+      "boots": {
+        "id": "mw:spec_ops_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "blade",
+    "inventory": {
+      "0:1": {
+        "id": "hbm:meteorite_sword_reforged",
+        "amount": 1
+      },
+      "0:3": {
+        "id": "hbm:grenade_pulse",
+        "amount": 16
+      },
+      "0:4": {
+        "id": "cgm:stun_grenade",
+        "amount": 8
+      },
+      "0:6": {
+        "id": "minecraft:ender_pearl",
+        "amount": 5
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 15
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_if_impact",
+        "amount": 6
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 3
+      },
+      "2:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "2:8": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "3:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "3:8": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      }
+    },
+    "armor": {
+      "chestplate": {
+        "id": "hbm:jackt",
+        "amount": 1,
+        "nbtData": "{ench:[{lvl:3s,id:34s}]}"
+      },
+      "leggings": {
+        "id": "minecraft:leather_leggings",
+        "amount": 1,
+        "nbtData": "{Unbreakable:1,display:{color:1908001},ntm_armor_mods:{mod_slot_4:{id:\"hbm:servo_set_desh\",Count:1b,Damage:0s}}}"
+      },
+      "boots": {
+        "id": "mw:scpguard_boots",
+        "amount": 1,
+        "nbtData": "{ntm_armor_mods:{mod_slot_3:{id:\"hbm:pads_slime\",Count:1b,Damage:0s}}}"
+      }
+    }
+  },
+  {
+    "id": "chainsaw",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_gascan",
+        "amount": 12
+      },
+      "0:4": {
+        "id": "cgm:stun_grenade",
+        "amount": 8
+      },
+      "0:6": {
+        "id": "hbm:gun_rpg",
+        "amount": 1
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 15
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_smart",
+        "amount": 6
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "1:6": {
+        "id": "hbm:ammo_rocket_rpc",
+        "amount": 16
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 3
+      },
+      "1:8": {
+        "id": "hbm:syringe_metal_medx",
+        "amount": 3
+      },
+      "2:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      },
+      "3:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:ncr_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:ncr_chest",
+        "amount": 1,
+        "nbtData": "{ntm_armor_mods:{mod_slot_6:{id:\"hbm:insert_xsapi\",Count:1b,Damage:0s},mod_slot_7:{id:\"hbm:v1\",Count:1b,Damage:0s}}}"
+      },
+      "leggings": {
+        "id": "minecraft:leather_leggings",
+        "amount": 1,
+        "nbtData": "{ench:[{lvl:3s,id:34s}],display:{color:1908001},ntm_armor_mods:{mod_slot_4:{id:\"hbm:servo_set_desh\",Count:1b,Damage:0s}}}"
+      },
+      "boots": {
+        "id": "mw:umbrella_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "cryo",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_shrapnel",
+        "amount": 12
+      },
+      "0:4": {
+        "id": "hbm:gun_cryolator",
+        "amount": 1
+      },
+      "0:6": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:sarin_gas\"}"
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_cloud",
+        "amount": 2
+      },
+      "1:4": {
+        "id": "hbm:gun_cryolator_ammo",
+        "amount": 64
+      },
+      "1:6": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:sarin_gas\"}"
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "1:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "2:6": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:sarin_gas\"}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "3:6": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:sarin_gas\"}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:astronaut_helmet",
+        "amount": 1,
+        "nbtData": "{ntm_armor_mods:{mod_slot_0:{id:\"hbm:attachment_mask_mono\",Count:1b,tag:{hfrFilter:{id:\"hbm:gas_mask_filter_combo\",Count:1b,Damage:0s}},Damage:0s}}}"
+      },
+      "chestplate": {
+        "id": "mw:hecu_chest",
+        "amount": 1
+      },
+      "boots": {
+        "id": "mw:hecu_boots",
+        "amount": 1,
+        "nbtData": "{ench:[{lvl:2s,id:9s}]}"
+      }
+    }
+  },
+  {
+    "id": "artillery",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_if_he",
+        "amount": 4
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_silver\"}"
+      },
+      "0:6": {
+        "id": "usefulbackpacks:backpack",
+        "amount": 1,
+        "nbtData": "{RepairCost:0,display:{color:10329495,Name:\"Airstrikes\"},Items:[{Slot:0b,id:\"hbm:bomb_caller\",Count:1b,tag:{callerType:0},Damage:0s},{Slot:1b,id:\"hbm:bomb_caller\",Count:1b,tag:{callerType:0},Damage:0s},{Slot:2b,id:\"hbm:bomb_caller\",Count:1b,tag:{callerType:1},Damage:0s},{Slot:3b,id:\"hbm:bomb_caller\",Count:1b,tag:{callerType:2},Damage:0s},{Slot:4b,id:\"hbm:bomb_caller\",Count:1b,tag:{callerType:2},Damage:0s},{Slot:5b,id:\"hbm:bomb_caller\",Count:1b,tag:{callerType:0},Damage:0s},{Slot:6b,id:\"hbm:bomb_caller\",Count:1b,tag:{callerType:0},Damage:0s},{Slot:7b,id:\"hbm:bomb_caller\",Count:1b,tag:{callerType:1},Damage:0s},{Slot:8b,id:\"hbm:bomb_caller\",Count:1b,tag:{callerType:2},Damage:0s},{Slot:9b,id:\"hbm:bomb_caller\",Count:1b,tag:{callerType:2},Damage:0s},{Slot:10b,id:\"hbm:bomb_caller\",Count:1b,tag:{callerType:0},Damage:0s},{Slot:11b,id:\"hbm:bomb_caller\",Count:1b,tag:{callerType:0},Damage:0s},{Slot:12b,id:\"hbm:bomb_caller\",Count:1b,tag:{callerType:1},Damage:0s},{Slot:13b,id:\"hbm:bomb_caller\",Count:1b,tag:{callerType:3},Damage:0s},{Slot:14b,id:\"hbm:bomb_caller\",Count:1b,tag:{callerType:3},Damage:0s}]}"
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 15
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_burst",
+        "amount": 2
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_silver\"}"
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 3
+      },
+      "2:3": {
+        "id": "hbm:grenade_flare",
+        "amount": 16
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_silver\"}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_silver\"}"
+      },
+      "3:5": {
+        "id": "techguns:nightvisiongoggles",
+        "amount": 1
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:nazisanta_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:spec_ops_chest",
+        "amount": 1,
+        "nbtData": "{ntm_armor_mods:{mod_slot_6:{id:\"hbm:insert_esapi\",Count:1b,Damage:0s}}}"
+      },
+      "boots": {
+        "id": "mw:spec_ops_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "bulldozer",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_if_bouncy",
+        "amount": 8
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_yellow\"}"
+      },
+      "0:6": {
+        "id": "techguns:miningdrill",
+        "amount": 1,
+        "nbtData": "{ammo:300s,ammovariant:\"default\",miningHead:0,camo:0b}"
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 15
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_breach",
+        "amount": 2
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_yellow\"}"
+      },
+      "1:6": {
+        "id": "hbm:hadron_plating_striped",
+        "amount": 64
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 2
+      },
+      "2:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_yellow\"}"
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_yellow\"}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "3:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_yellow\"}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_yellow\"}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:scpguard_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:umbrella_chest",
+        "amount": 1
+      },
+      "boots": {
+        "id": "mw:umbrella_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "sniper",
+    "inventory": {
+      "0:1": {
+        "id": "mw:ntw_20",
+        "amount": 1,
+        "nbtData": "{IUuidLeast:-8697297736378586689L,IUuidMost:-8015732856175047792L,Instance:[B;-32B,83B,21B,-112B,-126B,43B,-31B,45B,117B,49B,126B,79B,17B,126B,62B,-127B,0B,0B,0B,9B,-112B,-62B,101B,111B,-67B,66B,75B,-112B,-121B,76B,-3B,-55B,-3B,88B,105B,-65B,0B,0B,39B,48B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,10B,75B,99B,82B,108B,-118B,-87B,-71B,14B,-97B,-92B,100B,-74B,-111B,106B,61B,-40B,0B,0B,0B,1B,21B,0B,0B,38B,-22B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,39B,43B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,34B,-61B,0B,0B,34B,-33B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,66B,72B,0B,0B,0B,0B,0B,1B,61B,-11B,-62B,-113B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B],display:{Lore:[\"§7Also known as a 'one-shot sniper'\",\"\",\"§aIncluded ammo: §f3x 3rnd 20x82mm Magazine\",\"\",\"§4§lMYTHIC\"],Name:\"§f§lNTW-20\"}}"
+      },
+      "0:3": {
+        "id": "hbm:grenade_lemon",
+        "amount": 8
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "0:6": {
+        "id": "hbm:plan_c",
+        "amount": 5,
+        "nbtData": "{RepairCost:0,display:{Name:\"Oranos should eat this\"}}"
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:1": {
+        "id": "mw:ntw20mag",
+        "amount": 3,
+        "nbtData": "{Ammo:3}"
+      },
+      "1:3": {
+        "id": "hbm:grenade_gas",
+        "amount": 4
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "2:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "3:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:jpnvg18_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:kcpd_chest",
+        "amount": 1,
+        "nbtData": "{ntm_armor_mods:{mod_slot_5:{id:\"hbm:cladding_iron\",Count:1b,Damage:0s}}}"
+      },
+      "boots": {
+        "id": "mw:astronaut_boots",
+        "amount": 1,
+        "nbtData": "{ntm_armor_mods:{mod_slot_3:{id:\"hbm:pads_slime\",Count:1b,Damage:0s}}}"
+      }
+    }
+  },
+  {
+    "id": "explosive",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_lemon",
+        "amount": 6
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_red\"}"
+      },
+      "0:6": {
+        "id": "techguns:guidedmissilelauncher",
+        "amount": 1,
+        "nbtData": "{ammo:1s,ammovariant:\"default\",camo:0b}"
+      },
+      "0:7": {
+        "id": "minecraft:potion",
+        "amount": 1,
+        "nbtData": "{Potion:\"minecraft:strong_regeneration\"}"
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_cluster",
+        "amount": 2
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_red\"}"
+      },
+      "1:6": {
+        "id": "techguns:itemshared",
+        "amount": 8,
+        "damage": 7
+      },
+      "1:7": {
+        "id": "minecraft:potion",
+        "amount": 1,
+        "nbtData": "{Potion:\"minecraft:strong_regeneration\"}"
+      },
+      "2:3": {
+        "id": "securitycraft:mine",
+        "amount": 4
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_red\"}"
+      },
+      "2:6": {
+        "id": "minecraft:lava_bucket",
+        "amount": 1
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_red\"}"
+      },
+      "3:6": {
+        "id": "minecraft:lava_bucket",
+        "amount": 1
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:merc_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:stars_chest",
+        "amount": 1,
+        "nbtData": "{ntm_armor_mods:{mod_slot_6:{id:\"hbm:insert_steel\",Count:1b,Damage:0s}}}"
+      },
+      "boots": {
+        "id": "mw:stars_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "biohazard",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_poison",
+        "amount": 8
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_green\"}"
+      },
+      "0:6": {
+        "id": "techguns:biogun",
+        "amount": 1,
+        "nbtData": "{ammo:30s,ammovariant:\"default\",camo:0b}"
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 62
+      },
+      "1:3": {
+        "id": "hbm:grenade_cloud",
+        "amount": 2
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_green\"}"
+      },
+      "1:6": {
+        "id": "techguns:itemshared",
+        "amount": 2,
+        "damage": 25
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_green\"}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_green\"}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "hbm:hazmat_helmet",
+        "amount": 1,
+        "nbtData": "{hfrFilter:{id:\"hbm:gas_mask_filter_combo\",Count:1b,Damage:0s}}"
+      },
+      "chestplate": {
+        "id": "hbm:hazmat_plate",
+        "amount": 1
+      },
+      "leggings": {
+        "id": "hbm:hazmat_legs",
+        "amount": 1
+      },
+      "boots": {
+        "id": "minecraft:leather_boots",
+        "amount": 1,
+        "nbtData": "{display:{color:1908001}}"
+      }
+    }
+  },
+  {
+    "id": "spy",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_shrapnel",
+        "amount": 12
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_gray\"}"
+      },
+      "0:6": {
+        "id": "hbm:gun_revolver_nightmare",
+        "amount": 1
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "techguns:explosive_charge",
+        "amount": 10
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_gray\"}"
+      },
+      "1:6": {
+        "id": "hbm:gun_revolver_nightmare_ammo",
+        "amount": 6
+      },
+      "1:7": {
+        "id": "healingitems:speedpills",
+        "amount": 2
+      },
+      "2:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_gray\"}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "3:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_gray\"}"
+      },
+      "3:5": {
+        "id": "techguns:nightvisiongoggles",
+        "amount": 1
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:tactical_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:kcpd_chest",
+        "amount": 1
+      },
+      "leggings": {
+        "id": "techguns:t2_commando_leggings",
+        "amount": 1
+      },
+      "boots": {
+        "id": "techguns:t2_commando_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "artillery_old",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_generic",
+        "amount": 8
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "0:6": {
+        "id": "usefulbackpacks:backpack",
+        "amount": 1,
+        "nbtData": "{Items:[{Slot:0b,id:\"hbm:turret_spitfire\",Count:1b,Damage:0s},{Slot:1b,id:\"hbm:turret_control\",Count:1b,Damage:0s},{Slot:2b,id:\"hbm:turret_spitfire_ammo\",Count:5b,Damage:0s}]}"
+      },
+      "0:7": {
+        "id": "minecraft:potion",
+        "amount": 1,
+        "nbtData": "{Potion:\"minecraft:strong_regeneration\"}"
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 63
+      },
+      "1:3": {
+        "id": "securitycraft:bouncing_betty",
+        "amount": 10
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "1:7": {
+        "id": "minecraft:potion",
+        "amount": 1,
+        "nbtData": "{Potion:\"minecraft:strong_regeneration\"}"
+      },
+      "2:3": {
+        "id": "hbm:grenade_flare",
+        "amount": 16
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_white\"}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:nazisanta_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:spec_ops_chest",
+        "amount": 1
+      },
+      "boots": {
+        "id": "mw:spec_ops_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "assault",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_strong",
+        "amount": 8
+      },
+      "0:4": {
+        "id": "cgm:stun_grenade",
+        "amount": 4
+      },
+      "0:6": {
+        "id": "minecraft:diamond_pickaxe",
+        "amount": 1
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 10
+      },
+      "0:9": {
+        "id": "minecraft:bread",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_gas",
+        "amount": 4
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:smoke\"}"
+      },
+      "1:6": {
+        "id": "securitycraft:portable_radar",
+        "amount": 1
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 3
+      },
+      "1:8": {
+        "id": "hbm:syringe_metal_psycho",
+        "amount": 5
+      },
+      "1:9": {
+        "id": "minecraft:water_bucket",
+        "amount": 1
+      },
+      "2:3": {
+        "id": "hbm:grenade_breach",
+        "amount": 2
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:smoke\"}"
+      },
+      "2:7": {
+        "id": "healingitems:speedpills",
+        "amount": 1
+      },
+      "2:8": {
+        "id": "flashlight:flashlight",
+        "amount": 1,
+        "nbtData": "{batteryLifeTime:12000}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:0}"
+      },
+      "3:3": {
+        "id": "securitycraft:claymore",
+        "amount": 6
+      },
+      "3:4": {
+        "id": "hbm:gas_mask",
+        "amount": 1,
+        "nbtData": "{hfrFilter:{id:\"hbm:gas_mask_filter\",Count:1b,Damage:0s}}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:spec_ops_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:spec_ops_chest",
+        "amount": 1
+      },
+      "boots": {
+        "id": "mw:spec_ops_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "blade_crucible",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_pulse",
+        "amount": 16
+      },
+      "0:4": {
+        "id": "cgm:stun_grenade",
+        "amount": 8
+      },
+      "0:6": {
+        "id": "hbm:crucible",
+        "amount": 1,
+        "nbtData": "{charges:5}"
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_if_impact",
+        "amount": 8
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 3
+      },
+      "2:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "2:7": {
+        "id": "healingitems:speedpills",
+        "amount": 5
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "3:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      }
+    },
+    "armor": {
+      "chestplate": {
+        "id": "hbm:jackt2",
+        "amount": 1,
+        "nbtData": "{ench:[{lvl:3s,id:34s}],ntm_armor_mods:{mod_slot_6:{id:\"hbm:insert_du\",Count:1b,Damage:0s}}}"
+      },
+      "leggings": {
+        "id": "minecraft:leather_leggings",
+        "amount": 1,
+        "nbtData": "{Unbreakable:1,display:{color:1908001}}"
+      },
+      "boots": {
+        "id": "mw:scpguard_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "blade_old",
+    "inventory": {
+      "0:1": {
+        "id": "hbm:meteorite_sword_reforged",
+        "amount": 1
+      },
+      "0:3": {
+        "id": "hbm:grenade_pulse",
+        "amount": 16
+      },
+      "0:4": {
+        "id": "cgm:stun_grenade",
+        "amount": 8
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_if_impact",
+        "amount": 8
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 3
+      },
+      "2:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "2:8": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "3:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "3:8": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      }
+    },
+    "armor": {
+      "chestplate": {
+        "id": "hbm:jackt2",
+        "amount": 1,
+        "nbtData": "{ench:[{lvl:3s,id:34s}]}"
+      },
+      "leggings": {
+        "id": "minecraft:leather_leggings",
+        "amount": 1,
+        "nbtData": "{ench:[{lvl:3s,id:34s}],display:{color:1908001},ntm_armor_mods:{mod_slot_4:{id:\"hbm:servo_set\",Count:1b,Damage:0s}}}"
+      },
+      "boots": {
+        "id": "mw:scpguard_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "nuclear_small",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_shrapnel",
+        "amount": 6
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      },
+      "0:6": {
+        "id": "hbm:gun_fatman",
+        "amount": 1
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_poison",
+        "amount": 2
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      },
+      "1:6": {
+        "id": "hbm:ammo_nuke_low",
+        "amount": 4
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      },
+      "2:6": {
+        "id": "hbm:hadron_plating_striped",
+        "amount": 64
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "hbm:hazmat_helmet_grey",
+        "amount": 1,
+        "nbtData": "{hfrFilter:{id:\"hbm:gas_mask_filter_radon\",Count:1b,Damage:0s}}"
+      },
+      "chestplate": {
+        "id": "hbm:hazmat_plate_grey",
+        "amount": 1
+      },
+      "leggings": {
+        "id": "hbm:hazmat_legs_grey",
+        "amount": 1
+      },
+      "boots": {
+        "id": "hbm:hazmat_boots_grey",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "nuclear_medium",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_shrapnel",
+        "amount": 8
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      },
+      "0:6": {
+        "id": "hbm:gun_fatman",
+        "amount": 1
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_poison",
+        "amount": 4
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      },
+      "1:6": {
+        "id": "hbm:ammo_nuke",
+        "amount": 2
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      },
+      "2:6": {
+        "id": "hbm:hadron_plating_striped",
+        "amount": 64
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "hbm:hazmat_helmet_grey",
+        "amount": 1,
+        "nbtData": "{hfrFilter:{id:\"hbm:gas_mask_filter_radon\",Count:1b,Damage:0s}}"
+      },
+      "chestplate": {
+        "id": "hbm:hazmat_plate_grey",
+        "amount": 1
+      },
+      "leggings": {
+        "id": "hbm:hazmat_legs_grey",
+        "amount": 1
+      },
+      "boots": {
+        "id": "hbm:hazmat_boots_grey",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "nuclear_big",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_strong",
+        "amount": 6
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      },
+      "0:6": {
+        "id": "hbm:gun_fatman",
+        "amount": 1
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_gas",
+        "amount": 4
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      },
+      "1:6": {
+        "id": "hbm:ammo_nuke_high",
+        "amount": 1
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      },
+      "2:6": {
+        "id": "hbm:hadron_plating_striped",
+        "amount": 64
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "hbm:hazmat_helmet_grey",
+        "amount": 1,
+        "nbtData": "{hfrFilter:{id:\"hbm:gas_mask_filter_radon\",Count:1b,Damage:0s}}"
+      },
+      "chestplate": {
+        "id": "hbm:hazmat_plate_grey",
+        "amount": 1
+      },
+      "leggings": {
+        "id": "hbm:hazmat_legs_grey",
+        "amount": 1
+      },
+      "boots": {
+        "id": "hbm:hazmat_boots_grey",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "nuclear_combo",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_pulse",
+        "amount": 16
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      },
+      "0:6": {
+        "id": "hbm:gun_fatman",
+        "amount": 1
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_gas",
+        "amount": 2
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      },
+      "1:6": {
+        "id": "hbm:ammo_nuke",
+        "amount": 1
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "2:3": {
+        "id": "cgm:stun_grenade",
+        "amount": 4
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      },
+      "2:6": {
+        "id": "hbm:ammo_nuke_low",
+        "amount": 2
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      },
+      "3:6": {
+        "id": "hbm:hadron_plating_striped",
+        "amount": 64
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "hbm:hazmat_helmet_grey",
+        "amount": 1,
+        "nbtData": "{hfrFilter:{id:\"hbm:gas_mask_filter_radon\",Count:1b,Damage:0s}}"
+      },
+      "chestplate": {
+        "id": "hbm:hazmat_plate_grey",
+        "amount": 1
+      },
+      "leggings": {
+        "id": "hbm:hazmat_legs_grey",
+        "amount": 1
+      },
+      "boots": {
+        "id": "hbm:hazmat_boots_grey",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "nuclear_ray",
+    "inventory": {
+      "0:1": {
+        "id": "hbm:gun_xvl1456",
+        "amount": 1,
+        "nbtData": "{gauss_charge:0,gauss_stored:0}"
+      },
+      "0:3": {
+        "id": "hbm:grenade_pulse",
+        "amount": 8
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      },
+      "0:6": {
+        "id": "hbm:hadron_plating_striped",
+        "amount": 64
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:1": {
+        "id": "hbm:gun_xvl1456_ammo",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_if_incendiary",
+        "amount": 6
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "2:1": {
+        "id": "hbm:gun_xvl1456_ammo",
+        "amount": 64
+      },
+      "2:3": {
+        "id": "hbm:grenade_poison",
+        "amount": 6
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_brown\"}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:scpguard_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "hbm:hazmat_plate_grey",
+        "amount": 1
+      },
+      "leggings": {
+        "id": "hbm:hazmat_legs_grey",
+        "amount": 1
+      },
+      "boots": {
+        "id": "hbm:hazmat_boots_grey",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "artillery_ray",
+    "inventory": {
+      "0:3": {
+        "id": "hbm:grenade_if_he",
+        "amount": 4
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_silver\"}"
+      },
+      "0:6": {
+        "id": "usefulbackpacks:backpack",
+        "amount": 1,
+        "nbtData": "{RepairCost:0,display:{color:8439583,Name:\"Satellite Radar Setup\"},Items:[{Slot:0b,id:\"hbm:machine_satlinker\",Count:1b,Damage:0s},{Slot:1b,id:\"hbm:sat_laser\",Count:1b,Damage:0s},{Slot:2b,id:\"hbm:sat_interface\",Count:1b,Damage:0s},{Slot:5b,id:\"hbm:launch_pad\",Count:1b,Damage:0s},{Slot:6b,id:\"hbm:missile_carrier\",Count:1b,Damage:0s},{Slot:7b,id:\"hbm:battery_creative\",Count:1b,Damage:0s},{Slot:9b,id:\"minecraft:written_book\",Count:1b,tag:{pages:[\"{\\\"text\\\":\\\"Set Radar Survey Satellite and Control Interface to the same frequency using the ID manager\\\\n\\\\nThen set up the launch pad, put carrier rocket in the first slot, satellite in the second and battery in the third\\\\n\\\\nNow you can launch it\\\"}\",\"{\\\"text\\\":\\\"using designator (shift right click on the launch pad) \\\\n\\\\nUse the Control Interface to see radar view of the map\\\"}\"],author:\"MrDuckyRU\",title:\"Guide\",resolved:1b},Damage:0s},{Slot:10b,id:\"hbm:detonator\",Count:1b,tag:{x:157,y:46,z:38},Damage:0s}]}"
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 15
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "hbm:grenade_flare",
+        "amount": 16
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_silver\"}"
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 3
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_silver\"}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_silver\"}"
+      },
+      "3:5": {
+        "id": "techguns:nightvisiongoggles",
+        "amount": 1
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:nazisanta_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "mw:spec_ops_chest",
+        "amount": 1,
+        "nbtData": "{ntm_armor_mods:{mod_slot_6:{id:\"hbm:insert_esapi\",Count:1b,Damage:0s}}}"
+      },
+      "boots": {
+        "id": "mw:spec_ops_boots",
+        "amount": 1
+      }
+    }
+  },
+  {
+    "id": "enforcer",
+    "inventory": {
+      "0:1": {
+        "id": "hbm:elec_sword",
+        "amount": 1,
+        "nbtData": "{charge:500000L}"
+      },
+      "0:3": {
+        "id": "hbm:grenade_mirv",
+        "amount": 6
+      },
+      "0:4": {
+        "id": "cgm:stun_grenade",
+        "amount": 8
+      },
+      "0:6": {
+        "id": "usefulbackpacks:backpack",
+        "amount": 1,
+        "nbtData": "{RepairCost:0,display:{color:3847130,Name:\"Speed Potions\"},Items:[{Slot:0b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s},{Slot:1b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s},{Slot:2b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s},{Slot:3b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s},{Slot:4b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s},{Slot:5b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s},{Slot:6b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s},{Slot:7b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s},{Slot:8b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s},{Slot:9b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s},{Slot:10b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s},{Slot:11b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s},{Slot:12b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s},{Slot:13b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s},{Slot:14b,id:\"minecraft:lingering_potion\",Count:1b,tag:{Potion:\"minecraft:strong_swiftness\"},Damage:0s}]}"
+      },
+      "0:7": {
+        "id": "healingitems:bandage",
+        "amount": 15
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:1": {
+        "id": "techguns:advanced_shield",
+        "amount": 1
+      },
+      "1:3": {
+        "id": "hbm:grenade_gas",
+        "amount": 2
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "1:7": {
+        "id": "healingitems:firstaidkit",
+        "amount": 3
+      },
+      "2:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "2:8": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "3:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "3:8": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "mw:scpguard_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "hbm:jackt",
+        "amount": 1,
+        "nbtData": "{ench:[{lvl:3s,id:34s}]}"
+      },
+      "leggings": {
+        "id": "minecraft:leather_leggings",
+        "amount": 1,
+        "nbtData": "{Unbreakable:1,display:{color:1908001}}"
+      },
+      "boots": {
+        "id": "mw:scpguard_boots",
+        "amount": 1,
+        "nbtData": "{ntm_armor_mods:{mod_slot_3:{id:\"hbm:pads_slime\",Count:1b,Damage:0s}}}"
+      }
+    }
+  },
+  {
+    "id": "blade_shield",
+    "inventory": {
+      "0:1": {
+        "id": "hbm:meteorite_sword_reforged",
+        "amount": 1
+      },
+      "0:2": {
+        "id": "techguns:riot_shield",
+        "amount": 1,
+        "nbtData": "{Unbreakable:1,display:{color:1908001}}"
+      },
+      "0:3": {
+        "id": "hbm:grenade_pulse",
+        "amount": 8
+      },
+      "0:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "2:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "2:8": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "2:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "3:4": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:colored_smoke_orange\"}"
+      },
+      "3:8": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      },
+      "3:9": {
+        "id": "hbm:bomb_caller",
+        "amount": 1,
+        "nbtData": "{callerType:2}"
+      }
+    },
+    "armor": {
+      "chestplate": {
+        "id": "hbm:jackt",
+        "amount": 1,
+        "nbtData": "{ench:[{lvl:3s,id:34s}]}"
+      },
+      "leggings": {
+        "id": "minecraft:leather_leggings",
+        "amount": 1,
+        "nbtData": "{Unbreakable:1,display:{color:1908001},AttributeModifiers:[{UUIDMost:99,UUIDLeast:204412500,Amount:2,Slot:\"legs\",AttributeName:\"generic.armor\",Name:\"1721854210245\"},{UUIDMost:99,UUIDLeast:204412800,Amount:0.2d,Slot:\"legs\",AttributeName:\"generic.movementSpeed\",Name:\"1721854210245\"}]}"
+      },
+      "boots": {
+        "id": "minecraft:leather_boots",
+        "amount": 1,
+        "nbtData": "{Unbreakable:1,display:{color:1908001}}"
+      }
+    }
+  },
+  {
+    "id": "base",
+    "inventory": {
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      },
+      "1:9": {
+        "id": "healingitems:firstaidkit",
+        "amount": 1
+      },
+      "2:9": {
+        "id": "healingitems:bandage",
+        "amount": 10
+      },
+      "3:9": {
+        "id": "hbm:syringe_antidote",
+        "amount": 5
+      }
+    }
+  },
+  {
+    "id": "hostage",
+    "inventory": {
+      "0:1": {
+        "id": "mw:tactical_tomahawk",
+        "amount": 1,
+        "nbtData": "{IUuidLeast:-8937992772468138665L,IUuidMost:-3173836203840287975L,Instance:[B;-8B,-14B,-81B,68B,46B,16B,-97B,-24B,42B,70B,-101B,-96B,73B,-24B,-63B,70B,0B,0B,0B,7B,-45B,-12B,68B,-55B,-50B,-45B,75B,25B,-125B,-11B,-34B,-19B,-48B,7B,29B,87B,0B,0B,39B,50B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,-96B,65B,-110B,69B,-39B,55B,97B,-76B,111B,29B,116B,-67B,93B,-4B,87B,20B,-111B,0B,0B,0B,0B,21B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B,0B]}"
+      },
+      "0:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "0:4": {
+        "id": "cgm:stun_grenade",
+        "amount": 8
+      },
+      "0:7": {
+        "id": "minecraft:potion",
+        "amount": 1,
+        "nbtData": "{Potion:\"minecraft:strong_regeneration\"}"
+      },
+      "0:8": {
+        "id": "hbm:syringe_antidote",
+        "amount": 16
+      },
+      "0:9": {
+        "id": "minecraft:bread",
+        "amount": 64
+      },
+      "1:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "1:7": {
+        "id": "minecraft:potion",
+        "amount": 1,
+        "nbtData": "{Potion:\"minecraft:strong_regeneration\"}"
+      },
+      "1:8": {
+        "id": "hbm:syringe_metal_medx",
+        "amount": 5
+      },
+      "1:9": {
+        "id": "hbm:geiger_counter",
+        "amount": 1
+      },
+      "2:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "2:7": {
+        "id": "minecraft:potion",
+        "amount": 1,
+        "nbtData": "{Potion:\"minecraft:strong_regeneration\"}"
+      },
+      "2:9": {
+        "id": "flashlight:flashlight",
+        "amount": 1,
+        "nbtData": "{batteryLifeTime:12000}"
+      },
+      "3:3": {
+        "id": "gaspunk:grenade",
+        "amount": 1,
+        "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}"
+      },
+      "3:9": {
+        "id": "hbm:gas_mask",
+        "amount": 1,
+        "nbtData": "{hfrFilter:{id:\"hbm:gas_mask_filter\",Count:1b,Damage:0s}}"
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "army_equip:snow_ghilie_suithelmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "army_equip:snow_ghilie_suitbody",
+        "amount": 1
+      },
+      "leggings": {
+        "id": "army_equip:snow_ghilie_suitlegs",
+        "amount": 1
+      },
+      "boots": {
+        "id": "army_equip:snow_ghilie_suitboots",
+        "amount": 1
+      }
+    }
+  }
+]
