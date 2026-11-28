@@ -113,6 +113,7 @@ All config lives **server-side** only, under the server's Forge config directory
 
 ```
 config/guncore/
+├── config.json             # mod behaviour options (file only)
 ├── settings.json           # game / world / equipment settings (also edited in-game)
 ├── stats.db                # player profiles (SQLite, written by the mod, see "Player profiles")
 ├── menus/
@@ -137,6 +138,12 @@ config/guncore/
 ```
 
 Edit the JSON, then run `/guncore config_reload` (or restart) - the server re-reads the files and pushes the updated menus and catalog to every connected client, no client-side files or restarts needed.
+
+### `config.json`
+
+Options for how the mod itself behaves (as opposed to `settings.json`, which defines the game). Only edited in the file: created with defaults on first start, missing values are filled in on load. Apply changes with `/guncore config_reload` (or a restart).
+
+- `kitsOverrideInventory` - whether giving a kit clears the whole inventory (main, armor and offhand) first. When `false` (default), only the slots the kit defines are overwritten and the rest of the inventory is left as is.
 
 ### `settings.json`
 
