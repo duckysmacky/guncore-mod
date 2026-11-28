@@ -72,7 +72,7 @@
   {
     "enabled": true,
     "name": "Santa Set",
-    "rarity": "uncommon",
+    "rarity": "common",
     "helmetItemId": "mwc:santa_helmet",
     "chestplateItemId": "mwc:santa_chest",
     "bootsItemId": "mwc:santa_boots",
@@ -83,7 +83,7 @@
   {
     "enabled": true,
     "name": "Forest Spetznaz Fatigues",
-    "rarity": "uncommon",
+    "rarity": "common",
     "helmetItemId": "mwc:spetznaz_helmet",
     "chestplateItemId": "mwc:spetznaz_chest",
     "bootsItemId": "mwc:spetznaz_boots",
@@ -93,30 +93,8 @@
   },
   {
     "enabled": true,
-    "name": "Night Stalker Set",
-    "rarity": "rare",
-    "helmetItemId": "mwc:jpnvg18_helmet",
-    "chestplateItemId": "mwc:spec_ops_chest",
-    "bootsItemId": "mwc:spec_ops_boots",
-    "descriptionLines": [
-      "&7Black spec ops fatigues with a GPNVG-18 night vision helmet."
-    ]
-  },
-  {
-    "enabled": true,
-    "name": "STARS Demolition Set",
-    "rarity": "rare",
-    "helmetItemId": "techguns:t2_combat_helmet",
-    "chestplateItemId": "mwc:swat_chest",
-    "bootsItemId": "mwc:swat_boots",
-    "descriptionLines": [
-      "&7SWAT armor and boots with a Techguns combat helmet."
-    ]
-  },
-  {
-    "enabled": true,
     "name": "Artillery Officer Set",
-    "rarity": "rare",
+    "rarity": "common",
     "helmetItemId": "mwc:nazisanta_helmet",
     "chestplateItemId": "mwc:spec_ops_chest",
     "bootsItemId": "mwc:spec_ops_boots",
@@ -128,7 +106,7 @@
   {
     "enabled": true,
     "name": "Winter Officer Set",
-    "rarity": "rare",
+    "rarity": "common",
     "helmetItemId": "mwc:nazisanta_helmet",
     "chestplateItemId": "mwc:nazisanta_chest",
     "bootsItemId": "mwc:nazisanta_boots",
@@ -161,12 +139,11 @@
     ]
   },
   {
-    "enabled": false,
+    "enabled": true,
     "name": "Enforcer Riot Set",
-    "rarity": "epic",
+    "rarity": "common",
     "helmetItemId": "mwc:swat_helmet",
     "chestplateItemId": "hbm:jackt",
-    "leggingsItemId": "minecraft:leather_leggings",
     "bootsItemId": "mwc:swat_boots",
     "descriptionLines": [
       "&7SWAT helmet and boots with a durable jacket.",
@@ -176,7 +153,7 @@
   {
     "enabled": true,
     "name": "Ghillie Suit",
-    "rarity": "epic",
+    "rarity": "uncommon",
     "helmetItemId": "army_equip:oak_ghilie_suithelmet",
     "chestplateItemId": "army_equip:oak_ghilie_suitbody",
     "leggingsItemId": "army_equip:oak_ghilie_suitlegs",
@@ -189,7 +166,7 @@
   {
     "enabled": true,
     "name": "Snow Ghillie Suit",
-    "rarity": "epic",
+    "rarity": "uncommon",
     "helmetItemId": "army_equip:snow_ghilie_suithelmet",
     "chestplateItemId": "army_equip:snow_ghilie_suitbody",
     "leggingsItemId": "army_equip:snow_ghilie_suitlegs",
@@ -202,7 +179,7 @@
   {
     "enabled": true,
     "name": "Dark Ghillie Suit",
-    "rarity": "epic",
+    "rarity": "uncommon",
     "helmetItemId": "army_equip:dark_ghilie_suithelmet",
     "chestplateItemId": "army_equip:dark_ghilie_suitbody",
     "leggingsItemId": "army_equip:dark_ghilie_suitlegs",
@@ -218,7 +195,6 @@
     "rarity": "epic",
     "helmetItemId": "mwc:spec_ops_helmet",
     "chestplateItemId": "mwc:blackcamo_chest",
-    "leggingsItemId": "minecraft:leather_leggings",
     "bootsItemId": "mwc:blackjeans_boots",
     "descriptionLines": [
       "&7Black tactical helmet, camouflage shirt, leather leggings, and black boots."
@@ -240,7 +216,7 @@
   {
     "enabled": true,
     "name": "MW Ghillie Suit",
-    "rarity": "epic",
+    "rarity": "uncommon",
     "helmetItemId": "mwc:ghillie_helmet",
     "chestplateItemId": "mwc:ghillie_chest",
     "bootsItemId": "mwc:ghillie_boots",
@@ -251,7 +227,7 @@
   {
     "enabled": true,
     "name": "Heavy Hazmat Suit",
-    "rarity": "legendary",
+    "rarity": "rare",
     "helmetItemId": "hbm:hazmat_helmet_grey",
     "chestplateItemId": "hbm:hazmat_plate_grey",
     "leggingsItemId": "hbm:hazmat_legs_grey",
@@ -264,13 +240,48 @@
   {
     "enabled": false,
     "name": "Nuclear Containment Suit",
-    "rarity": "legendary",
+    "rarity": "rare",
     "helmetItemId": "mwc:m40gasmask_helmet",
     "chestplateItemId": "hbm:hazmat_plate_grey",
     "leggingsItemId": "hbm:hazmat_legs_grey",
     "bootsItemId": "hbm:hazmat_boots_grey",
     "descriptionLines": [
       "&7Grey hazmat body with an M40 gas mask."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Night Stalker Set",
+    "rarity": "epic",
+    "helmetItemId": "mwc:jpnvg18_helmet",
+    "chestplateItemId": "mwc:spec_ops_chest",
+    "bootsItemId": "mwc:spec_ops_boots",
+    "descriptionLines": [
+      "&7Black spec ops fatigues with a GPNVG-18 night vision helmet."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Security Set",
+    "rarity": "epic",
+    "helmetItemId": "hbm:security_helmet",
+    "chestplateItemId": "hbm:security_plate",
+    "leggingsItemId": "hbm:security_legs",
+    "bootsItemId": "hbm:security_boots",
+    "descriptionLines": [
+      "&7Black spec ops fatigues with a GPNVG-18 night vision helmet."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "T-45 Power Armor",
+    "rarity": "mythic",
+    "helmetItemId": "hbm:t45_helmet",
+    "chestplateItemId": "hbm:t45_plate",
+    "leggingsItemId": "hbm:t45_legs",
+    "bootsItemId": "hbm:t45_boots",
+    "descriptionLines": [
+      "&7The T-45 power armor which provides excellent protection and strength."
     ]
   },
   {

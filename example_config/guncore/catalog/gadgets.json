@@ -15,18 +15,6 @@
   },
   {
     "enabled": true,
-    "name": "Riot Shield",
-    "rarity": "common",
-    "itemId": "techguns:riot_shield",
-    "itemAmount": 1,
-    "nbtData": "{Unbreakable:1,display:{color:1908001}}",
-    "additionalItems": [],
-    "descriptionLines": [
-      "&7Riot shield for soaking up bullets."
-    ]
-  },
-  {
-    "enabled": true,
     "name": "Flamethrower",
     "rarity": "common",
     "itemId": "techguns:flamethrower",
@@ -82,19 +70,32 @@
   },
   {
     "enabled": true,
-    "name": "HK69 Toxic Launcher",
-    "rarity": "rare",
-    "itemId": "hbm:gun_hk69",
+    "name": "EMP Field Station",
+    "rarity": "uncommon",
+    "itemId": "combat_drones:emp_station",
+    "itemAmount": 3,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7A placeable gadget which emits a big EMP field",
+      "&7In contact with the EMP field enemy gadgets get disabled and loose control",
+      "&7While placed down and turned on - discharges at a fixed rate, turn off to recharge"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Stinger",
+    "rarity": "uncommon",
+    "itemId": "combat_drones:stinger",
     "itemAmount": 1,
-    "nbtData": "{isReloading:0,magazineType:4,reload:-1,isMouseDown:0,wear:30,magazine:0,dlay:0}",
     "additionalItems": [
       {
-        "id": "hbm:ammo_grenade_toxic",
+        "id": "combat_drones:stinger_missile",
         "amount": 8
       }
     ],
     "descriptionLines": [
-      "&7Single-shot 40mm grenade launcher loaded with toxic grenades."
+      "&7An anti-air lock-on rocket launcher",
+      "&7Mostly one-shots drones, munitions and planes"
     ]
   },
   {
@@ -116,6 +117,70 @@
     ]
   },
   {
+    "enabled": true,
+    "name": "HK69 Toxic Launcher",
+    "rarity": "rare",
+    "itemId": "hbm:gun_hk69",
+    "itemAmount": 1,
+    "nbtData": "{isReloading:0,magazineType:4,reload:-1,isMouseDown:0,wear:30,magazine:0,dlay:0}",
+    "additionalItems": [
+      {
+        "id": "hbm:ammo_grenade_toxic",
+        "amount": 15
+      }
+    ],
+    "descriptionLines": [
+      "&7Single-shot 40mm grenade launcher loaded with toxic grenades."
+    ]
+  },
+  {
+    "enabled": false,
+    "name": "Grappling Hook",
+    "rarity": "rare",
+    "itemId": "grapplemod:grapplinghook",
+    "itemAmount": 1,
+    "nbtData": "{doublehook:0b,motor:0b,phaserope:0b,attract:0b,rocket:0b,hookgravity:1.0d,repelforce:1.0d,attractradius:3.0d,pullbackwards:1b,smartmotor:0b,detachonkeyrelease:0b,angle:20.0d,crc32:2252267022L,rocket_vertical_angle:0.0d,rocket_force:1.0d,rocket_refuel_ratio:15.0d,motorwhencrouching:0b,motorwhennotcrouching:1b,motordampener:0b,rocket_active_time:0.5d,throwspeed:2.0d,motoracceleration:0.2d,enderstaff:0b,oneropepull:0b,sneakingverticalthrowangle:0.0d,smartdoublemotor:1b,repel:0b,sneakingangle:10.0d,motormaxspeed:4.0d,playermovementmult:1.0d,reelin:1b,sticky:0b,verticalthrowangle:0.0d,maxlen:30.0d}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Swing and reel yourself to new positions in a flash.",
+      "&7Takes practice and leaves you exposed in the air."
+    ]
+  },
+  {
+    "enabled": false,
+    "name": "Mr Topaz Flamethrower",
+    "rarity": "uncommon",
+    "itemId": "hbm:gun_flamer",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "hbm:ammo_fuel",
+        "amount": 16
+      }
+    ],
+    "descriptionLines": [
+      "&7A more powerful flamethrower which shoots a bigger stream of fire."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Quadriple Rocket Launcher",
+    "rarity": "epic",
+    "itemId": "hbm:gun_quadro",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "usefulbackpacks:backpack",
+        "nbtData": "{Items:[{Slot:1b,id:\"hbm:ammo_rocket_he\",Count:16b,Damage:0s},{Slot:2b,id:\"hbm:ammo_rocket_incendiary\",Count:20b,Damage:0s},{Slot:3b,id:\"hbm:ammo_rocket_phosphorus\",Count:5b,Damage:0s},{Slot:6b,id:\"hbm:ammo_rocket\",Count:24b,Damage:0s},{Slot:7b,id:\"minecraft:paper\",Count:1b,tag:{RepairCost:0,display:{Name:\"Select only ONE TYPE of rockets\"}},Damage:0s},{Slot:8b,id:\"hbm:ammo_rocket_glare\",Count:12b,Damage:0s},{Slot:11b,id:\"hbm:ammo_rocket_rpc\",Count:32b,Damage:0s},{Slot:13b,id:\"hbm:ammo_rocket_sleek\",Count:8b,Damage:0s}]}",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Quadruple shoulder-fired rocket launcher.",
+      "&7Comes with a backpack full of rockets - &lselect only ONE type"
+    ]
+  },
+  {
     "enabled": false,
     "name": "Chainsaw Launcher",
     "rarity": "rare",
@@ -133,19 +198,19 @@
   },
   {
     "enabled": true,
-    "name": "EMP Field Station",
-    "rarity": "rare",
-    "itemId": "combat_drones:emp_station",
-    "itemAmount": 3,
+    "name": "Riot Shield",
+    "rarity": "epic",
+    "itemId": "techguns:riot_shield",
+    "itemAmount": 1,
+    "nbtData": "{Unbreakable:1,display:{color:1908001}}",
     "additionalItems": [],
     "descriptionLines": [
-      "&7A placeable gadget which emits a big EMP field",
-      "&7In contact with the EMP field enemy gadgets get disabled and loose control",
-      "&7While placed down and turned on - discharges at a fixed rate, turn off to recharge"
+      "&7Riot shield which blocks most of incoming bullets",
+      "&7Can be broken"
     ]
   },
   {
-    "enabled": true,
+    "enabled": false,
     "name": "Turret Kit",
     "rarity": "epic",
     "itemId": "usefulbackpacks:backpack",
@@ -155,6 +220,103 @@
     "descriptionLines": [
       "&7Two light turrets, a flamethrower turret, ammo and a control chip.",
       "&7Great for holding a point, but turrets can be destroyed."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Chaingun Turret",
+    "rarity": "epic",
+    "itemId": "hbm:turret_friendly",
+    "itemAmount": 5,
+    "additionalItems": [
+      {
+        "id": "hbm:ammo_dgk",
+        "amount": 24,
+        "nbtData": "{display:{color:11546150},Items:[{Slot:0b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:1b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:2b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:3b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:4b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:5b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:6b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:7b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:8b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:9b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:10b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:11b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:12b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot：13b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:14b,id:\"hbm：ammo_5mm\",Count：64b,Damage：0s}]}"
+      },
+      {
+        "id": "hbm:turret_chip",
+        "amount": 5
+      },
+      {
+        "id": "hbm:battery_creative",
+        "amount": 5
+      }
+    ],
+    "descriptionLines": [
+      "&7An automatic turret which fires bullets in close-medium ranges"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Twin Chaingun Turret",
+    "rarity": "legendary",
+    "itemId": "hbm:turret_howard",
+    "itemAmount": 3,
+    "additionalItems": [
+      {
+        "id": "hbm:ammo_dgk",
+        "amount": 24
+      },
+      {
+        "id": "hbm:turret_chip",
+        "amount": 3
+      },
+      {
+        "id": "hbm:battery_creative",
+        "amount": 3
+      }
+    ],
+    "descriptionLines": [
+      "&7An automatic accurate double-barrel turret which fires bullets in medium ranges"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Flamethrower Turret",
+    "rarity": "epic",
+    "itemId": "hbm:turret_fritz",
+    "itemAmount": 4,
+    "additionalItems": [
+      {
+        "id": "hbm:ammo_fuel",
+        "amount": 16
+      },
+      {
+        "id": "hbm:turret_chip",
+        "amount": 4
+      },
+      {
+        "id": "hbm:battery_creative",
+        "amount": 4
+      }
+    ],
+    "descriptionLines": [
+      "&7An automatic turret which fires a stream of fire at closer ranges"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Sniper Turret",
+    "rarity": "legendary",
+    "itemId": "hbm:turret_jeremy",
+    "itemAmount": 2,
+    "additionalItems": [
+      {
+        "id": "hbm:turret_jeremy_ammo",
+        "amount": 64
+      },
+      {
+        "id": "hbm:turret_chip",
+        "amount": 2
+      },
+      {
+        "id": "hbm:battery_creative",
+        "amount": 2
+      }
+    ],
+    "descriptionLines": [
+      "&7An automatic turret which fires powerful 240mm rounds at long range."
     ]
   },
   {
@@ -171,7 +333,7 @@
     ]
   },
   {
-    "enabled": true,
+    "enabled": false,
     "name": "Guided Missile Launcher",
     "rarity": "epic",
     "itemId": "techguns:guidedmissilelauncher",
@@ -209,9 +371,8 @@
     "nbtData": "",
     "additionalItems": [
       {
-        "id": "usefulbackpacks:backpack",
-        "amount": 1,
-        "nbtData": "{Items:[{Slot:6b,id:\"combat_drones:standard_battery\",Count:16b,Damage:0s},{Slot:8b,id:\"combat_drones:frag_grenade\",Count:16b,Damage:0s}]}"
+        "id": "combat_drones:standard_battery",
+        "amount": 16
       },
       {
         "id": "combat_drones:fpv_remote",
@@ -230,7 +391,7 @@
   {
     "enabled": true,
     "name": "Racer FPV Drone",
-    "rarity": "epic",
+    "rarity": "rare",
     "itemId": "combat_drones:racer_drone",
     "itemAmount": 10,
     "nbtData": "",
@@ -278,6 +439,17 @@
     "descriptionLines": [
       "&7A controllable drone which can drop down various explosives",
       "&7Ment to be recharged and reloaded after use"
+    ]
+  },
+  {
+    "enabled": false,
+    "name": "Totem of Undying",
+    "rarity": "rare",
+    "itemId": "minecraft:totem_of_undying",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Extra life!"
     ]
   },
   {
@@ -422,7 +594,7 @@
   {
     "enabled": true,
     "name": "Recon UAV",
-    "rarity": "legendary",
+    "rarity": "epic",
     "itemId": "combat_drones:recon_uav",
     "itemAmount": 2,
     "nbtData": "",
@@ -453,12 +625,12 @@
     "name": "Stealth Bomber",
     "rarity": "legendary",
     "itemId": "combat_drones:stealth_bomber",
-    "itemAmount": 2,
+    "itemAmount": 3,
     "nbtData": "",
     "additionalItems": [
       {
         "id": "combat_drones:heavy_runway",
-        "amount": 4
+        "amount": 6
       },
       {
         "id": "usefulbackpacks:backpack",
@@ -532,9 +704,54 @@
     ]
   },
   {
-    "enabled": false,
-    "name": "Electric Sword",
+    "enabled": true,
+    "name": "Mark III Life Extender",
     "rarity": "legendary",
+    "itemId": "hbm:australium_iii",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Adds 10 extra points of health to the player, which regenerate every 5 seconds",
+      "&7Replaces chestplate, so you will receive more damage"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Teleportation Satellite",
+    "rarity": "legendary",
+    "itemId": "usefulbackpacks:backpack",
+    "itemAmount": 1,
+    "nbtData": "{RepairCost:0,display:{color:8439583,Name:\"Teleportation Satellite Setup\"},Items:[{Slot:0b,id:\"hbm:machine_satlinker\",Count:1b,Damage:0s},{Slot:1b,id:\"hbm:sat_resonator\",Count:1b,Damage:0s},{Slot:2b,id:\"hbm:sat_coord\",Count:1b,Damage:0s},{Slot:5b,id:\"hbm:launch_pad\",Count:1b,Damage:0s},{Slot:6b,id:\"hbm:missile_carrier\",Count:1b,Damage:0s},{Slot:7b,id:\"hbm:battery_creative\",Count:1b,Damage:0s},{Slot:9b,id:\"minecraft:written_book\",Count:1b,tag:{pages:[\"{\\\"text\\\":\\\"Set Radar Survey Satellite and Control Interface to the same frequency using the ID manager\\\\n\\\\nThen set up the launch pad, put carrier rocket in the first slot, satellite in the second and battery in the third\\\\n\\\\nNow you can launch it\\\"}\",\"{\\\"text\\\":\\\"using designator (shift right click on the launch pad) \\\\n\\\\nUse the Control Interface to see radar view of the map\\\"}\"],author:\"MrDuckyRU\",title:\"Guide\"},Damage:0s},{Slot:10b,id:\"hbm:detonator\",Count:1b,tag:{x:157,y:46,z:38},Damage:0s}]}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Teleportation satellite kit with launch pad, carrier rocket and control interface.",
+      "&7Allows player to teleport to ANY coordinates"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "N2 Bomb",
+    "rarity": "legendary",
+    "itemId": "hbm:nuke_n2",
+    "itemAmount": 3,
+    "additionalItems": [
+      {
+        "id": "hbm:detonator",
+        "amount": 1
+      },
+      {
+        "id": "hbm:n2_charge",
+        "amount": 16
+      }
+    ],
+    "descriptionLines": [
+      "&7A powerful bomb with a customizable blast radius and power"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Electric Sword",
+    "rarity": "common",
     "itemId": "hbm:elec_sword",
     "itemAmount": 1,
     "nbtData": "{charge:500000L}",
@@ -542,6 +759,30 @@
     "descriptionLines": [
       "&7Charged blade that can finish an enemy in two hits.",
       "&7Melee only, and the charge drains with use."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Railgun",
+    "rarity": "legendary",
+    "itemId": "hbm:railgun_plasma",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "hbm:charge_railgun",
+        "amount": 1
+      },
+      {
+        "id": "hbm:designator_manual",
+        "amount": 1
+      },
+      {
+        "id": "hbm:battery_creative",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7A placeable railgun which allowes for a precise and powerful long-range airstrike on a target"
     ]
   },
   {
@@ -570,6 +811,57 @@
   },
   {
     "enabled": true,
+    "name": "Low-Yield Nuclear Warhead",
+    "rarity": "mythic",
+    "itemId": "hbm:ammo_nuke_low",
+    "itemAmount": 2,
+    "additionalItems": [
+      {
+        "id": "hbm:gun_fatman",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Mini-nuke rounds for the Fat Man launcher (launcher included).",
+      "&7Huge blast and fallout, so fire from a safe distance."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Nuclear Warhead",
+    "rarity": "mythic",
+    "itemId": "hbm:ammo_nuke",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "hbm:gun_fatman",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Full-size nuclear round for the Fat Man launcher (launcher included).",
+      "&7Devastating blast radius and lingering radiation."
+    ]
+  },
+  {
+    "enabled": false,
+    "name": "High-Yield Nuclear Warhead",
+    "rarity": "mythic",
+    "itemId": "hbm:ammo_nuke_high",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "hbm:gun_fatman",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7The biggest nuclear round available for the Fat Man launcher (launcher included).",
+      "&7Wipes out most of the area; you will not survive it up close either."
+    ]
+  },
+  {
+    "enabled": false,
     "name": "Mythic Weapon Voucher (1/2)",
     "rarity": "mythic",
     "itemId": "minecraft:paper",

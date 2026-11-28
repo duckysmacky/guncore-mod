@@ -10,7 +10,13 @@
     "ammoNbtData": "{Ammo:40}",
     "descriptionLines": [
       "&7German personal defense weapon chambered in 4.6×30mm.",
-      "&7Designed to penetrate body armor while maintaining compact dimensions."
+      "&7Designed to penetrate body armor while maintaining compact dimensions.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.25 per shot",
+      "&7Fire rate cap: &f1,056 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -24,7 +30,13 @@
     "ammoNbtData": "{Ammo:32}",
     "descriptionLines": [
       "&7Iconic Israeli open-bolt submachine gun.",
-      "&7One of the first weapons to use a telescoping bolt design, allowing for compact size."
+      "&7One of the first weapons to use a telescoping bolt design, allowing for compact size.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.45 per shot",
+      "&7Fire rate cap: &f876 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -38,21 +50,33 @@
     "ammoNbtData": "{Ammo:20}",
     "descriptionLines": [
       "&7Russian compact submachine gun chambered in 9×18mm Makarov.",
-      "&7Simple blowback operation makes it reliable and inexpensive to manufacture."
+      "&7Simple blowback operation makes it reliable and inexpensive to manufacture.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.7 per shot",
+      "&7Fire rate cap: &f1,068 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "Glock-18C",
     "category": "pistol",
-    "rarity": "common",
+    "rarity": "uncommon",
     "gunItemId": "mwc:glock_18c",
     "ammoItemId": "mwc:glock18cmag_2",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:20}",
     "descriptionLines": [
       "&7Austrian selective-fire pistol capable of fully automatic fire.",
-      "&7Features a compensated barrel to reduce muzzle climb during burst or automatic fire."
+      "&7Features a compensated barrel to reduce muzzle climb during burst or automatic fire.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f4.5 per shot",
+      "&7Fire rate cap: &f864 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -66,46 +90,70 @@
     "ammoNbtData": "{Ammo:10}",
     "descriptionLines": [
       "&7American compact double-action only pistol.",
-      "&7Designed for concealed carry with simple operation and reliable performance."
+      "&7Designed for concealed carry with simple operation and reliable performance.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.4 per shot",
+      "&7Fire rate cap: &f588 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "Browning Hi-Power",
     "category": "pistol",
-    "rarity": "common",
+    "rarity": "uncommon",
     "gunItemId": "mwc:browning_hi_power",
     "ammoItemId": "mwc:hipowermag",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:13}",
     "descriptionLines": [
-      "&7A single-action semi-automatic pistol."
+      "&7A single-action semi-automatic pistol.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.3 per shot",
+      "&7Fire rate cap: &f684 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "Colt M1911",
     "category": "pistol",
-    "rarity": "common",
+    "rarity": "rare",
     "gunItemId": "mwc:m1911",
     "ammoItemId": "mwc:m45a1mag_2",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:7}",
     "descriptionLines": [
-      "&7A single-action pistol that accepts M45A1 magazines."
+      "&7A single-action pistol that accepts M45A1 magazines.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.35 per shot",
+      "&7Fire rate cap: &f552 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "Glock-19",
     "category": "pistol",
-    "rarity": "common",
+    "rarity": "uncommon",
     "gunItemId": "mwc:glock_19",
     "ammoItemId": "mwc:glockmag13",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:13}",
     "descriptionLines": [
-      "&7A compact semi-automatic Glock."
+      "&7A compact semi-automatic Glock.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.2 per shot",
+      "&7Fire rate cap: &f696 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -118,7 +166,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:15}",
     "descriptionLines": [
-      "&7A Beretta service pistol with a range of compatible magazines."
+      "&7A Beretta service pistol with a range of compatible magazines.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f4.9 per shot",
+      "&7Fire rate cap: &f732 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -131,33 +185,51 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:8}",
     "descriptionLines": [
-      "&7A compact semi-automatic service pistol."
+      "&7A compact semi-automatic service pistol.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.6 per shot",
+      "&7Fire rate cap: &f504 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "SIG P226",
     "category": "pistol",
-    "rarity": "common",
+    "rarity": "uncommon",
     "gunItemId": "mwc:p226",
     "ammoItemId": "mwc:m9mag_2",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:15}",
     "descriptionLines": [
-      "&7A full-size double-action and single-action pistol."
+      "&7A full-size double-action and single-action pistol.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.5 per shot",
+      "&7Fire rate cap: &f612 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "APS",
     "category": "pistol",
-    "rarity": "uncommon",
+    "rarity": "rare",
     "gunItemId": "mwc:aps",
     "ammoItemId": "mwc:apsmag_2",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:20}",
     "descriptionLines": [
-      "&7A machine pistol with a dedicated magazine."
+      "&7A machine pistol with a dedicated magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f4.8 per shot",
+      "&7Fire rate cap: &f888 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -169,20 +241,32 @@
     "ammoItemId": "mwc:bullet357",
     "ammoItemAmount": 64,
     "descriptionLines": [
-      "&7A revolver that loads loose rounds."
+      "&7A revolver that loads loose rounds.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f11 per shot",
+      "&7Fire rate cap: &f240 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "HK P12",
     "category": "pistol",
-    "rarity": "uncommon",
+    "rarity": "rare",
     "gunItemId": "mwc:hk_p12",
     "ammoItemId": "mwc:usp45mag",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:8}",
     "descriptionLines": [
-      "&7A semi-automatic service pistol that uses the USP magazine."
+      "&7A semi-automatic service pistol that uses the USP magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.4 per shot",
+      "&7Fire rate cap: &f516 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -195,7 +279,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:18}",
     "descriptionLines": [
-      "&7A service pistol with a dedicated MP443 magazine."
+      "&7A service pistol with a dedicated MP443 magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.7 per shot",
+      "&7Fire rate cap: &f660 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -208,7 +298,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:18}",
     "descriptionLines": [
-      "&7A double-action pistol with its own magazine."
+      "&7A double-action pistol with its own magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f4.7 per shot",
+      "&7Fire rate cap: &f924 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -222,7 +318,13 @@
     "ammoNbtData": "{Ammo:17}",
     "descriptionLines": [
       "&7US Army's Modular Handgun System replacing the M9.",
-      "&7SIG Sauer P320-based pistol with improved ergonomics and modularity."
+      "&7SIG Sauer P320-based pistol with improved ergonomics and modularity.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7.5 per shot",
+      "&7Fire rate cap: &f600 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -234,7 +336,13 @@
     "ammoItemId": "mwc:bullet357",
     "ammoItemAmount": 64,
     "descriptionLines": [
-      "&7A revolver that loads loose rounds."
+      "&7A revolver that loads loose rounds.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f2 per shot",
+      "&7Fire rate cap: &f300 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -247,7 +355,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:20}",
     "descriptionLines": [
-      "&7A service pistol with a dedicated Five-Seven magazine."
+      "&7A service pistol with a dedicated Five-Seven magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.3 per shot",
+      "&7Fire rate cap: &f768 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -260,7 +374,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:20}",
     "descriptionLines": [
-      "&7A machine pistol with a detachable magazine."
+      "&7A machine pistol with a detachable magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.1 per shot",
+      "&7Fire rate cap: &f864 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -273,7 +393,13 @@
     "ammoItemAmount": 124,
     "descriptionLines": [
       "&7Brazilian large-frame revolver chambered in .44 Magnum.",
-      "&7Designed for hunting and outdoor use with substantial stopping power."
+      "&7Designed for hunting and outdoor use with substantial stopping power.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f16 per shot",
+      "&7Fire rate cap: &f120 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -287,20 +413,32 @@
     "ammoNbtData": "{Ammo:7}",
     "descriptionLines": [
       "&7Israeli gas-operated semi-automatic pistol famous for its powerful chamberings.",
-      "&7Iconic design frequently featured in films and video games for its imposing appearance."
+      "&7Iconic design frequently featured in films and video games for its imposing appearance.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f13 per shot",
+      "&7Fire rate cap: &f240 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "MAS-21",
     "category": "pistol",
-    "rarity": "epic",
+    "rarity": "rare",
     "gunItemId": "mwc:mas_21",
     "ammoItemId": "mwc:m9mag_2",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:15}",
     "descriptionLines": [
-      "&7An experimental handgun that accepts M9 magazines."
+      "&7An experimental handgun that accepts M9 magazines.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7.1 per shot",
+      "&7Fire rate cap: &f672 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -312,7 +450,13 @@
     "ammoItemId": "mwc:bullet500",
     "ammoItemAmount": 64,
     "descriptionLines": [
-      "&7A large-frame revolver with its own ammunition."
+      "&7A large-frame revolver with its own ammunition.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f14 per shot",
+      "&7Fire rate cap: &f240 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -325,7 +469,13 @@
     "ammoItemAmount": 64,
     "descriptionLines": [
       "&7American single-shot pistol designed for hunting and metallic silhouette shooting.",
-      "&7Capable of chambering powerful rifle cartridges for maximum terminal performance."
+      "&7Capable of chambering powerful rifle cartridges for maximum terminal performance.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f20 per shot",
+      "&7Fire rate cap: &f600 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {

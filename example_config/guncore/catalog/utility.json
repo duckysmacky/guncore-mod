@@ -38,17 +38,6 @@
   },
   {
     "enabled": true,
-    "name": "Placeable Cover",
-    "rarity": "common",
-    "itemId": "hbm:hadron_plating_striped",
-    "itemAmount": 128,
-    "additionalItems": [],
-    "descriptionLines": [
-      "&7Placeable armored plating for building instant hard cover."
-    ]
-  },
-  {
-    "enabled": true,
     "name": "Diamond Pickaxe",
     "rarity": "common",
     "itemId": "minecraft:diamond_pickaxe",
@@ -78,6 +67,22 @@
     "itemAmount": 1,
     "descriptionLines": [
       "&7Provides extra projectile and exprosion protection, but makes you slightly slower"
+    ],
+    "additionalItems": [
+      {
+        "id": "hbm:machine_armor_table",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "XSAPI Insert",
+    "rarity": "rare",
+    "itemId": "hbm:insert_xsapi",
+    "itemAmount": 1,
+    "descriptionLines": [
+      "&7Provides extra big projectile and overall protection"
     ],
     "additionalItems": [
       {
@@ -118,9 +123,9 @@
   {
     "enabled": true,
     "name": "Ender Pearls",
-    "rarity": "uncommon",
+    "rarity": "epic",
     "itemId": "minecraft:ender_pearl",
-    "itemAmount": 10,
+    "itemAmount": 12,
     "additionalItems": [],
     "descriptionLines": [
       "&7Throw to teleport to where it lands.",
@@ -155,7 +160,7 @@
   {
     "enabled": true,
     "name": "Vault 13 Canteen",
-    "rarity": "rare",
+    "rarity": "uncommon",
     "itemId": "hbm:canteen_13",
     "itemAmount": 1,
     "descriptionLines": [],
@@ -163,6 +168,18 @@
   },
   {
     "enabled": true,
+    "name": "Extra Jetpack Fuel",
+    "rarity": "epic",
+    "itemId": "hbm:jetpack_tank",
+    "itemAmount": 1,
+    "descriptionLines": [
+      "&7Extra fuel for your jetpack.",
+      "&7Refills your jetpack's fuel tank."
+    ],
+    "additionalItems": []
+  },
+  {
+    "enabled": false,
     "name": "EMP Gun",
     "rarity": "rare",
     "itemId": "hbm:gun_emp",
@@ -224,7 +241,7 @@
     "name": "Carpet Bombing Caller",
     "rarity": "rare",
     "itemId": "hbm:bomb_caller",
-    "itemAmount": 4,
+    "itemAmount": 5,
     "nbtData": "{callerType:0}",
     "additionalItems": [],
     "descriptionLines": [
@@ -274,7 +291,7 @@
   {
     "enabled": true,
     "name": "Pilot detector",
-    "rarity": "rare",
+    "rarity": "epic",
     "itemId": "combat_drones:pilot_detector",
     "itemAmount": 1,
     "additionalItems": [],
@@ -298,12 +315,36 @@
   },
   {
     "enabled": true,
+    "name": "Teleportation Station",
+    "rarity": "epic",
+    "itemId": "hbm:machine_teleporter",
+    "itemAmount": 4,
+    "additionalItems": [
+      {
+        "id": "hbm:linker",
+        "amount": 4
+      },
+      {
+        "id": "hbm:machine_electronium_battery",
+        "amount": 4
+      },
+      {
+        "id": "hbm:battery_creative",
+        "amount": 4
+      }
+    ],
+    "descriptionLines": [
+      "&7Setup multiple teleporation stations and teleport between them instantly."
+    ]
+  },
+  {
+    "enabled": true,
     "name": "Servo Set",
     "rarity": "epic",
     "itemId": "hbm:servo_set",
     "itemAmount": 1,
     "descriptionLines": [
-      "&7Increases speed and jump height"
+      "&7Increases walking speed"
     ],
     "additionalItems": [
       {
@@ -312,14 +353,36 @@
       },
       {
         "id": "minecraft:leather_leggings",
+        "amount": 1,
+        "nbtData": "{ench:[{lvl:3s,id:34s}],display:{color:1908001}}"
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Desh Servo Set",
+    "rarity": "legendary",
+    "itemId": "hbm:servo_set_desh",
+    "itemAmount": 1,
+    "descriptionLines": [
+      "&7Significantly increases walking speed"
+    ],
+    "additionalItems": [
+      {
+        "id": "hbm:machine_armor_table",
         "amount": 1
+      },
+      {
+        "id": "minecraft:leather_leggings",
+        "amount": 1,
+        "nbtData": "{ench:[{lvl:3s,id:34s}],display:{color:1908001}}"
       }
     ]
   },
   {
     "enabled": true,
     "name": "V1",
-    "rarity": "epic",
+    "rarity": "rare",
     "itemId": "hbm:v1",
     "itemAmount": 1,
     "descriptionLines": [
@@ -330,17 +393,6 @@
         "id": "hbm:machine_armor_table",
         "amount": 1
       }
-    ]
-  },
-  {
-    "enabled": true,
-    "name": "Totem of Undying",
-    "rarity": "epic",
-    "itemId": "minecraft:totem_of_undying",
-    "itemAmount": 1,
-    "additionalItems": [],
-    "descriptionLines": [
-      "&7Extra life!"
     ]
   },
   {
@@ -370,23 +422,6 @@
   },
   {
     "enabled": true,
-    "name": "Stinger",
-    "rarity": "epic",
-    "itemId": "combat_drones:stinger",
-    "itemAmount": 1,
-    "additionalItems": [
-      {
-        "id": "combat_drones:stinger_missile",
-        "amount": 5
-      }
-    ],
-    "descriptionLines": [
-      "&7An anti-air lock-on rocket launcher",
-      "&7Mostly one-shots drones, munitions and planes"
-    ]
-  },
-  {
-    "enabled": true,
     "name": "EMP Launcher",
     "rarity": "epic",
     "itemId": "combat_drones:emp_gun",
@@ -404,7 +439,7 @@
   },
   {
     "enabled": true,
-    "name": "Satellite Radar Kit",
+    "name": "Satellite Radar",
     "rarity": "legendary",
     "itemId": "usefulbackpacks:backpack",
     "itemAmount": 1,
@@ -413,6 +448,17 @@
     "descriptionLines": [
       "&7Radar satellite kit with launch pad, carrier rocket and control interface.",
       "&7Needs a proper setup before it shows anything."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Totem of Undying",
+    "rarity": "legendary",
+    "itemId": "minecraft:totem_of_undying",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Extra life!"
     ]
   },
   {
@@ -460,7 +506,7 @@
   {
     "enabled": true,
     "name": "Glitch",
-    "rarity": "mythic",
+    "rarity": "legendary",
     "itemId": "hbm:glitch",
     "itemAmount": 5,
     "descriptionLines": [],

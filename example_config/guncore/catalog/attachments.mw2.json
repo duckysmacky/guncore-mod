@@ -1,0 +1,5281 @@
+[
+  {
+    "enabled": true,
+    "name": "AK Front Sight",
+    "type": "sights",
+    "rarity": "common",
+    "itemId": "mw:akiron",
+    "compatibleWith": [
+      "AK-101",
+      "AK-103",
+      "AK-47",
+      "AK-74",
+      "AKM Vulcan"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-12 Rear Iron Sight",
+    "type": "sights",
+    "rarity": "common",
+    "itemId": "mw:ak12ironsight",
+    "compatibleWith": [
+      "Izhmash AK-12"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-15 Rear Iron Sight",
+    "type": "sights",
+    "rarity": "common",
+    "itemId": "mw:ak15ironsight",
+    "compatibleWith": [
+      "AK-15"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AR Front Iron Sight",
+    "type": "sights",
+    "rarity": "common",
+    "itemId": "mw:m4frontsight",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FN FAL Rear Iron Sight",
+    "type": "sights",
+    "rarity": "common",
+    "itemId": "mw:fnfalrearsights",
+    "compatibleWith": [
+      "FN FAL"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK-416 Front Iron Sight",
+    "type": "sights",
+    "rarity": "common",
+    "itemId": "mw:hk416frontsight",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AR-10 Super SASS",
+      "AS50",
+      "L96A1",
+      "M110 SASS",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "Remington ACR",
+      "SIG MPX"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK-416 Rear Iron Sight",
+    "type": "sights",
+    "rarity": "common",
+    "itemId": "mw:hk416rearsights",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AR-10 Super SASS",
+      "AS50",
+      "M110 SASS",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "K2C1 Iron Sight",
+    "type": "sights",
+    "rarity": "common",
+    "itemId": "mw:k2c1rearsight",
+    "compatibleWith": [
+      "K2C1"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Karabiner Iron Sight",
+    "type": "sights",
+    "rarity": "common",
+    "itemId": "mw:kar98ksight",
+    "compatibleWith": [
+      "Karabiner-98 Kurz"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M38 Front Sight",
+    "type": "sights",
+    "rarity": "common",
+    "itemId": "mw:m38frontsight",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "Stoner A1"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M60E4 Front Iron Sight",
+    "type": "sights",
+    "rarity": "common",
+    "itemId": "mw:m60frontsight",
+    "compatibleWith": [
+      "M60E4"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MBUS Front Iron Sight",
+    "type": "sights",
+    "rarity": "common",
+    "itemId": "mw:mbusfrontsight",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "Kriss Vector",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MBUS Rear Iron Sight",
+    "type": "sights",
+    "rarity": "common",
+    "itemId": "mw:mbusrearsights",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "Kriss Vector",
+      "M110 SASS",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Scorpion Front Iron Sight",
+    "type": "sights",
+    "rarity": "common",
+    "itemId": "mw:scorpionfrontsight",
+    "compatibleWith": [
+      "Scorpion EVO3 A1"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Scorpion Rear Iron Sight",
+    "type": "sights",
+    "rarity": "common",
+    "itemId": "mw:scorpionrearsight",
+    "compatibleWith": [
+      "Scorpion EVO3 A1"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Standard Iron Sight",
+    "type": "sights",
+    "rarity": "common",
+    "itemId": "mw:akmiron",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AR-10 Super SASS",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN F2000",
+      "HK MP7",
+      "M110 SASS",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "Origin-12",
+      "P90",
+      "Remington ACR",
+      "SCAR-H",
+      "SOCOM M4A1",
+      "Stoner A1"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Tritium Rear Iron Sight",
+    "type": "sights",
+    "rarity": "common",
+    "itemId": "mw:tritiumrearsights",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AR-10 Super SASS",
+      "Kriss Vector",
+      "L96A1",
+      "M110 SASS",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "Remington ACR",
+      "SIG MPX"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "15 MOA Reflex",
+    "type": "sights",
+    "rarity": "uncommon",
+    "itemId": "mw:reflex",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AS50",
+      "AUG A1",
+      "Benelli Supernova",
+      "CZ-805 Bren",
+      "CZ-805 Bren S1",
+      "FN F2000",
+      "FN FAL",
+      "HE-SCS",
+      "HK G11",
+      "HK G36C",
+      "HK MP5A5",
+      "HK MP7",
+      "HK SL8",
+      "HS-12",
+      "Izhmash AK-12",
+      "Izhmash SV-98",
+      "K2C1",
+      "Karabiner-98 Kurz",
+      "Kriss Vector",
+      "L96A1",
+      "M1 Carbine",
+      "M1014",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M200 Intervention",
+      "M249",
+      "M27 IAR",
+      "M32 MGL",
+      "M40A6",
+      "M4A1",
+      "M60E4",
+      "M82 Barrett",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "Origin-12",
+      "P90",
+      "PGM Hécate II",
+      "Remington ACR",
+      "Remington-870",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "SIG MPX",
+      "Spas-12",
+      "SSG-08",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "8-18 Kobra Sight",
+    "type": "sights",
+    "rarity": "uncommon",
+    "itemId": "mw:kobra",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AS50",
+      "AUG A1",
+      "Benelli Supernova",
+      "CZ-805 Bren",
+      "FN F2000",
+      "FN FAL",
+      "HE-SCS",
+      "HK G11",
+      "HK G36C",
+      "HK MP5A5",
+      "HK MP7",
+      "HK SL8",
+      "HS-12",
+      "Izhmash AK-12",
+      "Izhmash SV-98",
+      "K2C1",
+      "Karabiner-98 Kurz",
+      "Kriss Vector",
+      "L96A1",
+      "M1 Carbine",
+      "M1014",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M200 Intervention",
+      "M249",
+      "M27 IAR",
+      "M32 MGL",
+      "M40A6",
+      "M4A1",
+      "M60E4",
+      "M82 Barrett",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "Origin-12",
+      "P90",
+      "PGM Hécate II",
+      "Remington ACR",
+      "Remington-870",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "SIG MPX",
+      "Spas-12",
+      "SSG-08",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Aimpoint Comp M5 Sight",
+    "type": "sights",
+    "rarity": "uncommon",
+    "itemId": "mw:aimpointcompm5",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AS50",
+      "AUG A1",
+      "Benelli Supernova",
+      "CZ-805 Bren",
+      "FN F2000",
+      "FN FAL",
+      "HE-SCS",
+      "HK G11",
+      "HK G36C",
+      "HK G95",
+      "HK MP5A5",
+      "HK MP7",
+      "HK SL8",
+      "HS-12",
+      "Izhmash AK-12",
+      "Izhmash SV-98",
+      "K2C1",
+      "Karabiner-98 Kurz",
+      "Kriss Vector",
+      "L96A1",
+      "M1 Carbine",
+      "M1014",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M200 Intervention",
+      "M249",
+      "M27 IAR",
+      "M32 MGL",
+      "M40A6",
+      "M4A1",
+      "M60E4",
+      "M82 Barrett",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "Origin-12",
+      "P90",
+      "PGM Hécate II",
+      "Remington ACR",
+      "Remington-870",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "SIG MPX",
+      "Spas-12",
+      "SSG-08",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AR Carry Handle",
+    "type": "sights",
+    "rarity": "uncommon",
+    "itemId": "mw:ar15iron",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AR-10 Super SASS",
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Bijia Reflex Sight",
+    "type": "sights",
+    "rarity": "uncommon",
+    "itemId": "mw:bijiareflex",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AS50",
+      "AUG A1",
+      "CZ-805 Bren",
+      "Desert Eagle",
+      "FN F2000",
+      "FN FAL",
+      "Glock-18C",
+      "Glock-19",
+      "HE-SCS",
+      "HK G11",
+      "HK G36C",
+      "HK MP5A5",
+      "Izhmash AK-12",
+      "K2C1",
+      "Karabiner-98 Kurz",
+      "Kriss Vector",
+      "L96A1",
+      "M1 Carbine",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M200 Intervention",
+      "M249",
+      "M27 IAR",
+      "M32 MGL",
+      "M4A1",
+      "M60E4",
+      "M82 Barrett",
+      "M9A1 Beretta",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "Origin-12",
+      "P90",
+      "PGM Hécate II",
+      "Remington ACR",
+      "S&W .500 Magnum",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "SIG MPX",
+      "SIG P226",
+      "SSG-08",
+      "Stoner A1",
+      "Taurus Hunter",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "EOTech 512 A65 Holographic (Black)",
+    "type": "sights",
+    "rarity": "uncommon",
+    "itemId": "mw:holographicalt",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AS50",
+      "AUG A1",
+      "Benelli Supernova",
+      "CZ-805 Bren",
+      "FN F2000",
+      "FN FAL",
+      "HE-SCS",
+      "HK G11",
+      "HK G36C",
+      "HK MP5A5",
+      "HK MP7",
+      "HK SL8",
+      "HS-12",
+      "Izhmash AK-12",
+      "Izhmash SV-98",
+      "K2C1",
+      "Karabiner-98 Kurz",
+      "Kriss Vector",
+      "L96A1",
+      "M1 Carbine",
+      "M1014",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M200 Intervention",
+      "M249",
+      "M27 IAR",
+      "M32 MGL",
+      "M40A6",
+      "M4A1",
+      "M60E4",
+      "M82 Barrett",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "Origin-12",
+      "P90",
+      "PGM Hécate II",
+      "Remington ACR",
+      "Remington-870",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "SIG MPX",
+      "Spas-12",
+      "SSG-08",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "EOTech EXPS3-0 (Tan)",
+    "type": "sights",
+    "rarity": "uncommon",
+    "itemId": "mw:holographic2",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AS50",
+      "AUG A1",
+      "Benelli Supernova",
+      "CZ-805 Bren",
+      "FN F2000",
+      "FN FAL",
+      "HE-SCS",
+      "HK G11",
+      "HK G36C",
+      "HK MP5A5",
+      "HK MP7",
+      "HK SL8",
+      "HS-12",
+      "Izhmash AK-12",
+      "Izhmash SV-98",
+      "K2C1",
+      "Karabiner-98 Kurz",
+      "Kriss Vector",
+      "L96A1",
+      "M1 Carbine",
+      "M1014",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M200 Intervention",
+      "M249",
+      "M27 IAR",
+      "M32 MGL",
+      "M40A6",
+      "M4A1",
+      "M60E4",
+      "M82 Barrett",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "Origin-12",
+      "P90",
+      "PGM Hécate II",
+      "Remington ACR",
+      "Remington-870",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "SIG MPX",
+      "Spas-12",
+      "SSG-08",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Kobra Gen-3 Sight",
+    "type": "sights",
+    "rarity": "uncommon",
+    "itemId": "mw:kobragen3",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "AS50",
+      "FN FAL",
+      "HK MP5A5",
+      "K2C1",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M200 Intervention",
+      "M27 IAR",
+      "M4A1",
+      "M60E4",
+      "M82 Barrett",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "P90",
+      "PGM Hécate II",
+      "Remington ACR",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "SIG MPX",
+      "SSG-08",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Micro Reflex Sight",
+    "type": "sights",
+    "rarity": "uncommon",
+    "itemId": "mw:microreflex",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "AS50",
+      "FN FAL",
+      "HK MP5A5",
+      "K2C1",
+      "Kriss Vector",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M200 Intervention",
+      "M27 IAR",
+      "M4A1",
+      "M60E4",
+      "M82 Barrett",
+      "M9A1 Beretta",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "P90",
+      "PGM Hécate II",
+      "Remington ACR",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "SIG MPX",
+      "SSG-08",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Micro-T1 Sight",
+    "type": "sights",
+    "rarity": "uncommon",
+    "itemId": "mw:microt1",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AS50",
+      "AUG A1",
+      "Benelli Supernova",
+      "CZ-805 Bren",
+      "FN F2000",
+      "FN FAL",
+      "HE-SCS",
+      "HK G11",
+      "HK G36C",
+      "HK MP5A5",
+      "HK MP7",
+      "HK SL8",
+      "HS-12",
+      "Izhmash AK-12",
+      "Izhmash SV-98",
+      "K2C1",
+      "Karabiner-98 Kurz",
+      "Kriss Vector",
+      "L96A1",
+      "M1 Carbine",
+      "M1014",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M200 Intervention",
+      "M249",
+      "M27 IAR",
+      "M32 MGL",
+      "M40A6",
+      "M4A1",
+      "M60E4",
+      "M82 Barrett",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "Origin-12",
+      "P90",
+      "PGM Hécate II",
+      "Remington ACR",
+      "Remington-870",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "SIG MPX",
+      "Spas-12",
+      "SSG-08",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "OKP-7 Sight",
+    "type": "sights",
+    "rarity": "uncommon",
+    "itemId": "mw:okp7",
+    "compatibleWith": [
+      "AK-101",
+      "AK-103",
+      "KBP 9A_91",
+      "Saiga 12",
+      "VSS Vintorez"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "OSIPR Holographic Retrofitted Sight",
+    "type": "sights",
+    "rarity": "uncommon",
+    "itemId": "mw:osiprsight",
+    "compatibleWith": [
+      "OSIPR"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires OSIPR Scope / Laser Mount."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "RMR Sight",
+    "type": "sights",
+    "rarity": "uncommon",
+    "itemId": "mw:rmrsight",
+    "compatibleWith": [
+      "AUG A1",
+      "Benelli Supernova",
+      "Desert Eagle",
+      "Glock-18C",
+      "Glock-19",
+      "HK G11",
+      "HS-12",
+      "Karabiner-98 Kurz",
+      "Kriss Vector",
+      "M1 Carbine",
+      "M32 MGL",
+      "M9A1 Beretta",
+      "Origin-12",
+      "S&W .500 Magnum",
+      "SIG P226",
+      "Spas-12",
+      "Taurus Hunter"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Vortex UH-1 Holographic",
+    "type": "sights",
+    "rarity": "uncommon",
+    "itemId": "mw:vortexsight",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AS50",
+      "FN FAL",
+      "HK G36C",
+      "HK MP5A5",
+      "HK MP7",
+      "K2C1",
+      "Kriss Vector",
+      "L96A1",
+      "M1014",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M200 Intervention",
+      "M27 IAR",
+      "M4A1",
+      "M60E4",
+      "M82 Barrett",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "P90",
+      "PGM Hécate II",
+      "Remington ACR",
+      "Remington-870",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "SIG MPX",
+      "SSG-08",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AUG Scope",
+    "type": "sights",
+    "rarity": "rare",
+    "itemId": "mw:augscope",
+    "compatibleWith": [
+      "AUG A1"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires AUG A1 Conversion Kit."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AX-50 Scope",
+    "type": "sights",
+    "rarity": "rare",
+    "itemId": "mw:ax50scope",
+    "compatibleWith": [
+      "AX-50"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "BR-DEMROS Scope",
+    "type": "sights",
+    "rarity": "rare",
+    "itemId": "mw:br55scope",
+    "compatibleWith": [
+      "BR-55"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Elcan Specter SFOV4-A1",
+    "type": "sights",
+    "rarity": "rare",
+    "itemId": "mw:specter",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AS50",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN F2000",
+      "FN FAL",
+      "HE-SCS",
+      "HK G11",
+      "HK G36C",
+      "HK MP5A5",
+      "HK MP7",
+      "HK SL8",
+      "Izhmash AK-12",
+      "Izhmash SV-98",
+      "K2C1",
+      "Karabiner-98 Kurz",
+      "Kriss Vector",
+      "L96A1",
+      "M1 Carbine",
+      "M1014",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M200 Intervention",
+      "M249",
+      "M27 IAR",
+      "M32 MGL",
+      "M40A6",
+      "M4A1",
+      "M60E4",
+      "M82 Barrett",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "Origin-12",
+      "P90",
+      "PGM Hécate II",
+      "Remington ACR",
+      "Remington-870",
+      "SA80",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "SIG MPX",
+      "SSG-08",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "EOTech Hybrid 2",
+    "type": "sights",
+    "rarity": "rare",
+    "itemId": "mw:eotechhybrid2",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "AS50",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN FAL",
+      "HK G11",
+      "HK MP5A5",
+      "HK MP7",
+      "Izhmash AK-12",
+      "K2C1",
+      "Karabiner-98 Kurz",
+      "Kriss Vector",
+      "M1 Carbine",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M200 Intervention",
+      "M249",
+      "M27 IAR",
+      "M32 MGL",
+      "M4A1",
+      "M60E4",
+      "M82 Barrett",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "Origin-12",
+      "P90",
+      "PGM Hécate II",
+      "Remington ACR",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "SIG MPX",
+      "SSG-08",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FNPM 1.6x",
+    "type": "sights",
+    "rarity": "rare",
+    "itemId": "mw:f2000scope",
+    "compatibleWith": [
+      "FN F2000"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "JPU HP 3-9x40 Scope",
+    "type": "sights",
+    "rarity": "rare",
+    "itemId": "mw:hpscope",
+    "compatibleWith": [
+      "CZ-805 Bren",
+      "FN F2000",
+      "HE-SCS",
+      "Izhmash SV-98",
+      "Karabiner-98 Kurz",
+      "M1014",
+      "M40A6",
+      "NTW-20"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Leupold VX-6 CDS TMOA Rifle Scope (w/ Rail)",
+    "type": "sights",
+    "rarity": "rare",
+    "itemId": "mw:leupoldrailscope",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47",
+      "AR-10 Super SASS",
+      "AS50",
+      "FN FAL",
+      "G2 Contender",
+      "K2C1",
+      "L96A1",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M200 Intervention",
+      "M27 IAR",
+      "M4A1",
+      "M82 Barrett",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "PGM Hécate II",
+      "Remington ACR",
+      "SCAR-H",
+      "SSG-08"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M2A1 Sight",
+    "type": "sights",
+    "rarity": "rare",
+    "itemId": "mw:m2a1_sight",
+    "compatibleWith": [
+      "M32 MGL"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M392-DHO-4M Scope",
+    "type": "sights",
+    "rarity": "rare",
+    "itemId": "mw:dmrscope",
+    "compatibleWith": [
+      "M392"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "OSIPR Miniature Scope",
+    "type": "sights",
+    "rarity": "rare",
+    "itemId": "mw:osiprminiscope",
+    "compatibleWith": [
+      "OSIPR"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "PSO-1 Scope",
+    "type": "sights",
+    "rarity": "rare",
+    "itemId": "mw:pso1",
+    "compatibleWith": [
+      "AK-101",
+      "AK-103",
+      "KBP 9A_91",
+      "Saiga 12",
+      "VSS Vintorez"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Trigicon ACOG",
+    "type": "sights",
+    "rarity": "rare",
+    "itemId": "mw:acog",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AS50",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN F2000",
+      "FN FAL",
+      "HE-SCS",
+      "HK G11",
+      "HK G36C",
+      "HK MP5A5",
+      "HK MP7",
+      "HK SL8",
+      "HS-12",
+      "Izhmash AK-12",
+      "Izhmash SV-98",
+      "K2C1",
+      "Karabiner-98 Kurz",
+      "Kriss Vector",
+      "L96A1",
+      "M1 Carbine",
+      "M1014",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M200 Intervention",
+      "M249",
+      "M27 IAR",
+      "M32 MGL",
+      "M40A6",
+      "M4A1",
+      "M60E4",
+      "M82 Barrett",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "P90",
+      "PGM Hécate II",
+      "Remington ACR",
+      "Remington-870",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "SIG MPX",
+      "SSG-08",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MA5D ICWS Dust Cover",
+    "type": "sights",
+    "rarity": "legendary",
+    "itemId": "mw:ma5dcover",
+    "compatibleWith": [
+      "MA5D ICWS"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Night Raider Scope",
+    "type": "sights",
+    "rarity": "legendary",
+    "itemId": "mw:nightraiderscope",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN F2000",
+      "FN FAL",
+      "HK G11",
+      "HK G36C",
+      "HK MP5A5",
+      "HK MP7",
+      "HK SL8",
+      "Izhmash AK-12",
+      "Izhmash SV-98",
+      "K2C1",
+      "Karabiner-98 Kurz",
+      "Kriss Vector",
+      "L96A1",
+      "M1 Carbine",
+      "M1014",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M200 Intervention",
+      "M249",
+      "M27 IAR",
+      "M32 MGL",
+      "M40A6",
+      "M4A1",
+      "M60E4",
+      "M82 Barrett",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "P90",
+      "PGM Hécate II",
+      "Remington ACR",
+      "Remington-870",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "SIG MPX",
+      "SSG-08",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Sight or optic.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": ".45 ACP Silencer",
+    "type": "muzzle",
+    "rarity": "epic",
+    "itemId": "mw:silencer45acp",
+    "compatibleWith": [
+      "Colt M1911",
+      "Kriss Vector"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "12 Gauge Silencer",
+    "type": "muzzle",
+    "rarity": "epic",
+    "itemId": "mw:silencer12gauge",
+    "compatibleWith": [
+      "HS-12",
+      "M1897",
+      "M45",
+      "Origin-12",
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "4.6x30mm Silencer",
+    "type": "muzzle",
+    "rarity": "epic",
+    "itemId": "mw:silencermp7",
+    "compatibleWith": [
+      "HK MP7",
+      "HK MP7 Black Ice",
+      "HK MP7A1"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "5.45x39mm Silencer",
+    "type": "muzzle",
+    "rarity": "epic",
+    "itemId": "mw:silencer545x39",
+    "compatibleWith": [
+      "Izhmash AK-12"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "5.56x45mm NATO Silencer",
+    "type": "muzzle",
+    "rarity": "epic",
+    "itemId": "mw:silencer556x45",
+    "compatibleWith": [
+      "AK-101",
+      "ARX-160",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN F2000",
+      "HK G36C",
+      "HK SL8",
+      "K2C1",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "M8A7",
+      "Mk 16 SCAR-L",
+      "NV4",
+      "Remington ACR",
+      "SOCOM M4A1"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "5.7x28mm Silencer",
+    "type": "muzzle",
+    "rarity": "epic",
+    "itemId": "mw:silencer57x38",
+    "compatibleWith": [
+      "P90"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "7.62x39mm Silencer",
+    "type": "muzzle",
+    "rarity": "epic",
+    "itemId": "mw:silencer762x39",
+    "compatibleWith": [
+      "AK-103",
+      "AK-15",
+      "AK-47",
+      "Saiga 12"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "7.62x51mm NATO Silencer",
+    "type": "muzzle",
+    "rarity": "epic",
+    "itemId": "mw:silencer762x51",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "FN FAL",
+      "M110 SASS",
+      "M392",
+      "MA37 ICWS",
+      "MA5D ICWS",
+      "Mk14",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "7.62x54mm Silencer",
+    "type": "muzzle",
+    "rarity": "epic",
+    "itemId": "mw:silencer762x54",
+    "compatibleWith": [
+      "Izhmash SV-98"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "9(x18/19)mm Silencer",
+    "type": "muzzle",
+    "rarity": "epic",
+    "itemId": "mw:silencer9mm",
+    "compatibleWith": [
+      "APC9",
+      "Glock-18C",
+      "Glock-19",
+      "M9A1 Beretta",
+      "Scorpion EVO3 A1",
+      "SIG P226"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "9x39mm Silencer",
+    "type": "muzzle",
+    "rarity": "epic",
+    "itemId": "mw:silencer9x39mm",
+    "compatibleWith": [
+      "KBP 9A_91"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Silencer",
+    "type": "muzzle",
+    "rarity": "epic",
+    "itemId": "mw:honeybadgersilencer",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MP5 Silencer",
+    "type": "muzzle",
+    "rarity": "epic",
+    "itemId": "mw:silencermp5",
+    "compatibleWith": [
+      "HK MP5A5"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment.",
+      "&7Requires MP5SD Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": ".50 BMG Silencer",
+    "type": "muzzle",
+    "rarity": "legendary",
+    "itemId": "mw:silencer50bmg",
+    "compatibleWith": [
+      "AS50",
+      "M82 Barrett"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "PBS Silencer",
+    "type": "muzzle",
+    "rarity": "legendary",
+    "itemId": "mw:silencerpbs",
+    "compatibleWith": [
+      "Makarov PM"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment.",
+      "&7Requires PB Body."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Angled Grip",
+    "type": "foregrips",
+    "rarity": "rare",
+    "itemId": "mw:angledgrip",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-15",
+      "AK-47",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN FAL",
+      "HK MP5A5",
+      "Izhmash AK-12",
+      "Kriss Vector",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "M60E4",
+      "Mk 16 SCAR-L",
+      "Origin-12",
+      "Remington ACR",
+      "SCAR-H",
+      "Stoner A1"
+    ],
+    "descriptionLines": [
+      "&7Foregrip.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AUG Grip",
+    "type": "foregrips",
+    "rarity": "rare",
+    "itemId": "mw:auggrip",
+    "compatibleWith": [
+      "AUG A1"
+    ],
+    "descriptionLines": [
+      "&7Foregrip."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Foregrip",
+    "type": "foregrips",
+    "rarity": "rare",
+    "itemId": "mw:vgrip",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN FAL",
+      "HK G36C",
+      "HK MP5A5",
+      "Izhmash AK-12",
+      "K2C1",
+      "Kriss Vector",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "M60E4",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "Origin-12",
+      "P90",
+      "Remington ACR",
+      "Remington-870",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Foregrip.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Grip",
+    "type": "foregrips",
+    "rarity": "rare",
+    "itemId": "mw:grip2",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN FAL",
+      "HK G36C",
+      "HK MP5A5",
+      "Izhmash AK-12",
+      "K2C1",
+      "Kriss Vector",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "M60E4",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "Origin-12",
+      "P90",
+      "Remington ACR",
+      "Remington-870",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Foregrip.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Juno Grip",
+    "type": "foregrips",
+    "rarity": "rare",
+    "itemId": "mw:junogrip",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-47",
+      "AR-10 Super SASS",
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Foregrip.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1928 Grip",
+    "type": "foregrips",
+    "rarity": "rare",
+    "itemId": "mw:m1928grip",
+    "compatibleWith": [
+      "Thompson"
+    ],
+    "descriptionLines": [
+      "&7Foregrip."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1A1 Grip",
+    "type": "foregrips",
+    "rarity": "rare",
+    "itemId": "mw:m1a1grip",
+    "compatibleWith": [
+      "Thompson"
+    ],
+    "descriptionLines": [
+      "&7Foregrip."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "P12 Compensator",
+    "type": "foregrips",
+    "rarity": "rare",
+    "itemId": "mw:uspmatchcompensator",
+    "compatibleWith": [
+      "HK P12"
+    ],
+    "descriptionLines": [
+      "&7Foregrip."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Stubby Grip",
+    "type": "foregrips",
+    "rarity": "rare",
+    "itemId": "mw:stubbygrip",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN FAL",
+      "HK G36C",
+      "HK G95",
+      "HK MP5A5",
+      "Izhmash AK-12",
+      "K2C1",
+      "Kriss Vector",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "M60E4",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "Origin-12",
+      "P90",
+      "Remington ACR",
+      "Remington-870",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Foregrip.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Bipod",
+    "type": "foregrips",
+    "rarity": "epic",
+    "itemId": "mw:bipod",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-15",
+      "AK-47",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AUG A1",
+      "CZ-805 Bren",
+      "DP-28",
+      "FN FAL",
+      "HK MP5A5",
+      "Izhmash AK-12",
+      "K2C1",
+      "Kriss Vector",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M40A6",
+      "M4A1",
+      "M82 Barrett",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "PGM Hécate II",
+      "Remington ACR",
+      "SCAR-H",
+      "SSG-08",
+      "Stoner A1"
+    ],
+    "descriptionLines": [
+      "&7Foregrip.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "D&W Laser",
+    "type": "lasers",
+    "rarity": "rare",
+    "itemId": "mw:danwessonlaser",
+    "compatibleWith": [
+      "Colt Python"
+    ],
+    "descriptionLines": [
+      "&7Laser or light attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "LD19206-IR Tactical Laser",
+    "type": "lasers",
+    "rarity": "rare",
+    "itemId": "mw:laser2",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AS50",
+      "AUG A1",
+      "CZ-805 Bren",
+      "HK G36C",
+      "HK MP5A5",
+      "HK MP7",
+      "HK MP7 Black Ice",
+      "HK MP7A1",
+      "M110 SASS",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "M60E4",
+      "Mk 16 SCAR-L",
+      "P90",
+      "Remington ACR",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Laser or light attachment.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "OSIPR Retrofitted Laser Sight",
+    "type": "lasers",
+    "rarity": "rare",
+    "itemId": "mw:osiprlaser",
+    "compatibleWith": [
+      "OSIPR"
+    ],
+    "descriptionLines": [
+      "&7Laser or light attachment.",
+      "&7Requires OSIPR Scope / Laser Mount."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "UTG Tactical Laser",
+    "type": "lasers",
+    "rarity": "rare",
+    "itemId": "mw:laser",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "APC9",
+      "ARX-160",
+      "AS50",
+      "AUG A1",
+      "CZ-805 Bren",
+      "Desert Eagle",
+      "Glock-18C",
+      "Glock-19",
+      "HK G36C",
+      "HK MP5A5",
+      "HK MP7",
+      "HK MP7 Black Ice",
+      "HK MP7A1",
+      "M110 SASS",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "M60E4",
+      "M9A1 Beretta",
+      "Mk 16 SCAR-L",
+      "P90",
+      "Remington ACR",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "SIG P226",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Laser or light attachment.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-101 Dust Cover",
+    "type": "mounts",
+    "rarity": "uncommon",
+    "itemId": "mw:ak101dustcover",
+    "compatibleWith": [
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-15 Dust Cover",
+    "type": "mounts",
+    "rarity": "uncommon",
+    "itemId": "mw:ak15dustcover",
+    "compatibleWith": [
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-47 Dust Cover",
+    "type": "mounts",
+    "rarity": "uncommon",
+    "itemId": "mw:ak47dustcover",
+    "compatibleWith": [
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FAB Defense Mount",
+    "type": "mounts",
+    "rarity": "uncommon",
+    "itemId": "mw:fabdefensemount",
+    "compatibleWith": [
+      "Glock-18C",
+      "Glock-19",
+      "M9A1 Beretta",
+      "SIG P226"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FN FAL Dust Cover",
+    "type": "mounts",
+    "rarity": "uncommon",
+    "itemId": "mw:fnfaldustcover",
+    "compatibleWith": [
+      "FN FAL"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Kar98K Rail",
+    "type": "mounts",
+    "rarity": "uncommon",
+    "itemId": "mw:kar98krail",
+    "compatibleWith": [
+      "Karabiner-98 Kurz"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M14 DMR / Mk14 EBR Scope Mount",
+    "type": "mounts",
+    "rarity": "uncommon",
+    "itemId": "mw:m14rail",
+    "compatibleWith": [
+      "Mk14"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M16A1 Scope Mount",
+    "type": "mounts",
+    "rarity": "uncommon",
+    "itemId": "mw:m16a1scopemount",
+    "compatibleWith": [
+      "M16A1"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M60 Rail",
+    "type": "mounts",
+    "rarity": "uncommon",
+    "itemId": "mw:m60rail",
+    "compatibleWith": [
+      "M60E4"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MI MP5 M Rail",
+    "type": "mounts",
+    "rarity": "uncommon",
+    "itemId": "mw:mimp5mrail",
+    "compatibleWith": [
+      "HK MP5A5"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MI MP5 TR Rail",
+    "type": "mounts",
+    "rarity": "uncommon",
+    "itemId": "mw:mimp5trrail",
+    "compatibleWith": [
+      "HK MP5A5"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "OSIPR Scope / Laser Mount",
+    "type": "mounts",
+    "rarity": "uncommon",
+    "itemId": "mw:osiprmount",
+    "compatibleWith": [
+      "OSIPR"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Rail Riser",
+    "type": "mounts",
+    "rarity": "uncommon",
+    "itemId": "mw:railriser",
+    "compatibleWith": [
+      "Kriss Vector"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "RPK-16 Dust Cover",
+    "type": "mounts",
+    "rarity": "uncommon",
+    "itemId": "mw:rpkdustcover",
+    "compatibleWith": [
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SA-58 Dust Cover",
+    "type": "mounts",
+    "rarity": "uncommon",
+    "itemId": "mw:sa58dustcover",
+    "compatibleWith": [
+      "FN FAL"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Shotgun Rail",
+    "type": "mounts",
+    "rarity": "uncommon",
+    "itemId": "mw:shotgunrail",
+    "compatibleWith": [
+      "Benelli Supernova",
+      "Remington-870",
+      "Spas-12"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Vepr Dust Cover",
+    "type": "mounts",
+    "rarity": "uncommon",
+    "itemId": "mw:veprdustcover",
+    "compatibleWith": [
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Handguard",
+    "type": "handguards",
+    "rarity": "common",
+    "itemId": "mw:honeybadgerhandguard",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Handguard",
+    "type": "handguards",
+    "rarity": "common",
+    "itemId": "mw:acrhandguard",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Matrix Arms Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:honeybadgermatrixarmshandguard",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Handguard (Black)",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:acrhandguardblack",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Polymer Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:acrpolymerhandguardtan",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Polymer Handguard (Black)",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:acrpolymerhandguard",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR SBR Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:acrsbrhandguardtan",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR SBR Handguard (Black)",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:acrsbrhandguard",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Square Drop Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:acrsquaredrophandguardtan",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Square Drop Handguard (Black)",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:acrsquaredrophandguard",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR WE MSK Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:acrwemskhandguardtan",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR WE MSK Handguard (Black)",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:acrwemskhandguard",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK Magpul Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:akmagpulhandleguard",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK Magpul Handguard (Tan)",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:akmagpulhandleguardtan",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-101 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:ak101handguard",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-15 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:ak15handleguard",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-47 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:ak47handleguard",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AR-57 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:ar57handguard",
+    "compatibleWith": [
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard.",
+      "&7Requires AR-57 Receiver."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AR10 Super SASS Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:ar10supersasshandguard",
+    "compatibleWith": [
+      "AR-10 Super SASS"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AUG A2 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:auga2handguard",
+    "compatibleWith": [
+      "AUG A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AUG A3 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:auga3handguard",
+    "compatibleWith": [
+      "AUG A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "C8-SFW Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:c8sfwhandguard",
+    "compatibleWith": [
+      "C8 SFW"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "EF-88 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:ef88handguard",
+    "compatibleWith": [
+      "AUG A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FN FAL Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:fnfalhandguard",
+    "compatibleWith": [
+      "FN FAL"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FN FAL PARA Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:fnfalparahandguard",
+    "compatibleWith": [
+      "FN FAL"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "K2C1 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:k2c1handguard",
+    "compatibleWith": [
+      "K2C1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Kriss Vector .45 ACP Body",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:krissvectorhandguard",
+    "compatibleWith": [
+      "Kriss Vector"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Kriss Vector 5.56x45mm NATO Body",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:krissvector556handguard",
+    "compatibleWith": [
+      "Kriss Vector"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Long Scorpion Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:scorpionevo3a1handguardlong",
+    "compatibleWith": [
+      "Scorpion EVO3 A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "LVOAV Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:lvoavhandguard",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1 Carbine Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:m1carbinehandguard",
+    "compatibleWith": [
+      "M1 Carbine"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1 Carbine Ventilated Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:m1carbineventilatedhandguard",
+    "compatibleWith": [
+      "M1 Carbine"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1 Scout Carbine Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:m1scoutcarbinehandguard",
+    "compatibleWith": [
+      "M1 Carbine"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M14 DMR Cover",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:m14cover",
+    "compatibleWith": [
+      "Mk14"
+    ],
+    "descriptionLines": [
+      "&7Handguard.",
+      "&7Requires M14 DMR Chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M14 DMR Tri-Rail Cover",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:m14trirailcover",
+    "compatibleWith": [
+      "Mk14"
+    ],
+    "descriptionLines": [
+      "&7Handguard.",
+      "&7Requires M14 DMR Chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M16 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:m16handguard",
+    "compatibleWith": [
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M16A1 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:m16a1handguard",
+    "compatibleWith": [
+      "M16A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M16A4 Quad-Rail Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:m16a4handguard",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "M16A4"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M249 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:m249handguard",
+    "compatibleWith": [
+      "M249"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M38 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:m38handguard",
+    "compatibleWith": [
+      "HK 416",
+      "HK G95",
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4 Carbine Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:m4carbinehandguard",
+    "compatibleWith": [
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:m4handguard",
+    "compatibleWith": [
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4 Magpul Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:m4magpulhandguard",
+    "compatibleWith": [
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4 Magpul Handguard (Tan)",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:m4magpulhandguardtan",
+    "compatibleWith": [
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M60 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:m60handguard",
+    "compatibleWith": [
+      "M60E4"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M60E4 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:m60e4guard",
+    "compatibleWith": [
+      "M60E4"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M9A1 Samurai Edge Muzzle Extension",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:samuraiedgealbertext",
+    "compatibleWith": [
+      "M9A1 Beretta"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MI MP5 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:mimp5mhandguard",
+    "compatibleWith": [
+      "HK MP5A5"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mk18 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:mk18handguard",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MLOK Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:mlokhandguard",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MP5A5 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:mp5a5handguard",
+    "compatibleWith": [
+      "HK MP5A5"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MP5SD Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:mp5sdhandguard",
+    "compatibleWith": [
+      "HK MP5A5"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "NTW-20 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:ntw20guard",
+    "compatibleWith": [
+      "NTW-20"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Origin-12 [HKS-20] Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:hks20handguard",
+    "compatibleWith": [
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Origin-12 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:origin12handguard",
+    "compatibleWith": [
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 FAB Defense Pump",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:remington870fabdefensepump",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Magpul Pump",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:remington870magpulpump",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Police Magnum Pump",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:remington870policemagnumpump",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Wood Pump",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:remington870pump",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Remington-700 Chassis",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:remington700chassis",
+    "compatibleWith": [
+      "Remington-700"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "RPK-16 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:rpk16handguard",
+    "compatibleWith": [
+      "AK-15"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Scar Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:scarhandguard",
+    "compatibleWith": [
+      "Mk 16 SCAR-L",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Short Scorpion Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:scorpionevo3a1handguardshort",
+    "compatibleWith": [
+      "Scorpion EVO3 A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SSG-08 Chassis",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:ssg08chassis",
+    "compatibleWith": [
+      "PGM Hécate II",
+      "SSG-08"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Stoner A1 Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:stonerhandguard",
+    "compatibleWith": [
+      "Stoner A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "UTG Tri Rail Handguard",
+    "type": "handguards",
+    "rarity": "uncommon",
+    "itemId": "mw:utgtrirailhandguard",
+    "compatibleWith": [
+      "HK MP5A5"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Precision Handguard",
+    "type": "handguards",
+    "rarity": "rare",
+    "itemId": "mw:acrprecisionhandguardtan",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Precision Handguard (Black)",
+    "type": "handguards",
+    "rarity": "rare",
+    "itemId": "mw:acrprecisionhandguard",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AUG A3 Extended Guard",
+    "type": "handguards",
+    "rarity": "rare",
+    "itemId": "mw:auga3extguard",
+    "compatibleWith": [
+      "AUG A1"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis.",
+      "&7Requires AUG A3 Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MLOK Extended Handguard",
+    "type": "handguards",
+    "rarity": "rare",
+    "itemId": "mw:mlokextendedhandguard",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Stock",
+    "type": "stocks",
+    "rarity": "common",
+    "itemId": "mw:honeybadgerstock",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Stock",
+    "type": "stocks",
+    "rarity": "common",
+    "itemId": "mw:acrstock",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Stock (Black)",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:honeybadgerstockblack",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Fixed Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:acrfixedstocktan",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Fixed Stock (Black)",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:acrfixedstock",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR PDW Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:acrpdwstock",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR PRS Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:acrprsstocktan",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR PRS Stock (Black)",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:acrprsstock",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Stock (Black)",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:acrstockblack",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-101 Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:ak101stock",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-47 Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:ak47stock",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Collapsable MOE Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:collapsablemoestock",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47",
+      "AR-10 Super SASS",
+      "HE-SCS",
+      "K2C1",
+      "Kriss Vector",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M32 MGL",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "Origin-12",
+      "Remington ACR",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FN FAL Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:fnfalstock",
+    "compatibleWith": [
+      "FN FAL"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "G18C DRS-HS",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:glock18cstock",
+    "compatibleWith": [
+      "Glock-18C",
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "G2 Contender Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:g2contenderstock",
+    "compatibleWith": [
+      "G2 Contender"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Hera Arms Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:heraarmsstock",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Stock.",
+      "&7Requires Hera Arms Grip."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK416 Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:hk416stock",
+    "compatibleWith": [
+      "AK-47",
+      "AR-10 Super SASS",
+      "HE-SCS",
+      "HK 416",
+      "HK G95",
+      "K2C1",
+      "Kriss Vector",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M32 MGL",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "Origin-12",
+      "Remington ACR",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK416 Stock (Tan)",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:hk416stocktan",
+    "compatibleWith": [
+      "AK-47",
+      "AR-10 Super SASS",
+      "K2C1",
+      "Kriss Vector",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M32 MGL",
+      "M4A1",
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Kriss Vector Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:vectorstock",
+    "compatibleWith": [
+      "Kriss Vector"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1 [M1A1] Carbine Body",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:m1a1carbinebody",
+    "compatibleWith": [
+      "M1 Carbine"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1 Carbine Body",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:m1carbinebody",
+    "compatibleWith": [
+      "M1 Carbine"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1014 Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:m1014stock",
+    "compatibleWith": [
+      "Benelli Supernova",
+      "M1014",
+      "Spas-12"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M16 Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:m16stock",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M16 Stock (Tan)",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:m16stocktan",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M249 Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:m249stock",
+    "compatibleWith": [
+      "M249",
+      "Stoner A1"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4Benelli Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:m4benellistock",
+    "compatibleWith": [
+      "Benelli Supernova",
+      "M1014",
+      "Spas-12"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MAC-10 Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:mac10stock",
+    "compatibleWith": [
+      "MAC-10"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Magpul CTR Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:magpulctrstock",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47",
+      "AR-10 Super SASS",
+      "HE-SCS",
+      "K2C1",
+      "Kriss Vector",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M32 MGL",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "Origin-12",
+      "Remington ACR",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Magpul CTR Stock (Tan)",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:magpulctrstocktan",
+    "compatibleWith": [
+      "AK-47",
+      "AR-10 Super SASS",
+      "K2C1",
+      "Kriss Vector",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M32 MGL",
+      "M4A1",
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mil-Spec Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:milspecstock",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47",
+      "AR-10 Super SASS",
+      "HE-SCS",
+      "HK MP5A5",
+      "K2C1",
+      "Kriss Vector",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M32 MGL",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "Origin-12",
+      "Remington ACR",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mil-Spec Stock (Tan)",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:milspecstocktan",
+    "compatibleWith": [
+      "AK-47",
+      "AR-10 Super SASS",
+      "K2C1",
+      "Kriss Vector",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M32 MGL",
+      "M4A1",
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MP5A3 Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:mp5a3stock",
+    "compatibleWith": [
+      "HK MP5A5"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MP5A4 Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:mp5a4stock",
+    "compatibleWith": [
+      "HK MP5A5"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Origin-12 [HKS-20] Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:hks20stock",
+    "compatibleWith": [
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Stock.",
+      "&7Requires Origin-12 [HKS-20] Grip."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Origin-12 Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:origin12stock",
+    "compatibleWith": [
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Stock.",
+      "&7Requires Origin-12 Grip."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 HK-416 Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:remington870hk416stockstock",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Mil-Spec Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:remington870milspecstock",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Police Magnum Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:remington870policemagnumstock",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Sawed Grip (Sawed Stock)",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:remington870sawedgrip",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Wood Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:remington870stock",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "RPK Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:rpkstock",
+    "compatibleWith": [
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Scar H Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:scarhstock",
+    "compatibleWith": [
+      "Mk 16 SCAR-L",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Scar Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:scarstock",
+    "compatibleWith": [
+      "Mk 16 SCAR-L",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Spas12 Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:spas12stock",
+    "compatibleWith": [
+      "Spas-12"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "UMP45 Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:ump45stock",
+    "compatibleWith": [
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "VP-70 Stock",
+    "type": "stocks",
+    "rarity": "uncommon",
+    "itemId": "mw:vp70stock",
+    "compatibleWith": [
+      "VP-70"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Precision Stock",
+    "type": "stocks",
+    "rarity": "rare",
+    "itemId": "mw:acrlongrangestock",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AR PRS Precision Stock",
+    "type": "stocks",
+    "rarity": "rare",
+    "itemId": "mw:arprsprecisionstock",
+    "compatibleWith": [
+      "AR-10 Super SASS"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-101 Grip",
+    "type": "grips",
+    "rarity": "common",
+    "itemId": "mw:ak101grip",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-47 Grip",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:ak47grip",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FN FAL Grip",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:fnfalgrip",
+    "compatibleWith": [
+      "FN FAL"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "G2 Contender Grip",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:g2contendergrip",
+    "compatibleWith": [
+      "G2 Contender"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock-19 Body",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:glock19body",
+    "compatibleWith": [
+      "Glock-18C",
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock-19 Razorback Body",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:glockrazorbackbody",
+    "compatibleWith": [
+      "Glock-18C",
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock-19X Body",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:glock19xbody",
+    "compatibleWith": [
+      "Glock-18C",
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock18C Body",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:glock18cbody",
+    "compatibleWith": [
+      "Glock-18C",
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Hera Arms Grip",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:heraarmsgrip",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "IMI Desert Eagle Body",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:deserteaglebody",
+    "compatibleWith": [
+      "Desert Eagle"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "K2C1 Grip",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:k2c1grip",
+    "compatibleWith": [
+      "K2C1"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M14 DMR Chassis",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:m14body",
+    "compatibleWith": [
+      "Mk14"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1911 .44 Magnum Body",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:m191144magbody",
+    "compatibleWith": [
+      "Colt M1911"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1911 Body",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:m1911body",
+    "compatibleWith": [
+      "Colt M1911"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4 Grip",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:m4grip",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AR-10 Super SASS",
+      "C8 SFW",
+      "HK 416",
+      "HK G95",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4 Grip (Gray)",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:m4gripgray",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AR-10 Super SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4 Grip (Tan)",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:m4griptan",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AR-10 Super SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M9A1 Body",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:m9a1body",
+    "compatibleWith": [
+      "M9A1 Beretta"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M9A1 Samurai Edge Body",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:samuraiedgebody",
+    "compatibleWith": [
+      "M9A1 Beretta"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M9A1 Samurai Edge Body (Wesker Model)",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:samuraiedgeawbody",
+    "compatibleWith": [
+      "M9A1 Beretta"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MAC-10 Grip",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:mac10grip",
+    "compatibleWith": [
+      "MAC-10"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mk14 EBR Chassis",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:mk14blackbody",
+    "compatibleWith": [
+      "Mk14"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mk14 EBR Chassis (Arctic)",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:mk14snowbody",
+    "compatibleWith": [
+      "Mk14"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mk14 EBR Chassis (Tan)",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:mk14tanbody",
+    "compatibleWith": [
+      "Mk14"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MP5 Hogue Grip",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:mp5hoguegrip",
+    "compatibleWith": [
+      "HK MP5A5"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Origin-12 [HKS-20] Grip",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:hks20grip",
+    "compatibleWith": [
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Origin-12 Grip",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:origin12grip",
+    "compatibleWith": [
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "PB Body",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:makarovpbbody",
+    "compatibleWith": [
+      "Makarov PM"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame.",
+      "&7Requires PB Slide."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "PM Body",
+    "type": "grips",
+    "rarity": "uncommon",
+    "itemId": "mw:makarovbody",
+    "compatibleWith": [
+      "Makarov PM"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK Ergo Grip",
+    "type": "grips",
+    "rarity": "rare",
+    "itemId": "mw:akergogrip",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "IMI Desert Eagle Body (Extended Muzzle)",
+    "type": "grips",
+    "rarity": "rare",
+    "itemId": "mw:deserteaglelongbody",
+    "compatibleWith": [
+      "Desert Eagle"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Receiver",
+    "type": "receivers",
+    "rarity": "common",
+    "itemId": "mw:honeybadgerreceiver",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Knights Receiver",
+    "type": "receivers",
+    "rarity": "uncommon",
+    "itemId": "mw:honeybadgerknightsreceiver",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Knights Receiver (Black)",
+    "type": "receivers",
+    "rarity": "uncommon",
+    "itemId": "mw:honeybadgerknightsreceiverblack",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Receiver (Black)",
+    "type": "receivers",
+    "rarity": "uncommon",
+    "itemId": "mw:honeybadgerreceiverblack",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AR-57 Receiver",
+    "type": "receivers",
+    "rarity": "uncommon",
+    "itemId": "mw:ar57receiver",
+    "compatibleWith": [
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ARX-160 Chassis",
+    "type": "receivers",
+    "rarity": "uncommon",
+    "itemId": "mw:arx160chassis",
+    "compatibleWith": [
+      "ARX-160"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ARX160 Chassis Olive",
+    "type": "receivers",
+    "rarity": "uncommon",
+    "itemId": "mw:arx160chassisolive",
+    "compatibleWith": [
+      "ARX-160"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ARX160 Chassis Tan",
+    "type": "receivers",
+    "rarity": "uncommon",
+    "itemId": "mw:arx160chassistan",
+    "compatibleWith": [
+      "ARX-160"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "C8-SFW Receiver",
+    "type": "receivers",
+    "rarity": "uncommon",
+    "itemId": "mw:c8sfwreceiver",
+    "compatibleWith": [
+      "C8 SFW"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4 Receiver",
+    "type": "receivers",
+    "rarity": "uncommon",
+    "itemId": "mw:m4receiver",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "HK 416",
+      "HK G95",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "SOCOM M4A1"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MAC-10 Body",
+    "type": "receivers",
+    "rarity": "uncommon",
+    "itemId": "mw:mac10body",
+    "compatibleWith": [
+      "MAC-10"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "UMP45 Receiver",
+    "type": "receivers",
+    "rarity": "uncommon",
+    "itemId": "mw:ump45receiver",
+    "compatibleWith": [
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "UMP9 Receiver",
+    "type": "receivers",
+    "rarity": "uncommon",
+    "itemId": "mw:ump9receiver",
+    "compatibleWith": [
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "VLTOR Receiver",
+    "type": "receivers",
+    "rarity": "uncommon",
+    "itemId": "mw:vltorreceiver",
+    "compatibleWith": [
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M16A1 Picatinny Rail",
+    "type": "receivers",
+    "rarity": "rare",
+    "itemId": "mw:m16a1picatinnyrail",
+    "compatibleWith": [
+      "M16A1"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AUG Default Kit",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:augdefaultkit",
+    "compatibleWith": [
+      "AUG A1"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "G2 Contender Barrel",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:g2contenderbarrelshort",
+    "compatibleWith": [
+      "G2 Contender"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock Razorback Slide",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:glockrazorbackslide",
+    "compatibleWith": [
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock-18C Slide",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:glock18cslide",
+    "compatibleWith": [
+      "Glock-18C"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock-18CCNC Slide",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:glock18ccncslide",
+    "compatibleWith": [
+      "Glock-18C"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock-19 Ghost Precision Slide",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:glock19ghostprecisionslide",
+    "compatibleWith": [
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock-19 Rock Slide (Olive)",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:glock19rockslideolive",
+    "compatibleWith": [
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock-19 Slide",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:glock19slide",
+    "compatibleWith": [
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock-19X Slide",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:glock19xslide",
+    "compatibleWith": [
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock19 Rock Slide Gray",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:glock19rockslidegray",
+    "compatibleWith": [
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1911 Slide",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:m1911slide",
+    "compatibleWith": [
+      "Colt M1911"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M9A1 Samurai Edge Slide",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:samuraiedgeslide",
+    "compatibleWith": [
+      "M9A1 Beretta"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M9A1 Slide",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:m9a1slide",
+    "compatibleWith": [
+      "M9A1 Beretta"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MAC-10 Action",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:mac10action",
+    "compatibleWith": [
+      "MAC-10"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part.",
+      "&7Requires MAC-10 Body."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "P226 Slide",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:p226slide",
+    "compatibleWith": [
+      "SIG P226"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "P90 Default Kit",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:p90defaultkit",
+    "compatibleWith": [
+      "P90"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "PB Slide",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:makarovpbslide",
+    "compatibleWith": [
+      "Makarov PM"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "PM Slide",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:makarovpmslide",
+    "compatibleWith": [
+      "Makarov PM"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Barrel",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:remington870barrel",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Police Magnum Barrel",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:remington870policemagnumbarrel",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Sawed Barrel",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:remington870sawedbarrel",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "RPK Barrel",
+    "type": "conversions",
+    "rarity": "rare",
+    "itemId": "mw:rpkbarrel",
+    "compatibleWith": [
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AUG A1 Conversion Kit",
+    "type": "conversions",
+    "rarity": "epic",
+    "itemId": "mw:auga1",
+    "compatibleWith": [
+      "AUG A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AUG PARA Conversion Kit",
+    "type": "conversions",
+    "rarity": "epic",
+    "itemId": "mw:augparaconversion",
+    "compatibleWith": [
+      "AUG A1"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "G2 Contender Extended Barrel",
+    "type": "conversions",
+    "rarity": "epic",
+    "itemId": "mw:g2contenderbarrellong",
+    "compatibleWith": [
+      "G2 Contender"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Kriss Vector Swordfish Kit",
+    "type": "conversions",
+    "rarity": "epic",
+    "itemId": "mw:krissvectorswordfish",
+    "compatibleWith": [
+      "Kriss Vector"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1911 .44 Magnum Slide",
+    "type": "conversions",
+    "rarity": "epic",
+    "itemId": "mw:m191144magslide",
+    "compatibleWith": [
+      "Colt M1911"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M32 Extended Barrel",
+    "type": "conversions",
+    "rarity": "epic",
+    "itemId": "mw:m32barrel",
+    "compatibleWith": [
+      "M32 MGL"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "P90 Swordfish Kit",
+    "type": "conversions",
+    "rarity": "epic",
+    "itemId": "mw:p90swordfish",
+    "compatibleWith": [
+      "P90"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "P90 Terminator Conversion Kit",
+    "type": "conversions",
+    "rarity": "epic",
+    "itemId": "mw:p90terminator",
+    "compatibleWith": [
+      "P90"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "20rnd 9x19mm Magazine",
+    "type": "magazines",
+    "rarity": "rare",
+    "itemId": "mw:glock18cmag_2",
+    "compatibleWith": [
+      "Glock-18C",
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Holds 20 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "50rnd .45 ACP Magazine (M1928)",
+    "type": "magazines",
+    "rarity": "epic",
+    "itemId": "mw:m1928mag",
+    "compatibleWith": [
+      "Thompson"
+    ],
+    "descriptionLines": [
+      "&7Holds 50 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "50rnd 5.56x45mm NATO STANAG Drum Magazine",
+    "type": "magazines",
+    "rarity": "epic",
+    "itemId": "mw:stanag50",
+    "compatibleWith": [
+      "ARX-160",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN F2000",
+      "K2C1",
+      "Kriss Vector",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Holds 50 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "50rnd 7.62x39mm Drum Magazine",
+    "type": "magazines",
+    "rarity": "epic",
+    "itemId": "mw:ak50mag",
+    "compatibleWith": [
+      "AK-103",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Holds 50 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "50rnd 9x19mm HK Drum Magazine",
+    "type": "magazines",
+    "rarity": "epic",
+    "itemId": "mw:hk50drum",
+    "compatibleWith": [
+      "HK MP5A5"
+    ],
+    "descriptionLines": [
+      "&7Holds 50 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "100rnd 5.56x45mm NATO STANAG Drum Magazine",
+    "type": "magazines",
+    "rarity": "legendary",
+    "itemId": "mw:stanag100",
+    "compatibleWith": [
+      "ARX-160",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN F2000",
+      "HK G36C",
+      "K2C1",
+      "Kriss Vector",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Holds 100 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "100rnd 7.62x39mm Drum Magazine",
+    "type": "magazines",
+    "rarity": "legendary",
+    "itemId": "mw:ak100mag",
+    "compatibleWith": [
+      "AK-103",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Holds 100 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "14rnd .45 ACP Magazine",
+    "type": "magazines",
+    "rarity": "legendary",
+    "itemId": "mw:m45a1mag14",
+    "compatibleWith": [
+      "Colt M1911"
+    ],
+    "descriptionLines": [
+      "&7Holds 14 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "30rnd 9x19mm Magazine",
+    "type": "magazines",
+    "rarity": "legendary",
+    "itemId": "mw:m9mag30",
+    "compatibleWith": [
+      "CPX-2",
+      "M9A1 Beretta",
+      "SIG P226"
+    ],
+    "descriptionLines": [
+      "&7Holds 30 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "40rnd 7.62x51mm NATO CQC Magazine",
+    "type": "magazines",
+    "rarity": "legendary",
+    "itemId": "mw:scar40mag",
+    "compatibleWith": [
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Holds 40 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "50rnd 7.62x51mm NATO EBR DRUM Magazine",
+    "type": "magazines",
+    "rarity": "legendary",
+    "itemId": "mw:m14drum50",
+    "compatibleWith": [
+      "Mk14"
+    ],
+    "descriptionLines": [
+      "&7Holds 50 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "50rnd 9x19mm Drum Magazine",
+    "type": "magazines",
+    "rarity": "legendary",
+    "itemId": "mw:glockmag50",
+    "compatibleWith": [
+      "Glock-18C",
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Holds 50 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "60rnd 5.56x45mm Magazine",
+    "type": "magazines",
+    "rarity": "legendary",
+    "itemId": "mw:ak60mag",
+    "compatibleWith": [
+      "AK-101"
+    ],
+    "descriptionLines": [
+      "&7Holds 60 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "60rnd 5.56x45mm NATO STANAG Drum Magazine",
+    "type": "magazines",
+    "rarity": "legendary",
+    "itemId": "mw:stanag60",
+    "compatibleWith": [
+      "ARX-160",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN F2000",
+      "K2C1",
+      "Kriss Vector",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Holds 60 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "60rnd 7.62x51mm NATO CQC Drum Magazine",
+    "type": "magazines",
+    "rarity": "legendary",
+    "itemId": "mw:scar60mag",
+    "compatibleWith": [
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Holds 60 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "65rnd 9x19mm Drum Magazine",
+    "type": "magazines",
+    "rarity": "legendary",
+    "itemId": "mw:m9drummag",
+    "compatibleWith": [
+      "CPX-2",
+      "M9A1 Beretta",
+      "SIG P226"
+    ],
+    "descriptionLines": [
+      "&7Holds 65 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "75rnd 7.62x39mm Drum Magazine",
+    "type": "magazines",
+    "rarity": "legendary",
+    "itemId": "mw:ak75mag",
+    "compatibleWith": [
+      "AK-103",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Holds 75 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Origin12DrumMag (20 rounds)",
+    "type": "magazines",
+    "rarity": "legendary",
+    "itemId": "mw:origin12drummag",
+    "compatibleWith": [
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Holds 20 rounds."
+    ]
+  }
+]

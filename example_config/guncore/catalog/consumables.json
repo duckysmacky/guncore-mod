@@ -12,18 +12,6 @@
   },
   {
     "enabled": true,
-    "name": "Bandage",
-    "rarity": "common",
-    "itemId": "healingitems:bandage",
-    "itemAmount": 12,
-    "additionalItems": [],
-    "descriptionLines": [
-      "&7Quick bandage that patches up minor wounds.",
-      "&7Heals instantly"
-    ]
-  },
-  {
-    "enabled": true,
     "name": "Antidote Syringe",
     "rarity": "common",
     "itemId": "hbm:syringe_antidote",
@@ -36,13 +24,35 @@
   },
   {
     "enabled": true,
-    "name": "Tight Bandage",
+    "name": "RadAway Bag",
+    "rarity": "common",
+    "itemId": "hbm:radaway",
+    "itemAmount": 16,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Instantly clears radiation effects."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Placeable Cover",
     "rarity": "uncommon",
-    "itemId": "healingitems:tightbandage",
+    "itemId": "hbm:hadron_plating_striped",
+    "itemAmount": 128,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Placeable armored plating for building instant hard cover."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Bandage",
+    "rarity": "uncommon",
+    "itemId": "healingitems:bandage",
     "itemAmount": 8,
     "additionalItems": [],
     "descriptionLines": [
-      "&7Firm compression bandage that heals more than a plain one.",
+      "&7Quick bandage that patches up minor wounds.",
       "&7Heals instantly"
     ]
   },
@@ -73,8 +83,48 @@
   },
   {
     "enabled": true,
+    "name": "Tight Bandage",
+    "rarity": "rare",
+    "itemId": "healingitems:tightbandage",
+    "itemAmount": 6,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Firm compression bandage that heals more than a plain one.",
+      "&7Heals instantly"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Attachable Fragmentation Grenade",
+    "rarity": "rare",
+    "itemId": "combat_drones:frag_grenade",
+    "itemAmount": 16,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Grenade that can be attached to standard FPV drones for extra impact damage and remote detonation."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Supply Drop Requester",
+    "rarity": "rare",
+    "itemId": "hbm:crate_caller",
+    "itemAmount": 5,
+    "additionalItems": [
+      {
+        "id": "hbm:crowbar",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Request a supply drop from the sky.",
+      "&7Contains random loot, like weapons, grenades, ammo and other items."
+    ]
+  },
+  {
+    "enabled": true,
     "name": "Energy Drink",
-    "rarity": "uncommon",
+    "rarity": "rare",
     "itemId": "healingitems:energydrink",
     "itemAmount": 10,
     "additionalItems": [],
@@ -83,34 +133,10 @@
       "&7Short duration."
     ]
   },
- {
-    "enabled": true,
-    "name": "Speed Pills",
-    "rarity": "rare",
-    "itemId": "healingitems:speedpills",
-    "itemAmount": 6,
-    "additionalItems": [],
-    "descriptionLines": [
-      "&7Pop one for a short burst of movement speed.",
-      "&7Longer duration + haste"
-    ]
-  },
-  {
-    "enabled": true,
-    "name": "Metal Stimpak",
-    "rarity": "rare",
-    "itemId": "hbm:syringe_metal_stimpak",
-    "itemAmount": 6,
-    "additionalItems": [],
-    "descriptionLines": [
-      "&7Stimpak that heals a large amount of health almost instantly.",
-      "&7Syringes are single use."
-    ]
-  },
   {
     "enabled": true,
     "name": "First Aid Kit",
-    "rarity": "epic",
+    "rarity": "rare",
     "itemId": "healingitems:firstaidkit",
     "itemAmount": 3,
     "additionalItems": [],
@@ -120,10 +146,44 @@
   },
   {
     "enabled": true,
+    "name": "Speed Pills",
+    "rarity": "epic",
+    "itemId": "healingitems:speedpills",
+    "itemAmount": 10,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Pop one for a short burst of movement speed.",
+      "&7Longer duration + haste"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Stimpak",
+    "rarity": "epic",
+    "itemId": "hbm:syringe_metal_stimpak",
+    "itemAmount": 12,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Heals a large amount of health almost instantly."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Painkillers",
+    "rarity": "epic",
+    "itemId": "healingitems:painkillers",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Provides high regeneration for a short time, but does not heal instantly."
+    ]
+  },
+  {
+    "enabled": true,
     "name": "Psycho Syringe",
     "rarity": "epic",
     "itemId": "hbm:syringe_metal_psycho",
-    "itemAmount": 4,
+    "itemAmount": 5,
     "additionalItems": [],
     "descriptionLines": [
       "&7Combat drug that boosts your damage and toughness for a limited time."
@@ -134,11 +194,22 @@
     "name": "Med-X Syringe",
     "rarity": "legendary",
     "itemId": "hbm:syringe_metal_medx",
-    "itemAmount": 2,
+    "itemAmount": 3,
     "additionalItems": [],
     "descriptionLines": [
       "&7Grants heavy damage resistance for a while.",
       "&7Does not heal you"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "OverPower Pills",
+    "rarity": "legendary",
+    "itemId": "healingitems:overpowerpills",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Grants a huge boost to damage, speed and health for a short time."
     ]
   }
 ]

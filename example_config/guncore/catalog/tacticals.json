@@ -1,7 +1,19 @@
 [
   {
     "enabled": true,
-    "name": "Stun Grenade",
+    "name": "Flare Grenade",
+    "rarity": "common",
+    "itemId": "hbm:grenade_flare",
+    "itemAmount": 32,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Burns brightly to light up dark areas.",
+      "&7It reveals your position as well."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Flash Grenade",
     "rarity": "common",
     "itemId": "cgm:stun_grenade",
     "itemAmount": 18,
@@ -13,14 +25,14 @@
   },
   {
     "enabled": true,
-    "name": "Flare Grenade",
-    "rarity": "common",
-    "itemId": "hbm:grenade_flare",
-    "itemAmount": 24,
+    "name": "Strong Flash Grenade",
+    "rarity": "uncommon",
+    "itemId": "mwc:flash",
+    "itemAmount": 16,
     "additionalItems": [],
     "descriptionLines": [
-      "&7Burns brightly to light up dark areas.",
-      "&7It reveals your position as well."
+      "&7Flashbang that blinds and deafens anyone nearby.",
+      "&7Opens fights for you, but also affects you if you stand too close."
     ]
   },
   {
@@ -38,18 +50,6 @@
   },
   {
     "enabled": true,
-    "name": "Land Mine",
-    "rarity": "common",
-    "itemId": "securitycraft:mine",
-    "itemAmount": 16,
-    "additionalItems": [],
-    "descriptionLines": [
-      "&7Buried explosive that goes off when stepped on.",
-      "&7Hurts allies too, so remember where you put it."
-    ]
-  },
-  {
-    "enabled": true,
     "name": "Tear Gas Grenade",
     "rarity": "uncommon",
     "itemId": "gaspunk:grenade",
@@ -63,20 +63,20 @@
   },
   {
     "enabled": true,
-    "name": "Mustard Gas Grenade",
+    "name": "Electric Grenade",
     "rarity": "uncommon",
-    "itemId": "gaspunk:grenade",
-    "itemAmount": 6,
-    "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:mustard_gas\"}",
+    "itemId": "hbm:grenade_electric",
+    "itemAmount": 12,
     "additionalItems": [],
     "descriptionLines": [
-      "&7Very dangerous gas which kills enemies very fast"
+      "&7Discharges an electric pulse on detonation.",
+      "&7Shocks nearby players"
     ]
   },
   {
     "enabled": true,
     "name": "Choke Smoke Grenade",
-    "rarity": "uncommon",
+    "rarity": "rare",
     "itemId": "gaspunk:grenade",
     "itemAmount": 8,
     "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:choke_smoke\"}",
@@ -88,14 +88,14 @@
   },
   {
     "enabled": true,
-    "name": "Electric Grenade",
-    "rarity": "uncommon",
-    "itemId": "hbm:grenade_electric",
-    "itemAmount": 12,
+    "name": "Mustard Gas Grenade",
+    "rarity": "epic",
+    "itemId": "gaspunk:grenade",
+    "itemAmount": 6,
+    "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:mustard_gas\"}",
     "additionalItems": [],
     "descriptionLines": [
-      "&7Discharges an electric pulse on detonation.",
-      "&7Shocks nearby players"
+      "&7Very dangerous gas which kills enemies very fast"
     ]
   },
   {
@@ -113,7 +113,7 @@
   {
     "enabled": true,
     "name": "Pulse Grenade",
-    "rarity": "rare",
+    "rarity": "uncommon",
     "itemId": "hbm:grenade_pulse",
     "itemAmount": 16,
     "additionalItems": [],
@@ -124,34 +124,10 @@
   },
   {
     "enabled": true,
-    "name": "Gas Grenade",
-    "rarity": "rare",
-    "itemId": "hbm:grenade_gas",
-    "itemAmount": 5,
-    "additionalItems": [],
-    "descriptionLines": [
-      "&7Releases a harmful gas cloud that denies the area.",
-      "&7A gas mask protects you from it."
-    ]
-  },
-  {
-    "enabled": true,
-    "name": "Claymore Mine",
-    "rarity": "rare",
-    "itemId": "securitycraft:claymore",
-    "itemAmount": 10,
-    "additionalItems": [],
-    "descriptionLines": [
-      "&7Directional mine that triggers when an enemy walks in front of it.",
-      "&7Sprays shrapnel forward only, so it is safe from behind."
-    ]
-  },
-  {
-    "enabled": true,
     "name": "Explosive Charge",
     "rarity": "rare",
     "itemId": "techguns:explosive_charge",
-    "itemAmount": 10,
+    "itemAmount": 12,
     "additionalItems": [],
     "descriptionLines": [
       "&7Place-and-detonate charge for breaking walls and trapping chokepoints.",
@@ -174,9 +150,9 @@
   {
     "enabled": true,
     "name": "Concussion Grenade",
-    "rarity": "epic",
+    "rarity": "rare",
     "itemId": "hbm:grenade_if_concussion",
-    "itemAmount": 8,
+    "itemAmount": 12,
     "additionalItems": [],
     "descriptionLines": [
       "&7Explodes in a big consussion blast, destroying and moving blocks",
@@ -185,14 +161,13 @@
   },
   {
     "enabled": true,
-    "name": "Bouncing Betty",
-    "rarity": "epic",
-    "itemId": "securitycraft:bouncing_betty",
-    "itemAmount": 8,
+    "name": "Null Grenade",
+    "rarity": "rare",
+    "itemId": "hbm:grenade_if_null",
+    "itemAmount": 14,
     "additionalItems": [],
     "descriptionLines": [
-      "&7Mine that pops into the air before exploding.",
-      "&7Wide damage radius and hard to spot once placed."
+      "&7Deletes a portion of the world"
     ]
   },
   {
@@ -200,7 +175,7 @@
     "name": "Sarin Gas Grenade",
     "rarity": "epic",
     "itemId": "gaspunk:grenade",
-    "itemAmount": 3,
+    "itemAmount": 5,
     "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:sarin_gas\"}",
     "additionalItems": [],
     "descriptionLines": [

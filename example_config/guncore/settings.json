@@ -20,7 +20,9 @@
     }
   },
   "world": {
-    "itemPickup": false,
+    "itemPickup": true,
+    "itemCleanup": true,
+    "itemCleanupIntervalSec": 30,
     "gamerules": {
       "doWeatherCycle": false,
       "doDaylightCycle": false,
@@ -33,6 +35,7 @@
   "equipment": {
     "mode": "builder",
     "mythicsEnabled": true,
+    "maxAttachments": 3,
     "loadoutSystem": "rarity_score",
     "rarityPreset": "balanced",
     "rarityPresets": {

@@ -1,0 +1,110 @@
+[
+  {
+    "enabled": true,
+    "id": "sights",
+    "name": "Sights & Optics",
+    "iconItemId": "mwc:acog",
+    "descriptionLines": [
+      "&7Iron sights, reflex sights, and scopes."
+    ]
+  },
+  {
+    "enabled": true,
+    "id": "muzzle",
+    "name": "Muzzle Devices",
+    "iconItemId": "mwc:silencer556x45",
+    "descriptionLines": [
+      "&7Suppressors and other muzzle attachments."
+    ]
+  },
+  {
+    "enabled": true,
+    "id": "foregrips",
+    "name": "Foregrips & Bipods",
+    "iconItemId": "mwc:vgrip",
+    "descriptionLines": [
+      "&7Front grips and weapon supports."
+    ]
+  },
+  {
+    "enabled": true,
+    "id": "lasers",
+    "name": "Lasers",
+    "iconItemId": "mwc:laser",
+    "descriptionLines": [
+      "&7Weapon-mounted laser sights."
+    ]
+  },
+  {
+    "enabled": true,
+    "id": "mounts",
+    "name": "Rails & Mounts",
+    "iconItemId": "mwc:railriser",
+    "descriptionLines": [
+      "&7Rails, optic mounts, and mounting adapters."
+    ]
+  },
+  {
+    "enabled": true,
+    "id": "handguards",
+    "name": "Handguards",
+    "iconItemId": "mwc:acrhandguard",
+    "descriptionLines": [
+      "&7Replacement handguards and fore-ends."
+    ]
+  },
+  {
+    "enabled": true,
+    "id": "stocks",
+    "name": "Stocks",
+    "iconItemId": "mwc:acrstock",
+    "descriptionLines": [
+      "&7Fixed, folding, and adjustable stocks."
+    ]
+  },
+  {
+    "enabled": true,
+    "id": "grips",
+    "name": "Grips & Frames",
+    "iconItemId": "mwc:ak47grip",
+    "descriptionLines": [
+      "&7Rear grips, pistol grips, and pistol frames."
+    ]
+  },
+  {
+    "enabled": true,
+    "id": "receivers",
+    "name": "Receivers & Chassis",
+    "iconItemId": "mwc:m4receiver",
+    "descriptionLines": [
+      "&7Receivers, rifle bodies, and chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "id": "conversions",
+    "name": "Barrels, Slides & Conversions",
+    "iconItemId": "mwc:augparaconversion",
+    "descriptionLines": [
+      "&7Barrels, slides, action parts, and conversion kits."
+    ]
+  },
+  {
+    "enabled": true,
+    "id": "magazines",
+    "name": "Extended Magazines",
+    "iconItemId": "mwc:stanag50",
+    "descriptionLines": [
+      "&7Magazines with more rounds than the gun's standard magazine."
+    ]
+  },
+  {
+    "enabled": true,
+    "id": "skins",
+    "name": "Skins",
+    "iconItemId": "mwc:woodlandcamo",
+    "descriptionLines": [
+      "&7Cosmetic weapon finishes."
+    ]
+  }
+]

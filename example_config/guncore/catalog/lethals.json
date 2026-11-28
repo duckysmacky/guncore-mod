@@ -1,10 +1,26 @@
 [
   {
     "enabled": true,
+    "name": "TNT",
+    "rarity": "common",
+    "itemId": "minecraft:tnt",
+    "itemAmount": 32,
+    "additionalItems": [
+      {
+        "itemId": "minecraft:flint_and_steel",
+        "itemAmount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7The classic combo"
+    ]
+  },
+  {
+    "enabled": true,
     "name": "Frag Grenade",
     "rarity": "common",
     "itemId": "hbm:grenade_generic",
-    "itemAmount": 16,
+    "itemAmount": 18,
     "additionalItems": [],
     "descriptionLines": [
       "&7Standard fragmentation grenade with a short fuse.",
@@ -13,10 +29,21 @@
   },
   {
     "enabled": true,
+    "name": "Tactical Frag Grenade",
+    "rarity": "common",
+    "itemId": "mwc:m67frag",
+    "itemAmount": 18,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Allowes to pre-cook grenades and throw them more accurately"
+    ]
+  },
+  {
+    "enabled": true,
     "name": "Shrapnel Grenade",
     "rarity": "common",
     "itemId": "hbm:grenade_shrapnel",
-    "itemAmount": 16,
+    "itemAmount": 22,
     "additionalItems": [],
     "descriptionLines": [
       "&7Sprays metal fragments in all directions.",
@@ -28,7 +55,7 @@
     "name": "Molotov",
     "rarity": "common",
     "itemId": "army_equip:molotov",
-    "itemAmount": 16,
+    "itemAmount": 18,
     "nbtData": "",
     "additionalItems": [],
     "descriptionLines": [
@@ -37,10 +64,22 @@
   },
   {
     "enabled": true,
+    "name": "Land Mine",
+    "rarity": "uncommon",
+    "itemId": "securitycraft:mine",
+    "itemAmount": 16,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Buried explosive that goes off when stepped on.",
+      "&7Hurts allies too, so remember where you put it."
+    ]
+  },
+  {
+    "enabled": true,
     "name": "Bouncy Grenade",
     "rarity": "uncommon",
     "itemId": "hbm:grenade_if_bouncy",
-    "itemAmount": 14,
+    "itemAmount": 16,
     "additionalItems": [],
     "descriptionLines": [
       "&7Rebounds off walls and floors before blowing up.",
@@ -76,7 +115,7 @@
     "name": "Incendiary Grenade",
     "rarity": "uncommon",
     "itemId": "hbm:grenade_if_incendiary",
-    "itemAmount": 14,
+    "itemAmount": 12,
     "additionalItems": [],
     "descriptionLines": [
       "&7Sets the target area ablaze on impact.",
@@ -97,6 +136,30 @@
   },
   {
     "enabled": true,
+    "name": "Claymore Mine",
+    "rarity": "rare",
+    "itemId": "securitycraft:claymore",
+    "itemAmount": 12,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Directional mine that triggers when an enemy walks in front of it.",
+      "&7Sprays shrapnel forward only, so it is safe from behind."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Gas Grenade",
+    "rarity": "rare",
+    "itemId": "hbm:grenade_gas",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Releases a harmful gas cloud that denies the area.",
+      "&7A gas mask protects you from it."
+    ]
+  },
+  {
+    "enabled": true,
     "name": "High-Explosive Grenade",
     "rarity": "rare",
     "itemId": "hbm:grenade_if_he",
@@ -110,9 +173,9 @@
   {
     "enabled": true,
     "name": "Combustible Lemon",
-    "rarity": "rare",
+    "rarity": "uncommon",
     "itemId": "hbm:grenade_lemon",
-    "itemAmount": 12,
+    "itemAmount": 14,
     "additionalItems": [],
     "descriptionLines": [
       "&7Explosive lemon"
@@ -132,6 +195,18 @@
   },
   {
     "enabled": true,
+    "name": "Bouncing Betty",
+    "rarity": "epic",
+    "itemId": "securitycraft:bouncing_betty",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Mine that pops into the air before exploding.",
+      "&7Wide damage radius and hard to spot once placed."
+    ]
+  },
+  {
+    "enabled": true,
     "name": "Burst Grenade",
     "rarity": "epic",
     "itemId": "hbm:grenade_burst",
@@ -144,14 +219,25 @@
   },
   {
     "enabled": true,
-    "name": "Impact Grenade",
+    "name": "Tactical Impact Grenade",
+    "rarity": "epic",
+    "itemId": "mwc:impactgrenade",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Explodes on impact"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "High-Explosive Impact Grenade",
     "rarity": "legendary",
     "itemId": "hbm:grenade_if_impact",
-    "itemAmount": 6,
+    "itemAmount": 5,
     "additionalItems": [],
     "descriptionLines": [
       "&7Detonates the moment it hits something.",
-      "&7No fuse to wait for, but it cannot be cooked or bounced."
+      "&7Very big and strong explosion with fire"
     ]
   },
   {
@@ -191,75 +277,13 @@
   },
   {
     "enabled": true,
-    "name": "Null Grenade",
-    "rarity": "rare",
-    "itemId": "hbm:grenade_if_null",
-    "itemAmount": 12,
-    "additionalItems": [],
-    "descriptionLines": [
-      "&7Deletes a portion of the world"
-    ]
-  },
-  {
-    "enabled": true,
     "name": "Mystery Grenade",
     "rarity": "legendary",
     "itemId": "hbm:grenade_if_mystery",
-    "itemAmount": 8,
+    "itemAmount": 12,
     "additionalItems": [],
     "descriptionLines": [
       "&7Hmmm"
-    ]
-  },
-  {
-    "enabled": true,
-    "name": "Low-Yield Nuclear Warhead",
-    "rarity": "mythic",
-    "itemId": "hbm:ammo_nuke_low",
-    "itemAmount": 2,
-    "additionalItems": [
-      {
-        "id": "hbm:gun_fatman",
-        "amount": 1
-      }
-    ],
-    "descriptionLines": [
-      "&7Mini-nuke rounds for the Fat Man launcher (launcher included).",
-      "&7Huge blast and fallout, so fire from a safe distance."
-    ]
-  },
-  {
-    "enabled": true,
-    "name": "Nuclear Warhead",
-    "rarity": "mythic",
-    "itemId": "hbm:ammo_nuke",
-    "itemAmount": 1,
-    "additionalItems": [
-      {
-        "id": "hbm:gun_fatman",
-        "amount": 1
-      }
-    ],
-    "descriptionLines": [
-      "&7Full-size nuclear round for the Fat Man launcher (launcher included).",
-      "&7Devastating blast radius and lingering radiation."
-    ]
-  },
-  {
-    "enabled": true,
-    "name": "High-Yield Nuclear Warhead",
-    "rarity": "mythic",
-    "itemId": "hbm:ammo_nuke_high",
-    "itemAmount": 1,
-    "additionalItems": [
-      {
-        "id": "hbm:gun_fatman",
-        "amount": 1
-      }
-    ],
-    "descriptionLines": [
-      "&7The biggest nuclear round available for the Fat Man launcher (launcher included).",
-      "&7Wipes out most of the area; you will not survive it up close either."
     ]
   }
 ]

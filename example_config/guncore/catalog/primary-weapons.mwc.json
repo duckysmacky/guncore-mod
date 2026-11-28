@@ -10,21 +10,33 @@
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
       "&7Modern Italian assault rifle known for its lightweight design and modularity.",
-      "&7Features a cold hammer-forged barrel for enhanced accuracy."
+      "&7Features a cold hammer-forged barrel for enhanced accuracy.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.8 per shot",
+      "&7Fire rate cap: &f936 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / 3-round burst / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "CZ-805 Bren",
     "category": "assault_rifle",
-    "rarity": "common",
+    "rarity": "uncommon",
     "gunItemId": "mwc:cz805_bren",
     "ammoItemId": "mwc:m4a1mag_2",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
       "&7Czech-made modular assault rifle system.",
-      "&7Designed to replace older firearms in the Czech military arsenal."
+      "&7Designed to replace older firearms in the Czech military arsenal.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.35 per shot",
+      "&7Fire rate cap: &f888 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -38,47 +50,71 @@
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
       "&7Soviet 5.45×39mm assault rifle developed in the early 1970s.",
-      "&7Successor to the AKM, featuring improved accuracy and lighter ammunition."
+      "&7Successor to the AKM, featuring improved accuracy and lighter ammunition.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6 per shot",
+      "&7Fire rate cap: &f816 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "AK-15",
     "category": "assault_rifle",
-    "rarity": "common",
+    "rarity": "uncommon",
     "gunItemId": "mwc:ak15",
     "ammoItemId": "mwc:ak15mag_2",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
       "&7Modern Russian assault rifle chambered in 7.62×39mm.",
-      "&7Part of the AK-12 family with enhanced ergonomics and reliability."
+      "&7Part of the AK-12 family with enhanced ergonomics and reliability.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.65 per shot",
+      "&7Fire rate cap: &f792 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "AK-47",
     "category": "assault_rifle",
-    "rarity": "common",
+    "rarity": "uncommon",
     "gunItemId": "mwc:ak47",
     "ammoItemId": "mwc:ak47mag",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
-      "&7An AK-series rifle with multiple compatible magazines."
+      "&7An AK-series rifle with multiple compatible magazines.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.8 per shot",
+      "&7Fire rate cap: &f756 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "AR-15",
     "category": "assault_rifle",
-    "rarity": "common",
+    "rarity": "uncommon",
     "gunItemId": "mwc:ar15",
     "ammoItemId": "mwc:m4a1mag_2",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
-      "&7A semi-automatic alternative to the M4A1."
+      "&7A semi-automatic alternative to the M4A1.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7.2 per shot",
+      "&7Fire rate cap: &f840 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -91,7 +127,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
-      "&7An early M16 variant."
+      "&7An early M16 variant.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.8 per shot",
+      "&7Fire rate cap: &f972 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -104,21 +146,33 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
-      "&7A general-purpose carbine."
+      "&7A general-purpose carbine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6 per shot",
+      "&7Fire rate cap: &f900 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "M16A4",
     "category": "assault_rifle",
-    "rarity": "uncommon",
+    "rarity": "rare",
     "gunItemId": "mwc:m16a4",
     "ammoItemId": "mwc:m4a1mag_2",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
       "&7Standard issue rifle for the US Marine Corps.",
-      "&7Features a flat-top receiver for optical attachments and a sturdy fixed stock."
+      "&7Features a flat-top receiver for optical attachments and a sturdy fixed stock.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7 per shot",
+      "&7Fire rate cap: &f960 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / 1-round burst",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -132,7 +186,13 @@
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
       "&7Advanced Combat Rifle designed for maximum modularity.",
-      "&7Features quick-change barrels and multiple caliber conversion kits."
+      "&7Features quick-change barrels and multiple caliber conversion kits.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.35 per shot",
+      "&7Fire rate cap: &f864 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / 3-round burst / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -146,7 +206,13 @@
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
       "&7Special Operations Forces Combat Assault Rifle in 5.56mm.",
-      "&7Designed for US Special Operations Command with high reliability."
+      "&7Designed for US Special Operations Command with high reliability.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.75 per shot",
+      "&7Fire rate cap: &f804 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -160,7 +226,13 @@
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
       "&7Latest generation of the Kalashnikov rifle series.",
-      "&7Improved ergonomics, accuracy, and modular attachment system."
+      "&7Improved ergonomics, accuracy, and modular attachment system.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7 per shot",
+      "&7Fire rate cap: &f750 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -173,7 +245,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
-      "&7An AK-series rifle with its own standard magazine."
+      "&7An AK-series rifle with its own standard magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.2 per shot",
+      "&7Fire rate cap: &f876 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -186,33 +264,51 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
-      "&7A bullpup rifle with a dedicated FAMAS F1 magazine."
+      "&7A bullpup rifle with a dedicated FAMAS F1 magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6 per shot",
+      "&7Fire rate cap: &f960 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / 3-round burst / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "HK G36C",
     "category": "assault_rifle",
-    "rarity": "uncommon",
+    "rarity": "rare",
     "gunItemId": "mwc:g36c",
     "ammoItemId": "mwc:g36cmag_2",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
-      "&7A compact rifle in the G36 family."
+      "&7A compact rifle in the G36 family.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.1 per shot",
+      "&7Fire rate cap: &f1,008 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / 3-round burst / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "SIG MCX",
     "category": "assault_rifle",
-    "rarity": "uncommon",
+    "rarity": "rare",
     "gunItemId": "mwc:sig_mcx",
     "ammoItemId": "mwc:m4a1mag_2",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
-      "&7A modular carbine."
+      "&7A modular carbine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.7 per shot",
+      "&7Fire rate cap: &f918 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -225,7 +321,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
-      "&7A service rifle that accepts M4A1 magazines."
+      "&7A service rifle that accepts M4A1 magazines.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6 per shot",
+      "&7Fire rate cap: &f960 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / 3-round burst / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -239,7 +341,13 @@
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
       "&7South Korean assault rifle serving as the standard infantry weapon.",
-      "&7Improved version of the original K2 with enhanced features."
+      "&7Improved version of the original K2 with enhanced features.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.5 per shot",
+      "&7Fire rate cap: &f888 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -253,7 +361,13 @@
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
       "&7Austrian bullpup assault rifle with integrated optical sight.",
-      "&7Revolutionary design that influenced modern firearm ergonomics."
+      "&7Revolutionary design that influenced modern firearm ergonomics.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.2 per shot",
+      "&7Fire rate cap: &f960 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -267,7 +381,13 @@
     "ammoNbtData": "{Ammo:50}",
     "descriptionLines": [
       "&7Revolutionary German caseless ammunition assault rifle.",
-      "&7Features an extremely high rate of fire in burst mode."
+      "&7Features an extremely high rate of fire in burst mode.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.7 per shot",
+      "&7Fire rate cap: &f1,104 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / 3-round burst / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -280,7 +400,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:31}",
     "descriptionLines": [
-      "&7The prototype AK-12 with a dedicated magazine."
+      "&7The prototype AK-12 with a dedicated magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.8 per shot",
+      "&7Fire rate cap: &f864 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -293,33 +419,51 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
-      "&7A bullpup rifle that accepts AK-pattern magazines."
+      "&7A bullpup rifle that accepts AK-pattern magazines.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7.2 per shot",
+      "&7Fire rate cap: &f804 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "NGSW-R",
     "category": "assault_rifle",
-    "rarity": "rare",
+    "rarity": "epic",
     "gunItemId": "mwc:ngsw_r",
     "ammoItemId": "mwc:ngswr_mag",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:20}",
     "descriptionLines": [
-      "&7A service rifle with a dedicated NGSW-R magazine."
+      "&7A service rifle with a dedicated NGSW-R magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7.85 per shot",
+      "&7Fire rate cap: &f828 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "StG-44",
     "category": "assault_rifle",
-    "rarity": "rare",
+    "rarity": "epic",
     "gunItemId": "mwc:stg44",
     "ammoItemId": "mwc:stg44mag_2",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
-      "&7An early assault rifle with its own magazine."
+      "&7An early assault rifle with its own magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f8 per shot",
+      "&7Fire rate cap: &f684 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -332,7 +476,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
-      "&7A modular rifle that accepts M4A1 magazines."
+      "&7A modular rifle that accepts M4A1 magazines.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.65 per shot",
+      "&7Fire rate cap: &f900 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / 3-round burst / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -346,7 +496,13 @@
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
       "&7Compact integrally suppressed personal defense weapon.",
-      "&7Chambered in .300 Blackout for optimal subsonic performance."
+      "&7Chambered in .300 Blackout for optimal subsonic performance.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.1 per shot",
+      "&7Fire rate cap: &f1,056 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -360,7 +516,13 @@
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
       "&7Belgian bullpup assault rifle with unique forward ejection system.",
-      "&7Ambidextrous design with integrated optical sight and grenade launcher capability."
+      "&7Ambidextrous design with integrated optical sight and grenade launcher capability.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.2 per shot",
+      "&7Fire rate cap: &f1,020 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -374,20 +536,32 @@
     "ammoNbtData": "{Ammo:20}",
     "descriptionLines": [
       "&7Close Quarters Combat variant of the SCAR-H battle rifle.",
-      "&7Chambered in 7.62x51mm for enhanced stopping power in compact engagements."
+      "&7Chambered in 7.62x51mm for enhanced stopping power in compact engagements.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f8.2 per shot",
+      "&7Fire rate cap: &f648 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "G3",
     "category": "battle_rifle",
-    "rarity": "common",
+    "rarity": "uncommon",
     "gunItemId": "mwc:g3",
     "ammoItemId": "mwc:g3mag",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:20}",
     "descriptionLines": [
-      "&7A battle rifle with a dedicated G3 magazine."
+      "&7A battle rifle with a dedicated G3 magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f9.35 per shot",
+      "&7Fire rate cap: &f564 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -401,7 +575,13 @@
     "ammoNbtData": "{Ammo:20}",
     "descriptionLines": [
       "&7Russian compact assault rifle designed for special forces.",
-      "&7Compact design making it ideal for concealed carry operations."
+      "&7Compact design making it ideal for concealed carry operations.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7.3 per shot",
+      "&7Fire rate cap: &f816 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -414,7 +594,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:20}",
     "descriptionLines": [
-      "&7A full-size battle rifle with a dedicated magazine."
+      "&7A full-size battle rifle with a dedicated magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f8.6 per shot",
+      "&7Fire rate cap: &f720 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -428,7 +614,13 @@
     "ammoNbtData": "{Ammo:20}",
     "descriptionLines": [
       "&7The 'Right Arm of the Free World' - legendary battle rifle.",
-      "&7Used by over 90 countries and known for its reliability and power."
+      "&7Used by over 90 countries and known for its reliability and power.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f8.9 per shot",
+      "&7Fire rate cap: &f744 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -441,7 +633,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:13}",
     "descriptionLines": [
-      "&7A heavy carbine with its own magazine."
+      "&7A heavy carbine with its own magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f14.2 per shot",
+      "&7Fire rate cap: &f360 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -455,21 +653,33 @@
     "ammoNbtData": "{Ammo:10}",
     "descriptionLines": [
       "&7Semi-automatic sniper system based on the AR-10 platform.",
-      "&7Designed for precision engagements at medium to long ranges."
+      "&7Designed for precision engagements at medium to long ranges.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f10 per shot",
+      "&7Fire rate cap: &f660 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "Mk14",
     "category": "dmr",
-    "rarity": "common",
+    "rarity": "uncommon",
     "gunItemId": "mwc:mk14_ebr",
     "ammoItemId": "mwc:mk14ebrmag_2",
     "ammoItemAmount": 12,
     "ammoNbtData": "{Ammo:20}",
     "descriptionLines": [
       "&7Enhanced Battle Rifle variant of the M14 rifle.",
-      "&7Used by US Navy SEALs and other special operations forces for designated marksman role."
+      "&7Used by US Navy SEALs and other special operations forces for designated marksman role.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f8.5 per shot",
+      "&7Fire rate cap: &f516 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -482,7 +692,13 @@
     "ammoItemAmount": 12,
     "ammoNbtData": "{Ammo:15}",
     "descriptionLines": [
-      "&7A lightweight semi-automatic rifle."
+      "&7A lightweight semi-automatic rifle.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f8.1 per shot",
+      "&7Fire rate cap: &f648 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -495,7 +711,13 @@
     "ammoItemAmount": 192,
     "descriptionLines": [
       "&7American short-recoil operated semi-automatic rifle from WWII.",
-      "&7Known for its unique rotating bolt and 10-round capacity."
+      "&7Known for its unique rotating bolt and 10-round capacity.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f12.2 per shot",
+      "&7Fire rate cap: &f360 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -509,7 +731,13 @@
     "ammoNbtData": "{Ammo:10}",
     "descriptionLines": [
       "&7Semi-Automatic Sniper System used by US military.",
-      "&7Provides rapid follow-up shots compared to bolt-action sniper rifles."
+      "&7Provides rapid follow-up shots compared to bolt-action sniper rifles.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f10.8 per shot",
+      "&7Fire rate cap: &f600 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -522,7 +750,13 @@
     "ammoItemAmount": 12,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
-      "&7The HK 416 marksman variant listed as the M38."
+      "&7The HK 416 marksman variant listed as the M38.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7.3 per shot",
+      "&7Fire rate cap: &f684 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -535,7 +769,13 @@
     "ammoItemAmount": 12,
     "ammoNbtData": "{Ammo:10}",
     "descriptionLines": [
-      "&7A semi-automatic marksman rifle."
+      "&7A semi-automatic marksman rifle.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f12.7 per shot",
+      "&7Fire rate cap: &f324 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -548,7 +788,13 @@
     "ammoItemAmount": 192,
     "descriptionLines": [
       "&7Iconic American battle rifle of World War II.",
-      "&7Famous for its distinctive 'ping' sound when the en-bloc clip is ejected."
+      "&7Famous for its distinctive 'ping' sound when the en-bloc clip is ejected.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f14.6 per shot",
+      "&7Fire rate cap: &f240 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -562,7 +808,13 @@
     "ammoNbtData": "{Ammo:10}",
     "descriptionLines": [
       "&7German semi-automatic rifle used during World War II.",
-      "&7Provided German infantry with faster follow-up shots compared to bolt-action rifles."
+      "&7Provided German infantry with faster follow-up shots compared to bolt-action rifles.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f13.5 per shot",
+      "&7Fire rate cap: &f300 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -575,7 +827,13 @@
     "ammoItemAmount": 192,
     "descriptionLines": [
       "&7Shortened lever-action rifle popularized in Western films.",
-      "&7Compact design making it suitable as a handgun alternative with rifle power."
+      "&7Compact design making it suitable as a handgun alternative with rifle power.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f13.5 per shot",
+      "&7Fire rate cap: &f600 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -587,20 +845,32 @@
     "ammoItemId": "mwc:bullet4440",
     "ammoItemAmount": 64,
     "descriptionLines": [
-      "&7A lever-action rifle that loads loose rounds."
+      "&7A lever-action rifle that loads loose rounds.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f15.8 per shot",
+      "&7Fire rate cap: &f600 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "Zbroyar Z10",
     "category": "dmr",
-    "rarity": "rare",
+    "rarity": "epic",
     "gunItemId": "mwc:zbroyar_z10",
     "ammoItemId": "mwc:z10mag",
     "ammoItemAmount": 12,
     "ammoNbtData": "{Ammo:10}",
     "descriptionLines": [
-      "&7A semi-automatic precision rifle."
+      "&7A semi-automatic precision rifle.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f11.8 per shot",
+      "&7Fire rate cap: &f588 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -614,7 +884,13 @@
     "ammoNbtData": "{Ammo:10}",
     "descriptionLines": [
       "&7Russian special forces sniper rifle with integrated suppressor.",
-      "&7Designed for silent, flashless shooting at ranges up to 400 meters."
+      "&7Designed for silent, flashless shooting at ranges up to 400 meters.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7.9 per shot",
+      "&7Fire rate cap: &f660 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -628,7 +904,13 @@
     "ammoNbtData": "{Ammo:100}",
     "descriptionLines": [
       "&7American version of the FN Minimi light machine gun.",
-      "&7Squad automatic weapon providing sustained fire support with 5.56mm ammunition."
+      "&7Squad automatic weapon providing sustained fire support with 5.56mm ammunition.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.4 per shot",
+      "&7Fire rate cap: &f792 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -642,7 +924,13 @@
     "ammoNbtData": "{Ammo:100}",
     "descriptionLines": [
       "&7Light machine gun based on Eugene Stoner's AR-15 design.",
-      "&7Provides reliable automatic fire while maintaining reasonable weight and controllability."
+      "&7Provides reliable automatic fire while maintaining reasonable weight and controllability.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.1 per shot",
+      "&7Fire rate cap: &f948 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -656,7 +944,13 @@
     "ammoNbtData": "{Ammo:50}",
     "descriptionLines": [
       "&7German general purpose machine gun from World War II.",
-      "&7Nicknamed 'Hitler's Buzzsaw' for its extremely high rate of fire of 1,200-1,500 RPM."
+      "&7Nicknamed 'Hitler's Buzzsaw' for its extremely high rate of fire of 1,200-1,500 RPM.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7.2 per shot",
+      "&7Fire rate cap: &f924 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -669,7 +963,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
-      "&7A light machine gun with a top-mounted magazine."
+      "&7A light machine gun with a top-mounted magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f9.1 per shot",
+      "&7Fire rate cap: &f600 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -682,7 +982,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:47}",
     "descriptionLines": [
-      "&7A light machine gun with a pan magazine."
+      "&7A light machine gun with a pan magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f9.8 per shot",
+      "&7Fire rate cap: &f552 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -696,7 +1002,13 @@
     "ammoNbtData": "{Ammo:20}",
     "descriptionLines": [
       "&7Light machine gun using the same short-recoil system as the Johnson rifle.",
-      "&7Featured a unique top-loading magazine and quick-change barrel."
+      "&7Featured a unique top-loading magazine and quick-change barrel.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f9.5 per shot",
+      "&7Fire rate cap: &f636 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -709,7 +1021,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:50}",
     "descriptionLines": [
-      "&7A machine gun that accepts MG42 magazines."
+      "&7A machine gun that accepts MG42 magazines.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7.7 per shot",
+      "&7Fire rate cap: &f756 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -722,7 +1040,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:100}",
     "descriptionLines": [
-      "&7A general-purpose machine gun with a dedicated magazine."
+      "&7A general-purpose machine gun with a dedicated magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f8.5 per shot",
+      "&7Fire rate cap: &f768 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -734,7 +1058,13 @@
     "ammoItemId": "mwc:m134mag",
     "ammoItemAmount": 2,
     "ammoNbtData": "{Ammo:1000}",
-    "descriptionLines": []
+    "descriptionLines": [
+      "&6Server stats",
+      "&7Base damage: &f6.5 per shot",
+      "&7Fire rate cap: &f1,080 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
   },
   {
     "enabled": true,
@@ -747,21 +1077,33 @@
     "ammoNbtData": "{Ammo:40}",
     "descriptionLines": [
       "&7German personal defense weapon chambered in 4.6×30mm.",
-      "&7Designed to penetrate body armor while maintaining compact dimensions."
+      "&7Designed to penetrate body armor while maintaining compact dimensions.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.25 per shot",
+      "&7Fire rate cap: &f1,056 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "UMP45",
     "category": "smg",
-    "rarity": "common",
+    "rarity": "uncommon",
     "gunItemId": "mwc:ump_45",
     "ammoItemId": "mwc:ump45mag",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:25}",
     "descriptionLines": [
       "&7Universal Machine Pistol chambered in .45 ACP.",
-      "&7Provides greater stopping power than 9mm SMGs while maintaining controllability."
+      "&7Provides greater stopping power than 9mm SMGs while maintaining controllability.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.1 per shot",
+      "&7Fire rate cap: &f732 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -774,7 +1116,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
-      "&7An MP5 submachine gun that also accepts the HK drum magazine."
+      "&7An MP5 submachine gun that also accepts the HK drum magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.1 per shot",
+      "&7Fire rate cap: &f936 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -787,7 +1135,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:32}",
     "descriptionLines": [
-      "&7A classic submachine gun with a dedicated magazine."
+      "&7A classic submachine gun with a dedicated magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.6 per shot",
+      "&7Fire rate cap: &f708 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -801,7 +1155,13 @@
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
       "&7Swiss-made submachine gun known for its precision engineering.",
-      "&7Features a closed-bolt system and modular design for various configurations."
+      "&7Features a closed-bolt system and modular design for various configurations.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.2 per shot",
+      "&7Fire rate cap: &f1,008 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -815,7 +1175,13 @@
     "ammoNbtData": "{Ammo:32}",
     "descriptionLines": [
       "&7Iconic Israeli open-bolt submachine gun.",
-      "&7One of the first weapons to use a telescoping bolt design, allowing for compact size."
+      "&7One of the first weapons to use a telescoping bolt design, allowing for compact size.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.45 per shot",
+      "&7Fire rate cap: &f876 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -828,21 +1194,33 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
-      "&7A modular submachine gun."
+      "&7A modular submachine gun.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5 per shot",
+      "&7Fire rate cap: &f1,068 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "P90",
     "category": "smg",
-    "rarity": "rare",
+    "rarity": "epic",
     "gunItemId": "mwc:p90",
     "ammoItemId": "mwc:p90mag",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:50}",
     "descriptionLines": [
       "&7Belgian bullpup personal defense weapon with unique top-mounted magazine.",
-      "&7Fires the high-velocity 5.7×28mm round designed to defeat body armor."
+      "&7Fires the high-velocity 5.7×28mm round designed to defeat body armor.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.55 per shot",
+      "&7Fire rate cap: &f1,020 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -856,7 +1234,13 @@
     "ammoNbtData": "{Ammo:25}",
     "descriptionLines": [
       "&7Submachine gun using Super V system to redirect recoil.",
-      "&7Revolutionary design that reduces muzzle climb and perceived recoil by over 40%."
+      "&7Revolutionary design that reduces muzzle climb and perceived recoil by over 40%.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.05 per shot",
+      "&7Fire rate cap: &f1,140 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -870,21 +1254,33 @@
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
       "&7Czech submachine gun known for its high rate of fire and compact design.",
-      "&7Popular in competitive shooting sports for its reliability and accuracy."
+      "&7Popular in competitive shooting sports for its reliability and accuracy.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.15 per shot",
+      "&7Fire rate cap: &f1,092 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "MAC-10",
     "category": "smg",
-    "rarity": "rare",
+    "rarity": "uncommon",
     "gunItemId": "mwc:mac10",
     "ammoItemId": "mwc:mac10mag",
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
       "&7American machine pistol famous for its extremely high rate of fire.",
-      "&7Often used with a suppressor for clandestine operations."
+      "&7Often used with a suppressor for clandestine operations.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.4 per shot",
+      "&7Fire rate cap: &f1,032 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -897,7 +1293,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:20}",
     "descriptionLines": [
-      "&7A folding submachine gun that accepts Glock magazines."
+      "&7A folding submachine gun that accepts Glock magazines.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f4.9 per shot",
+      "&7Fire rate cap: &f972 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / 3-round burst / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -911,7 +1313,13 @@
     "ammoNbtData": "{Ammo:50}",
     "descriptionLines": [
       "&7Iconic American submachine gun from the Prohibition era.",
-      "&7Famous as the 'Tommy Gun' used by both law enforcement and organized crime."
+      "&7Famous as the 'Tommy Gun' used by both law enforcement and organized crime.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.2 per shot",
+      "&7Fire rate cap: &f912 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -924,7 +1332,13 @@
     "ammoItemAmount": 16,
     "ammoNbtData": "{Ammo:30}",
     "descriptionLines": [
-      "&7A submachine gun with a dedicated Tricun magazine."
+      "&7A submachine gun with a dedicated Tricun magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.5 per shot",
+      "&7Fire rate cap: &f1,080 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -938,34 +1352,49 @@
     "descriptionLines": [
       "&7Italian semi-automatic shotgun used by US military as M1014.",
       "&7Gas-operated system provides reliable cycling with various ammunition types.",
-      "&7General-purpose close-range shotgun with quick follow-ups."
+      "&7General-purpose close-range shotgun with quick follow-ups.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f3.8 per pellet &7(8 pellets per shell)",
+      "&7Fire rate cap: &f216 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "KS-23",
     "category": "shotgun",
-    "rarity": "common",
+    "rarity": "epic",
     "gunItemId": "mwc:ks23",
     "ammoItemId": "mwc:shotgun4g",
     "ammoItemAmount": 64,
     "descriptionLines": [
       "&7Russian shotgun based on 23mm aircraft cannon barrels.",
       "&7Uses 4-gauge ammunition, making it one of the largest bore shotguns in service.",
-      "&7Heavy point-blank blast with a wide pattern and slow cycling."
+      "&7Heavy point-blank blast with a wide pattern and slow cycling.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f4.5 per pellet &7(12 pellets per shell)",
+      "&7Fire rate cap: &f600 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "Benelli Supernova",
     "category": "shotgun",
-    "rarity": "common",
+    "rarity": "uncommon",
     "gunItemId": "mwc:supernova",
     "ammoItemId": "mwc:shotgun12gauge",
     "ammoItemAmount": 64,
     "descriptionLines": [
       "&7A pump-action shotgun.",
-      "&7Wide-pattern pump for close-range fights."
+      "&7Wide-pattern pump for close-range fights.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f4.5 per pellet &7(9 pellets per shell)",
+      "&7Fire rate cap: &f600 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -978,21 +1407,31 @@
     "ammoItemAmount": 64,
     "descriptionLines": [
       "&7A double-barrel shotgun.",
-      "&7Two quick close-range shots before reloading."
+      "&7Two quick close-range shots before reloading.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f4.3 per pellet &7(10 pellets per shell)",
+      "&7Fire rate cap: &f216 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "Remington-870",
     "category": "shotgun",
-    "rarity": "uncommon",
+    "rarity": "rare",
     "gunItemId": "mwc:remington870",
     "ammoItemId": "mwc:shotgun12gauge",
     "ammoItemAmount": 64,
     "descriptionLines": [
       "&7American pump-action shotgun, one of the best-selling in history.",
       "&7Known for its reliability and versatility in military, law enforcement, and civilian use.",
-      "&7Heavier pellets and a tighter pattern for aimed shots farther out."
+      "&7Heavier pellets and a tighter pattern for aimed shots farther out.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.4 per pellet &7(7 pellets per shell)",
+      "&7Fire rate cap: &f600 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1006,7 +1445,12 @@
     "descriptionLines": [
       "&7Italian combat shotgun capable of both pump-action and semi-automatic operation.",
       "&7Famous for its distinctive folding stock and appearance in numerous films.",
-      "&7Tight pattern and repeatable aimed follow-ups at mid-range."
+      "&7Tight pattern and repeatable aimed follow-ups at mid-range.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f3.2 per pellet &7(10 pellets per shell)",
+      "&7Fire rate cap: &f204 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1019,7 +1463,12 @@
     "ammoItemAmount": 64,
     "descriptionLines": [
       "&7A semi-automatic shotgun that takes loose shells.",
-      "&7Wide pattern with high impact up close."
+      "&7Wide pattern with high impact up close.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f4.4 per pellet &7(10 pellets per shell)",
+      "&7Fire rate cap: &f240 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1032,20 +1481,30 @@
     "ammoItemAmount": 64,
     "descriptionLines": [
       "&7A double-barrel shotgun that takes loose shells.",
-      "&7Tight two-shot pattern for aimed engagements."
+      "&7Tight two-shot pattern for aimed engagements.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f3.9 per pellet &7(10 pellets per shell)",
+      "&7Fire rate cap: &f288 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "M1897",
     "category": "shotgun",
-    "rarity": "uncommon",
+    "rarity": "rare",
     "gunItemId": "mwc:m1897",
     "ammoItemId": "mwc:shotgun12gauge",
     "ammoItemAmount": 64,
     "descriptionLines": [
       "&7A pump-action shotgun that takes loose shells.",
-      "&7Wide, hard-hitting pump for room distances."
+      "&7Wide, hard-hitting pump for room distances.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f4.7 per pellet &7(10 pellets per shell)",
+      "&7Fire rate cap: &f600 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1060,7 +1519,12 @@
     "descriptionLines": [
       "&7American semi-automatic shotgun with high magazine capacity.",
       "&7Designed for competitive shooting and tactical applications with quick follow-up shots.",
-      "&7Large magazine for sustained close-range fights."
+      "&7Large magazine for sustained close-range fights.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f4 per pellet &7(8 pellets per shell)",
+      "&7Fire rate cap: &f228 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1075,7 +1539,12 @@
     "descriptionLines": [
       "&7Russian semi-automatic shotgun based on AK platform.",
       "&7Gas-operated system allows for reliable cycling of various 12-gauge loads.",
-      "&7Quick, tighter follow-ups with a small magazine."
+      "&7Quick, tighter follow-ups with a small magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f4.8 per pellet &7(7 pellets per shell)",
+      "&7Fire rate cap: &f270 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1089,7 +1558,13 @@
     "ammoNbtData": "{Ammo:10}",
     "descriptionLines": [
       "&7British semi-automatic anti-materiel rifle.",
-      "&7Designed for rapid engagement of multiple targets at extreme ranges."
+      "&7Designed for rapid engagement of multiple targets at extreme ranges.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f20.5 per shot",
+      "&7Fire rate cap: &f126 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1103,7 +1578,13 @@
     "ammoNbtData": "{Ammo:10}",
     "descriptionLines": [
       "&7British precision sniper rifle used by military forces worldwide.",
-      "&7Known for its accuracy and reliability in various environmental conditions."
+      "&7Known for its accuracy and reliability in various environmental conditions.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f15.5 per shot",
+      "&7Fire rate cap: &f192 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1117,7 +1598,13 @@
     "ammoNbtData": "{Ammo:10}",
     "descriptionLines": [
       "&7Russian bolt-action sniper rifle designed for precision shooting.",
-      "&7Features a modular design and can be configured for various operational requirements."
+      "&7Features a modular design and can be configured for various operational requirements.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f16.5 per shot",
+      "&7Fire rate cap: &f192 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1131,7 +1618,13 @@
     "ammoNbtData": "{Ammo:7}",
     "descriptionLines": [
       "&7Latest iteration of the US Marine Corps M40 sniper rifle series.",
-      "&7Features a folding stock and improved ergonomics over previous versions."
+      "&7Features a folding stock and improved ergonomics over previous versions.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f17.5 per shot",
+      "&7Fire rate cap: &f192 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1143,7 +1636,13 @@
     "ammoItemId": "mwc:bullet792x57",
     "ammoItemAmount": 64,
     "descriptionLines": [
-      "&7A bolt-action rifle that loads loose rounds."
+      "&7A bolt-action rifle that loads loose rounds.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f22 per shot",
+      "&7Fire rate cap: &f300 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1157,7 +1656,13 @@
     "ammoNbtData": "{Ammo:7}",
     "descriptionLines": [
       "&7American bolt-action sniper rifle system by CheyTac.",
-      "&7Designed for long-range interdiction and holds multiple long-distance shooting records."
+      "&7Designed for long-range interdiction and holds multiple long-distance shooting records.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f20 per shot",
+      "&7Fire rate cap: &f168 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1171,7 +1676,13 @@
     "ammoNbtData": "{Ammo:5}",
     "descriptionLines": [
       "&7American bolt-action rifle serving as platform for numerous sniper systems.",
-      "&7Widely used by law enforcement and military units for its accuracy and reliability."
+      "&7Widely used by law enforcement and military units for its accuracy and reliability.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f19 per shot",
+      "&7Fire rate cap: &f192 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1184,20 +1695,32 @@
     "ammoItemAmount": 124,
     "descriptionLines": [
       "&7American bolt-action rifle used as standard issue in World War I.",
-      "&7Served as both infantry rifle and sniper weapon with Warner & Swasey optics."
+      "&7Served as both infantry rifle and sniper weapon with Warner & Swasey optics.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f15 per shot",
+      "&7Fire rate cap: &f192 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
     "enabled": true,
     "name": "SSG-08",
     "category": "sniper_rifle",
-    "rarity": "rare",
+    "rarity": "uncommon",
     "gunItemId": "mwc:ssg_08",
     "ammoItemId": "mwc:ssg08mag",
     "ammoItemAmount": 12,
     "ammoNbtData": "{Ammo:8}",
     "descriptionLines": [
-      "&7A precision bolt-action rifle with a dedicated magazine."
+      "&7A precision bolt-action rifle with a dedicated magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f18 per shot",
+      "&7Fire rate cap: &f192 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1211,7 +1734,13 @@
     "ammoNbtData": "{Ammo:10}",
     "descriptionLines": [
       "&7American semi-automatic anti-materiel rifle.",
-      "&7Famous for its .50 BMG chambering and ability to engage vehicles and equipment."
+      "&7Famous for its .50 BMG chambering and ability to engage vehicles and equipment.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f18 per shot",
+      "&7Fire rate cap: &f120 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1224,7 +1753,13 @@
     "ammoItemAmount": 124,
     "descriptionLines": [
       "&7Norwegian bolt-action rifle used by US forces in Spanish-American War.",
-      "&7Notable for its unique side-loading magazine and smooth bolt operation."
+      "&7Notable for its unique side-loading magazine and smooth bolt operation.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f24 per shot",
+      "&7Fire rate cap: &f24 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1237,7 +1772,13 @@
     "ammoItemAmount": 12,
     "ammoNbtData": "{Ammo:5}",
     "descriptionLines": [
-      "&7A compact precision rifle with standard and extended magazines."
+      "&7A compact precision rifle with standard and extended magazines.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f19.8 per shot",
+      "&7Fire rate cap: &f186 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1273,7 +1814,13 @@
     "ammoItemId": "mwc:grenade40mm",
     "ammoItemAmount": 8,
     "descriptionLines": [
-      "&7A single-shot grenade launcher."
+      "&7A single-shot grenade launcher.",
+      "",
+      "&6Server stats",
+      "&7Damage: &fVaries with blast exposure",
+      "&7Base blast radius: &f4 blocks",
+      "&7Fire rate cap: &f840 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1285,19 +1832,37 @@
     "ammoItemId": "mwc:grenade40mm",
     "ammoItemAmount": 8,
     "descriptionLines": [
-      "&7A break-action grenade launcher."
+      "&7A break-action grenade launcher.",
+      "",
+      "&6Server stats",
+      "&7Damage: &fVaries with blast exposure",
+      "&7Base blast radius: &f4 blocks",
+      "&7Fire rate cap: &f840 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
-    "enabled": false,
-    "name": "Upgraded Automated Turret Gun",
+    "enabled": true,
+    "name": "Gluon Laser Gun",
     "category": "special",
-    "rarity": "epic",
-    "gunItemId": "mwc:turretgunupgraded",
-    "ammoItemId": "minecraft:air",
-    "ammoItemAmount": 0,
+    "rarity": "legendary",
+    "gunItemId": "hbm:gun_egon",
+    "ammoItemId": "hbm:gun_xbl1456_ammo",
+    "ammoItemAmount": 128,
     "descriptionLines": [
-      "&7Internal weapon used by the upgraded automated turret."
+      "&7A laser gun which shoots a continuous beam of energy with build-up damage"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "XVL1456 Tau Cannon Prototype",
+    "category": "special",
+    "rarity": "legendary",
+    "gunItemId": "hbm:gun_xvl1456",
+    "ammoItemId": "hbm:gun_xbl1456_ammo",
+    "ammoItemAmount": 512,
+    "descriptionLines": [
+      "&7A powerful long-range laser weapon which shoots ricocheting energy projectiles"
     ]
   },
   {
@@ -1309,7 +1874,13 @@
     "ammoItemId": "mwc:grenade40mm",
     "ammoItemAmount": 12,
     "descriptionLines": [
-      "&7A revolving grenade launcher."
+      "&7A revolving grenade launcher.",
+      "",
+      "&6Server stats",
+      "&7Damage: &fVaries with blast exposure",
+      "&7Base blast radius: &f3 blocks",
+      "&7Fire rate cap: &f192 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1321,7 +1892,13 @@
     "ammoItemId": "mwc:rpg7_rocket",
     "ammoItemAmount": 4,
     "descriptionLines": [
-      "&7A single-shot rocket launcher."
+      "&7A single-shot rocket launcher.",
+      "",
+      "&6Server stats",
+      "&7Damage: &fVaries with blast exposure",
+      "&7Base blast radius: &f4 blocks",
+      "&7Fire rate cap: &f840 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
     ]
   },
   {
@@ -1333,7 +1910,13 @@
     "ammoItemId": "mwc:m202rocket",
     "ammoItemAmount": 4,
     "descriptionLines": [
-      "&7A four-tube rocket launcher."
+      "&7A four-tube rocket launcher.",
+      "",
+      "&6Server stats",
+      "&7Damage: &fVaries with blast exposure",
+      "&7Base blast radius: &f4 blocks",
+      "&7Fire rate cap: &f120 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
     ]
   }
 ]
