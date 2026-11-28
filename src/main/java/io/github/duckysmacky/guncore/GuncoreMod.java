@@ -2,6 +2,7 @@ package io.github.duckysmacky.guncore;
 
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
 import io.github.duckysmacky.guncore.server.game.GameManager;
+import io.github.duckysmacky.guncore.server.kits.KitManager;
 import io.github.duckysmacky.guncore.server.commands.GetItemNbtCommand;
 import io.github.duckysmacky.guncore.server.commands.GuncoreCommand;
 import io.github.duckysmacky.guncore.server.commands.GameCommand;
@@ -70,6 +71,7 @@ public class GuncoreMod {
         event.registerServerCommand(new GameCommand());
 
         ConfigManager.instance().load();
+        KitManager.instance().load();
         GameManager.applyWorldSettings(event.getServer());
         GameManager.registerPrompts();
         StatsDatabase.instance().open();

@@ -41,7 +41,7 @@ public final class EquipmentController {
     /** Slots of the base items, bottom to top above the last hotbar slot */
     private static final int[] BASE_ITEM_SLOTS = {8, 17, 26, 35};
     private static final int MAX_EXTRA_ITEMS = 3;
-    private static final String EQUIPPED_TAG = "guncoreEquipped";
+    public static final String EQUIPPED_TAG = "guncoreEquipped";
 
     private EquipmentController() {}
 
@@ -449,7 +449,7 @@ public final class EquipmentController {
         else removeItem(player, (ItemEntry) entry);
     }
 
-    private static void syncInventory(EntityPlayerMP player) {
+    public static void syncInventory(EntityPlayerMP player) {
         player.inventory.markDirty();
         player.inventoryContainer.detectAndSendChanges();
         player.sendContainerToPlayer(player.inventoryContainer);

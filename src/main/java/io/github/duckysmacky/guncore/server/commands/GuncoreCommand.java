@@ -10,6 +10,7 @@ import io.github.duckysmacky.guncore.common.network.PacketHandler;
 import io.github.duckysmacky.guncore.common.network.packets.RefreshMenuPacket;
 import io.github.duckysmacky.guncore.common.util.TextUtils;
 import io.github.duckysmacky.guncore.server.game.GameManager;
+import io.github.duckysmacky.guncore.server.kits.KitManager;
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.CommandException;
 import net.minecraft.command.ICommandSender;
@@ -29,6 +30,7 @@ public class GuncoreCommand extends CommandBase {
     private final static String[] subcommands = {
         "config_reload",
         "location",
+        "kits",
         "help"
     };
 
@@ -37,6 +39,10 @@ public class GuncoreCommand extends CommandBase {
         "&f/menu &7- Opens the equipment/game menu",
         "&f/guncore config_reload &7- (ops) Reloads the mod config from disk and refreshes every player's menu",
         "&f/guncore location add <map> <name> [<x> <y> <z>] &7- (ops) Adds a catalog location, at your position if no coordinates are given. Wrap a name with spaces in \"quotes\"",
+        "&f/guncore kits save <id> &7- (ops) Saves your inventory as a kit, replacing a kit with the same id",
+        "&f/guncore kits list &7- (ops) Lists all kits",
+        "&f/guncore kits give <id> [player] &7- (ops) Gives a kit to you or the player",
+        "&f/guncore kits delete <id> &7- (ops) Deletes a kit",
         "&f/getitemnbt &7- (ops) Prints the NBT of the held item, usable as nbtData in the catalog",
         "&f/guncore help &7- Shows this list",
         "&f/game start|end|reset|pause &7- Controls the current round",
@@ -85,6 +91,7 @@ public class GuncoreCommand extends CommandBase {
             case "config_reload":
                 if (!isAdmin(sender)) throw new CommandException("commands.generic.permission");
                 ConfigManager.instance().load();
+                KitManager.instance().load();
                 GameManager.applyWorldSettings(server);
                 PacketHandler.instance().sendToAll(new RefreshMenuPacket());
                 sender.sendMessage(new TextComponentString(TextUtils.translateColorCodes("&aGuncore config reloaded")));
@@ -92,6 +99,10 @@ public class GuncoreCommand extends CommandBase {
             case "location":
                 if (!isAdmin(sender)) throw new CommandException("commands.generic.permission");
                 addLocation(sender, CommandArgs.tokenize(args));
+                break;
+            case "kits":
+                if (!isAdmin(sender)) throw new CommandException("commands.generic.permission");
+                KitsSubcommand.execute(server, sender, args);
                 break;
             case "help":
                 Arrays.stream(helpLines).forEach(line ->
@@ -110,11 +121,14 @@ public class GuncoreCommand extends CommandBase {
             if (!isAdmin(sender)) {
                 options.remove("config_reload");
                 options.remove("location");
+                options.remove("kits");
             }
             return getListOfStringsMatchingLastWord(args, options);
         }
 
-        if (!args[0].equalsIgnoreCase("location") || !isAdmin(sender)) return Collections.emptyList();
+        if (!isAdmin(sender)) return Collections.emptyList();
+        if (args[0].equalsIgnoreCase("kits")) return KitsSubcommand.getTabCompletions(server, args);
+        if (!args[0].equalsIgnoreCase("location")) return Collections.emptyList();
         if (args.length == 2) return getListOfStringsMatchingLastWord(args, "add");
         if (args.length == 3 && args[1].equalsIgnoreCase("add")) {
             return getListOfStringsMatchingLastWord(args, ConfigManager.instance().getMenuSectionManager()

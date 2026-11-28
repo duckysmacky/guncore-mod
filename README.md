@@ -70,6 +70,10 @@ Guncore has no weapon mod dependency. Guns and ammo are plain item registry IDs 
 - `/menu` - opens the equipment/game GUI
 - `/guncore config_reload` - (ops) reloads config from disk without a restart and refreshes every player's menu
 - `/guncore location add <map> <name> [<x> <y> <z>]` - (ops) adds an entry to `locations.json` and refreshes the menus. Uses your position when no coordinates are given (`~` works). Wrap a name with spaces in double quotes, e.g. `"Main Spawn"`. The command rewrites the whole file, so anything in it that is not a regular location field (e.g. unknown keys) is dropped
+- `/guncore kits save <id>` - (ops) saves your inventory (main, armor, offhand) as a kit in `kits.json`, replacing a kit with the same id. Empty slots are not saved
+- `/guncore kits list` - (ops) lists all kit ids
+- `/guncore kits give <id> [player]` - (ops) gives a kit to you or the given player (see [`kits.json`](#kitsjson))
+- `/guncore kits delete <id>` - (ops) deletes a kit from `kits.json`
 - `/getitemnbt` - (ops) prints the held item's id, damage and NBT in chat, in the same format as the `nbtData` field of the item catalogs
 - `/game start|end|reset|pause` - controls the current round
 - `/game mode <ffa|tdm|hostage>` / `/game mode_variant <time|lives|kills>` - sets gamemode and win condition
@@ -115,6 +119,7 @@ All config lives **server-side** only, under the server's Forge config directory
 config/guncore/
 ├── config.json             # mod behaviour options (file only)
 ├── settings.json           # game / world / equipment settings (also edited in-game)
+├── kits.json               # kit contents (also edited with /guncore kits)
 ├── stats.db                # player profiles (SQLite, written by the mod, see "Player profiles")
 ├── menus/
 │   ├── gun_categories.json     # weapon categories shown in the weapon menus
@@ -144,6 +149,36 @@ Edit the JSON, then run `/guncore config_reload` (or restart) - the server re-re
 Options for how the mod itself behaves (as opposed to `settings.json`, which defines the game). Only edited in the file: created with defaults on first start, missing values are filled in on load. Apply changes with `/guncore config_reload` (or a restart).
 
 - `kitsOverrideInventory` - whether giving a kit clears the whole inventory (main, armor and offhand) first. When `false` (default), only the slots the kit defines are overwritten and the rest of the inventory is left as is.
+
+### `kits.json`
+
+The kits Guncore gives out: a JSON **array**, one object per kit, ids must be unique. Edit by hand or with `/guncore kits save|delete` (those rewrite the whole file, so comments and unknown keys are dropped). Reload hand edits with `/guncore config_reload`.
+
+```json
+[
+  {
+    "id": "hunter",
+    "inventory": {
+      "0:1": { "id": "minecraft:iron_sword", "amount": 1 },
+      "0:2": { "id": "minecraft:bow", "amount": 1, "nbtData": "{ench:[{id:48s,lvl:2s}]}" },
+      "1:2": { "id": "minecraft:arrow", "amount": 32 },
+      "0:9": { "id": "minecraft:wool", "amount": 64, "damage": 14 }
+    },
+    "armor": {
+      "helmet": { "id": "minecraft:leather_helmet", "amount": 1 },
+      "chestplate": { "id": "minecraft:leather_chestplate", "amount": 1 },
+      "leggings": { "id": "minecraft:leather_leggings", "amount": 1 },
+      "boots": { "id": "minecraft:leather_boots", "amount": 1 }
+    },
+    "offhand": { "id": "minecraft:shield", "amount": 1 }
+  }
+]
+```
+
+- `inventory` keys are `"<line>:<column>"`: line `0` is the hotbar, `1` the storage row right above it, `3` the top row; columns go `1` (left) to `9` (right).
+- Items have an `id` (item registry name) and `amount`; `damage` (metadata) and `nbtData` (SNBT, see `/getitemnbt`) are optional.
+- `inventory`, `armor` pieces and `offhand` are all optional. Slots a kit doesn't define are left untouched when it's given, unless `kitsOverrideInventory` is on in `config.json`.
+- Invalid slot keys and unknown item ids are logged on load and skipped when the kit is given.
 
 ### `settings.json`
 
