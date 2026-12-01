@@ -9,7 +9,6 @@ import io.github.duckysmacky.guncore.common.network.packets.SyncRegistryPacket;
 import net.minecraftforge.fml.common.Loader;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 /**
  * Set of JSON list files (one per {@link RegistryType}) living in one config directory. The server reads the files and
@@ -72,7 +71,7 @@ public class Registry<T extends Enum<T> & RegistryType> {
     }
 
     public void cache(T type, String json) {
-        List<? extends RegistryEntry> list = parse(json, type.getEntryClass());
+        List<? extends RegistryEntry> list = parse(json, type.getEntryClass(), directory + type.getJsonFile());
         entries.put(type, list);
         GuncoreMod.LOGGER.info(String.format("[%s] Loaded %s %s: %d entries", ID, id, type.name(), list.size()));
     }
@@ -83,15 +82,40 @@ public class Registry<T extends Enum<T> & RegistryType> {
         return list;
     }
 
-    private List<? extends RegistryEntry> parse(String json, Class<? extends RegistryEntry> entryClass) {
+    private List<? extends RegistryEntry> parse(String json, Class<? extends RegistryEntry> entryClass, String file) {
+        RegistryEntry[] parsed;
+
         try {
-            RegistryEntry[] parsed = gson.fromJson(json, TypeToken.getArray(entryClass).getType());
-            return Arrays.stream(parsed)
-                .filter(RegistryEntry::isEnabled)
-                .collect(Collectors.toList());
+            parsed = gson.fromJson(json, TypeToken.getArray(entryClass).getType());
         } catch (Exception e) {
-            GuncoreMod.LOGGER.error(String.format("[%s] Error parsing '%s' registry JSON: %s", ID, id, e.getMessage()));
+            GuncoreMod.LOGGER.error(String.format("[%s] Error parsing '%s' registry JSON in %s: %s", ID, id, file, e.getMessage()));
             return Collections.emptyList();
         }
+
+        List<RegistryEntry> valid = new ArrayList<>();
+
+        for (int i = 0; i < parsed.length; i++) {
+            RegistryEntry entry = parsed[i];
+
+            if (entry == null) {
+                GuncoreMod.LOGGER.warn(String.format("[%s] Empty entry #%d in %s, skipping", ID, i + 1, file));
+                continue;
+            }
+
+            if (!entry.isEnabled()) continue;
+
+            List<String> problems = entry.getProblems();
+            if (!problems.isEmpty()) {
+                GuncoreMod.LOGGER.warn(String.format(
+                    "[%s] Invalid entry #%d '%s' in %s, skipping: %s",
+                    ID, i + 1, entry.getName(), file, String.join("; ", problems)
+                ));
+                continue;
+            }
+
+            valid.add(entry);
+        }
+
+        return valid;
     }
 }

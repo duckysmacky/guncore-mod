@@ -13,6 +13,8 @@ import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
 public class ItemFinder {
     public static ItemStack findItemStack(String registryName) {
+        if (registryName == null) return ItemStack.EMPTY;
+
         Item item = findItem(registryName);
 
         if (item != null && item != Items.AIR) {

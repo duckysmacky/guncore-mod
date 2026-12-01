@@ -72,6 +72,27 @@ public class ItemEntry extends CatalogEntry implements EquippableEntry {
     }
 
     @Override
+    public List<String> getProblems() {
+        List<String> problems = new ArrayList<>();
+
+        if (rarity == null) problems.add("missing 'rarity'");
+        if (itemId == null || itemId.trim().isEmpty()) problems.add("missing 'itemId'");
+
+        List<AdditionalItem> additional = getAdditionalItems();
+        for (int i = 0; i < additional.size(); i++) {
+            AdditionalItem item = additional.get(i);
+
+            if (item == null) {
+                problems.add("additionalItems[" + i + "] is empty");
+            } else if (item.id == null || item.id.trim().isEmpty()) {
+                problems.add("additionalItems[" + i + "] is missing 'id'");
+            }
+        }
+
+        return problems;
+    }
+
+    @Override
     public ItemStack getIcon() {
         return getItemStack();
     }
