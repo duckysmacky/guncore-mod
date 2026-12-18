@@ -77,6 +77,7 @@ Guncore has no weapon mod dependency. Guns and ammo are plain item registry IDs 
 - `/game equipment <kits|builder>` - switches the equipment selection system (default `builder`; global, saved in `settings.json`, can't be changed during a round)
 - `/game loadout_system <flexible|rarity_score>` - switches how loadouts are limited (default `flexible`, see [Rarity Score system](#rarity-score-system))
 - `/game mythics <true|false>` - enables or disables mythic items and kits (default enabled); disabled mythics are hidden from the menus and can't be equipped
+- `/game announce_equipment <true|false>` - enables or disables chat announcements telling the other players what a player selected (default enabled)
 - `/game world <gamerule> <true|false>` - sets a world gamerule from `world.gamerules` (saved to `settings.json`); `/game world setup` resets them to defaults and applies them
 - `/game kill_only_lives <true|false>` - toggles whether only player-caused kills cost a life (vs. all deaths)
 - `/game item_pickup <true|false>` - toggles whether players can pick up items (default `true`; useful when other mods still drop items)
@@ -146,6 +147,7 @@ Created with defaults on first start and rewritten whenever a setting is changed
 - `game.ffa` / `game.tdm` / `game.hostage` - per-gamemode `roundLengthSec`, `startingLives`, `killTarget`. Editable in the file or in-game: click the value in Menu -> Settings -> Game and type the new number in chat (round time in minutes; send `cancel` to abort).
 - `equipment.mode` (`kits` or `builder`) - updated by `/game equipment`.
 - `equipment.mythicsEnabled` - whether mythic items and kits can be selected, updated by `/game mythics`.
+- `equipment.announceEquipment` - whether every equipment selection is announced to the other players (`true` by default), updated by `/game announce_equipment`.
 - `equipment.maxAttachments` - how many attachments a player can select (`3` by default). Editable in Menu -> Settings -> Equipment.
 - `equipment.loadoutSystem` (`flexible` or `rarity_score`) - updated by `/game loadout_system`.
 - `equipment.rarityPreset` / `equipment.rarityPresets` - the selected and all available rarity score presets, see [Rarity Score system](#rarity-score-system).

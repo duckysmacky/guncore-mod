@@ -141,6 +141,18 @@ public final class EquipmentController {
         player.sendMessage(new TextComponentString(TextUtils.translateColorCodes(message)));
     }
 
+    /** Tells every other player what the player selected, if announcements are enabled */
+    private static void announce(EntityPlayerMP player, String label, String name) {
+        if (!GameManager.instance().isAnnounceEquipment() || player.getServer() == null) return;
+
+        TextComponentString message = new TextComponentString(TextUtils.translateColorCodes(
+            String.format("&f%s &7selected %s: &f%s", player.getName(), label, name)
+        ));
+        player.getServer().getPlayerList().getPlayers().stream()
+            .filter(other -> other != player)
+            .forEach(other -> other.sendMessage(message));
+    }
+
     private static void confirm(EntityPlayerMP player, String message, SoundEvent sound) {
         send(player, "&a" + message);
         ServerSoundPlayer.playFor(player, sound, 1f, 1f);
@@ -160,6 +172,7 @@ public final class EquipmentController {
         giveGun(player, type, gun);
         syncInventory(player);
         confirm(player, "Selected " + type.display.toLowerCase() + ": &f" + gun.getName(), SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP);
+        announce(player, type.display.toLowerCase(), gun.getName());
         reportRarityScore(player);
     }
 
@@ -197,6 +210,7 @@ public final class EquipmentController {
         giveItem(player, EquipmentType.GADGET, gadget);
         syncInventory(player);
         confirm(player, "Selected gadget: &f" + gadget.getName(), SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP);
+        announce(player, "gadget", gadget.getName());
         reportRarityScore(player);
     }
 
@@ -209,6 +223,7 @@ public final class EquipmentController {
 
         syncInventory(player);
         confirm(player, "Selected " + type.display.toLowerCase() + ": &f" + entry.getName(), SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP);
+        announce(player, type.display.toLowerCase(), entry.getName());
         reportRarityScore(player);
     }
 
@@ -270,6 +285,7 @@ public final class EquipmentController {
 
             attachments.add(attachment);
             confirm(player, String.format("Selected attachment: &f%s &7(%d/%d)", attachment.getName(), attachments.size(), max), SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP);
+            announce(player, "attachment", attachment.getName());
         }
 
         syncInventory(player);
@@ -343,6 +359,7 @@ public final class EquipmentController {
         giveSelection(player);
         syncInventory(player);
         confirm(player, "Selected kit: &f" + kit.getName(), SoundEvents.ENTITY_PLAYER_LEVELUP);
+        announce(player, "kit", kit.getName());
         reportRarityScore(player);
     }
 

@@ -40,6 +40,7 @@ public class Settings {
         settings.equipment = new EquipmentSettings();
         settings.equipment.mode = EquipmentMode.BUILDER;
         settings.equipment.mythicsEnabled = true;
+        settings.equipment.announceEquipment = true;
         settings.equipment.maxAttachments = 3;
         settings.equipment.loadoutSystem = LoadoutSystem.FLEXIBLE;
         settings.equipment.rarityPreset = DEFAULT_RARITY_PRESET;
@@ -92,6 +93,7 @@ public class Settings {
             EquipmentSettings d = defaults.equipment;
             if (e.mode != null) d.mode = e.mode;
             if (e.mythicsEnabled != null) d.mythicsEnabled = e.mythicsEnabled;
+            if (e.announceEquipment != null) d.announceEquipment = e.announceEquipment;
             if (e.loadoutSystem != null) d.loadoutSystem = e.loadoutSystem;
             if (e.maxAttachments != null && e.maxAttachments >= 0) d.maxAttachments = e.maxAttachments;
 
@@ -171,6 +173,7 @@ public class Settings {
     public static class EquipmentSettings {
         public EquipmentMode mode;
         public Boolean mythicsEnabled;
+        public Boolean announceEquipment;
         public Integer maxAttachments;
         public LoadoutSystem loadoutSystem;
         /** Name of the selected entry of {@link #rarityPresets} */
