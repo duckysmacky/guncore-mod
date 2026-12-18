@@ -266,7 +266,7 @@ public class GameManager {
         SyncGameInfoPacket packet = new SyncGameInfoPacket(
             getGameMode(), getGameModeVariant(), getEquipmentMode(), state, roundDurationSec,
             getRoundLengthSec(), getKillTarget(), getStartingLives(),
-            isKillOnlyLifeLoss(), isItemPickup(), isItemCleanup(), isMythicsEnabled(), getMaxAttachments(), getLoadoutSystem(),
+            isKillOnlyLifeLoss(), isItemPickup(), isItemCleanup(), isMythicsEnabled(), isAnnounceEquipment(), getMaxAttachments(), getLoadoutSystem(),
             settings().equipment.rarityPreset, new ArrayList<>(settings().equipment.rarityPresets.keySet()), getRarityPreset(),
             settings().world.gamerules,
             playerStats, playerTeams
@@ -581,6 +581,17 @@ public class GameManager {
         ConfigManager.instance().saveSettings();
         syncToClients();
         announceSetting("Mythic items", mythicsEnabled ? "enabled" : "disabled");
+    }
+
+    public boolean isAnnounceEquipment() {
+        return settings().equipment.announceEquipment;
+    }
+
+    public void setAnnounceEquipment(boolean announceEquipment) {
+        settings().equipment.announceEquipment = announceEquipment;
+        ConfigManager.instance().saveSettings();
+        syncToClients();
+        announceSetting("Equipment announcements", announceEquipment ? "enabled" : "disabled");
     }
 
     public int getMaxAttachments() {

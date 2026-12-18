@@ -57,6 +57,17 @@ public class EquipmentSettingsMenuPage extends StaticMenu {
             this, () -> ClientGameInfo.instance().isMythicsEnabled(), "mythics"
         ), 2, 7);
 
+        addEntry(new DisplayEntry(
+            new ItemStackCustomizer(new ItemStack(Items.PAPER))
+                .setName("&f&lEquipment Announcements")
+                .addLoreLine("&fIf enabled, everyone is told in chat what a player selected")
+                .getItemStack()
+        ), 4, 7);
+
+        addEntry(new GameSettingToggleEntry(
+            this, () -> ClientGameInfo.instance().isAnnounceEquipment(), "announce_equipment"
+        ), 5, 7);
+
         addEntry(new PromptEntry(() -> ItemStackCustomizer.from("minecraft:tripwire_hook")
             .setName("&f&lMax Attachments")
             .addLoreLine("&fValue: &a" + ClientGameInfo.instance().getMaxAttachments())

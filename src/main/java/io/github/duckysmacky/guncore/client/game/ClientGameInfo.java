@@ -39,6 +39,7 @@ public final class ClientGameInfo {
     private boolean itemPickup = true;
     private boolean itemCleanup;
     private boolean mythicsEnabled = true;
+    private boolean announceEquipment = true;
     private int maxAttachments = 3;
     private LoadoutSystem loadoutSystem = LoadoutSystem.FLEXIBLE;
     private String rarityPresetName = Settings.DEFAULT_RARITY_PRESET;
@@ -81,6 +82,7 @@ public final class ClientGameInfo {
         boolean itemPickup,
         boolean itemCleanup,
         boolean mythicsEnabled,
+        boolean announceEquipment,
         int maxAttachments,
         LoadoutSystem loadoutSystem,
         String rarityPresetName,
@@ -102,6 +104,7 @@ public final class ClientGameInfo {
         this.itemPickup = itemPickup;
         this.itemCleanup = itemCleanup;
         this.mythicsEnabled = mythicsEnabled;
+        this.announceEquipment = announceEquipment;
         this.maxAttachments = maxAttachments;
         this.loadoutSystem = loadoutSystem;
         this.rarityPresetName = rarityPresetName;
@@ -234,6 +237,10 @@ public final class ClientGameInfo {
 
     public boolean isMythicsEnabled() {
         return mythicsEnabled;
+    }
+
+    public boolean isAnnounceEquipment() {
+        return announceEquipment;
     }
 
     public int getMaxAttachments() {

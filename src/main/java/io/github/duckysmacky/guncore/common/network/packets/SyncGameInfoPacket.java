@@ -40,6 +40,7 @@ public class SyncGameInfoPacket implements IMessage {
     private boolean itemPickup;
     private boolean itemCleanup;
     private boolean mythicsEnabled;
+    private boolean announceEquipment;
     private int maxAttachments;
     private LoadoutSystem loadoutSystem;
     private String rarityPresetName;
@@ -64,6 +65,7 @@ public class SyncGameInfoPacket implements IMessage {
         boolean itemPickup,
         boolean itemCleanup,
         boolean mythicsEnabled,
+        boolean announceEquipment,
         int maxAttachments,
         LoadoutSystem loadoutSystem,
         String rarityPresetName,
@@ -85,6 +87,7 @@ public class SyncGameInfoPacket implements IMessage {
         this.itemPickup = itemPickup;
         this.itemCleanup = itemCleanup;
         this.mythicsEnabled = mythicsEnabled;
+        this.announceEquipment = announceEquipment;
         this.maxAttachments = maxAttachments;
         this.loadoutSystem = loadoutSystem;
         this.rarityPresetName = rarityPresetName;
@@ -109,6 +112,7 @@ public class SyncGameInfoPacket implements IMessage {
         buf.writeBoolean(itemPickup);
         buf.writeBoolean(itemCleanup);
         buf.writeBoolean(mythicsEnabled);
+        buf.writeBoolean(announceEquipment);
         buf.writeInt(maxAttachments);
         buf.writeInt(loadoutSystem.ordinal());
         ByteBufUtils.writeUTF8String(buf, rarityPresetName);
@@ -150,6 +154,7 @@ public class SyncGameInfoPacket implements IMessage {
         itemPickup = buf.readBoolean();
         itemCleanup = buf.readBoolean();
         mythicsEnabled = buf.readBoolean();
+        announceEquipment = buf.readBoolean();
         maxAttachments = buf.readInt();
         loadoutSystem = LoadoutSystem.values()[buf.readInt()];
         rarityPresetName = ByteBufUtils.readUTF8String(buf);
@@ -218,6 +223,7 @@ public class SyncGameInfoPacket implements IMessage {
                         message.itemPickup,
                         message.itemCleanup,
                         message.mythicsEnabled,
+                        message.announceEquipment,
                         message.maxAttachments,
                         message.loadoutSystem,
                         message.rarityPresetName,
