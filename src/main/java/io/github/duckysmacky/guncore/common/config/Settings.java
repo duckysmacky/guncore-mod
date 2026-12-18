@@ -25,6 +25,7 @@ public class Settings {
         settings.game.mode = GameMode.FFA;
         settings.game.variant = GameMode.Variant.LIVES;
         settings.game.killOnlyLifeLoss = true;
+        settings.game.statsByUsername = false;
         settings.game.ffa = new GameModeSettings(10 * 60, 5, 15); // 10 minutes, 5 lives, 15 kills
         settings.game.tdm = new GameModeSettings(15 * 60, 3, 15);
         settings.game.hostage = new GameModeSettings(20 * 60, 3, 15);
@@ -66,6 +67,7 @@ public class Settings {
             if (g.mode != null) d.mode = g.mode;
             if (g.variant != null) d.variant = g.variant;
             if (g.killOnlyLifeLoss != null) d.killOnlyLifeLoss = g.killOnlyLifeLoss;
+            if (g.statsByUsername != null) d.statsByUsername = g.statsByUsername;
             d.ffa = GameModeSettings.withDefaults(g.ffa, d.ffa);
             d.tdm = GameModeSettings.withDefaults(g.tdm, d.tdm);
             d.hostage = GameModeSettings.withDefaults(g.hostage, d.hostage);
@@ -133,6 +135,8 @@ public class Settings {
         public GameMode mode;
         public GameMode.Variant variant;
         public Boolean killOnlyLifeLoss;
+        /** Keys lifetime stats by username instead of account UUID, so online and offline UUIDs of a name share stats */
+        public Boolean statsByUsername;
         public GameModeSettings ffa;
         public GameModeSettings tdm;
         public GameModeSettings hostage;

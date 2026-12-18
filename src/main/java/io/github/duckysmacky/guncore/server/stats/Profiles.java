@@ -44,7 +44,7 @@ public final class Profiles {
 
     /** A player always has a profile, empty until their first finished round */
     private static PlayerProfile loadOwn(EntityPlayerMP player) {
-        PlayerProfile profile = StatsDatabase.instance().loadProfile(player.getUniqueID());
+        PlayerProfile profile = StatsDatabase.instance().loadProfile(StatsDatabase.instance().keyOf(player.getUniqueID(), player.getName()));
         if (profile != null) return profile;
 
         profile = new PlayerProfile();

@@ -1,6 +1,7 @@
 package io.github.duckysmacky.guncore.server.stats;
 
 import io.github.duckysmacky.guncore.GuncoreMod;
+import io.github.duckysmacky.guncore.common.config.ConfigManager;
 import io.github.duckysmacky.guncore.common.game.LeaderboardStat;
 import io.github.duckysmacky.guncore.common.game.Leaderboards;
 import io.github.duckysmacky.guncore.common.game.PlayerProfile;
@@ -8,13 +9,16 @@ import io.github.duckysmacky.guncore.common.game.UsageCategory;
 import net.minecraftforge.fml.common.Loader;
 
 import java.io.File;
+import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Properties;
 import java.util.UUID;
 
@@ -92,9 +96,76 @@ public final class StatsDatabase {
             }
 
             GuncoreMod.LOGGER.info("[{}] Opened {}", ID, file);
+            if (byUsername()) mergeByUsername();
         } catch (SQLException e) {
             GuncoreMod.LOGGER.error("[{}] Failed to open {}, stats won't be saved", ID, file, e);
             connection = null;
+        }
+    }
+
+    private static boolean byUsername() {
+        return ConfigManager.instance().getSettings().game.statsByUsername;
+    }
+
+    /** The database key of a player: their UUID, or the offline UUID of their lowercase name with {@code game.statsByUsername} */
+    public UUID keyOf(UUID uuid, String name) {
+        if (!byUsername()) return uuid;
+
+        return UUID.nameUUIDFromBytes(("OfflinePlayer:" + name.toLowerCase()).getBytes(StandardCharsets.UTF_8));
+    }
+
+    /** Moves every player's stats to their username key, adding up the rows of names that had several UUIDs */
+    private void mergeByUsername() throws SQLException {
+        Map<String, UUID> moves = new HashMap<>();
+
+        try (Statement statement = connection.createStatement();
+             ResultSet result = statement.executeQuery("SELECT uuid, name FROM players")) {
+            while (result.next()) {
+                UUID uuid = UUID.fromString(result.getString(1));
+                UUID key = keyOf(uuid, result.getString(2));
+                if (!key.equals(uuid)) moves.put(uuid.toString(), key);
+            }
+        }
+
+        if (moves.isEmpty()) return;
+
+        connection.setAutoCommit(false);
+
+        try (PreparedStatement player = connection.prepareStatement(
+                "INSERT INTO players (uuid, name, games, wins, losses, kills, deaths, best_round_kills, best_streak, mvps, time_played_sec, first_played, last_played) "
+                    + "SELECT ?, name, games, wins, losses, kills, deaths, best_round_kills, best_streak, mvps, time_played_sec, first_played, last_played FROM players WHERE uuid = ? AND true "
+                    + "ON CONFLICT(uuid) DO UPDATE SET name = CASE WHEN excluded.last_played > last_played THEN excluded.name ELSE name END, "
+                    + "games = games + excluded.games, wins = wins + excluded.wins, losses = losses + excluded.losses, "
+                    + "kills = kills + excluded.kills, deaths = deaths + excluded.deaths, "
+                    + "best_round_kills = MAX(best_round_kills, excluded.best_round_kills), best_streak = MAX(best_streak, excluded.best_streak), "
+                    + "mvps = mvps + excluded.mvps, time_played_sec = time_played_sec + excluded.time_played_sec, "
+                    + "first_played = MIN(first_played, excluded.first_played), last_played = MAX(last_played, excluded.last_played)");
+             PreparedStatement usage = connection.prepareStatement(
+                "INSERT INTO usage (uuid, category, item, uses) SELECT ?, category, item, uses FROM usage WHERE uuid = ? AND true "
+                    + "ON CONFLICT(uuid, category, item) DO UPDATE SET uses = uses + excluded.uses");
+             PreparedStatement deletePlayer = connection.prepareStatement("DELETE FROM players WHERE uuid = ?");
+             PreparedStatement deleteUsage = connection.prepareStatement("DELETE FROM usage WHERE uuid = ?")) {
+
+            for (Map.Entry<String, UUID> move : moves.entrySet()) {
+                for (PreparedStatement insert : new PreparedStatement[]{player, usage}) {
+                    insert.setString(1, move.getValue().toString());
+                    insert.setString(2, move.getKey());
+                    insert.executeUpdate();
+                }
+
+                deletePlayer.setString(1, move.getKey());
+                deletePlayer.executeUpdate();
+                deleteUsage.setString(1, move.getKey());
+                deleteUsage.executeUpdate();
+            }
+
+            connection.commit();
+            GuncoreMod.LOGGER.info("[{}] Moved the stats of {} players to username keys", ID, moves.size());
+        } catch (SQLException e) {
+            connection.rollback();
+            throw e;
+        } finally {
+            connection.setAutoCommit(true);
         }
     }
 
@@ -132,7 +203,7 @@ public final class StatsDatabase {
                         + "ON CONFLICT(uuid, category, item) DO UPDATE SET uses = uses + 1")) {
 
                 for (RoundResult result : results) {
-                    String uuid = result.uuid.toString();
+                    String uuid = keyOf(result.uuid, result.name).toString();
 
                     player.setString(1, uuid);
                     player.setString(2, result.name);

@@ -144,6 +144,7 @@ Created with defaults on first start and rewritten whenever a setting is changed
 
 - `game.mode` (`FFA`, `TDM`, `HOSTAGE`), `game.variant` (`TIME`, `LIVES`, `KILLS`) and `game.killOnlyLifeLoss` - the current game mode, win condition and life loss rule.
 - `game.ffa` / `game.tdm` / `game.hostage` - per-gamemode `roundLengthSec`, `startingLives`, `killTarget`. Editable in the file or in-game: click the value in Menu -> Settings -> Game and type the new number in chat (round time in minutes; send `cancel` to abort).
+- `game.statsByUsername` - keys lifetime stats by username instead of account UUID, so the same name gets the same stats on `online-mode` true and false servers (`false` by default). Existing stats are merged by name on the next server start, so restart after enabling it; turning it off doesn't split them back.
 - `equipment.mode` (`kits` or `builder`) - updated by `/game equipment`.
 - `equipment.mythicsEnabled` - whether mythic items and kits can be selected, updated by `/game mythics`.
 - `equipment.maxAttachments` - how many attachments a player can select (`3` by default). Editable in Menu -> Settings -> Equipment.
