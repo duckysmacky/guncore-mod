@@ -1,3 +1,30 @@
+## v0.9.0
+
+#### Added
+
+- **Own kit engine**: kits are now defined in `config/guncore/kits.json` (inventory slots, armor, offhand, item IDs, damage and NBT data) instead of relying on CSG Kits. Manage them in-game with `/guncore kits save|list|give|delete`, and choose whether giving a kit overwrites the whole inventory with `kitsOverrideInventory` in `config.json`.
+- **Configurable build-a-class presets**: `menus/build_a_class.json` defines the equipment slots of the builder menu. Slots can be a single catalog, several catalogs combined, all equipment catalogs combined, or a fixed list of items. Slots support custom names, descriptions and how many items can be picked, and presets can be switched in the Equipment settings.
+- `same_equipment` toggle (`/game same_equipment` and in Equipment settings) to allow or forbid picking the same item in multiple build-a-class slots.
+- Global equipment announcements with a `/game announce_equipment` toggle (on by default, also in Equipment settings), announcing which equipment each player selected.
+- `game.statsByUsername` setting to key player stats by username, so online-mode and offline-mode players with the same name share stats. Existing stats are merged by name on the next server start.
+
+#### Changed
+
+- Build-a-class slots now stack their picks vertically in their column, move unrelated items aside instead of overwriting them, and only remove the stacks belonging to the pick being deselected.
+- Items in combined build-a-class lists show their equipment type, and slots can allow more than one pick each.
+- Reworked the build-a-class, equipment settings and chat prompt layouts.
+- Deselecting a kit now empties only the kit's slots and returns your selected weapons, gadget and attachments.
+- Catalog entries with missing required fields are skipped with a warning in the server log instead of breaking the menu.
+
+#### Removed
+
+- CSG Kits is no longer a dependency; kits are provided by Guncore itself.
+- `catalog/base-items.json` was replaced by `items` slots in `build_a_class.json`.
+
+#### Fixed
+
+- Fixed the menu freezing caused by player head skin lookups.
+
 ## v0.8.0
 
 #### Added
