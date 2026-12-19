@@ -10,11 +10,15 @@ import io.github.duckysmacky.guncore.common.network.PacketHandler;
 import io.github.duckysmacky.guncore.common.network.packets.RequestLeaderboardsPacket;
 import io.github.duckysmacky.guncore.common.util.ItemStackCustomizer;
 import io.github.duckysmacky.guncore.common.util.TextUtils;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.network.NetHandlerPlayClient;
+import net.minecraft.client.network.NetworkPlayerInfo;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagString;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTUtil;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -94,10 +98,17 @@ public class ProfileMenuPage extends StaticMenu {
         return new DisplayEntry(item.getItemStack());
     }
 
-    /** Player head showing the given player's skin */
+    /**
+     * Player head showing the player's skin if they are online, a default head otherwise. Uses the profile from the tab
+     * list: a head with only a name makes the renderer look the skin up online on the render thread on every draw.
+     */
     public static ItemStackCustomizer playerHead(String name) {
         ItemStack head = new ItemStack(Items.SKULL, 1, 3);
-        head.setTagInfo("SkullOwner", new NBTTagString(name));
+
+        NetHandlerPlayClient connection = Minecraft.getMinecraft().getConnection();
+        NetworkPlayerInfo info = connection != null ? connection.getPlayerInfo(name) : null;
+        if (info != null) head.setTagInfo("SkullOwner", NBTUtil.writeGameProfile(new NBTTagCompound(), info.getGameProfile()));
+
         return new ItemStackCustomizer(head);
     }
 
