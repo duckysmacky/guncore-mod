@@ -1,5 +1,6 @@
 package io.github.duckysmacky.guncore.client.game;
 
+import io.github.duckysmacky.guncore.common.config.BuildSlot;
 import io.github.duckysmacky.guncore.common.config.Settings;
 import io.github.duckysmacky.guncore.common.config.catalog.Rarity;
 import io.github.duckysmacky.guncore.common.game.EquipmentMode;
@@ -45,8 +46,12 @@ public final class ClientGameInfo {
     private String rarityPresetName = Settings.DEFAULT_RARITY_PRESET;
     private List<String> rarityPresetNames = Collections.emptyList();
     private Settings.RarityPreset rarityPreset = Settings.createDefault().equipment.selectedPreset();
+    private String buildPresetName = BuildSlot.DEFAULT_PRESET;
+    private List<String> buildPresetNames = Collections.emptyList();
+    private List<BuildSlot> buildLayout = BuildSlot.createDefault().get(BuildSlot.DEFAULT_PRESET);
+    private boolean allowSameEquipment;
     private List<Rarity> selectedRarities = Collections.emptyList();
-    private Map<EquipmentType, String> selectedNames = Collections.emptyMap();
+    private Map<EquipmentType, Set<String>> selectedNames = Collections.emptyMap();
     private String selectedKit;
     private Set<String> selectedAttachments = Collections.emptySet();
     private Map<String, Boolean> gamerules = Collections.emptyMap();
@@ -88,6 +93,10 @@ public final class ClientGameInfo {
         String rarityPresetName,
         List<String> rarityPresetNames,
         Settings.RarityPreset rarityPreset,
+        String buildPresetName,
+        List<String> buildPresetNames,
+        List<BuildSlot> buildLayout,
+        boolean allowSameEquipment,
         Map<String, Boolean> gamerules,
         Map<UUID, PlayerStats> playerStats,
         Map<UUID, Team> playerTeams
@@ -110,9 +119,29 @@ public final class ClientGameInfo {
         this.rarityPresetName = rarityPresetName;
         this.rarityPresetNames = rarityPresetNames;
         this.rarityPreset = rarityPreset;
+        this.buildPresetName = buildPresetName;
+        this.buildPresetNames = buildPresetNames;
+        this.buildLayout = buildLayout;
+        this.allowSameEquipment = allowSameEquipment;
         this.gamerules = gamerules;
         this.playerStats = playerStats;
         this.playerTeams = playerTeams;
+    }
+
+    public String getBuildPresetName() {
+        return buildPresetName;
+    }
+
+    public List<String> getBuildPresetNames() {
+        return buildPresetNames;
+    }
+
+    public List<BuildSlot> getBuildLayout() {
+        return buildLayout;
+    }
+
+    public boolean isAllowSameEquipment() {
+        return allowSameEquipment;
     }
 
     public EquipmentMode getEquipmentMode() {
@@ -281,7 +310,7 @@ public final class ClientGameInfo {
         return rarityPreset;
     }
 
-    public void setSelection(List<Rarity> selectedRarities, Map<EquipmentType, String> selectedNames, String selectedKit, Set<String> selectedAttachments) {
+    public void setSelection(List<Rarity> selectedRarities, Map<EquipmentType, Set<String>> selectedNames, String selectedKit, Set<String> selectedAttachments) {
         this.selectedRarities = selectedRarities;
         this.selectedNames = selectedNames;
         this.selectedKit = selectedKit;
@@ -297,7 +326,7 @@ public final class ClientGameInfo {
     }
 
     public boolean isSelected(EquipmentType type, String name) {
-        return name.equals(selectedNames.get(type));
+        return selectedNames.getOrDefault(type, Collections.emptySet()).contains(name);
     }
 
     public boolean isSelectedKit(String name) {

@@ -1,9 +1,9 @@
 package io.github.duckysmacky.guncore.server.game;
 
 import io.github.duckysmacky.guncore.GuncoreMod;
+import io.github.duckysmacky.guncore.common.config.BuildSlot;
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
 import io.github.duckysmacky.guncore.common.config.Settings;
-import io.github.duckysmacky.guncore.common.config.catalog.Rarity;
 import io.github.duckysmacky.guncore.common.game.*;
 import io.github.duckysmacky.guncore.common.network.PacketHandler;
 import io.github.duckysmacky.guncore.common.network.packets.SyncGameInfoPacket;
@@ -268,6 +268,8 @@ public class GameManager {
             getRoundLengthSec(), getKillTarget(), getStartingLives(),
             isKillOnlyLifeLoss(), isItemPickup(), isItemCleanup(), isMythicsEnabled(), isAnnounceEquipment(), getMaxAttachments(), getLoadoutSystem(),
             settings().equipment.rarityPreset, new ArrayList<>(settings().equipment.rarityPresets.keySet()), getRarityPreset(),
+            settings().equipment.buildPreset, new ArrayList<>(ConfigManager.instance().getBuildPresets().keySet()),
+            getBuildLayout(), isAllowSameEquipment(),
             settings().world.gamerules,
             playerStats, playerTeams
         );
@@ -426,37 +428,31 @@ public class GameManager {
             ChatPrompt.register(value.promptId(), player -> {
                 GameMode mode = instance().getGameMode();
                 return ChatPrompt.integer(
-                    String.format("Enter the new %s for %s (%s)", value.display.toLowerCase(), mode.display, value.unit),
+                    String.format("Enter the new %s for &f%s&e, in %s", value.display.toLowerCase(), mode.display, value.unit),
                     1, 9999, amount -> instance().setGameValue(mode, value, amount)
                 );
             });
         }
 
         ChatPrompt.register(LoadoutSystem.PRESET_PROMPT_ID, player -> {
-            String available = String.join(", ", settings().equipment.rarityPresets.keySet());
             return new ChatPrompt(
-                "Enter the name of the rarity preset to use (" + available + ")",
-                answer -> instance().selectRarityPreset(answer) ? null : "Unknown preset, available: " + available
-            );
+                "Enter the name of the rarity preset to use",
+                answer -> instance().selectRarityPreset(answer) ? null : "Unknown preset"
+            ).withDetail("Available: " + ChatPrompt.options(settings().equipment.rarityPresets.keySet()));
+        });
+
+        ChatPrompt.register(LoadoutSystem.BUILD_PRESET_PROMPT_ID, player -> {
+            return new ChatPrompt(
+                "Enter the name of the build-a-class preset to use",
+                answer -> instance().selectBuildPreset(answer) ? null : "Unknown preset"
+            )
+                .withDetail("Available: " + ChatPrompt.options(ConfigManager.instance().getBuildPresets().keySet()))
+                .withDetail("Switching presets resets every player's selection");
         });
 
         ChatPrompt.register(LoadoutSystem.MAX_ATTACHMENTS_PROMPT_ID, player -> ChatPrompt.integer(
             "Enter the new max amount of attachments per player", 0, 99, amount -> instance().setMaxAttachments(amount)
         ));
-
-        for (Rarity rarity : Rarity.values()) {
-            ChatPrompt.register(LoadoutSystem.scorePromptId(rarity), player -> ChatPrompt.integer(
-                String.format("Enter the new %s rarity score for the %s preset", rarity.display.toLowerCase(), settings().equipment.rarityPreset),
-                0, 999, score -> instance().setRarityScore(rarity, score)
-            ));
-        }
-
-        for (EquipmentMode mode : EquipmentMode.values()) {
-            ChatPrompt.register(LoadoutSystem.maxScorePromptId(mode), player -> ChatPrompt.integer(
-                String.format("Enter the new max rarity score of %s loadouts for the %s preset", mode.display.toLowerCase(), settings().equipment.rarityPreset),
-                0, 9999, score -> instance().setMaxRarityScore(mode, score)
-            ));
-        }
     }
 
     public void setGameValue(GameMode mode, GameValue value, int amount) {
@@ -556,20 +552,58 @@ public class GameManager {
         return true;
     }
 
-    /** Edits the selected rarity preset */
-    public void setRarityScore(Rarity rarity, int score) {
-        getRarityPreset().scores.put(Settings.RarityPreset.key(rarity), score);
-        ConfigManager.instance().saveSettings();
-        syncToClients();
-        announceSetting(String.format("%s rarity score (%s)", rarity.display, settings().equipment.rarityPreset), String.valueOf(score));
+    public List<BuildSlot> getBuildLayout() {
+        return ConfigManager.instance().getBuildLayout();
     }
 
-    /** Edits the selected rarity preset */
-    public void setMaxRarityScore(EquipmentMode mode, int score) {
-        getRarityPreset().maxScore.put(mode.id, score);
+    /** Display name of a build-a-class equipment slot in the active preset, the type's name for other slots */
+    public String slotName(EquipmentType type) {
+        int index = type.equipmentIndex();
+        List<BuildSlot> layout = getBuildLayout();
+        return index >= 0 && index < layout.size() ? BuildSlot.names(layout).get(index) : type.display;
+    }
+
+    /** How many items can be selected in a build-a-class equipment slot of the active preset */
+    public int slotMax(EquipmentType type) {
+        int index = type.equipmentIndex();
+        List<BuildSlot> layout = getBuildLayout();
+        return index >= 0 && index < layout.size() ? layout.get(index).max : 1;
+    }
+
+    /**
+     * Selects a build preset by name, ignoring case; returns false if there is no such preset. Clears every selection,
+     * since the selected items may not fit the slots of the new preset
+     */
+    public boolean selectBuildPreset(String name) {
+        Optional<String> preset = ConfigManager.instance().getBuildPresets().keySet().stream()
+            .filter(n -> n.equalsIgnoreCase(name))
+            .findFirst();
+        if (!preset.isPresent()) return false;
+
+        if (isRunning() || state == GameState.PAUSED) {
+            ServerBroadcaster.error("&7There is already a round in progress!");
+            ServerSoundPlayer.playForAll(SoundEvents.ENTITY_VILLAGER_NO, 1f, 1f);
+            return true;
+        }
+
+        settings().equipment.buildPreset = preset.get();
+        ConfigManager.instance().saveSettings();
+        EquipmentManager.instance().clearAll();
+        PacketHandler.instance().sendToAll(new SyncSelectionPacket(new EquipmentManager.PlayerEquipment()));
+        syncToClients();
+        announceSetting("Build-a-class preset", preset.get());
+        return true;
+    }
+
+    public boolean isAllowSameEquipment() {
+        return settings().equipment.allowSameEquipment;
+    }
+
+    public void setAllowSameEquipment(boolean allowSameEquipment) {
+        settings().equipment.allowSameEquipment = allowSameEquipment;
         ConfigManager.instance().saveSettings();
         syncToClients();
-        announceSetting(String.format("Max rarity score (%s, %s)", mode.display, settings().equipment.rarityPreset), String.valueOf(score));
+        announceSetting("Same equipment in several slots", allowSameEquipment ? "allowed" : "not allowed");
     }
 
     public boolean isMythicsEnabled() {
@@ -770,10 +804,17 @@ public class GameManager {
                 equipment.getAll().forEach((type, entry) -> {
                     // leftovers from the other equipment mode stay in the map until replaced
                     boolean usedInMode = !kits || type == EquipmentType.MAIN_WEAPON
-                        || type == EquipmentType.SECONDARY_WEAPON || type == EquipmentType.GADGET;
-                    if (usedInMode)
-                        selections.add(new StatsDatabase.Selection(UsageCategory.of(type), entry.getName()));
+                        || type == EquipmentType.SECONDARY_WEAPON || type == EquipmentType.KIT_GADGET;
+                    if (!usedInMode) return;
+
+                    selections.add(new StatsDatabase.Selection(UsageCategory.of(type), entry.getName()));
                 });
+
+                if (!kits) {
+                    equipment.getAllPicks().values().forEach(picks -> picks.forEach(pick ->
+                        selections.add(new StatsDatabase.Selection(UsageCategory.of(pick.catalog), pick.item.getName()))
+                    ));
+                }
 
                 equipment.getAttachments().forEach(attachment ->
                     selections.add(new StatsDatabase.Selection(UsageCategory.ATTACHMENT, attachment.getName()))

@@ -1,7 +1,7 @@
 package io.github.duckysmacky.guncore.server.game;
 
 import io.github.duckysmacky.guncore.GuncoreMod;
-import io.github.duckysmacky.guncore.common.config.ConfigManager;
+import io.github.duckysmacky.guncore.common.config.BuildSlot;
 import io.github.duckysmacky.guncore.common.config.Settings;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
@@ -10,7 +10,6 @@ import io.github.duckysmacky.guncore.common.config.catalog.Rarity;
 import io.github.duckysmacky.guncore.common.config.catalog.armor.ArmorEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.attachments.AttachmentEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.guns.GunEntry;
-import io.github.duckysmacky.guncore.common.config.catalog.items.BaseItemEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.items.ItemEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.kits.KitEntry;
 import io.github.duckysmacky.guncore.common.game.EquipmentMode;
@@ -24,26 +23,26 @@ import io.github.duckysmacky.guncore.server.kits.KitGiver;
 import io.github.duckysmacky.guncore.server.kits.KitManager;
 import io.github.duckysmacky.guncore.server.kits.data.Kit;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.init.Items;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.NonNullList;
-import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvent;
 import net.minecraft.util.text.TextComponentString;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
 public final class EquipmentController {
-    /** Slots of the base items, bottom to top above the last hotbar slot */
-    private static final int[] BASE_ITEM_SLOTS = {8, 17, 26, 35};
-    private static final int MAX_EXTRA_ITEMS = 3;
     public static final String EQUIPPED_TAG = "guncoreEquipped";
+    /** Which pick a stack belongs to, so removing a pick doesn't touch other stacks of the same item */
+    private static final String KEY_TAG = "guncoreKey";
+    private static final String ATTACHMENT_KEY = "attachment";
+    private static final String ITEMS_KEY = "items";
 
     private EquipmentController() {}
 
@@ -63,14 +62,40 @@ public final class EquipmentController {
     }
 
     /** Marks a stack as handed out by the equipment menu (kit contents are not marked) */
-    private static ItemStack tag(ItemStack stack) {
+    private static ItemStack tag(ItemStack stack, String key) {
         if (stack.isEmpty()) return stack;
 
         NBTTagCompound nbt = stack.getTagCompound();
         if (nbt == null) nbt = new NBTTagCompound();
         nbt.setBoolean(EQUIPPED_TAG, true);
+        nbt.setString(KEY_TAG, key);
         stack.setTagCompound(nbt);
         return stack;
+    }
+
+    private static String keyOf(EquipmentType type, CatalogEntry entry) {
+        return type.name() + "/" + entry.getName();
+    }
+
+    private static String keyOf(EquipmentType type, EquipmentManager.Pick pick) {
+        return type.name() + "/" + pick.id();
+    }
+
+    private static String keyOf(AttachmentEntry attachment) {
+        return ATTACHMENT_KEY + "/" + attachment.getName();
+    }
+
+    /** Removes every main inventory stack handed out for the pick with the given key */
+    private static void remove(EntityPlayerMP player, String key) {
+        remove(player.inventory.mainInventory, key);
+    }
+
+    private static void remove(List<ItemStack> inventory, String key) {
+        for (int i = 0; i < inventory.size(); i++) {
+            ItemStack stack = inventory.get(i);
+            if (stack.hasTagCompound() && key.equals(stack.getTagCompound().getString(KEY_TAG)))
+                inventory.set(i, ItemStack.EMPTY);
+        }
     }
 
     public static boolean isEquipped(ItemStack stack) {
@@ -139,17 +164,29 @@ public final class EquipmentController {
         send(player, String.format("&7Loadout rarity score: &f%d&7/&f%d", score, preset.maxFor(game.getEquipmentMode())));
     }
 
+    /** The slot name as a tag in front of a message, so it stands apart from the item names */
+    private static String slotTag(EquipmentType type) {
+        return "&6[" + GameManager.instance().slotName(type) + "] ";
+    }
+
     private static void send(EntityPlayerMP player, String message) {
         player.sendMessage(new TextComponentString(TextUtils.translateColorCodes(message)));
     }
 
     /** Tells every other player what the player selected, if announcements are enabled */
     private static void announce(EntityPlayerMP player, String label, String name) {
+        broadcast(player, String.format("&f%s &7selected %s: &f%s", player.getName(), label, name));
+    }
+
+    /** Like {@link #announce}, but with the slot tag in front like the player's own message */
+    private static void announceSlot(EntityPlayerMP player, EquipmentType type, String name) {
+        broadcast(player, String.format("%s&f%s &7selected &f%s", slotTag(type), player.getName(), name));
+    }
+
+    private static void broadcast(EntityPlayerMP player, String text) {
         if (!GameManager.instance().isAnnounceEquipment() || player.getServer() == null) return;
 
-        TextComponentString message = new TextComponentString(TextUtils.translateColorCodes(
-            String.format("&f%s &7selected %s: &f%s", player.getName(), label, name)
-        ));
+        TextComponentString message = new TextComponentString(TextUtils.translateColorCodes(text));
         player.getServer().getPlayerList().getPlayers().stream()
             .filter(other -> other != player)
             .forEach(other -> other.sendMessage(message));
@@ -173,8 +210,8 @@ public final class EquipmentController {
 
         giveGun(player, type, gun);
         syncInventory(player);
-        confirm(player, "Selected " + type.display.toLowerCase() + ": &f" + gun.getName(), SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP);
-        announce(player, type.display.toLowerCase(), gun.getName());
+        confirm(player, slotTag(type) + "&aSelected &f" + gun.getName(), SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP);
+        announceSlot(player, type, gun.getName());
         reportRarityScore(player);
     }
 
@@ -182,78 +219,264 @@ public final class EquipmentController {
         EquipmentManager.PlayerEquipment equipment = EquipmentManager.instance().getEquipment(player);
 
         GunEntry previous = equipment.get(type);
-        if (previous != null) removeGun(player, previous);
+        if (previous != null) remove(player, keyOf(type, previous));
 
-        player.inventory.mainInventory.set(type.slot, tag(gun.getGunItemStack()));
-        player.inventory.mainInventory.set(type.slot + 9 * 3, tag(gun.getAmmoItemStack())); // above that slot
+        setSlot(player, type.slot, tag(gun.getGunItemStack(), keyOf(type, gun)));
+        setSlot(player, type.slot + 9 * 3, tag(gun.getAmmoItemStack(), keyOf(type, gun))); // above that slot
         equipment.set(type, gun);
-    }
-
-    private static void removeGun(EntityPlayerMP player, GunEntry gun) {
-        InventoryPlayer inventory = player.inventory;
-
-        for (int i = 0; i < inventory.mainInventory.size(); i++) {
-            ItemStack item = inventory.getStackInSlot(i);
-
-            ResourceLocation registryName = item.getItem().getRegistryName();
-            if (registryName == null) continue;
-
-            String itemId = registryName.toString();
-            if (itemId.equals(gun.getGunItemId()) || itemId.equals(gun.getAmmoItemId()))
-                inventory.setInventorySlotContents(i, new ItemStack(Items.AIR));
-        }
     }
 
     // Items (kit-based gadget and build-a-class item slots)
 
     public static void equipGadget(EntityPlayerMP player, ItemEntry gadget) {
-        if (isLocked(player) || isWrongMode(player, EquipmentMode.KITS) || isDenied(player, EquipmentType.GADGET, gadget.getRarity())) return;
+        if (isLocked(player) || isWrongMode(player, EquipmentMode.KITS) || isDenied(player, EquipmentType.KIT_GADGET, gadget.getRarity())) return;
 
-        giveItem(player, EquipmentType.GADGET, gadget);
+        giveItem(player, EquipmentType.KIT_GADGET, gadget);
         syncInventory(player);
-        confirm(player, "Selected gadget: &f" + gadget.getName(), SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP);
-        announce(player, "gadget", gadget.getName());
+        confirm(player, slotTag(EquipmentType.KIT_GADGET) + "&aSelected &f" + gadget.getName(), SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP);
+        announceSlot(player, EquipmentType.KIT_GADGET, gadget.getName());
         reportRarityScore(player);
     }
 
-    public static void equipBuildItem(EntityPlayerMP player, EquipmentType type, CatalogEntry entry) {
+    /** Armor replaces the selected set, equipment slot items are toggled */
+    public static void equipBuildItem(EntityPlayerMP player, EquipmentType type, CatalogType catalog, CatalogEntry entry) {
         if (isLocked(player) || isWrongMode(player, EquipmentMode.BUILDER)) return;
+
+        if (type.equipmentIndex() >= 0) {
+            togglePick(player, type, new EquipmentManager.Pick(catalog, (ItemEntry) entry));
+            return;
+        }
+
         if (isDenied(player, type, ((EquippableEntry) entry).getRarity())) return;
 
-        if (entry instanceof ArmorEntry) giveArmor(player, (ArmorEntry) entry);
-        else giveItem(player, type, (ItemEntry) entry);
-
+        giveArmor(player, (ArmorEntry) entry);
         syncInventory(player);
-        confirm(player, "Selected " + type.display.toLowerCase() + ": &f" + entry.getName(), SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP);
-        announce(player, type.display.toLowerCase(), entry.getName());
+        confirm(player, slotTag(type) + "&aSelected &f" + entry.getName(), SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP);
+        announceSlot(player, type, entry.getName());
         reportRarityScore(player);
+    }
+
+    /**
+     * Selects the item in the equipment slot, or deselects it if it is already selected. A full slot with a max of 1
+     * gets its item replaced, a full slot with a higher max rejects the pick
+     */
+    private static void togglePick(EntityPlayerMP player, EquipmentType type, EquipmentManager.Pick pick) {
+        List<EquipmentManager.Pick> picks = EquipmentManager.instance().getEquipment(player).getPicks(type);
+        String tag = slotTag(type);
+        int max = GameManager.instance().slotMax(type);
+        ItemEntry item = pick.item;
+
+        Optional<EquipmentManager.Pick> selected = picks.stream().filter(p -> p.id().equals(pick.id())).findFirst();
+
+        List<EquipmentManager.Pick> updated = new ArrayList<>(picks);
+        if (selected.isPresent()) {
+            updated.remove(selected.get());
+            if (!layoutPicks(player, type, picks, updated)) remove(player, keyOf(type, selected.get()));
+            send(player, String.format("%s&7Deselected &f%s%s", tag, item.getName(), countOf(updated, max)));
+        } else {
+            EquipmentManager.Pick replaced = null;
+            if (picks.size() >= max) {
+                if (max > 1) {
+                    deny(player, tag + "&cYou can select up to " + max + " items");
+                    return;
+                }
+                replaced = picks.get(0);
+            }
+
+            if (isDuplicate(player, type, pick)) return;
+            if (exceedsLimits(player, replaced != null ? replaced.item.getRarity() : null, item.getRarity())) return;
+
+            if (replaced != null) updated.remove(replaced);
+            updated.add(pick);
+            if (!layoutPicks(player, type, picks, updated)) {
+                deny(player, tag + "&cNot enough inventory space");
+                return;
+            }
+            confirm(player, String.format("%s&aSelected &f%s%s", tag, item.getName(), countOf(updated, max)), SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP);
+            announceSlot(player, type, item.getName());
+        }
+
+        picks.clear();
+        picks.addAll(updated);
+        syncInventory(player);
+        reportRarityScore(player);
+    }
+
+    private static String countOf(List<EquipmentManager.Pick> picks, int max) {
+        return max > 1 ? String.format(" &7(%d/%d)", picks.size(), max) : "";
+    }
+
+    /** Rejects an item of a catalog already selected in another equipment slot, unless the same equipment is allowed */
+    private static boolean isDuplicate(EntityPlayerMP player, EquipmentType type, EquipmentManager.Pick pick) {
+        if (GameManager.instance().isAllowSameEquipment()) return false;
+
+        Optional<EquipmentType> other = EquipmentManager.instance().getEquipment(player).getAllPicks().entrySet().stream()
+            .filter(picks -> !type.equals(picks.getKey()))
+            .filter(picks -> picks.getValue().stream().anyMatch(p -> p.id().equals(pick.id())))
+            .map(Map.Entry::getKey)
+            .findFirst();
+        if (!other.isPresent()) return false;
+
+        deny(player, "Already selected in " + slotTag(other.get()).trim());
+        return true;
     }
 
     private static void giveItem(EntityPlayerMP player, EquipmentType type, ItemEntry item) {
         EquipmentManager.PlayerEquipment equipment = EquipmentManager.instance().getEquipment(player);
 
         ItemEntry previous = equipment.get(type);
-        if (previous != null) removeItem(player, previous);
+        if (previous != null) remove(player, keyOf(type, previous));
 
-        player.inventory.mainInventory.set(type.slot, tag(item.getItemStack()));
-
-        int extraSlot = type.slot + 9 * 3;
-        List<ItemStack> extraItems = item.getAdditionalItemStacks();
-        for (int i = 0; i < extraItems.size() && i < MAX_EXTRA_ITEMS; i++)
-            player.inventory.mainInventory.set(extraSlot - 9 * i, tag(extraItems.get(i)));
-
+        placeInColumn(player, type.slot, stacksOf(item, keyOf(type, item)));
         equipment.set(type, item);
     }
 
-    private static void removeItem(EntityPlayerMP player, ItemEntry item) {
-        InventoryPlayer inventory = player.inventory;
-        List<String> itemIds = item.getItemIds();
+    /** The item and its additional items, tagged with the key */
+    private static List<ItemStack> stacksOf(ItemEntry item, String key) {
+        List<ItemStack> stacks = new ArrayList<>();
+        stacks.add(tag(item.getItemStack(), key));
+        item.getAdditionalItemStacks().forEach(extra -> stacks.add(tag(extra, key)));
+        return stacks;
+    }
 
-        for (int i = 0; i < inventory.mainInventory.size(); i++) {
-            ResourceLocation registryName = inventory.getStackInSlot(i).getItem().getRegistryName();
-            if (registryName != null && itemIds.contains(registryName.toString()))
-                inventory.setInventorySlotContents(i, new ItemStack(Items.AIR));
+    private static boolean layoutPicks(EntityPlayerMP player, EquipmentType type, List<EquipmentManager.Pick> oldPicks, List<EquipmentManager.Pick> picks) {
+        List<ItemStack> inventory = new ArrayList<>(player.inventory.mainInventory);
+        oldPicks.forEach(pick -> remove(inventory, keyOf(type, pick)));
+
+        List<ItemStack> stacks = new ArrayList<>();
+        picks.forEach(pick -> stacks.addAll(stacksOf(pick.item, keyOf(type, pick))));
+        return giveBuildStacks(player, type, inventory, stacks);
+    }
+
+    private static boolean giveBuildStacks(EntityPlayerMP player, EquipmentType type, List<ItemStack> inventory, List<ItemStack> stacks) {
+        if (!placeBuildStacks(type, GameManager.instance().getBuildLayout().size(), inventory, stacks)) return false;
+
+        for (int i = 0; i < inventory.size(); i++)
+            player.inventory.mainInventory.set(i, inventory.get(i));
+        return true;
+    }
+
+    /** Places the changed slot and refits later slots in its column using their existing stacks. */
+    static boolean placeBuildStacks(EquipmentType type, int presetSize, List<ItemStack> inventory, List<ItemStack> stacks) {
+        int index = type.equipmentIndex();
+        int columnWidth = EquipmentType.EQUIPMENT_PER_ROW;
+        int column = index % columnWidth;
+        int next = index;
+        Map<Integer, List<ItemStack>> grants = new LinkedHashMap<>();
+        grants.put(index, stacks);
+
+        if (type.slot >= 0) {
+            List<String> earlier = new ArrayList<>();
+            for (int i = column; i < index; i += columnWidth)
+                earlier.add(EquipmentType.equipment(i).name());
+
+            for (int i = column, slot; (slot = EquipmentType.preferredInventorySlot(i)) >= 0; i += columnWidth) {
+                if (earlier.contains(buildSlotName(inventory.get(slot)))) next = Math.max(next, i + columnWidth);
+            }
+
+            for (int i = index + columnWidth; i < presetSize && EquipmentType.preferredInventorySlot(i) >= 0; i += columnWidth)
+                grants.put(i, takeBuildStacks(inventory, EquipmentType.equipment(i)));
         }
+
+        List<ItemStack> displaced = new ArrayList<>();
+        for (Map.Entry<Integer, List<ItemStack>> grant : grants.entrySet()) {
+            int start = grant.getKey();
+            next = Math.max(next, start);
+            for (ItemStack stack : grant.getValue()) {
+                if (stack.isEmpty()) continue;
+
+                int target = EquipmentType.preferredInventorySlot(next);
+                if (target >= 0 && next == start) {
+                    ItemStack previous = inventory.get(target);
+                    if (!previous.isEmpty()) displaced.add(previous);
+                } else {
+                    while (target >= 0 && !inventory.get(target).isEmpty()) {
+                        next += columnWidth;
+                        target = EquipmentType.preferredInventorySlot(next);
+                    }
+                }
+
+                if (target >= 0) next += columnWidth;
+                else target = firstFreeSlot(inventory);
+                if (target < 0) return false;
+                inventory.set(target, stack);
+            }
+        }
+
+        for (ItemStack stack : displaced) {
+            int target = firstFreeSlot(inventory);
+            if (target < 0) return false;
+            inventory.set(target, stack);
+        }
+        return true;
+    }
+
+    private static String buildSlotName(ItemStack stack) {
+        if (!stack.hasTagCompound()) return "";
+        String key = stack.getTagCompound().getString(KEY_TAG);
+        if (key.startsWith(ITEMS_KEY + "/")) return key.substring(ITEMS_KEY.length() + 1);
+
+        int slash = key.indexOf('/');
+        return slash < 0 ? "" : key.substring(0, slash);
+    }
+
+    private static List<ItemStack> takeBuildStacks(List<ItemStack> inventory, EquipmentType type) {
+        List<ItemStack> stacks = new ArrayList<>();
+        String slotName = type.name();
+        // Column stacks precede stacks already placed in the overflow area.
+        for (int i = type.equipmentIndex(), slot; (slot = EquipmentType.preferredInventorySlot(i)) >= 0; i += EquipmentType.EQUIPMENT_PER_ROW)
+            takeBuildStack(inventory, slot, slotName, stacks);
+        for (int i = 0; i < inventory.size(); i++)
+            takeBuildStack(inventory, storageFirst(i, inventory.size()), slotName, stacks);
+        return stacks;
+    }
+
+    private static void takeBuildStack(List<ItemStack> inventory, int slot, String slotName, List<ItemStack> stacks) {
+        ItemStack stack = inventory.get(slot);
+        if (slotName.equals(buildSlotName(stack))) stacks.add(inventory.set(slot, ItemStack.EMPTY));
+    }
+
+    /**
+     * Puts the stacks into the hotbar slot and then up the column above it (bottom storage row first), the ones that
+     * don't fit into the column go into free slots
+     */
+    private static void placeInColumn(EntityPlayerMP player, int hotbarSlot, List<ItemStack> stacks) {
+        int[] column = {hotbarSlot, hotbarSlot + 27, hotbarSlot + 18, hotbarSlot + 9};
+        for (int i = 0; i < stacks.size(); i++) {
+            if (i < column.length) setSlot(player, column[i], stacks.get(i));
+            else giveFree(player, stacks.get(i));
+        }
+    }
+
+    /** Puts the stack into the first free slot, or drops it if the inventory is full */
+    private static void giveFree(EntityPlayerMP player, ItemStack stack) {
+        int free = firstFreeSlot(player.inventory.mainInventory);
+        if (free >= 0) player.inventory.mainInventory.set(free, stack);
+        else player.entityDropItem(stack, 0.5f);
+    }
+
+    /**
+     * Puts the stack into a fixed slot; whatever was there moves to a free slot, or is dropped if the inventory is full
+     * (without a toss event, which would put equipped items back into the inventory)
+     */
+    private static void setSlot(EntityPlayerMP player, int slot, ItemStack stack) {
+        NonNullList<ItemStack> inventory = player.inventory.mainInventory;
+        ItemStack previous = inventory.get(slot);
+        inventory.set(slot, stack);
+        if (!previous.isEmpty()) giveFree(player, previous);
+    }
+
+    /** First empty main inventory slot, storage before hotbar. */
+    private static int firstFreeSlot(List<ItemStack> inventory) {
+        for (int i = 0; i < inventory.size(); i++) {
+            int slot = storageFirst(i, inventory.size());
+            if (inventory.get(slot).isEmpty()) return slot;
+        }
+        return -1;
+    }
+
+    private static int storageFirst(int index, int size) {
+        return (index + 9) % size;
     }
 
     // Attachments (both modes)
@@ -271,7 +494,7 @@ public final class EquipmentController {
 
         if (selected.isPresent()) {
             attachments.remove(selected.get());
-            removeAttachment(player, selected.get());
+            remove(player, keyOf(selected.get()));
             send(player, String.format("&7Deselected attachment: &f%s &7(%d/%d)", attachment.getName(), attachments.size(), GameManager.instance().getMaxAttachments()));
         } else {
             int max = GameManager.instance().getMaxAttachments();
@@ -303,37 +526,20 @@ public final class EquipmentController {
             return;
         }
 
-        attachments.forEach(attachment -> removeAttachment(player, attachment));
+        attachments.forEach(attachment -> remove(player, keyOf(attachment)));
         attachments.clear();
         syncInventory(player);
         send(player, "&7Attachments deselected");
         reportRarityScore(player);
     }
 
-    /**
-     * Puts the attachment into the first free slot, storage before hotbar; returns false if the inventory is full.
-     * shortcut: a slot item given later into the same slot (empty hotbar slot or extra item slot above it) overwrites
-     * the attachment, "Restore selection" gives it back; reserve slots if this turns out to be a problem
-     */
+    /** Puts the attachment into the first free slot, storage before hotbar; returns false if the inventory is full */
     private static boolean giveAttachment(EntityPlayerMP player, AttachmentEntry attachment) {
-        NonNullList<ItemStack> inventory = player.inventory.mainInventory;
-        for (int i = 0; i < inventory.size(); i++) {
-            int slot = (i + 9) % inventory.size();
-            if (inventory.get(slot).isEmpty()) {
-                inventory.set(slot, tag(attachment.getItemStack()));
-                return true;
-            }
-        }
-        return false;
-    }
+        int free = firstFreeSlot(player.inventory.mainInventory);
+        if (free < 0) return false;
 
-    private static void removeAttachment(EntityPlayerMP player, AttachmentEntry attachment) {
-        InventoryPlayer inventory = player.inventory;
-        for (int i = 0; i < inventory.mainInventory.size(); i++) {
-            ResourceLocation registryName = inventory.getStackInSlot(i).getItem().getRegistryName();
-            if (registryName != null && registryName.toString().equals(attachment.getItemId()))
-                inventory.setInventorySlotContents(i, new ItemStack(Items.AIR));
-        }
+        player.inventory.mainInventory.set(free, tag(attachment.getItemStack(), keyOf(attachment)));
+        return true;
     }
 
     // Armor (build-a-class)
@@ -343,7 +549,7 @@ public final class EquipmentController {
         List<ItemStack> pieces = armor.getArmorStacks();
 
         for (int i = 0; i < armorInventory.size(); i++)
-            armorInventory.set(i, i < pieces.size() ? tag(pieces.get(i)) : ItemStack.EMPTY);
+            armorInventory.set(i, i < pieces.size() ? tag(pieces.get(i), keyOf(EquipmentType.ARMOR, armor)) : ItemStack.EMPTY);
 
         EquipmentManager.instance().getEquipment(player).set(EquipmentType.ARMOR, armor);
     }
@@ -373,35 +579,67 @@ public final class EquipmentController {
         reportRarityScore(player);
     }
 
-    /** Gives the base items into their slots, the rest of the inventory is left as is */
-    public static void giveBaseItems(EntityPlayerMP player) {
+    /** Gives the items of an "items" slot, replacing the ones it gave before */
+    public static void giveSlotItems(EntityPlayerMP player, EquipmentType type) {
         if (isLocked(player) || isWrongMode(player, EquipmentMode.BUILDER)) return;
 
-        List<BaseItemEntry> baseItems = ConfigManager.instance().getCatalogManager().getCatalog(CatalogType.BASE_ITEMS);
-        for (int i = 0; i < baseItems.size() && i < BASE_ITEM_SLOTS.length; i++)
-            player.inventory.mainInventory.set(BASE_ITEM_SLOTS[i], tag(baseItems.get(i).getItemStack()));
+        int index = type.equipmentIndex();
+        List<BuildSlot> layout = GameManager.instance().getBuildLayout();
+        if (index < 0 || index >= layout.size() || layout.get(index).kind != BuildSlot.Kind.ITEMS) return;
+
+        String key = ITEMS_KEY + "/" + type.name();
+        List<ItemStack> inventory = new ArrayList<>(player.inventory.mainInventory);
+        remove(inventory, key);
+
+        List<ItemStack> stacks = new ArrayList<>();
+        layout.get(index).items.forEach(item -> stacks.add(tag(item.getItemStack(), key)));
+        if (!giveBuildStacks(player, type, inventory, stacks)) {
+            deny(player, slotTag(type) + "&cNot enough inventory space");
+            return;
+        }
 
         syncInventory(player);
-        confirm(player, "Base items given", SoundEvents.ENTITY_PLAYER_LEVELUP);
+        confirm(player, slotTag(type) + "&aItems given", SoundEvents.ENTITY_PLAYER_LEVELUP);
     }
 
     // Deselecting
 
-    /** Removes the entry selected for {@code type} from the inventory and the selection */
+    /** Removes everything selected for {@code type} from the inventory and the selection */
     public static void deselect(EntityPlayerMP player, EquipmentType type) {
         if (isLocked(player)) return;
 
         EquipmentManager.PlayerEquipment equipment = EquipmentManager.instance().getEquipment(player);
-        CatalogEntry entry = equipment.get(type);
-        if (entry == null) {
-            send(player, "&7Nothing selected as " + type.display.toLowerCase());
+        if (type.equipmentIndex() >= 0) {
+            if (isWrongMode(player, EquipmentMode.BUILDER) || type.equipmentIndex() >= GameManager.instance().getBuildLayout().size()) return;
+            deselectPicks(player, type, equipment.getAllPicks().getOrDefault(type, Collections.emptyList()));
             return;
         }
 
-        removeEntry(player, entry);
+        CatalogEntry entry = equipment.get(type);
+        if (entry == null) {
+            send(player, slotTag(type) + "&7Nothing selected");
+            return;
+        }
+
+        removeEntry(player, type, entry);
         equipment.getAll().remove(type);
         syncInventory(player);
-        send(player, "&7Deselected " + type.display.toLowerCase() + ": &f" + entry.getName());
+        send(player, slotTag(type) + "&7Deselected &f" + entry.getName());
+        reportRarityScore(player);
+    }
+
+    private static void deselectPicks(EntityPlayerMP player, EquipmentType type, List<EquipmentManager.Pick> picks) {
+        String tag = slotTag(type);
+        if (picks.isEmpty()) {
+            send(player, tag + "&7Nothing selected");
+            return;
+        }
+
+        if (!layoutPicks(player, type, picks, Collections.emptyList()))
+            picks.forEach(pick -> remove(player, keyOf(type, pick)));
+        picks.clear();
+        syncInventory(player);
+        send(player, tag + "&7Deselected everything");
         reportRarityScore(player);
     }
 
@@ -440,9 +678,10 @@ public final class EquipmentController {
         if (isLocked(player) || isWrongMode(player, EquipmentMode.BUILDER)) return;
 
         removeSelection(player);
-        giveSelection(player);
+        boolean restored = giveSelection(player);
         syncInventory(player);
-        confirm(player, "Selection restored", SoundEvents.ENTITY_PLAYER_LEVELUP);
+        if (restored) confirm(player, "Selection restored", SoundEvents.ENTITY_PLAYER_LEVELUP);
+        else deny(player, "Not enough inventory space to restore all selected equipment");
     }
 
     /** Removes everything that is selected from the inventory and forgets the selection */
@@ -457,8 +696,8 @@ public final class EquipmentController {
         reportRarityScore(player);
     }
 
-    /** Gives every selected entry without removing anything from the inventory */
-    private static void giveSelection(EntityPlayerMP player) {
+    /** Gives back selected entries and reports whether all of them fit. */
+    private static boolean giveSelection(EntityPlayerMP player) {
         EquipmentManager.PlayerEquipment equipment = EquipmentManager.instance().getEquipment(player);
         for (Map.Entry<EquipmentType, CatalogEntry> selected : new ArrayList<>(equipment.getAll().entrySet())) {
             EquipmentType type = selected.getKey();
@@ -470,20 +709,27 @@ public final class EquipmentController {
             else giveItem(player, type, (ItemEntry) entry);
         }
 
-        // after the slot items, so they don't overwrite the attachments; attachments that don't fit are dropped
-        equipment.getAttachments().removeIf(attachment -> !giveAttachment(player, attachment));
+        boolean allFit = true;
+        for (Map.Entry<EquipmentType, List<EquipmentManager.Pick>> selected : equipment.getAllPicks().entrySet()) {
+            List<EquipmentManager.Pick> picks = selected.getValue();
+            if (!layoutPicks(player, selected.getKey(), picks, picks)) allFit = false;
+        }
+
+        // Give attachments after the slots so the slots get first choice of space.
+        boolean attachmentsRemoved = equipment.getAttachments().removeIf(attachment -> !giveAttachment(player, attachment));
+        return allFit && !attachmentsRemoved;
     }
 
     private static void removeSelection(EntityPlayerMP player) {
         EquipmentManager.PlayerEquipment equipment = EquipmentManager.instance().getEquipment(player);
-        equipment.getAll().values().forEach(entry -> removeEntry(player, entry));
-        equipment.getAttachments().forEach(attachment -> removeAttachment(player, attachment));
+        equipment.getAll().forEach((type, entry) -> removeEntry(player, type, entry));
+        equipment.getAllPicks().forEach((type, picks) -> picks.forEach(pick -> remove(player, keyOf(type, pick))));
+        equipment.getAttachments().forEach(attachment -> remove(player, keyOf(attachment)));
     }
 
-    private static void removeEntry(EntityPlayerMP player, CatalogEntry entry) {
-        if (entry instanceof GunEntry) removeGun(player, (GunEntry) entry);
-        else if (entry instanceof ArmorEntry) player.inventory.armorInventory.clear();
-        else removeItem(player, (ItemEntry) entry);
+    private static void removeEntry(EntityPlayerMP player, EquipmentType type, CatalogEntry entry) {
+        if (entry instanceof ArmorEntry) player.inventory.armorInventory.clear();
+        else remove(player, keyOf(type, entry));
     }
 
     public static void syncInventory(EntityPlayerMP player) {

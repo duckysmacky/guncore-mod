@@ -121,7 +121,6 @@ public class GameSettingsMenuPage extends StaticMenu {
             .addLoreLine("&fValue: &a" + value + " &7(" + ClientGameInfo.instance().getGameMode().display + ")")
             .addLoreLine(usage)
             .addLoreLine("&eClick to change the value in chat")
-            .addLoreLine("&7Also editable in config/guncore/settings.json")
             .getItemStack();
     }
 }

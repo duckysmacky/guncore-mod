@@ -13,7 +13,7 @@ import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 import net.minecraftforge.fml.relauncher.Side;
 
 import java.util.ArrayList;
-import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -25,7 +25,7 @@ import java.util.Set;
  */
 public class SyncSelectionPacket implements IMessage {
     private List<Rarity> rarities;
-    private Map<EquipmentType, String> names;
+    private Map<EquipmentType, Set<String>> names;
     private String kit;
     private Set<String> attachments;
 
@@ -33,8 +33,9 @@ public class SyncSelectionPacket implements IMessage {
 
     public SyncSelectionPacket(EquipmentManager.PlayerEquipment equipment) {
         this.rarities = equipment.rarities();
-        this.names = new EnumMap<>(EquipmentType.class);
-        equipment.getAll().forEach((type, entry) -> names.put(type, entry.getName()));
+        this.names = new HashMap<>();
+        equipment.getAll().forEach((type, entry) -> names.computeIfAbsent(type, t -> new HashSet<>()).add(entry.getName()));
+        equipment.getAllPicks().forEach((type, picks) -> picks.forEach(pick -> names.computeIfAbsent(type, t -> new HashSet<>()).add(pick.id())));
         this.kit = equipment.getKit() != null ? equipment.getKit().getName() : null;
         this.attachments = new HashSet<>();
         equipment.getAttachments().forEach(attachment -> attachments.add(attachment.getName()));
@@ -47,8 +48,14 @@ public class SyncSelectionPacket implements IMessage {
         for (int i = 0; i < size; i++) rarities.add(Rarity.values()[buf.readInt()]);
 
         size = buf.readInt();
-        names = new EnumMap<>(EquipmentType.class);
-        for (int i = 0; i < size; i++) names.put(EquipmentType.values()[buf.readInt()], ByteBufUtils.readUTF8String(buf));
+        names = new HashMap<>();
+        for (int i = 0; i < size; i++) {
+            EquipmentType type = EquipmentType.fromId(buf.readInt());
+            int count = buf.readInt();
+            Set<String> typeNames = new HashSet<>(count);
+            for (int j = 0; j < count; j++) typeNames.add(ByteBufUtils.readUTF8String(buf));
+            if (type != null) names.put(type, typeNames);
+        }
 
         kit = buf.readBoolean() ? ByteBufUtils.readUTF8String(buf) : null;
 
@@ -63,9 +70,10 @@ public class SyncSelectionPacket implements IMessage {
         rarities.forEach(rarity -> buf.writeInt(rarity.ordinal()));
 
         buf.writeInt(names.size());
-        names.forEach((type, name) -> {
-            buf.writeInt(type.ordinal());
-            ByteBufUtils.writeUTF8String(buf, name);
+        names.forEach((type, typeNames) -> {
+            buf.writeInt(type.id());
+            buf.writeInt(typeNames.size());
+            typeNames.forEach(name -> ByteBufUtils.writeUTF8String(buf, name));
         });
 
         buf.writeBoolean(kit != null);

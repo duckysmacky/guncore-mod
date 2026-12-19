@@ -1,5 +1,7 @@
 package io.github.duckysmacky.guncore.common.game;
 
+import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
+
 /** What a player started a round with; each category gets its own top list in the profile */
 public enum UsageCategory {
     KIT("kit", "Kits"),
@@ -22,16 +24,22 @@ public enum UsageCategory {
         this.display = display;
     }
 
+    /** Category of a weapon, kit gadget or armor slot; equipment slots are categorized by catalog */
     public static UsageCategory of(EquipmentType type) {
-        switch (type) {
-            case MAIN_WEAPON: case SECONDARY_WEAPON: return WEAPON;
-            case LETHAL: return LETHAL;
-            case TACTICAL: return TACTICAL;
-            case GADGET: return GADGET;
-            case UTILITY_1: case UTILITY_2: return UTILITY;
-            case CONSUMABLE: return CONSUMABLE;
-            case ARMOR: return ARMOR;
-            default: throw new IllegalArgumentException("No usage category for " + type);
+        if (type == EquipmentType.MAIN_WEAPON || type == EquipmentType.SECONDARY_WEAPON) return WEAPON;
+        if (type == EquipmentType.KIT_GADGET) return GADGET;
+        if (type == EquipmentType.ARMOR) return ARMOR;
+        throw new IllegalArgumentException("No usage category for " + type.name());
+    }
+
+    public static UsageCategory of(CatalogType catalog) {
+        switch (catalog) {
+            case LETHALS: return LETHAL;
+            case TACTICALS: return TACTICAL;
+            case GADGETS: return GADGET;
+            case UTILITY: return UTILITY;
+            case CONSUMABLES: return CONSUMABLE;
+            default: throw new IllegalArgumentException("No usage category for " + catalog);
         }
     }
 

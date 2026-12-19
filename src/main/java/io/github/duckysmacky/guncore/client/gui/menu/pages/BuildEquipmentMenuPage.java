@@ -5,6 +5,7 @@ import io.github.duckysmacky.guncore.client.gui.menu.BaseMenu;
 import io.github.duckysmacky.guncore.client.gui.menu.StaticMenu;
 import io.github.duckysmacky.guncore.client.gui.menu.entries.ActionEntry;
 import io.github.duckysmacky.guncore.client.gui.menu.entries.SubpageEntry;
+import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
 import io.github.duckysmacky.guncore.common.game.EquipmentType;
 import io.github.duckysmacky.guncore.common.network.PacketHandler;
 import io.github.duckysmacky.guncore.common.network.packets.EquipmentActionPacket;
@@ -13,18 +14,16 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 
-/** Equipment menu of the build-a-class mode */
-public class BuildEquipmentMenuPage extends StaticMenu {
-    public BuildEquipmentMenuPage(BaseMenu parent) {
-        super("Build a class", parent, 6, 9);
+import java.util.Collections;
 
-        addEntry(new ActionEntry(
-            new ItemStackCustomizer(new ItemStack(Items.DIAMOND))
-                .setName("&f&lGet base items")
-                .addLoreLine("&7Gives the items every class starts with")
-                .getItemStack(),
-            player -> PacketHandler.instance().sendToServer(new EquipmentActionPacket(EquipmentActionPacket.Action.BASE_ITEMS))
-        ), 1, 2);
+/** Main build-a-class menu. */
+public class BuildEquipmentMenuPage extends StaticMenu {
+    private static final int WEAPON_ROW = 3;
+
+    public BuildEquipmentMenuPage(BaseMenu parent) {
+        super("Build a class", parent, 5, 9);
+
+        addEntry(new RarityScoreEntry(), 0, 4);
 
         addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Items.EMERALD))
@@ -32,7 +31,7 @@ public class BuildEquipmentMenuPage extends StaticMenu {
                 .addLoreLine("&7Gives back all of your selected equipment")
                 .getItemStack(),
             player -> PacketHandler.instance().sendToServer(new EquipmentActionPacket(EquipmentActionPacket.Action.RESTORE))
-        ), 1, 4);
+        ), 1, 3);
 
         addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Items.REDSTONE))
@@ -41,34 +40,37 @@ public class BuildEquipmentMenuPage extends StaticMenu {
                 .addLoreLine("&7and resets the rarity score")
                 .getItemStack(),
             player -> PacketHandler.instance().sendToServer(new EquipmentActionPacket(EquipmentActionPacket.Action.RESET))
-        ), 1, 6);
+        ), 1, 5);
 
-        addEntry(new RarityScoreEntry(), 0, 4);
+        addWeaponEntries(false, "minecraft:iron_sword", "&f&lPrimary weapon", "&7Select your main weapon", 2);
+        addWeaponEntries(true, "minecraft:wooden_sword", "&f&lSecondary weapon", "&7Select your secondary weapon", 3);
+        addEntry(AttachmentTypesMenuPage.button(this), WEAPON_ROW, 5);
+        addEntry(new SubpageEntry(
+            new ItemStackCustomizer(new ItemStack(Items.IRON_CHESTPLATE))
+                .setName("&f&l" + EquipmentType.ARMOR.display)
+                .addLoreLine("&7Pick a set of armor")
+                .getItemStack(),
+            new BuildSelectionMenuPage(this, EquipmentType.ARMOR, EquipmentType.ARMOR.display, Collections.singletonList(CatalogType.ARMOR), 1)
+        ), WEAPON_ROW, 6);
 
-        addWeaponEntries(false, "minecraft:iron_sword", "&f&lPrimary weapon", "&7Select your main weapon", 3);
-        addEntry(AttachmentTypesMenuPage.button(this), 3, 4);
-        addWeaponEntries(true, "minecraft:wooden_sword", "&f&lSecondary weapon", "&7Select your secondary weapon", 5);
-
-        addSlot(EquipmentType.LETHAL, new ItemStack(Blocks.TNT), "&7Explosives and items made to kill", 1);
-        addSlot(EquipmentType.TACTICAL, new ItemStack(Items.ENDER_EYE), "&7Debuff and utility grenades", 2);
-        addSlot(EquipmentType.GADGET, new ItemStack(Items.DIAMOND_PICKAXE), "&7The main special item of your class", 3);
-        addSlot(EquipmentType.UTILITY_1, new ItemStack(Items.COMPASS), "&7A helpful utility item", 4);
-        addSlot(EquipmentType.UTILITY_2, new ItemStack(Items.CLOCK), "&7Another helpful utility item", 5);
-        addSlot(EquipmentType.CONSUMABLE, new ItemStack(Items.GOLDEN_APPLE), "&7Healing, food, blocks and other single-use items", 6);
-        addSlot(EquipmentType.ARMOR, new ItemStack(Items.IRON_CHESTPLATE), "&7Pick a set of armor", 7);
+        addEntry(new ActionEntry(
+            new ItemStackCustomizer(new ItemStack(Blocks.CHEST))
+                .setName("&f&lEquipment")
+                .addLoreLine("&7Choose items for your loadout")
+                .getItemStack(),
+            player -> new BuildSlotsMenuPage(this).open(player)
+        ), WEAPON_ROW, 4);
     }
 
     private void addWeaponEntries(boolean secondary, String iconId, String name, String lore, int col) {
+        EquipmentType type = secondary ? EquipmentType.SECONDARY_WEAPON : EquipmentType.MAIN_WEAPON;
         addEntry(new SubpageEntry(
-            ItemStackCustomizer.from(iconId).setName(name).addLoreLine(lore).getItemStack(),
+            ItemStackCustomizer.from(iconId).setName(name).addLoreLine(lore).addLoreLine(hotbarLore(type.slot + 1)).getItemStack(),
             new WeaponCategoriesMenuPage(this, secondary)
-        ), 3, col);
+        ), WEAPON_ROW, col);
     }
 
-    private void addSlot(EquipmentType type, ItemStack icon, String lore, int col) {
-        addEntry(new SubpageEntry(
-            new ItemStackCustomizer(icon).setName("&f&l" + type.display).addLoreLine(lore).getItemStack(),
-            new BuildSelectionMenuPage(this, type)
-        ), 4, col);
+    private static String hotbarLore(int slot) {
+        return "&7Hotbar slot: &f" + slot;
     }
 }

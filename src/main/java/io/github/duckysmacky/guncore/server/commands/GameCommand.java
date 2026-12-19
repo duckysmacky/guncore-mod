@@ -46,6 +46,7 @@ public class GameCommand extends CommandBase {
         "equipment",
         "mythics",
         "announce_equipment",
+        "same_equipment",
         "loadout_system",
         "world",
         "scoreboard",
@@ -176,6 +177,11 @@ public class GameCommand extends CommandBase {
                     throw new CommandException("Usage: /game announce_equipment <true|false>");
                 gameManager.setAnnounceEquipment(parseBoolean(args[1]));
                 break;
+            case "same_equipment":
+                if (args.length < 2)
+                    throw new CommandException("Usage: /game same_equipment <true|false>");
+                gameManager.setAllowSameEquipment(parseBoolean(args[1]));
+                break;
             case "clear_items":
                 gameManager.clearDroppedItems();
                 break;
@@ -206,7 +212,7 @@ public class GameCommand extends CommandBase {
             switch (subcommand) {
                 case "kills": case "lives": case "deaths":
                     return getListOfStringsMatchingLastWord(args, "add", "remove", "set");
-                case "kill_only_lives": case "item_pickup": case "item_cleanup": case "mythics": case "announce_equipment":
+                case "kill_only_lives": case "item_pickup": case "item_cleanup": case "mythics": case "announce_equipment": case "same_equipment":
                     return getListOfStringsMatchingLastWord(args, "true", "false");
                 case "mode":
                     return getListOfStringsMatchingLastWord(args, lowerNames(GameMode.values()));

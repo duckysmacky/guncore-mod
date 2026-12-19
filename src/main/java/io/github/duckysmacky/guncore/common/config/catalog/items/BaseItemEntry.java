@@ -4,7 +4,7 @@ import io.github.duckysmacky.guncore.common.config.catalog.Rarity;
 
 import java.util.Collections;
 
-/** Item every build-a-class loadout starts with; always common, additional items are ignored (one item per slot) */
+/** Item of an "items" build-a-class slot; always common, additional items are ignored */
 public class BaseItemEntry extends ItemEntry {
     public BaseItemEntry(boolean enabled, String name, String itemId, int itemAmount) {
         super(enabled, name, Rarity.COMMON, itemId, itemAmount, 0, null, Collections.emptyList(), Collections.emptyList());

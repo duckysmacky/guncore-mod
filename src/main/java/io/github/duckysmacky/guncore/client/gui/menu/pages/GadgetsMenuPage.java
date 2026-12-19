@@ -32,9 +32,9 @@ public class GadgetsMenuPage extends DynamicMenu {
             PacketHandler.instance().sendToServer(new EquipGadgetPacket(gadget));
             open(player);
         };
-        gadgets.forEach(gadget -> addEntry(new ActionEntry(ClientGameInfo.instance().withRarityScore(gadget.getItemStack(), gadget.getRarity()), player -> select.accept(player, gadget), () -> ClientGameInfo.instance().isSelected(EquipmentType.GADGET, gadget.getName()))));
+        gadgets.forEach(gadget -> addEntry(new ActionEntry(ClientGameInfo.instance().withRarityScore(gadget.getItemStack(), gadget.getRarity()), player -> select.accept(player, gadget), () -> ClientGameInfo.instance().isSelected(EquipmentType.KIT_GADGET, gadget.getName()))));
         setCenterEntry(new RarityScoreEntry());
-        setDeselectEntry("&7Deselect your gadget", player -> EquipmentActionPacket.send(EquipmentActionPacket.Action.DESELECT, EquipmentType.GADGET));
+        setDeselectEntry("&7Deselect your gadget", player -> EquipmentActionPacket.send(EquipmentActionPacket.Action.DESELECT, EquipmentType.KIT_GADGET));
         setRandomEntry("&7Select a random gadget", gadgets, select);
     }
 }

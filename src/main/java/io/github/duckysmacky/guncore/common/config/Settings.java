@@ -45,6 +45,8 @@ public class Settings {
         settings.equipment.maxAttachments = 3;
         settings.equipment.loadoutSystem = LoadoutSystem.FLEXIBLE;
         settings.equipment.rarityPreset = DEFAULT_RARITY_PRESET;
+        settings.equipment.buildPreset = BuildSlot.DEFAULT_PRESET;
+        settings.equipment.allowSameEquipment = false;
         // scores by rarity (common to mythic), max scores by equipment mode (kits, builder)
         settings.equipment.rarityPresets = new LinkedHashMap<>();
         settings.equipment.rarityPresets.put("tight", RarityPreset.create(new int[]{0, 1, 3, 6, 10, 25}, new int[]{25, 30}));
@@ -98,6 +100,8 @@ public class Settings {
             if (e.announceEquipment != null) d.announceEquipment = e.announceEquipment;
             if (e.loadoutSystem != null) d.loadoutSystem = e.loadoutSystem;
             if (e.maxAttachments != null && e.maxAttachments >= 0) d.maxAttachments = e.maxAttachments;
+            if (e.buildPreset != null) d.buildPreset = e.buildPreset;
+            if (e.allowSameEquipment != null) d.allowSameEquipment = e.allowSameEquipment;
 
             // presets added in the file are kept; their missing values come from the built-in preset of the same name
             if (e.rarityPresets != null && !e.rarityPresets.isEmpty()) {
@@ -183,6 +187,10 @@ public class Settings {
         /** Name of the selected entry of {@link #rarityPresets} */
         public String rarityPreset;
         public Map<String, RarityPreset> rarityPresets;
+        /** Name of the selected build-a-class preset from {@code menus/build_a_class.json} */
+        public String buildPreset;
+        /** Whether the same item can be selected in several build-a-class slots */
+        public Boolean allowSameEquipment;
 
         public RarityPreset selectedPreset() {
             return rarityPresets.get(rarityPreset);

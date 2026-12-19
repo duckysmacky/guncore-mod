@@ -1,7 +1,10 @@
 package io.github.duckysmacky.guncore.common.network.packets;
 
 import io.github.duckysmacky.guncore.client.game.ClientGameInfo;
+import io.github.duckysmacky.guncore.common.config.BuildSlot;
 import io.github.duckysmacky.guncore.common.config.Settings;
+import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
+import io.github.duckysmacky.guncore.common.config.catalog.items.BaseItemEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.Rarity;
 import io.github.duckysmacky.guncore.common.game.EquipmentMode;
 import io.github.duckysmacky.guncore.common.game.GameMode;
@@ -46,6 +49,10 @@ public class SyncGameInfoPacket implements IMessage {
     private String rarityPresetName;
     private List<String> rarityPresetNames;
     private Settings.RarityPreset rarityPreset;
+    private String buildPresetName;
+    private List<String> buildPresetNames;
+    private List<BuildSlot> buildLayout;
+    private boolean allowSameEquipment;
     private Map<String, Boolean> gamerules;
     private Map<UUID, PlayerStats> playerStats;
     private Map<UUID, Team> playerTeams;
@@ -71,6 +78,10 @@ public class SyncGameInfoPacket implements IMessage {
         String rarityPresetName,
         List<String> rarityPresetNames,
         Settings.RarityPreset rarityPreset,
+        String buildPresetName,
+        List<String> buildPresetNames,
+        List<BuildSlot> buildLayout,
+        boolean allowSameEquipment,
         Map<String, Boolean> gamerules,
         Map<UUID, PlayerStats> playerStats,
         Map<UUID, Team> playerTeams
@@ -93,6 +104,10 @@ public class SyncGameInfoPacket implements IMessage {
         this.rarityPresetName = rarityPresetName;
         this.rarityPresetNames = rarityPresetNames;
         this.rarityPreset = rarityPreset;
+        this.buildPresetName = buildPresetName;
+        this.buildPresetNames = buildPresetNames;
+        this.buildLayout = buildLayout;
+        this.allowSameEquipment = allowSameEquipment;
         this.gamerules = gamerules;
         this.playerStats = playerStats;
         this.playerTeams = playerTeams;
@@ -122,6 +137,28 @@ public class SyncGameInfoPacket implements IMessage {
             buf.writeInt(rarityPreset.scoreOf(rarity));
         for (EquipmentMode mode : EquipmentMode.values())
             buf.writeInt(rarityPreset.maxFor(mode));
+
+        ByteBufUtils.writeUTF8String(buf, buildPresetName);
+        buf.writeInt(buildPresetNames.size());
+        buildPresetNames.forEach(name -> ByteBufUtils.writeUTF8String(buf, name));
+        buf.writeInt(buildLayout.size());
+        buildLayout.forEach(slot -> {
+            buf.writeInt(slot.kind.ordinal());
+            buf.writeInt(slot.catalogs.size());
+            slot.catalogs.forEach(catalog -> buf.writeInt(catalog.ordinal()));
+            buf.writeInt(slot.max);
+            buf.writeBoolean(slot.name != null);
+            if (slot.name != null) ByteBufUtils.writeUTF8String(buf, slot.name);
+            buf.writeInt(slot.description == null ? -1 : slot.description.size());
+            if (slot.description != null) slot.description.forEach(line -> ByteBufUtils.writeUTF8String(buf, line));
+            buf.writeInt(slot.items.size());
+            slot.items.forEach(item -> {
+                ByteBufUtils.writeUTF8String(buf, item.getName());
+                ByteBufUtils.writeUTF8String(buf, item.getItemId());
+                buf.writeInt(item.getItemAmount());
+            });
+        });
+        buf.writeBoolean(allowSameEquipment);
 
         buf.writeInt(gamerules.size());
         gamerules.forEach((rule, value) -> {
@@ -170,6 +207,33 @@ public class SyncGameInfoPacket implements IMessage {
             maxScores[i] = buf.readInt();
         rarityPreset = Settings.RarityPreset.create(scores, maxScores);
 
+        buildPresetName = ByteBufUtils.readUTF8String(buf);
+        int buildPresetCount = buf.readInt();
+        buildPresetNames = new ArrayList<>();
+        for (int i = 0; i < buildPresetCount; i++)
+            buildPresetNames.add(ByteBufUtils.readUTF8String(buf));
+        int slotCount = buf.readInt();
+        buildLayout = new ArrayList<>();
+        for (int i = 0; i < slotCount; i++) {
+            BuildSlot.Kind kind = BuildSlot.Kind.values()[buf.readInt()];
+            int catalogCount = buf.readInt();
+            List<CatalogType> catalogs = new ArrayList<>();
+            for (int j = 0; j < catalogCount; j++)
+                catalogs.add(CatalogType.values()[buf.readInt()]);
+            int max = buf.readInt();
+            String name = buf.readBoolean() ? ByteBufUtils.readUTF8String(buf) : null;
+            int lineCount = buf.readInt();
+            List<String> description = lineCount < 0 ? null : new ArrayList<>();
+            for (int j = 0; j < lineCount; j++)
+                description.add(ByteBufUtils.readUTF8String(buf));
+            int itemCount = buf.readInt();
+            List<BaseItemEntry> items = new ArrayList<>();
+            for (int j = 0; j < itemCount; j++)
+                items.add(new BaseItemEntry(true, ByteBufUtils.readUTF8String(buf), ByteBufUtils.readUTF8String(buf), buf.readInt()));
+            buildLayout.add(new BuildSlot(kind, catalogs, max, name, description, items));
+        }
+        allowSameEquipment = buf.readBoolean();
+
         int ruleCount = buf.readInt();
         gamerules = new HashMap<>();
         for (int i = 0; i < ruleCount; i++)
@@ -208,6 +272,7 @@ public class SyncGameInfoPacket implements IMessage {
                     boolean rebuildMenu = message.mythicsEnabled != info.isMythicsEnabled()
                         || message.maxAttachments != info.getMaxAttachments()
                         || message.loadoutSystem != info.getLoadoutSystem()
+                        || !message.buildLayout.equals(info.getBuildLayout())
                         || Arrays.stream(Rarity.values()).anyMatch(r -> message.rarityPreset.scoreOf(r) != info.getRarityPreset().scoreOf(r));
 
                     info.update(
@@ -229,6 +294,10 @@ public class SyncGameInfoPacket implements IMessage {
                         message.rarityPresetName,
                         message.rarityPresetNames,
                         message.rarityPreset,
+                        message.buildPresetName,
+                        message.buildPresetNames,
+                        message.buildLayout,
+                        message.allowSameEquipment,
                         message.gamerules,
                         message.playerStats,
                         message.playerTeams

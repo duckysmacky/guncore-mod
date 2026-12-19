@@ -75,7 +75,7 @@ public class ItemEntry extends CatalogEntry implements EquippableEntry {
     public List<String> getProblems() {
         List<String> problems = new ArrayList<>();
 
-        if (rarity == null) problems.add("missing 'rarity'");
+        if (getRarity() == null) problems.add("missing 'rarity'");
         if (itemId == null || itemId.trim().isEmpty()) problems.add("missing 'itemId'");
 
         List<AdditionalItem> additional = getAdditionalItems();
@@ -99,6 +99,10 @@ public class ItemEntry extends CatalogEntry implements EquippableEntry {
 
     public String getItemId() {
         return itemId;
+    }
+
+    public int getItemAmount() {
+        return itemAmount;
     }
 
     /** Ids of the main item and all additional items */

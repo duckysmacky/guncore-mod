@@ -14,7 +14,7 @@ import net.minecraftforge.fml.relauncher.Side;
 /** Equipment menu action which does not pick a catalog entry; {@code type} is only used by slot actions */
 public class EquipmentActionPacket implements IMessage {
     public enum Action {
-        BASE_ITEMS,
+        SLOT_ITEMS,
         RESTORE,
         RESET,
         DESELECT,
@@ -39,14 +39,13 @@ public class EquipmentActionPacket implements IMessage {
     @Override
     public void fromBytes(ByteBuf buf) {
         this.action = Action.values()[buf.readInt()];
-        int typeOrdinal = buf.readInt();
-        this.type = typeOrdinal < 0 ? null : EquipmentType.values()[typeOrdinal];
+        this.type = EquipmentType.fromId(buf.readInt());
     }
 
     @Override
     public void toBytes(ByteBuf buf) {
         buf.writeInt(action.ordinal());
-        buf.writeInt(type == null ? -1 : type.ordinal());
+        buf.writeInt(type == null ? -1 : type.id());
     }
 
     /** Client: sends the action to the server */
@@ -62,8 +61,8 @@ public class EquipmentActionPacket implements IMessage {
                     EntityPlayerMP player = context.getServerHandler().player;
 
                     switch (message.action) {
-                        case BASE_ITEMS:
-                            EquipmentController.giveBaseItems(player);
+                        case SLOT_ITEMS:
+                            if (message.type != null) EquipmentController.giveSlotItems(player, message.type);
                             break;
                         case RESTORE:
                             EquipmentController.restoreSelection(player);

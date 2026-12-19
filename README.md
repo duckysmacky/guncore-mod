@@ -80,6 +80,7 @@ Guncore has no weapon mod dependency. Guns and ammo are plain item registry IDs 
 - `/game loadout_system <flexible|rarity_score>` - switches how loadouts are limited (default `flexible`, see [Rarity Score system](#rarity-score-system))
 - `/game mythics <true|false>` - enables or disables mythic items and kits (default enabled); disabled mythics are hidden from the menus and can't be equipped
 - `/game announce_equipment <true|false>` - enables or disables chat announcements telling the other players what a player selected (default enabled)
+- `/game same_equipment <true|false>` - allows or forbids selecting the same item in several build-a-class slots (default forbidden)
 - `/game world <gamerule> <true|false>` - sets a world gamerule from `world.gamerules` (saved to `settings.json`); `/game world setup` resets them to defaults and applies them
 - `/game kill_only_lives <true|false>` - toggles whether only player-caused kills cost a life (vs. all deaths)
 - `/game item_pickup <true|false>` - toggles whether players can pick up items (default `true`; useful when other mods still drop items)
@@ -124,6 +125,7 @@ config/guncore/
 │   ├── gun_categories.json     # weapon categories shown in the weapon menus
 │   ├── attachment_types.json   # attachment types shown in the attachments menu
 │   ├── kit_classes.json        # kit classes shown in the kits menu
+│   ├── build_a_class.json      # build-a-class presets: the equipment slots of the builder menu
 │   └── maps.json               # maps shown in the locations menu
 └── catalog/
     ├── kits.json               # kit-based: loadout kits shown in the menu
@@ -134,10 +136,9 @@ config/guncore/
     ├── lethals.json            # build-a-class: explosives and other killing tools
     ├── tacticals.json          # build-a-class: debuff / utility grenades
     ├── gadgets.json            # build-a-class: main special item (movement, deployables, mythic vouchers)
-    ├── utility.json            # build-a-class: helpful items (used for two utility slots)
+    ├── utility.json            # build-a-class: helpful items
     ├── consumables.json        # build-a-class: healing, food, blocks, single-use items
     ├── armor.json              # build-a-class: full armor sets
-    ├── base-items.json         # build-a-class: items given by "Get base items" (first 4 entries)
     └── locations.json          # named teleport/spawn points per map
 ```
 
@@ -192,6 +193,8 @@ Created with defaults on first start and rewritten whenever a setting is changed
 - `equipment.maxAttachments` - how many attachments a player can select (`3` by default). Editable in Menu -> Settings -> Equipment.
 - `equipment.loadoutSystem` (`flexible` or `rarity_score`) - updated by `/game loadout_system`.
 - `equipment.rarityPreset` / `equipment.rarityPresets` - the selected and all available rarity score presets, see [Rarity Score system](#rarity-score-system).
+- `equipment.buildPreset` - the selected preset from `menus/build_a_class.json` (`default` by default), see [Build-a-class presets](#build-a-class-presets). Selected in Menu -> Settings -> Equipment (builder mode only).
+- `equipment.allowSameEquipment` - whether the same item (from the same catalog) can be selected in several build-a-class slots (`false` by default), updated by `/game same_equipment` and the toggle in Menu -> Settings -> Equipment.
 - `world.itemPickup` - whether players can pick up items (`true` by default).
 - `world.itemCleanup` / `world.itemCleanupIntervalSec` - whether all dropped items are removed automatically (`false` by default) and how often, in seconds (`30` by default).
 - `world.gamerules` - gamerules (`true`/`false`). Applied to the world on server start and on `/guncore config_reload`. `keepInventory` is always forced to `true` and is not configurable.
@@ -287,18 +290,6 @@ Optional `ammoNbtData` applies SNBT to the issued ammo stack. For a 30-round Mod
 
 **`armor.json`** - a set of armor pieces (any piece may be omitted): `helmetItemId`, `chestplateItemId`, `leggingsItemId`, `bootsItemId`, plus `name`, `rarity`, `descriptionLines`.
 
-**`base-items.json`** - items given by the "Get base items" button of build-a-class mode. Same item format as above, but `rarity` and `additionalItems` are ignored (base items are always common). Only the first 4 entries are used; they go to the last column: slot `0:9` (hotbar), then `3:9`, `2:9` and `1:9` (top to bottom, in [`kits.json`](#kitsjson) slot notation). Defaults to 64 cooked beef:
-
-```json
-{
-  "enabled": true,
-  "name": "Cooked Beef",
-  "itemId": "minecraft:cooked_beef",
-  "itemAmount": 64,
-  "descriptionLines": []
-}
-```
-
 **`locations.json`** - named points used by teleport/spawn features, tied to a map:
 
 ```json
@@ -317,7 +308,48 @@ Optional `ammoNbtData` applies SNBT to the issued ammo stack. For a 30-round Mod
 Switch with `/game equipment <kits|builder>` (ops, not during a round). `/menu` -> Equipment opens the menu of the active mode.
 
 - **kits**: a kit from `kits.json`, a primary + secondary weapon (Weapons -> Primary/Secondary) and a gadget from `kit-gadgets.json`.
-- **builder** (default): pick every slot yourself - primary weapon, secondary weapon, lethal, tactical, gadget, two utilities, consumable and an armor set. Hotbar slots 1-8 hold the main items (extras sit above them); the "Get base items" button fills the last column (slots `0:9`, `3:9`, `2:9`, `1:9`) with the items from `base-items.json`. "Restore selection" gives back everything you selected (e.g. after a round), "Reset selection" removes it all and frees the rarity score. Mythic weapons are meant to need both "Mythic Weapon Voucher" items (one from gadgets, one from utility), this is not enforced by the mod.
+- **builder** (default): pick every slot yourself - primary weapon, secondary weapon, an armor set, and the active preset's slots under **Equipment** (see [Build-a-class presets](#build-a-class-presets)). "Restore selection" gives back everything you selected (e.g. after a round), "Reset selection" removes it all and frees the rarity score. Mythic weapons are meant to need both "Mythic Weapon Voucher" items (one from gadgets, one from utility), this is not enforced by the mod.
+
+### Build-a-class presets
+
+`menus/build_a_class.json` defines the equipment slots of the builder menu. Each preset lists as many slots as you need. The Equipment menu shows them in preset order and adds pages as needed. Slots 1-7 start in hotbar columns 3-9. Slots 8-14 start one row above in the same columns, and the pattern repeats through the top inventory row. Slots 29 and up use free inventory space. Slot types:
+
+- `single` - one catalog, e.g. `"catalog": "lethals"`. Shown as "Lethals".
+- `multiple` - several catalogs combined into one list, e.g. `"catalog": ["utility", "consumables"]`. Shown as "Multi-equipment".
+- `flex` - all equipment catalogs combined. Shown as "Flex equipment".
+- `items` - a button giving a fixed list of `items` at once, e.g. the base items every class starts with. Items use the catalog item format without `rarity` and `additionalItems`. They follow the same placement rules as selected items. Pressing it again replaces the items it gave before. Shown as "Items".
+
+Catalogs are `lethals`, `tacticals`, `gadgets`, `utility` and `consumables` (the catalog file names). Combined lists are sorted by rarity, and every item shows the equipment type it comes from (e.g. "Lethal") above its rarity. An optional `name` replaces the generated name, e.g. `"name": "Grenades"` for a `multiple` slot of lethals and tacticals. An optional `description` (a string or a list of lines, color codes allowed) likewise replaces the generated description of the slot button; the max and hotbar slot lines are always shown. Slots with the same name get numbered ("Utility 1", "Utility 2"). Every slot can also set `max` - how many items can be selected in it (`1` by default). Clicking an item selects it and clicking it again deselects it; the "Deselect" button removes everything selected in the slot. In a full slot with a max of 1 a new pick replaces the old one, a full slot with a higher max has to be freed first. Slots sharing a column stack from bottom to top in preset order. Each slot starts at its configured row or above the preceding slot's stacks, whichever is higher. The menu places each pick followed by its additional items, then moves to the next pick. Overflow uses the first free inventory slot, scanning storage before the hotbar. If the starting cell contains an unrelated stack, that stack moves to a free cell. Changing a lower slot refits the existing stacks from higher slots in that column. If the grant cannot fit, the menu warns you and rejects it. Restore processes slots in preset order. Deselecting removes only the stacks handed out for that pick, so the same item selected in another slot or picked up elsewhere stays. Invalid slots are skipped with a warning in the server log.
+
+```json
+{
+  "default": [
+    { "type": "single", "catalog": "lethals" },
+    { "type": "single", "catalog": "tacticals" },
+    { "type": "single", "catalog": "gadgets" },
+    { "type": "single", "catalog": "utility" },
+    { "type": "single", "catalog": "utility" },
+    { "type": "single", "catalog": "consumables" },
+    {
+      "name": "Base items",
+      "type": "items",
+      "items": [
+        { "enabled": true, "name": "Cooked Beef", "itemId": "minecraft:cooked_beef", "itemAmount": 64, "descriptionLines": [] },
+        { "enabled": true, "name": "Ladders", "itemId": "minecraft:ladder", "itemAmount": 64, "descriptionLines": [] }
+      ]
+    }
+  ],
+  "flexible": [
+    { "type": "single", "catalog": "lethals" },
+    { "type": "multiple", "catalog": ["utility", "consumables"], "max": 2 },
+    { "type": "flex" },
+    { "type": "flex" },
+    { "type": "multiple", "catalog": ["lethals", "tacticals"], "name": "Grenades", "description": "Anything that can be thrown" }
+  ]
+}
+```
+
+The active preset is `equipment.buildPreset` in `settings.json`, also selectable in Menu -> Settings -> Equipment. Switching presets resets every player's selection and isn't allowed during a round. Unless `equipment.allowSameEquipment` is enabled, an item can't be selected in two slots at once. Items count as the same only if they come from the same catalog: an item with the same name in `utility.json` and `consumables.json` is two different items.
 
 Every selection list has a "Deselect" button left of "Select random" in the top row: it removes that pick and frees its rarity score. Deselecting a kit empties the kit's slots and gives back the selected weapons, gadget and attachments.
 
@@ -325,7 +357,7 @@ Equipment can't be changed while a round is running (paused and not-started roun
 
 ### Attachments
 
-Both modes have an **Attachments** button (kits: Weapons -> between primary and secondary; builder: between the primary and secondary weapon buttons). Attachments are grouped by type (`menus/attachment_types.json`). Unlike other equipment, several can be selected at once: click an attachment to select it, click it again to deselect it. Each attachment can be selected only once, up to `equipment.maxAttachments` in total. Every attachment costs rarity score like any other pick. Selected attachments go into the first free inventory slot (main inventory before the hotbar) and are given back by "Restore selection" and when a kit is equipped.
+Both modes have an **Attachments** button (kits: Weapons -> between primary and secondary; builder: next to the armor button). Attachments are grouped by type (`menus/attachment_types.json`). Unlike other equipment, several can be selected at once: click an attachment to select it, click it again to deselect it. Each attachment can be selected only once, up to `equipment.maxAttachments` in total. Every attachment costs rarity score like any other pick. Selected attachments go into the first free inventory slot (main inventory before the hotbar) and are given back by "Restore selection" and when a kit is equipped.
 
 ### Rarity Score system
 
@@ -337,4 +369,4 @@ With `/game loadout_system rarity_score` every pick costs points by its rarity, 
 
 Scores come from the selected preset in `equipment.rarityPresets`. The built-in presets keep one mythic per loadout (two mythics always go over the max).
 
-Common items cost 0 in every built-in preset. Menu -> Settings -> Equipment selects a preset by name and edits the scores and max scores of the selected preset in chat. To add a preset, add an entry to `equipment.rarityPresets` in `settings.json` and run `/guncore config_reload`; values left out are taken from the built-in preset of the same name, or from `balanced`. Removed built-in presets are not added back.
+Common items cost 0 in every built-in preset. Menu -> Settings -> Equipment selects a preset by name in chat and shows its scores; the scores themselves are edited in `settings.json`. To add a preset, add an entry to `equipment.rarityPresets` in `settings.json` and run `/guncore config_reload`; values left out are taken from the built-in preset of the same name, or from `balanced`. Removed built-in presets are not added back.

@@ -1,0 +1,124 @@
+{
+  "default": [
+    {
+      "type": "single",
+      "catalog": "lethals"
+    },
+    {
+      "type": "single",
+      "catalog": "tacticals"
+    },
+    {
+      "type": "single",
+      "catalog": "gadgets"
+    },
+    {
+      "type": "single",
+      "catalog": "utility"
+    },
+    {
+      "type": "single",
+      "catalog": "utility"
+    },
+    {
+      "type": "single",
+      "catalog": "consumables"
+    },
+    {
+      "name": "Base items",
+      "type": "items",
+      "items": [
+        {
+          "enabled": true,
+          "name": "Cooked Beef",
+          "itemId": "minecraft:cooked_beef",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Pickaxe",
+          "itemId": "minecraft:golden_pickaxe",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Ladders",
+          "itemId": "minecraft:ladder",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Antidote Syringe",
+          "itemId": "hbm:syringe_antidote",
+          "itemAmount": 5,
+          "descriptionLines": []
+        }
+      ]
+    }
+  ],
+  "flexible": [
+    {
+      "type": "single",
+      "catalog": "lethals"
+    },
+    {
+      "type": "multiple",
+      "catalog": [
+        "utility",
+        "consumables"
+      ],
+      "max": 2
+    },
+    {
+      "type": "flex"
+    },
+    {
+      "type": "flex"
+    },
+    {
+      "type": "multiple",
+      "catalog": [
+        "lethals",
+        "tacticals"
+      ],
+      "name": "Grenades"
+    },
+    {
+      "name": "Base items",
+      "type": "items",
+      "items": [
+        {
+          "enabled": true,
+          "name": "Cooked Beef",
+          "itemId": "minecraft:cooked_beef",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Pickaxe",
+          "itemId": "minecraft:golden_pickaxe",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Ladders",
+          "itemId": "minecraft:ladder",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Antidote Syringe",
+          "itemId": "hbm:syringe_antidote",
+          "itemAmount": 5,
+          "descriptionLines": []
+        }
+      ]
+    }
+  ]
+}

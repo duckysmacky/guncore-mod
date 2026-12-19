@@ -81,6 +81,8 @@
           "builder": 32
         }
       }
-    }
+    },
+    "buildPreset": "default",
+    "allowSameEquipment": false
   }
 }

@@ -79,7 +79,6 @@ public class WorldSettingsMenuPage extends StaticMenu {
             new ItemStackCustomizer(new ItemStack(Items.LAVA_BUCKET))
                 .setName("&f&lAutomatic Item Cleanup")
                 .addLoreLine("&fPeriodically remove all dropped items and falling blocks")
-                .addLoreLine("&7Interval is set in settings.json (default 30s)")
                 .getItemStack()
         ), 1, 7);
 
