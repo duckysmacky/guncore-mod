@@ -32,7 +32,7 @@ They target different Minecraft versions and different underlying weapon mods, s
 | Feature | 1.12.2 | 1.20.1 |
 |---|---|---|
 | Gamemodes (FFA / TDM / Hostage) | ✅ | ✅ |
-| Equipment system | Switchable: premade kits (via CSG mod) **or** build-a-class | Only build-a-class loadouts |
+| Equipment system | Switchable: premade kits **or** build-a-class | Only build-a-class loadouts |
 | Lives / kill-only death toggle | ✅ | ✅ |
 | In-game GUI menu + HUD overlay | ✅ | ✅ |
 | Rarity Score loadout limits | ✅ | ❌ |
@@ -57,9 +57,7 @@ Targets Minecraft Forge 1.12.2 Forge.
 
 ## Dependencies
 
-- [CSG Kits](https://www.curseforge.com/minecraft/mc-mods/csgo-kits) (Custom Starting Gear, mod ID `customstartinggear`) - **required**, the game won't start without it on the server and on every client. Loadout kits, given via the `csg_kit give <kit_id> <player>` command
-
-Guncore calls CSG Kits commands by ID, so a replacement command mod works as long as it accepts `csg_kit give <kit_id> <player>`.
+None required. Kits are handled by Guncore itself (see [`kits.json`](#kitsjson)).
 
 ### Weapon mod (optional)
 
@@ -70,6 +68,10 @@ Guncore has no weapon mod dependency. Guns and ammo are plain item registry IDs 
 - `/menu` - opens the equipment/game GUI
 - `/guncore config_reload` - (ops) reloads config from disk without a restart and refreshes every player's menu
 - `/guncore location add <map> <name> [<x> <y> <z>]` - (ops) adds an entry to `locations.json` and refreshes the menus. Uses your position when no coordinates are given (`~` works). Wrap a name with spaces in double quotes, e.g. `"Main Spawn"`. The command rewrites the whole file, so anything in it that is not a regular location field (e.g. unknown keys) is dropped
+- `/guncore kits save <id>` - (ops) saves your inventory (main, armor, offhand) as a kit in `kits.json`, replacing a kit with the same id. Empty slots are not saved
+- `/guncore kits list` - (ops) lists all kit ids
+- `/guncore kits give <id> [player]` - (ops) gives a kit to you or the given player (see [`kits.json`](#kitsjson))
+- `/guncore kits delete <id>` - (ops) deletes a kit from `kits.json`
 - `/getitemnbt` - (ops) prints the held item's id, damage and NBT in chat, in the same format as the `nbtData` field of the item catalogs
 - `/game start|end|reset|pause` - controls the current round
 - `/game mode <ffa|tdm|hostage>` / `/game mode_variant <time|lives|kills>` - sets gamemode and win condition
@@ -89,7 +91,7 @@ Guncore has no weapon mod dependency. Guns and ammo are plain item registry IDs 
 
 Run `/guncore help` in-game for the full up-to-date list.
 
-Items handed out by the equipment menu (guns, ammo, attachments, build-a-class items, armor; not CSG kit contents) can't be dropped while a round isn't running. During a round they can be thrown out.
+Items handed out by the equipment menu (guns, ammo, attachments, build-a-class items, armor; not kit contents) can't be dropped while a round isn't running. During a round they can be thrown out.
 
 ## Player profiles
 
@@ -114,7 +116,9 @@ All config lives **server-side** only, under the server's Forge config directory
 
 ```
 config/guncore/
+├── config.json             # mod behaviour options (file only)
 ├── settings.json           # game / world / equipment settings (also edited in-game)
+├── kits.json               # kit contents (also edited with /guncore kits)
 ├── stats.db                # player profiles (SQLite, written by the mod, see "Player profiles")
 ├── menus/
 │   ├── gun_categories.json     # weapon categories shown in the weapon menus
@@ -122,7 +126,7 @@ config/guncore/
 │   ├── kit_classes.json        # kit classes shown in the kits menu
 │   └── maps.json               # maps shown in the locations menu
 └── catalog/
-    ├── kits.json               # kit-based: loadout kits (CSG Kits IDs)
+    ├── kits.json               # kit-based: loadout kits shown in the menu
     ├── kit-gadgets.json        # kit-based: gadgets
     ├── primary-weapons.json    # both modes: primary guns + ammo (item IDs of your weapon mod)
     ├── secondary-weapons.json  # both modes: secondary guns + ammo
@@ -138,6 +142,42 @@ config/guncore/
 ```
 
 Edit the JSON, then run `/guncore config_reload` (or restart) - the server re-reads the files and pushes the updated menus and catalog to every connected client, no client-side files or restarts needed.
+
+### `config.json`
+
+Options for how the mod itself behaves (as opposed to `settings.json`, which defines the game). Only edited in the file: created with defaults on first start, missing values are filled in on load. Apply changes with `/guncore config_reload` (or a restart).
+
+- `kitsOverrideInventory` - whether giving a kit clears the whole inventory (main, armor and offhand) first. When `false` (default), only the slots the kit defines are overwritten and the rest of the inventory is left as is.
+
+### `kits.json`
+
+The kits Guncore gives out: a JSON **array**, one object per kit, ids must be unique. Edit by hand or with `/guncore kits save|delete` (those rewrite the whole file, so comments and unknown keys are dropped). Reload hand edits with `/guncore config_reload`.
+
+```json
+[
+  {
+    "id": "hunter",
+    "inventory": {
+      "0:1": { "id": "minecraft:iron_sword", "amount": 1 },
+      "0:2": { "id": "minecraft:bow", "amount": 1, "nbtData": "{ench:[{id:48s,lvl:2s}]}" },
+      "1:2": { "id": "minecraft:arrow", "amount": 32 },
+      "0:9": { "id": "minecraft:wool", "amount": 64, "damage": 14 }
+    },
+    "armor": {
+      "helmet": { "id": "minecraft:leather_helmet", "amount": 1 },
+      "chestplate": { "id": "minecraft:leather_chestplate", "amount": 1 },
+      "leggings": { "id": "minecraft:leather_leggings", "amount": 1 },
+      "boots": { "id": "minecraft:leather_boots", "amount": 1 }
+    },
+    "offhand": { "id": "minecraft:shield", "amount": 1 }
+  }
+]
+```
+
+- `inventory` keys are `"<line>:<column>"`: line `0` is the hotbar, `1` the storage row right above it, `3` the top row; columns go `1` (left) to `9` (right).
+- Items have an `id` (item registry name) and `amount`; `damage` (metadata) and `nbtData` (SNBT, see `/getitemnbt`) are optional.
+- `inventory`, `armor` pieces and `offhand` are all optional. Slots a kit doesn't define are left untouched when it's given, unless `kitsOverrideInventory` is on in `config.json`.
+- Invalid slot keys and unknown item ids are logged on load and skipped when the kit is given.
 
 ### `settings.json`
 
@@ -175,7 +215,7 @@ Default gun categories: `assault_rifle`, `battle_rifle`, `dmr`, `lmg`, `smg`, `s
 
 Each catalog file is a JSON **array** of entries. Every entry shares `enabled`, `name` and `descriptionLines` (supports `&`-color codes); the rest depends on the catalog. Set `enabled: false` to hide an entry without deleting it.
 
-**`kits.json`** - `kitId` is what gets passed to `csg_kit give <kitId> <player>`; `variantIds` lists optional kit variants selectable via the same command:
+**`kits.json`** - `kitId` is the `id` of a kit in `config/guncore/kits.json` (its contents); `variantIds` lists optional kit variants, given with `/guncore kits give <id>`:
 
 ```json
 {
@@ -247,7 +287,7 @@ Optional `ammoNbtData` applies SNBT to the issued ammo stack. For a 30-round Mod
 
 **`armor.json`** - a set of armor pieces (any piece may be omitted): `helmetItemId`, `chestplateItemId`, `leggingsItemId`, `bootsItemId`, plus `name`, `rarity`, `descriptionLines`.
 
-**`base-items.json`** - items given by the "Get base items" button of build-a-class mode. Same item format as above, but `rarity` and `additionalItems` are ignored (base items are always common). Only the first 4 entries are used; they go to slots `0:8`, `0:17`, `0:26` and `0:35` (bottom to top). Defaults to 64 cooked beef:
+**`base-items.json`** - items given by the "Get base items" button of build-a-class mode. Same item format as above, but `rarity` and `additionalItems` are ignored (base items are always common). Only the first 4 entries are used; they go to the last column: slot `0:9` (hotbar), then `3:9`, `2:9` and `1:9` (top to bottom, in [`kits.json`](#kitsjson) slot notation). Defaults to 64 cooked beef:
 
 ```json
 {
@@ -276,10 +316,10 @@ Optional `ammoNbtData` applies SNBT to the issued ammo stack. For a 30-round Mod
 
 Switch with `/game equipment <kits|builder>` (ops, not during a round). `/menu` -> Equipment opens the menu of the active mode.
 
-- **kits**: a CSG kit, a primary + secondary weapon (Weapons -> Primary/Secondary) and a gadget from `kit-gadgets.json`.
-- **builder** (default): pick every slot yourself - primary weapon, secondary weapon, lethal, tactical, gadget, two utilities, consumable and an armor set. Hotbar slots 1-8 hold the main items (extras sit above them); the "Get base items" button fills the last column (slots `0:8`, `0:17`, `0:26`, `0:35`) with the items from `base-items.json`. "Restore selection" gives back everything you selected (e.g. after a round), "Reset selection" removes it all and frees the rarity score. Mythic weapons are meant to need both "Mythic Weapon Voucher" items (one from gadgets, one from utility), this is not enforced by the mod.
+- **kits**: a kit from `kits.json`, a primary + secondary weapon (Weapons -> Primary/Secondary) and a gadget from `kit-gadgets.json`.
+- **builder** (default): pick every slot yourself - primary weapon, secondary weapon, lethal, tactical, gadget, two utilities, consumable and an armor set. Hotbar slots 1-8 hold the main items (extras sit above them); the "Get base items" button fills the last column (slots `0:9`, `3:9`, `2:9`, `1:9`) with the items from `base-items.json`. "Restore selection" gives back everything you selected (e.g. after a round), "Reset selection" removes it all and frees the rarity score. Mythic weapons are meant to need both "Mythic Weapon Voucher" items (one from gadgets, one from utility), this is not enforced by the mod.
 
-Every selection list has a "Deselect" button left of "Select random" in the top row: it removes that pick and frees its rarity score. Deselecting a kit clears the inventory (kit items aren't tracked) and gives back the selected weapons and gadget.
+Every selection list has a "Deselect" button left of "Select random" in the top row: it removes that pick and frees its rarity score. Deselecting a kit empties the kit's slots and gives back the selected weapons, gadget and attachments.
 
 Equipment can't be changed while a round is running (paused and not-started rounds are fine).
 
@@ -291,7 +331,7 @@ Both modes have an **Attachments** button (kits: Weapons -> between primary and 
 
 With `/game loadout_system rarity_score` every pick costs points by its rarity, and a loadout can't go over the max score of the active equipment mode. Picks that would go over it are denied, and each accepted pick shows the loadout's score in chat. The equipment menus also show the current score in the middle of the top row. With `flexible` (default) there are no limits. Turning mythics off (`/game mythics false`) works with both systems.
 
-- **Kit-based**: the kit, both weapons and the kit gadget count. Picking a kit only replaces the previous kit's cost: the kit replaces the inventory, then the selected weapons and gadget are given back.
+- **Kit-based**: the kit, both weapons and the kit gadget count. Picking a kit only replaces the previous kit's cost: the previous kit's slots are emptied, the new kit is given, then the selected weapons, gadget and attachments are given back on top.
 - **Build-a-class**: every slot counts; replacing a slot only counts the new item.
 - Kits count by tier: basic = common, advanced = uncommon, complex = rare, professional = epic, forbidden = legendary, special = mythic.
 

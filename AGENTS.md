@@ -5,8 +5,8 @@ This file provides guidance to agents when working with code in this repository.
 ## Project
 
 Guncore is a Forge mod (Minecraft 1.12.2, Java 8, ForgeGradle 3) that adds a game-control layer for gun PVP servers: 
-rounds (FFA / TDM / Hostage), equipment selection (CSG kits or build-a-class), stats, HUD and an in-game GUI menu. It 
-adds no guns itself; it references weapon items from any weapon mod by ID (Vic's Modern Warfare 2.0 in the examples) and runs CSG Kits commands by ID. See `README.md`
+rounds (FFA / TDM / Hostage), equipment selection (kits or build-a-class), stats, HUD and an in-game GUI menu. It 
+adds no guns itself; it references weapon items from any weapon mod by ID (Vic's Modern Warfare 2.0 in the examples). Kits are its own (`config/guncore/kits.json`, `server/kits/`). See `README.md`
 for the player/admin-facing config and command docs (keep it in sync when changing commands or JSON formats).
 
 Two version branches live in this repo: `1.12.2` (this one) and `1.20.1` (separate codebase, TACZ). Do not port code 
@@ -23,7 +23,7 @@ between them blindly.
 - No tests exist (`src/test` is empty). Verify by building and running in the dev client/server.
 - The mod version is set in `build.gradle` (`version`); `GuncoreMod.VERSION` is a separate, stale constant - bump
 `build.gradle` for releases.
-- `mods/` (weapon mod jars), `run/` and `server_config/` (copy of the live server's `config/guncore` + CSG config) are 
+- `mods/` (weapon mod jars), `run/` and `server_config/` (copy of the live server's `config/guncore`) are 
 local-only; `run/` and `server_config/` are gitignored.
 
 ## Architecture
@@ -46,11 +46,15 @@ are wired via `@SidedProxy` in `GuncoreMod`.
 - Catalog and menu sections are both `Registry`s (`common/config/registry/`): one enum of JSON files per registry, own config directory, synced via `SyncRegistryPacket`. `ConfigManager` loads them in order - menu sections (`menus/`, `MenuSectionType`: gun categories, kit classes, maps) before the catalog, since catalog entries reference section ids (`category`, `class`, `mapId`).
 - Catalogs are defined by the `CatalogType` enum (file name, entry class, example supplier) - adding a catalog means a new enum value + entry class under `common/config/catalog/`, plus a menu page if it should be selectable.
 - All packets are registered in `PacketHandler.init()`; the `packetId++` order defines the wire IDs, so client and server must run the same mod version and new packets must be appended consistently. Each packet is a nested `Handler` class and does its work in `addScheduledTask` on the world thread.
-- GUI actions are mostly implemented by sending a packet or a command string: `CommandExecutor.execute()` runs the command directly on a server, or sends `ExecuteCommandPacket` from a client, which the server runs **as the server**. Kits are handed out this way (`csg_kit give <kitId> <player>`), so new GUI features usually mean either a new packet or a new `/game` subcommand.
+- GUI actions are mostly implemented by sending a packet or a command string: `CommandExecutor.execute()` runs the command directly on a server, or sends `ExecuteCommandPacket` from a client, which the server runs **as the server**. New GUI features usually mean either a new packet or a new `/game` subcommand.
 
 ### Equipment modes
 
-`EquipmentMode.KITS` (CSG kit + primary + secondary + kit gadget) vs `BUILDER` (build-a-class: weapon/lethal/tactical/gadget/2 utilities/consumable/armor), switched via `/game equipment`, not allowed while a round is running. Builder mode relies on a CSG `base` kit using only hotbar slots `0:8`, `0:17`, `0:26`, `0:35` (see README).
+`EquipmentMode.KITS` (kit + primary + secondary + kit gadget) vs `BUILDER` (build-a-class: weapon/lethal/tactical/gadget/2 utilities/consumable/armor), switched via `/game equipment`, not allowed while a round is running. Builder mode puts base items into the last inventory column (indexes 8, 17, 26, 35).
+
+### Kits
+
+`server/kits/`: `KitManager` holds `kits.json` (loaded on server start and `/guncore config_reload`, rewritten by `/guncore kits save|delete`), `KitGiver` applies/clears/captures kits on a player inventory, `data/KitSlot` translates `"<line>:<column>"` keys (line 0 = hotbar, 3 = top row) to `mainInventory` indexes. Catalog `KitEntry.kitId` references a kit id. `config.json` (`ModConfig`, file-only) holds mod behaviour such as `kitsOverrideInventory`.
 
 ## Gotchas
 

@@ -2,6 +2,7 @@ package io.github.duckysmacky.guncore;
 
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
 import io.github.duckysmacky.guncore.server.game.GameManager;
+import io.github.duckysmacky.guncore.server.kits.KitManager;
 import io.github.duckysmacky.guncore.server.commands.GetItemNbtCommand;
 import io.github.duckysmacky.guncore.server.commands.GuncoreCommand;
 import io.github.duckysmacky.guncore.server.commands.GameCommand;
@@ -23,8 +24,7 @@ import org.apache.logging.log4j.Logger;
 @Mod(
     modid = GuncoreMod.MODID,
     name = GuncoreMod.NAME,
-    version = GuncoreMod.VERSION,
-    dependencies = "required-after:customstartinggear"
+    version = GuncoreMod.VERSION
 )
 public class GuncoreMod {
     public static final String MODID = "guncore";
@@ -70,6 +70,7 @@ public class GuncoreMod {
         event.registerServerCommand(new GameCommand());
 
         ConfigManager.instance().load();
+        KitManager.instance().load();
         GameManager.applyWorldSettings(event.getServer());
         GameManager.registerPrompts();
         StatsDatabase.instance().open();
