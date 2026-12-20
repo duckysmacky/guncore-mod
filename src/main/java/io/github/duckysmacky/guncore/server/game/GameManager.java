@@ -15,6 +15,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.scores.Scoreboard;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.server.ServerLifecycleHooks;
 
@@ -57,21 +58,33 @@ public class GameManager {
         return state == GameState.RUNNING;
     }
 
+    // Creates the vanilla scoreboard teams mirroring the mod ones; safe to call repeatedly
+    private static void ensureVanillaTeams() {
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (server == null) return;
+
+        Scoreboard scoreboard = server.getScoreboard();
+
+        for (Team team : Team.values()) {
+            String name = team.scoreboardName();
+
+            if (scoreboard.getPlayerTeam(name) == null)
+                CommandExecutor.execute("team add " + name);
+
+            if (team == Team.NONE) {
+                CommandExecutor.execute("team modify none nametagVisibility never");
+                CommandExecutor.execute("team modify none seeFriendlyInvisibles false");
+            } else {
+                CommandExecutor.execute("team modify " + name + " nametagVisibility hideForOtherTeams");
+                CommandExecutor.execute("team modify " + name + " color " + team.color.getName());
+            }
+        }
+    }
+
     public static void setupWorldSettings() {
+        ensureVanillaTeams();
+
         String[] commandChain = new String[]{
-            "team add none",
-            "team add blue",
-            "team add red",
-            "team add yellow",
-            "team add green",
-            "team add purple",
-            "team modify none nametagVisibility never",
-            "team modify none seeFriendlyInvisibles false",
-            "team modify blue nametagVisibility hideForOtherTeams",
-            "team modify red nametagVisibility hideForOtherTeams",
-            "team modify yellow nametagVisibility hideForOtherTeams",
-            "team modify green nametagVisibility hideForOtherTeams",
-            "team modify purple nametagVisibility hideForOtherTeams",
             "gamerule doWeatherCycle false",
             "gamerule doDaylightCycle false",
             "gamerule doFireTick false",
@@ -96,6 +109,7 @@ public class GameManager {
         }
 
         GuncoreMod.LOGGER.info("[{}] {}", ID, "Updating player list from server");
+        ensureVanillaTeams();
         server.getPlayerList().getPlayers().forEach(
             p -> playerStats.computeIfAbsent(p.getUUID(), k -> {
                 switchTeamTo(p.getUUID(), Team.NONE);
@@ -302,8 +316,9 @@ public class GameManager {
         if (gameMode == GameMode.FFA)
             setGameMode(GameMode.TDM);
 
+        ensureVanillaTeams();
         switchTeamTo(player.getUUID(), team);
-        String command = String.format("team join %s %s", team.display.toLowerCase(), player.getScoreboardName());
+        String command = String.format("team join %s %s", team.scoreboardName(), player.getScoreboardName());
         CommandExecutor.execute(command);
 
         ServerBroadcaster.message(String.format(
