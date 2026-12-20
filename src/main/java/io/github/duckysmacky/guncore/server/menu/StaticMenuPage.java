@@ -8,9 +8,11 @@ import net.minecraft.world.Container;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.BooleanSupplier;
 
 public abstract class StaticMenuPage extends BaseMenuPage {
     private final Map<Integer, MenuEntry> entries = new HashMap<>();
+    private final Map<Integer, BooleanSupplier> visibility = new HashMap<>();
 
     public StaticMenuPage(String title, BaseMenuPage parent, int rows, int cols) {
         super(title, parent, rows, cols);
@@ -19,12 +21,25 @@ public abstract class StaticMenuPage extends BaseMenuPage {
     public void addEntry(MenuEntry entry, int row, int col) {
         int slot = row * cols + col;
         entries.put(slot, entry);
+        visibility.remove(slot);
+    }
+
+    public void addEntry(MenuEntry entry, int row, int col, BooleanSupplier visible) {
+        int slot = row * cols + col;
+        entries.put(slot, entry);
+        visibility.put(slot, visible);
+    }
+
+    private boolean isVisible(int slot) {
+        BooleanSupplier condition = visibility.get(slot);
+        return condition == null || condition.getAsBoolean();
     }
 
     @Override
-    public void fillInventory(Container inventory) {
+    public void fillInventory(Container inventory, ServerPlayer player) {
         for (Map.Entry<Integer, MenuEntry> e : entries.entrySet()) {
-            inventory.setItem(e.getKey(), e.getValue().getIcon());
+            if (!isVisible(e.getKey())) continue;
+            inventory.setItem(e.getKey(), e.getValue().getIcon(player));
         }
 
         // back button
@@ -35,7 +50,7 @@ public abstract class StaticMenuPage extends BaseMenuPage {
 
     @Override
     public void handleClick(int slot, ServerPlayer player) {
-        if (entries.containsKey(slot)) {
+        if (entries.containsKey(slot) && isVisible(slot)) {
             entries.get(slot).onClick(player);
         } else if (parent != null && slot == getBackButtonSlot()) {
             ServerSoundPlayer.playFor(player, SoundEvents.UI_BUTTON_CLICK.get(), 1f, 1f);

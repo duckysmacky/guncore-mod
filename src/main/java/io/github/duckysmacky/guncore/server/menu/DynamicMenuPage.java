@@ -21,7 +21,7 @@ public abstract class DynamicMenuPage extends BaseMenuPage {
     }
 
     @Override
-    public void fillInventory(Container inventory) {
+    public void fillInventory(Container inventory, ServerPlayer player) {
         int startRow = 1; // offset
         int startCol = 1;
         int maxCols = cols - 2;
@@ -30,7 +30,7 @@ public abstract class DynamicMenuPage extends BaseMenuPage {
             int row = startRow + i / maxCols;
             int col = startCol + i % maxCols;
             int slot = row * cols + col;
-            inventory.setItem(slot, entries.get(i).getIcon());
+            inventory.setItem(slot, entries.get(i).getIcon(player));
         }
 
         // back button

@@ -2,7 +2,7 @@ package io.github.duckysmacky.guncore.server.game;
 
 import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
-import io.github.duckysmacky.guncore.common.config.GameConfig;
+import io.github.duckysmacky.guncore.common.config.Settings;
 import io.github.duckysmacky.guncore.common.game.*;
 import io.github.duckysmacky.guncore.common.network.PacketHandler;
 import io.github.duckysmacky.guncore.common.network.packets.SyncGameInfoPacket;
@@ -10,9 +10,14 @@ import io.github.duckysmacky.guncore.common.util.TextUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.FallingBlockEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.scores.Scoreboard;
@@ -26,23 +31,30 @@ import java.util.stream.Collectors;
 public class GameManager {
     private static final String ID = "GameManager";
     private static final int[] announcementIntervalsSecs = new int[]{1200, 900, 600, 300, 180, 120, 60, 30, 10, 5, 4, 3, 2, 1};
+    private static final Map<String, GameRules.Key<GameRules.BooleanValue>> WORLD_GAMERULES = new LinkedHashMap<>();
+
+    static {
+        WORLD_GAMERULES.put("doWeatherCycle", GameRules.RULE_WEATHER_CYCLE);
+        WORLD_GAMERULES.put("doDaylightCycle", GameRules.RULE_DAYLIGHT);
+        WORLD_GAMERULES.put("doFireTick", GameRules.RULE_DOFIRETICK);
+        WORLD_GAMERULES.put("doTileDrops", GameRules.RULE_DOBLOCKDROPS);
+        WORLD_GAMERULES.put("naturalRegeneration", GameRules.RULE_NATURAL_REGENERATION);
+        WORLD_GAMERULES.put("doMobSpawning", GameRules.RULE_DOMOBSPAWNING);
+    }
+
     private static GameManager instance;
     private final Map<UUID, PlayerStats> playerStats;
     private final Map<Team, List<UUID>> teams;
-    private GameMode gameMode;
-    private GameMode.Variant gameModeVariant;
     private GameState state;
     private int roundDurationSec;
-    private boolean killOnlyLifeLoss;
+    /** Seconds since the last automatic item cleanup */
+    private int itemCleanupSec;
 
     private GameManager() {
         this.playerStats = new HashMap<>();
         this.teams = new EnumMap<>(Team.class);
         Arrays.stream(Team.values()).forEach(t -> teams.put(t, new ArrayList<>()));
-        this.gameMode = GameMode.FFA;
-        this.gameModeVariant = GameMode.Variant.LIVES;
         this.state = GameState.NOT_STARTED;
-        this.killOnlyLifeLoss = true;
     }
 
     public static GameManager instance() {
@@ -84,20 +96,67 @@ public class GameManager {
     public static void setupWorldSettings() {
         ensureVanillaTeams();
 
-        String[] commandChain = new String[]{
-            "gamerule doWeatherCycle false",
-            "gamerule doDaylightCycle false",
-            "gamerule doFireTick false",
-            "gamerule doTileDrops false",
-            "gamerule keepInventory true",
-            "gamerule doMobSpawning false",
-            "gamerule spawnRadius 0",
-            "gamerule naturalRegeneration true"
-        };
+        Settings defaults = Settings.createDefault();
+        settings().world.gamerules.clear();
+        settings().world.gamerules.putAll(defaults.world.gamerules);
+        ConfigManager.instance().saveSettings();
 
-        Arrays.stream(commandChain).forEach(CommandExecutor::execute);
-        ServerBroadcaster.message("&a&lWorld setup complete");
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (server != null) {
+            applyWorldSettings(server);
+            server.getGameRules().getRule(GameRules.RULE_SPAWN_RADIUS).set(0, server);
+        }
+
+        announceSetting("World settings", "defaults");
+    }
+
+    /** Announces a changed setting to everyone so the format stays uniform */
+    public static void announceSetting(String setting, String value) {
+        ServerBroadcaster.message(String.format("&6&lSetting &8| &f%s &7set to &e&l%s", setting, value));
         ServerSoundPlayer.playForAll(SoundEvents.NOTE_BLOCK_HARP.get(), 1f, 1f);
+    }
+
+    private static void setGamerule(MinecraftServer server, String rule, boolean value) {
+        GameRules.Key<GameRules.BooleanValue> key = WORLD_GAMERULES.get(rule);
+        if (key != null) {
+            server.getGameRules().getRule(key).set(value, server);
+        }
+    }
+
+    /** Runs every saved gamerule on the given server. Called on server start and config reload. */
+    public static void applyWorldSettings(MinecraftServer server) {
+        if (server == null) return;
+
+        // not configurable: the mod hands out loadouts itself, so dropped loadouts must never happen
+        server.getGameRules().getRule(GameRules.RULE_KEEPINVENTORY).set(true, server);
+
+        settings().world.gamerules.forEach((rule, value) -> setGamerule(server, rule, value));
+    }
+
+    public static Set<String> worldGamerules() {
+        return Collections.unmodifiableSet(settings().world.gamerules.keySet());
+    }
+
+    public static boolean isWorldGamerule(String rule) {
+        return Boolean.TRUE.equals(settings().world.gamerules.get(rule));
+    }
+
+    public static void setWorldGamerule(String rule, boolean value) {
+        if (!settings().world.gamerules.containsKey(rule)) {
+            throw new IllegalArgumentException("Unknown world gamerule: " + rule);
+        }
+
+        settings().world.gamerules.put(rule, value);
+        ConfigManager.instance().saveSettings();
+
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (server != null) setGamerule(server, rule, value);
+
+        announceSetting(rule, value ? "enabled" : "disabled");
+    }
+
+    private static Settings settings() {
+        return ConfigManager.instance().getSettings();
     }
 
     public void updatePlayerList() {
@@ -130,11 +189,11 @@ public class GameManager {
             playerStats.values().forEach(p -> {
                 p.resetStats();
 
-                if (gameModeVariant == GameMode.Variant.LIVES)
+                if (getGameModeVariant() == GameMode.Variant.LIVES)
                     p.setLives(getStartingLives());
             });
 
-            if (gameMode != GameMode.FFA) {
+            if (getGameMode() != GameMode.FFA) {
                 teams.get(Team.NONE).forEach(
                     p -> ServerBroadcaster.warning(String.format("&7Player &f&l%s &7didn't join any team!", playerStats.get(p).getUsername()))
                 );
@@ -186,10 +245,10 @@ public class GameManager {
 
     public void tick(int tickCount) {
         // every second
-        if (state == GameState.RUNNING & tickCount % 20 == 0) {
+        if (state == GameState.RUNNING && tickCount % 20 == 0) {
             roundDurationSec++;
 
-            if (gameModeVariant == GameMode.Variant.TIME) {
+            if (getGameModeVariant() == GameMode.Variant.TIME) {
                 int roundTimeLeftSecs = getRoundLengthSec() - roundDurationSec;
 
                 if (Arrays.stream(announcementIntervalsSecs).anyMatch(s -> s == roundTimeLeftSecs))
@@ -200,18 +259,28 @@ public class GameManager {
             }
         }
 
-        // every 0.5 second
-        if (tickCount % 10 == 0) {
-            Map<UUID, Team> playerTeams = new HashMap<>();
-            playerStats.keySet().forEach(uuid -> playerTeams.put(uuid, getPlayerTeam(uuid)));
-
-            SyncGameInfoPacket packet = new SyncGameInfoPacket(
-                gameMode, gameModeVariant, state, roundDurationSec,
-                getRoundLengthSec(), getKillTarget(),
-                playerStats, playerTeams
-            );
-            PacketHandler.CHANNEL.send(PacketDistributor.ALL.noArg(), packet);
+        if (isItemCleanup() && tickCount % 20 == 0 && ++itemCleanupSec >= settings().world.itemCleanupIntervalSec) {
+            itemCleanupSec = 0;
+            clearDroppedItems();
         }
+
+        // every 0.5 second
+        if (tickCount % 10 == 0) syncToClients();
+    }
+
+    public void syncToClients() {
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (server == null) return;
+
+        Map<UUID, Team> playerTeams = new HashMap<>();
+        playerStats.keySet().forEach(uuid -> playerTeams.put(uuid, getPlayerTeam(uuid)));
+
+        SyncGameInfoPacket packet = new SyncGameInfoPacket(
+            getGameMode(), getGameModeVariant(), state, roundDurationSec,
+            getRoundLengthSec(), getKillTarget(),
+            playerStats, playerTeams
+        );
+        PacketHandler.CHANNEL.send(PacketDistributor.ALL.noArg(), packet);
     }
 
     public void onPlayerKill(ServerPlayer killer, ServerPlayer victim) {
@@ -233,7 +302,7 @@ public class GameManager {
     public void onEnvironmentalDeath(ServerPlayer victim) {
         if (state != GameState.RUNNING) return;
 
-        registerDeath(victim, !killOnlyLifeLoss);
+        registerDeath(victim, !isKillOnlyLifeLoss());
     }
 
     private void registerDeath(ServerPlayer victim, boolean loseLife) {
@@ -249,7 +318,7 @@ public class GameManager {
     }
 
     private void announceLivesLeft(ServerPlayer victim, PlayerStats victimStats) {
-        if (gameModeVariant != GameMode.Variant.LIVES) return;
+        if (getGameModeVariant() != GameMode.Variant.LIVES) return;
 
         if (victimStats.getLives() <= 0) {
             victim.setGameMode(GameType.SPECTATOR);
@@ -313,7 +382,7 @@ public class GameManager {
     }
 
     public void joinTeam(ServerPlayer player, Team team) {
-        if (gameMode == GameMode.FFA)
+        if (getGameMode() == GameMode.FFA)
             setGameMode(GameMode.TDM);
 
         ensureVanillaTeams();
@@ -335,9 +404,10 @@ public class GameManager {
                 CommandExecutor.execute("team join none @a");
             }
 
-            this.gameMode = gameMode;
-            ServerBroadcaster.message("&fGame mode set to &l" + gameMode.display);
-            ServerSoundPlayer.playForAll(SoundEvents.NOTE_BLOCK_HARP.get(), 1f, 1f);
+            settings().game.mode = gameMode;
+            ConfigManager.instance().saveSettings();
+            syncToClients();
+            announceSetting("Game mode", gameMode.display);
         } else {
             ServerBroadcaster.error("&7There is already a round in progress!");
             ServerSoundPlayer.playForAll(SoundEvents.VILLAGER_NO, 1f, 1f);
@@ -346,9 +416,10 @@ public class GameManager {
 
     public void setGameModeVariant(GameMode.Variant gameModeVariant) {
         if (state != GameState.RUNNING && state != GameState.PAUSED) {
-            this.gameModeVariant = gameModeVariant;
-            ServerBroadcaster.message("&fGame mode variant set to &l" + gameModeVariant.display);
-            ServerSoundPlayer.playForAll(SoundEvents.NOTE_BLOCK_HARP.get(), 1f, 1f);
+            settings().game.variant = gameModeVariant;
+            ConfigManager.instance().saveSettings();
+            syncToClients();
+            announceSetting("Win condition", gameModeVariant.display);
         } else {
             ServerBroadcaster.error("&7There is already a round in progress!");
             ServerSoundPlayer.playForAll(SoundEvents.VILLAGER_NO, 1f, 1f);
@@ -361,52 +432,72 @@ public class GameManager {
         return playerStats.get(uuid);
     }
 
-    private int getRoundLengthSec() {
-        GameConfig gameConfig = ConfigManager.instance().getGameConfig();
-
-        return switch (gameMode) {
-            case FFA -> gameConfig.ffaConfig().roundLengthSec();
-            case TDM -> gameConfig.tdmConfig().roundLengthSec();
-            case HOSTAGE -> gameConfig.hostageConfig().roundLengthSec();
-        };
+    public int getRoundLengthSec() {
+        return settings().game.configFor(getGameMode()).roundLengthSec;
     }
 
-    private int getStartingLives() {
-        GameConfig gameConfig = ConfigManager.instance().getGameConfig();
-
-        return switch (gameMode) {
-            case FFA -> gameConfig.ffaConfig().startingLives();
-            case TDM -> gameConfig.tdmConfig().startingLives();
-            case HOSTAGE -> gameConfig.hostageConfig().startingLives();
-        };
+    public int getStartingLives() {
+        return settings().game.configFor(getGameMode()).startingLives;
     }
 
-    private int getKillTarget() {
-        GameConfig gameConfig = ConfigManager.instance().getGameConfig();
-
-        return switch (gameMode) {
-            case FFA -> gameConfig.ffaConfig().killTarget();
-            case TDM -> gameConfig.tdmConfig().killTarget();
-            case HOSTAGE -> gameConfig.hostageConfig().killTarget();
-        };
+    public int getKillTarget() {
+        return settings().game.configFor(getGameMode()).killTarget;
     }
 
     public GameMode getGameMode() {
-        return gameMode;
+        return settings().game.mode;
     }
 
     public GameMode.Variant getGameModeVariant() {
-        return gameModeVariant;
+        return settings().game.variant;
     }
 
     public boolean isKillOnlyLifeLoss() {
-        return killOnlyLifeLoss;
+        return settings().game.killOnlyLifeLoss;
     }
 
     public void setKillOnlyLifeLoss(boolean killOnlyLifeLoss) {
-        this.killOnlyLifeLoss = killOnlyLifeLoss;
-        ServerBroadcaster.message("&fKill-only life loss set to &l" + killOnlyLifeLoss);
-        ServerSoundPlayer.playForAll(SoundEvents.NOTE_BLOCK_HARP.get(), 1f, 1f);
+        settings().game.killOnlyLifeLoss = killOnlyLifeLoss;
+        ConfigManager.instance().saveSettings();
+        syncToClients();
+        announceSetting("Kill-only life loss", killOnlyLifeLoss ? "enabled" : "disabled");
+    }
+
+    public boolean isItemPickup() {
+        return settings().world.itemPickup;
+    }
+
+    public void setItemPickup(boolean itemPickup) {
+        settings().world.itemPickup = itemPickup;
+        ConfigManager.instance().saveSettings();
+        announceSetting("Item pickup", itemPickup ? "enabled" : "disabled");
+    }
+
+    public boolean isItemCleanup() {
+        return settings().world.itemCleanup;
+    }
+
+    public void setItemCleanup(boolean itemCleanup) {
+        settings().world.itemCleanup = itemCleanup;
+        itemCleanupSec = 0;
+        ConfigManager.instance().saveSettings();
+        announceSetting("Automatic item cleanup", itemCleanup ? "enabled" : "disabled");
+    }
+
+    /** Silently removes dropped items and falling blocks in every loaded level */
+    public void clearDroppedItems() {
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (server == null) return;
+
+        for (ServerLevel level : server.getAllLevels()) {
+            List<Entity> toRemove = new ArrayList<>();
+            for (Entity entity : level.getAllEntities()) {
+                if (entity instanceof ItemEntity || entity instanceof FallingBlockEntity) {
+                    toRemove.add(entity);
+                }
+            }
+            toRemove.forEach(Entity::discard);
+        }
     }
 
     public long getRoundDurationSec() {
@@ -430,8 +521,11 @@ public class GameManager {
     }
 
     private void checkRoundEndConditions() {
-        if (gameModeVariant == GameMode.Variant.LIVES) {
-            if (gameMode == GameMode.FFA) {
+        GameMode mode = getGameMode();
+        GameMode.Variant variant = getGameModeVariant();
+
+        if (variant == GameMode.Variant.LIVES) {
+            if (mode == GameMode.FFA) {
                 long playersAlive = playerStats.values().stream()
                     .filter(p -> p.getLives() > 0)
                     .count();
@@ -448,8 +542,8 @@ public class GameManager {
                 if (aliveTeams.size() <= 1)
                     endRound();
             }
-        } else if (gameModeVariant == GameMode.Variant.KILLS) {
-            if (gameMode == GameMode.FFA) {
+        } else if (variant == GameMode.Variant.KILLS) {
+            if (mode == GameMode.FFA) {
                 if (playerStats.values().stream().anyMatch(p -> p.getKills() >= getKillTarget()))
                     endRound();
             } else {
@@ -460,7 +554,7 @@ public class GameManager {
     }
 
     private void determineWinner() {
-        if (gameMode == GameMode.FFA) {
+        if (getGameMode() == GameMode.FFA) {
             PlayerStats topPlayer = pickFfaWinner();
 
             if (topPlayer != null) {
@@ -479,7 +573,7 @@ public class GameManager {
     }
 
     private PlayerStats pickFfaWinner() {
-        if (gameModeVariant == GameMode.Variant.LIVES) {
+        if (getGameModeVariant() == GameMode.Variant.LIVES) {
             Optional<PlayerStats> survivor = playerStats.values().stream()
                 .filter(p -> p.getLives() > 0)
                 .min(PlayerStats.RANKING);
@@ -492,7 +586,7 @@ public class GameManager {
     }
 
     private Team pickTeamWinner() {
-        if (gameModeVariant == GameMode.Variant.LIVES) {
+        if (getGameModeVariant() == GameMode.Variant.LIVES) {
             Set<Team> aliveTeams = playerStats.entrySet().stream()
                 .filter(e -> e.getValue().getLives() > 0)
                 .map(Map.Entry::getKey)

@@ -18,7 +18,7 @@ public class ItemStackCustomizer {
         } else {
             this.item = item;
         }
-        this.displayTag = item.getOrCreateTagElement("display");
+        this.displayTag = this.item.getOrCreateTagElement("display");
         this.loreList = new ListTag();
     }
 
@@ -41,6 +41,21 @@ public class ItemStackCustomizer {
     public ItemStackCustomizer resetLore() {
         loreList = new ListTag();
         return this;
+    }
+
+    /** Returns a copy of the item with the enchantment glint and no visible enchantment tooltip */
+    public static ItemStack withGlint(ItemStack item) {
+        ItemStack glowing = item.copy();
+        CompoundTag enchantment = new CompoundTag();
+        enchantment.putString("id", "minecraft:unbreaking");
+        enchantment.putShort("lvl", (short) 1);
+        ListTag enchantments = new ListTag();
+        enchantments.add(enchantment);
+
+        CompoundTag tag = glowing.getOrCreateTag();
+        tag.put("Enchantments", enchantments);
+        tag.putInt("HideFlags", tag.getInt("HideFlags") | 1);
+        return glowing;
     }
 
     public ItemStack getItemStack() {

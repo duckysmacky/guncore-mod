@@ -8,15 +8,19 @@ import java.util.function.Supplier;
 
 public class ConfigManager {
     public static final String ID = "ConfigManager";
+    private static final String SETTINGS_FILE = "settings.json";
+    private static final String MOD_CONFIG_FILE = "config.json";
     private static ConfigManager instance;
     private final Gson gson;
     private final CatalogManager catalogManager;
-    private GameConfig gameConfig;
+    private Settings settings;
+    private ModConfig modConfig;
 
     private ConfigManager() {
         this.gson = new Gson();
         this.catalogManager = new CatalogManager();
-        this.gameConfig = GameConfig.createDefault();
+        this.settings = Settings.createDefault();
+        this.modConfig = ModConfig.createDefault();
     }
 
     public static ConfigManager instance() {
@@ -33,23 +37,40 @@ public class ConfigManager {
 
         catalogManager.load(loader);
 
-        String gameConfigJson = loader.readJSON("game.json", GameConfig::createDefault);
-        GameConfig parsedConfig = parseConfigJson(gameConfigJson, GameConfig.class, GameConfig::createDefault);
-        gameConfig = GameConfig.withDefaults(parsedConfig);
+        String settingsJson = loader.readJSON(SETTINGS_FILE, Settings::createDefault);
+        Settings parsedSettings = parseConfigJson(settingsJson, Settings.class, Settings::createDefault);
+        settings = Settings.withDefaults(parsedSettings);
 
-        // write back so values added in newer versions (e.g. killTarget) show up in the file
-        if (!gson.toJson(gameConfig).equals(gson.toJson(parsedConfig))) {
-            GuncoreMod.LOGGER.warn("[{}] 'game.json' had missing or invalid values, filled them in with defaults", ID);
-            loader.writeJSON("game.json", gameConfig);
+        // write back so values added in newer versions show up in the file
+        if (!gson.toJson(settings).equals(gson.toJson(parsedSettings))) {
+            GuncoreMod.LOGGER.warn("[{}] '{}' had missing or invalid values, filled them in with defaults", ID, SETTINGS_FILE);
+            saveSettings();
         }
+
+        String modConfigJson = loader.readJSON(MOD_CONFIG_FILE, ModConfig::createDefault);
+        ModConfig parsedModConfig = parseConfigJson(modConfigJson, ModConfig.class, ModConfig::createDefault);
+        modConfig = ModConfig.withDefaults(parsedModConfig);
+
+        if (!gson.toJson(modConfig).equals(gson.toJson(parsedModConfig))) {
+            GuncoreMod.LOGGER.warn("[{}] '{}' had missing or invalid values, filled them in with defaults", ID, MOD_CONFIG_FILE);
+            loader.writeJSON(MOD_CONFIG_FILE, modConfig);
+        }
+    }
+
+    public void saveSettings() {
+        new ConfigLoader().writeJSON(SETTINGS_FILE, settings);
     }
 
     public CatalogManager getCatalogManager() {
         return catalogManager;
     }
 
-    public GameConfig getGameConfig() {
-        return gameConfig;
+    public Settings getSettings() {
+        return settings;
+    }
+
+    public ModConfig getModConfig() {
+        return modConfig;
     }
 
     private <T> T parseConfigJson(String json, Class<T> configClass, Supplier<T> defaultValue) {

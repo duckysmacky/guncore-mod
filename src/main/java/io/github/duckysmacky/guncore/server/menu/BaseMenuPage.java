@@ -29,7 +29,7 @@ public abstract class BaseMenuPage {
         MenuManager.instance().setLastOpenedMenu(player, this);
 
         SimpleContainer inventory = new SimpleContainer(rows * cols);
-        fillInventory(inventory);
+        fillInventory(inventory, player);
 
         NetworkHooks.openScreen(player, new SimpleMenuProvider(
             (windowId, playerInv, p) -> new MenuPageContainer(windowId, inventory, this),
@@ -83,7 +83,7 @@ public abstract class BaseMenuPage {
     /**
      * Fill the inventory with the page's items
      */
-    public abstract void fillInventory(Container inventory);
+    public abstract void fillInventory(Container inventory, ServerPlayer player);
 
     /**
      * Handle click on a slot

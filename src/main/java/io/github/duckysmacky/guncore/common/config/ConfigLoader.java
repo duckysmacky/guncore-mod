@@ -1,6 +1,7 @@
 package io.github.duckysmacky.guncore.common.config;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import io.github.duckysmacky.guncore.GuncoreMod;
 import net.minecraftforge.fml.loading.FMLPaths;
 
@@ -17,7 +18,7 @@ public class ConfigLoader {
 
     public ConfigLoader() {
         this.configPath = FMLPaths.CONFIGDIR.get();
-        this.gson = new Gson();
+        this.gson = new GsonBuilder().setPrettyPrinting().create();
     }
 
     public <T> String readJSON(String filePath, Supplier<T> defaultValue) {
@@ -42,6 +43,8 @@ public class ConfigLoader {
 
     public void writeJSON(String filePath, Object value) {
         File file = getConfigFile(filePath);
+        File parent = file.getParentFile();
+        if (parent != null) parent.mkdirs();
 
         try (Writer writer = new FileWriter(file)) {
             gson.toJson(value, writer);

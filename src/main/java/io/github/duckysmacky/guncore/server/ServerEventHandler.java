@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -21,6 +22,7 @@ public class ServerEventHandler {
     @SubscribeEvent
     public static void onServerStarting(ServerStartingEvent event) {
         ConfigManager.instance().load();
+        GameManager.applyWorldSettings(event.getServer());
     }
 
     @SubscribeEvent
@@ -36,6 +38,13 @@ public class ServerEventHandler {
             GameManager.instance().tick(tickCount);
 
             if (tickCount >= 20) tickCount = 0;
+        }
+    }
+
+    @SubscribeEvent
+    public static void onItemPickup(EntityItemPickupEvent event) {
+        if (!GameManager.instance().isItemPickup()) {
+            event.setCanceled(true);
         }
     }
 

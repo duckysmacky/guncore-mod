@@ -18,6 +18,10 @@ public abstract class MenuEntry {
         return icon;
     }
 
+    public ItemStack getIcon(ServerPlayer player) {
+        return getIcon();
+    }
+
     /**
      * Called when player clicks this entry
      */

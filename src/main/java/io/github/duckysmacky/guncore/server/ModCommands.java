@@ -32,7 +32,7 @@ public class ModCommands {
     private static final String[] HELP_LINES = {
         "&6&l--- Guncore Commands ---",
         "&f/menu &7- Opens the equipment/game menu",
-        "&f/guncore config_reload &7- Reloads the mod config from disk",
+        "&f/guncore config_reload &7- (ops) Reloads the mod config from disk and refreshes menus",
         "&f/guncore help &7- Shows this list",
         "&f/game start|end|reset|pause &7- Controls the current round",
         "&f/game mode <ffa|tdm|hostage> &7- Sets the game mode",
@@ -40,6 +40,11 @@ public class ModCommands {
         "&f/game kills|lives|deaths <add|remove|set> <player> <amount> &7- Edits player stats",
         "&f/game register_kill <victim> [killer] &7- Registers a kill and a death",
         "&f/game kill_only_lives <true|false> &7- Toggles life loss on non-player-caused deaths",
+        "&f/game world <gamerule> <true|false> &7- Sets a world gamerule (saved to settings.json)",
+        "&f/game world setup &7- Resets world gamerules to defaults and sets up teams",
+        "&f/game item_pickup <true|false> &7- Toggles whether players can pick up items",
+        "&f/game item_cleanup <true|false> &7- Toggles automatic removal of dropped items and falling blocks",
+        "&f/game clear_items &7- Removes all dropped items and falling blocks once",
         "&f/game spawnpoint [player] &7- Sets a spawnpoint, survival mode, and bedrock at the target's location",
         "&f/game spawnpoint_all &7- Same, but for every online player",
         "&f/game scoreboard &7- Prints the scoreboard",
@@ -54,8 +59,10 @@ public class ModCommands {
         dispatcher.register(Commands.literal("guncore")
             .requires(src -> src.hasPermission(0))
             .then(Commands.literal("config_reload")
+                .requires(src -> src.hasPermission(2))
                 .executes(ctx -> {
                     ConfigManager.instance().load();
+                    GameManager.applyWorldSettings(ctx.getSource().getServer());
                     MenuManager.instance().refreshMenu();
                     ctx.getSource().sendSuccess(() -> Component.literal(TextUtils.translateColorCodes("&a&lGuncore config reloaded")), false);
                     return 1;
@@ -168,6 +175,51 @@ public class ModCommands {
                         return 1;
                     })
                 )
+            )
+            .then(Commands.literal("world")
+                .then(Commands.literal("setup")
+                    .executes(ctx -> {
+                        GameManager.setupWorldSettings();
+                        return 1;
+                    })
+                )
+                .then(Commands.argument("gamerule", StringArgumentType.word())
+                    .then(Commands.argument("enabled", BoolArgumentType.bool())
+                        .executes(ctx -> {
+                            String rule = StringArgumentType.getString(ctx, "gamerule");
+                            if (!GameManager.worldGamerules().contains(rule)) {
+                                ctx.getSource().sendFailure(Component.literal("Unknown world gamerule: " + rule));
+                                ctx.getSource().sendFailure(Component.literal("Possible values: " + GameManager.worldGamerules()));
+                                return 0;
+                            }
+                            GameManager.setWorldGamerule(rule, BoolArgumentType.getBool(ctx, "enabled"));
+                            return 1;
+                        })
+                    )
+                )
+            )
+            .then(Commands.literal("item_pickup")
+                .then(Commands.argument("enabled", BoolArgumentType.bool())
+                    .executes(ctx -> {
+                        GameManager.instance().setItemPickup(BoolArgumentType.getBool(ctx, "enabled"));
+                        return 1;
+                    })
+                )
+            )
+            .then(Commands.literal("item_cleanup")
+                .then(Commands.argument("enabled", BoolArgumentType.bool())
+                    .executes(ctx -> {
+                        GameManager.instance().setItemCleanup(BoolArgumentType.getBool(ctx, "enabled"));
+                        return 1;
+                    })
+                )
+            )
+            .then(Commands.literal("clear_items")
+                .executes(ctx -> {
+                    GameManager.instance().clearDroppedItems();
+                    ctx.getSource().sendSuccess(() -> Component.literal(TextUtils.translateColorCodes("&aCleared dropped items and falling blocks")), false);
+                    return 1;
+                })
             )
             .then(Commands.literal("spawnpoint")
                 .executes(ctx -> setSpawnpoint(ctx, ctx.getSource().getPlayer()))
