@@ -4,15 +4,11 @@ import io.github.duckysmacky.guncore.common.config.ConfigManager;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.ItemEntry;
 import io.github.duckysmacky.guncore.common.game.EquipmentType;
-import io.github.duckysmacky.guncore.common.game.ServerSoundPlayer;
-import io.github.duckysmacky.guncore.common.util.TextUtils;
 import io.github.duckysmacky.guncore.server.game.EquipmentController;
+import io.github.duckysmacky.guncore.server.game.EquipmentManager;
 import io.github.duckysmacky.guncore.server.menu.BaseMenuPage;
 import io.github.duckysmacky.guncore.server.menu.DynamicMenuPage;
 import io.github.duckysmacky.guncore.server.menu.entries.ActionEntry;
-import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.item.ItemStack;
 
 import java.util.Comparator;
 import java.util.List;
@@ -25,26 +21,18 @@ public class KitGadgetsMenuPage extends DynamicMenuPage {
             .sorted(Comparator.comparingInt(gadget -> gadget.getRarity().sortOrder))
             .toList();
 
-        gadgets.forEach(gadget -> {
-            ItemStack icon = gadget.getIcon();
-            addEntry(new ActionEntry(icon, player -> {
-                if (!EquipmentController.equip(player, EquipmentType.KIT_GADGET, gadget)) return;
-
-                player.sendSystemMessage(Component.literal(TextUtils.translateColorCodes(String.format(
-                    "&aGadget selected:&r %s", icon.getDisplayName().getString()
-                ))));
-                ServerSoundPlayer.playFor(player, SoundEvents.EXPERIENCE_ORB_PICKUP, 1f, 1f);
+        gadgets.forEach(gadget -> addEntry(new ActionEntry(
+            gadget.getIcon(),
+            player -> {
+                EquipmentController.equipGadget(player, gadget);
                 reopen(player);
-            }));
-        });
+            },
+            player -> EquipmentManager.instance().getEquipment(player).isSelected(EquipmentType.KIT_GADGET, gadget.getName())
+        )));
 
+        setDeselectEntry("&7Deselect your gadget", player -> EquipmentController.deselect(player, EquipmentType.KIT_GADGET));
         setRandomEntry("&7Select a random gadget", gadgets, (player, gadget) -> {
-            if (!EquipmentController.equip(player, EquipmentType.KIT_GADGET, gadget)) return;
-
-            player.sendSystemMessage(Component.literal(TextUtils.translateColorCodes(String.format(
-                "&eRandom gadget selected:&r %s", gadget.getIcon().getDisplayName().getString()
-            ))));
-            ServerSoundPlayer.playFor(player, SoundEvents.EXPERIENCE_ORB_PICKUP, 1f, 1f);
+            EquipmentController.equipGadget(player, gadget);
             reopen(player);
         });
     }

@@ -14,7 +14,7 @@ public class MainMenuPage extends StaticMenuPage {
         super("Menu", null, 3, 9);
 
         KitEquipmentMenuPage kitMenu = new KitEquipmentMenuPage(this);
-        EquipmentMenuPage builderMenu = new EquipmentMenuPage(this);
+        BuildEquipmentMenuPage builderMenu = new BuildEquipmentMenuPage(this);
 
         addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Items.IRON_CHESTPLATE))

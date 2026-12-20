@@ -31,7 +31,7 @@ public class KitItem {
         String nbtData = null;
         if (stack.hasTag()) {
             CompoundTag tag = stack.getTag().copy();
-            tag.remove(EquipmentController.EQUIPPED_TAG);
+            EquipmentController.stripTrackingTags(tag);
             if (!tag.isEmpty()) nbtData = tag.toString();
         }
 

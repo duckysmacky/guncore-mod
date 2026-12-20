@@ -44,6 +44,8 @@ public class ModCommands {
         "&f/game mode <ffa|tdm|hostage> &7- Sets the game mode",
         "&f/game mode_variant <time|lives|kills> &7- Sets the win condition",
         "&f/game equipment <kits|builder> &7- Switches the equipment selection mode",
+        "&f/game announce_equipment <true|false> &7- Toggles chat announcements for equipment selections",
+        "&f/game same_equipment <true|false> &7- Allows or forbids selecting the same item in several build slots",
         "&f/game kills|lives|deaths <add|remove|set> <player> <amount> &7- Edits player stats",
         "&f/game register_kill <victim> [killer] &7- Registers a kill and a death",
         "&f/game kill_only_lives <true|false> &7- Toggles life loss on non-player-caused deaths",
@@ -231,6 +233,22 @@ public class ModCommands {
                             return 0;
                         }
                         GameManager.instance().setEquipmentMode(mode);
+                        return 1;
+                    })
+                )
+            )
+            .then(Commands.literal("announce_equipment")
+                .then(Commands.argument("enabled", BoolArgumentType.bool())
+                    .executes(ctx -> {
+                        GameManager.instance().setAnnounceEquipment(BoolArgumentType.getBool(ctx, "enabled"));
+                        return 1;
+                    })
+                )
+            )
+            .then(Commands.literal("same_equipment")
+                .then(Commands.argument("enabled", BoolArgumentType.bool())
+                    .executes(ctx -> {
+                        GameManager.instance().setAllowSameEquipment(BoolArgumentType.getBool(ctx, "enabled"));
                         return 1;
                     })
                 )

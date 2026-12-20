@@ -1,6 +1,7 @@
 package io.github.duckysmacky.guncore.server.game;
 
 import io.github.duckysmacky.guncore.GuncoreMod;
+import io.github.duckysmacky.guncore.common.config.BuildSlot;
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
 import io.github.duckysmacky.guncore.common.config.Settings;
 import io.github.duckysmacky.guncore.common.game.*;
@@ -428,6 +429,7 @@ public class GameManager {
     }
 
     public static final String MAX_ATTACHMENTS_PROMPT_ID = "equipment.max_attachments";
+    public static final String BUILD_PRESET_PROMPT_ID = "equipment.build_preset";
 
     public static void registerPrompts() {
         for (GameValue value : GameValue.values()) {
@@ -439,6 +441,13 @@ public class GameManager {
                 );
             });
         }
+
+        ChatPrompt.register(BUILD_PRESET_PROMPT_ID, player -> new ChatPrompt(
+            "Enter the name of the build-a-class preset to use",
+            answer -> instance().selectBuildPreset(answer) ? null : "Unknown preset"
+        )
+            .withDetail("Available: " + ChatPrompt.options(ConfigManager.instance().getBuildPresets().keySet()))
+            .withDetail("Switching presets resets every player's selection"));
 
         ChatPrompt.register(MAX_ATTACHMENTS_PROMPT_ID, player -> ChatPrompt.integer(
             "Enter the new max amount of attachments per player", 0, 99, amount -> instance().setMaxAttachments(amount)
@@ -500,6 +509,73 @@ public class GameManager {
         settings().equipment.maxAttachments = max;
         ConfigManager.instance().saveSettings();
         announceSetting("Max attachments", String.valueOf(max));
+    }
+
+    public boolean isAnnounceEquipment() {
+        return settings().equipment.announceEquipment;
+    }
+
+    public void setAnnounceEquipment(boolean announce) {
+        settings().equipment.announceEquipment = announce;
+        ConfigManager.instance().saveSettings();
+        announceSetting("Equipment announcements", announce ? "enabled" : "disabled");
+    }
+
+    public boolean isAllowSameEquipment() {
+        return settings().equipment.allowSameEquipment;
+    }
+
+    public void setAllowSameEquipment(boolean allow) {
+        settings().equipment.allowSameEquipment = allow;
+        ConfigManager.instance().saveSettings();
+        announceSetting("Same equipment", allow ? "enabled" : "disabled");
+    }
+
+    public List<BuildSlot> getBuildLayout() {
+        return ConfigManager.instance().getBuildLayout();
+    }
+
+    public String getBuildPresetName() {
+        return settings().equipment.buildPreset;
+    }
+
+    public Collection<String> getBuildPresetNames() {
+        return ConfigManager.instance().getBuildPresets().keySet();
+    }
+
+    public boolean selectBuildPreset(String name) {
+        if (!ConfigManager.instance().getBuildPresets().containsKey(name)) return false;
+
+        if (state == GameState.RUNNING || state == GameState.PAUSED) {
+            ServerBroadcaster.error("&7There is already a round in progress!");
+            ServerSoundPlayer.playForAll(SoundEvents.VILLAGER_NO, 1f, 1f);
+            return true;
+        }
+
+        settings().equipment.buildPreset = name;
+        ConfigManager.instance().saveSettings();
+        EquipmentManager.instance().clearAll();
+        MenuManager.instance().refreshMenu();
+        announceSetting("Build-a-class preset", name);
+        return true;
+    }
+
+    /** Display name of an equipment slot (preset slot name for build slots, fixed display otherwise) */
+    public String slotName(EquipmentType type) {
+        int index = type.equipmentIndex();
+        if (index < 0) return type.display;
+
+        List<BuildSlot> layout = getBuildLayout();
+        if (index >= layout.size()) return type.display;
+        return BuildSlot.names(layout).get(index);
+    }
+
+    /** Max selectable items for a build slot */
+    public int slotMax(EquipmentType type) {
+        int index = type.equipmentIndex();
+        List<BuildSlot> layout = getBuildLayout();
+        if (index < 0 || index >= layout.size()) return 1;
+        return layout.get(index).max;
     }
 
     public void setEquipmentMode(EquipmentMode equipmentMode) {

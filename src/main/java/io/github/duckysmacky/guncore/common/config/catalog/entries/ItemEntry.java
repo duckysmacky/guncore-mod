@@ -61,8 +61,13 @@ public class ItemEntry extends CatalogEntry implements EquippableEntry {
         );
     }
 
+    @Override
     public Rarity getRarity() {
         return rarity;
+    }
+
+    public int getItemAmount() {
+        return Math.max(itemAmount, 1);
     }
 
     public List<AdditionalItem> getAdditionalItems() {

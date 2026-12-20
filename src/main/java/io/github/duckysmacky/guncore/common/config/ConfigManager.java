@@ -8,6 +8,7 @@ import io.github.duckysmacky.guncore.common.config.registry.Registry;
 import io.github.duckysmacky.guncore.server.kits.KitManager;
 
 import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
 
 public class ConfigManager {
@@ -22,6 +23,7 @@ public class ConfigManager {
     private final List<Registry<?>> registries;
     private Settings settings;
     private ModConfig modConfig;
+    private Map<String, List<BuildSlot>> buildPresets;
 
     private ConfigManager() {
         this.gson = new Gson();
@@ -30,6 +32,7 @@ public class ConfigManager {
         this.registries = List.of(menuSectionManager, catalogManager);
         this.settings = Settings.createDefault();
         this.modConfig = ModConfig.createDefault();
+        this.buildPresets = BuildSlot.createDefault();
     }
 
     public static ConfigManager instance() {
@@ -65,6 +68,16 @@ public class ConfigManager {
             loader.writeJSON(MOD_CONFIG_FILE, modConfig);
         }
 
+        buildPresets = BuildSlot.parse(loader.readJSON(BuildSlot.FILE, () -> BuildSlot.toJson(BuildSlot.createDefault())));
+        if (!buildPresets.containsKey(settings.equipment.buildPreset)) {
+            String fallback = buildPresets.containsKey(BuildSlot.DEFAULT_PRESET)
+                ? BuildSlot.DEFAULT_PRESET
+                : buildPresets.keySet().iterator().next();
+            GuncoreMod.LOGGER.warn("[{}] Unknown build preset '{}' in '{}', using '{}'", ID, settings.equipment.buildPreset, SETTINGS_FILE, fallback);
+            settings.equipment.buildPreset = fallback;
+            saveSettings();
+        }
+
         KitManager.instance().load();
     }
 
@@ -86,6 +99,15 @@ public class ConfigManager {
 
     public ModConfig getModConfig() {
         return modConfig;
+    }
+
+    public Map<String, List<BuildSlot>> getBuildPresets() {
+        return buildPresets;
+    }
+
+    /** Slots of the selected build preset */
+    public List<BuildSlot> getBuildLayout() {
+        return buildPresets.get(settings.equipment.buildPreset);
     }
 
     private <T> T parseConfigJson(String json, Class<T> configClass, Supplier<T> defaultValue) {

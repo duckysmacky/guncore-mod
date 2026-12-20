@@ -36,7 +36,10 @@ public class Settings {
 
         settings.equipment = new EquipmentSettings();
         settings.equipment.mode = EquipmentMode.BUILDER;
+        settings.equipment.announceEquipment = true;
         settings.equipment.maxAttachments = 3;
+        settings.equipment.buildPreset = BuildSlot.DEFAULT_PRESET;
+        settings.equipment.allowSameEquipment = false;
 
         return settings;
     }
@@ -79,8 +82,11 @@ public class Settings {
 
         if (settings.equipment != null) {
             if (settings.equipment.mode != null) defaults.equipment.mode = settings.equipment.mode;
+            if (settings.equipment.announceEquipment != null) defaults.equipment.announceEquipment = settings.equipment.announceEquipment;
             if (settings.equipment.maxAttachments != null && settings.equipment.maxAttachments >= 0)
                 defaults.equipment.maxAttachments = settings.equipment.maxAttachments;
+            if (settings.equipment.buildPreset != null) defaults.equipment.buildPreset = settings.equipment.buildPreset;
+            if (settings.equipment.allowSameEquipment != null) defaults.equipment.allowSameEquipment = settings.equipment.allowSameEquipment;
         }
 
         return defaults;
@@ -143,6 +149,11 @@ public class Settings {
 
     public static class EquipmentSettings {
         public EquipmentMode mode;
+        public Boolean announceEquipment;
         public Integer maxAttachments;
+        /** Name of the selected build-a-class preset from {@code menus/build_a_class.json} */
+        public String buildPreset;
+        /** Whether the same item can be selected in several build-a-class slots */
+        public Boolean allowSameEquipment;
     }
 }

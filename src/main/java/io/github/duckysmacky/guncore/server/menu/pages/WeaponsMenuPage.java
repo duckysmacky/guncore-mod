@@ -17,7 +17,7 @@ public class WeaponsMenuPage extends StaticMenuPage {
                 .setName("&f&lPrimary weapons")
                 .addLoreLine("&7Select your main weapon")
                 .getItemStack(),
-            new WeaponCategoriesMenuPage(this, EquipmentType.MAIN_WEAPON)
+            new WeaponCategoriesMenuPage(this, false)
         ), 1, 2);
 
         addEntry(new SubpageEntry(
@@ -25,7 +25,7 @@ public class WeaponsMenuPage extends StaticMenuPage {
                 .setName("&f&lSecondary weapons")
                 .addLoreLine("&7Select your secondary weapon")
                 .getItemStack(),
-            new WeaponCategoriesMenuPage(this, EquipmentType.SECONDARY_WEAPON)
+            new WeaponCategoriesMenuPage(this, true)
         ), 1, 6);
 
         addEntry(AttachmentTypesMenuPage.button(this), 1, 4);

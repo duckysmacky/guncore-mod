@@ -117,6 +117,17 @@ public class ArmorEntry extends CatalogEntry implements EquippableEntry {
         return createItemStack(bootsItemId);
     }
 
+    /** Armor stacks in Minecraft armor inventory order: boots, leggings, chestplate, helmet */
+    public List<ItemStack> getArmorStacks() {
+        return List.of(
+            getBootsItemStack(),
+            getLeggingsItemStack(),
+            getChestplateItemStack(),
+            getHelmetItemStack()
+        );
+    }
+
+    @Override
     public Rarity getRarity() {
         return rarity;
     }

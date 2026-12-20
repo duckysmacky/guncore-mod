@@ -1,10 +1,9 @@
 package io.github.duckysmacky.guncore.server.game;
 
 import io.github.duckysmacky.guncore.GuncoreMod;
-import io.github.duckysmacky.guncore.common.config.catalog.entries.ArmorEntry;
-import io.github.duckysmacky.guncore.common.config.catalog.entries.AttachmentEntry;
-import io.github.duckysmacky.guncore.common.config.catalog.entries.EquippableEntry;
-import io.github.duckysmacky.guncore.common.config.catalog.entries.KitEntry;
+import io.github.duckysmacky.guncore.common.config.BuildSlot;
+import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
+import io.github.duckysmacky.guncore.common.config.catalog.entries.*;
 import io.github.duckysmacky.guncore.common.game.EquipmentMode;
 import io.github.duckysmacky.guncore.common.game.EquipmentType;
 import io.github.duckysmacky.guncore.common.game.ServerSoundPlayer;
@@ -12,269 +11,640 @@ import io.github.duckysmacky.guncore.common.util.TextUtils;
 import io.github.duckysmacky.guncore.server.kits.KitGiver;
 import io.github.duckysmacky.guncore.server.kits.KitManager;
 import io.github.duckysmacky.guncore.server.kits.data.Kit;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 public final class EquipmentController {
-    public static final String EQUIPPED_TAG = "GuncoreEquipped";
+    public static final String EQUIPPED_TAG = "guncoreEquipped";
+    /** Which pick a stack belongs to, so removing a pick doesn't touch other stacks of the same item */
+    public static final String KEY_TAG = "guncoreKey";
+    private static final String ATTACHMENT_KEY = "attachment";
+    private static final String ITEMS_KEY = "items";
 
     private EquipmentController() {}
 
-    public static boolean equipKit(ServerPlayer player, KitEntry kitEntry) {
-        if (GameManager.instance().isRunning()) {
-            deny(player, "Cannot change equipment while the round is active");
-            return false;
-        }
-        if (GameManager.instance().getEquipmentMode() != EquipmentMode.KITS) {
-            deny(player, "Not available in " + GameManager.instance().getEquipmentMode().display + " mode");
-            return false;
-        }
+    /** Equipment is frozen while a round is running (allowed when paused or not started) */
+    private static boolean isLocked(ServerPlayer player) {
+        if (!GameManager.instance().isRunning()) return false;
 
-        Optional<Kit> kit = KitManager.instance().find(kitEntry.getKitId());
-        if (kit.isEmpty()) {
-            deny(player, "Kit '" + kitEntry.getKitId() + "' is not defined in kits.json");
-            return false;
-        }
-
-        var playerEquipment = EquipmentManager.instance().getEquipment(player);
-        KitEntry previousKit = playerEquipment.getKit();
-
-        removeKitModeSelection(player, playerEquipment);
-        clearKit(player, previousKit);
-
-        KitGiver.give(player, kit.get());
-        playerEquipment.setKit(kitEntry);
-
-        giveKitModeSelection(player, playerEquipment);
-        syncInventory(player);
-
-        player.sendSystemMessage(Component.literal(TextUtils.translateColorCodes(
-            "&aKit selected:&r " + kitEntry.getRarity().color + kitEntry.getName()
-        )));
-        ServerSoundPlayer.playFor(player, SoundEvents.PLAYER_LEVELUP, 1f, 1f);
+        deny(player, "Cannot change equipment while the round is active");
         return true;
     }
 
-    public static void deselectKit(ServerPlayer player) {
-        if (GameManager.instance().isRunning()) {
-            deny(player, "Cannot change equipment while the round is active");
-            return;
-        }
-        if (GameManager.instance().getEquipmentMode() != EquipmentMode.KITS) return;
+    private static boolean isWrongMode(ServerPlayer player, EquipmentMode required) {
+        if (GameManager.instance().getEquipmentMode() == required) return false;
 
-        var playerEquipment = EquipmentManager.instance().getEquipment(player);
-        if (playerEquipment.getKit() == null) {
-            player.sendSystemMessage(Component.literal(TextUtils.translateColorCodes("&7No kit selected")));
-            return;
-        }
-
-        removeKitModeSelection(player, playerEquipment);
-        clearKit(player, playerEquipment.getKit());
-        playerEquipment.setKit(null);
-        giveKitModeSelection(player, playerEquipment);
-        syncInventory(player);
-        player.sendSystemMessage(Component.literal(TextUtils.translateColorCodes("&7Kit deselected")));
-    }
-
-    private static void clearKit(ServerPlayer player, KitEntry kitEntry) {
-        if (kitEntry == null) return;
-        Optional<Kit> contents = KitManager.instance().find(kitEntry.getKitId());
-        if (contents.isPresent()) KitGiver.clear(player, contents.get());
-        else player.getInventory().clearContent();
-    }
-
-    private static void removeKitModeSelection(ServerPlayer player, EquipmentManager.PlayerEquipment equipment) {
-        for (EquipmentType type : new EquipmentType[]{EquipmentType.MAIN_WEAPON, EquipmentType.SECONDARY_WEAPON, EquipmentType.KIT_GADGET}) {
-            EquippableEntry entry = equipment.getEquipment(type);
-            if (entry != null) removeEquipment(player, type, entry);
-        }
-        equipment.getAttachments().forEach(a -> removeTagged(player, attachmentKey(a)));
-    }
-
-    private static void giveKitModeSelection(ServerPlayer player, EquipmentManager.PlayerEquipment equipment) {
-        for (EquipmentType type : new EquipmentType[]{EquipmentType.MAIN_WEAPON, EquipmentType.SECONDARY_WEAPON, EquipmentType.KIT_GADGET}) {
-            EquippableEntry entry = equipment.getEquipment(type);
-            if (entry != null) giveEquipment(player, type, entry);
-        }
-        equipment.getAttachments().removeIf(a -> !giveAttachment(player, a));
-    }
-
-    public static void toggleAttachment(ServerPlayer player, AttachmentEntry attachment) {
-        if (GameManager.instance().isRunning()) {
-            deny(player, "Cannot change equipment while the round is active");
-            return;
-        }
-
-        var equipment = EquipmentManager.instance().getEquipment(player);
-        List<AttachmentEntry> selected = equipment.getAttachments();
-
-        AttachmentEntry existing = selected.stream()
-            .filter(a -> a.getName().equals(attachment.getName()))
-            .findFirst()
-            .orElse(null);
-
-        if (existing != null) {
-            removeTagged(player, attachmentKey(existing));
-            selected.remove(existing);
-            syncInventory(player);
-            player.sendSystemMessage(Component.literal(TextUtils.translateColorCodes(
-                "&7Deselected attachment:&r " + attachment.getRarity().color + attachment.getName()
-            )));
-            ServerSoundPlayer.playFor(player, SoundEvents.UI_BUTTON_CLICK.get(), 1f, 1f);
-            return;
-        }
-
-        int max = GameManager.instance().getMaxAttachments();
-        if (selected.size() >= max) {
-            deny(player, "You can select at most " + max + " attachments");
-            return;
-        }
-
-        if (!giveAttachment(player, attachment)) {
-            deny(player, "Not enough inventory space for that attachment");
-            return;
-        }
-
-        selected.add(attachment);
-        syncInventory(player);
-        player.sendSystemMessage(Component.literal(TextUtils.translateColorCodes(
-            "&aAttachment selected:&r " + attachment.getRarity().color + attachment.getName()
-        )));
-        ServerSoundPlayer.playFor(player, SoundEvents.EXPERIENCE_ORB_PICKUP, 1f, 1f);
-    }
-
-    public static void deselectAttachments(ServerPlayer player) {
-        if (GameManager.instance().isRunning()) {
-            deny(player, "Cannot change equipment while the round is active");
-            return;
-        }
-
-        var equipment = EquipmentManager.instance().getEquipment(player);
-        List<AttachmentEntry> selected = equipment.getAttachments();
-        if (selected.isEmpty()) {
-            player.sendSystemMessage(Component.literal(TextUtils.translateColorCodes("&7No attachments selected")));
-            return;
-        }
-
-        selected.forEach(a -> removeTagged(player, attachmentKey(a)));
-        selected.clear();
-        syncInventory(player);
-        player.sendSystemMessage(Component.literal(TextUtils.translateColorCodes("&7Attachments deselected")));
-    }
-
-    private static boolean giveAttachment(ServerPlayer player, AttachmentEntry attachment) {
-        int slot = findFirstFreeSlot(player.getInventory());
-        if (slot == -1) return false;
-
-        ItemStack stack = attachment.getItemStack();
-        stack.getOrCreateTag().putString(EQUIPPED_TAG, attachmentKey(attachment));
-        player.getInventory().setItem(slot, stack);
+        deny(player, "This is not available in the current equipment mode");
         return true;
     }
 
-    /** Scans main storage (9..35) before the hotbar (0..8) */
-    private static int findFirstFreeSlot(Inventory inventory) {
-        for (int i = 9; i < inventory.items.size(); i++) {
-            if (inventory.getItem(i).isEmpty()) return i;
+    /** Marks a stack as handed out by the equipment menu (kit contents are not marked) */
+    private static ItemStack tag(ItemStack stack, String key) {
+        if (stack.isEmpty()) return stack;
+
+        CompoundTag nbt = stack.getOrCreateTag();
+        nbt.putBoolean(EQUIPPED_TAG, true);
+        nbt.putString(KEY_TAG, key);
+        return stack;
+    }
+
+    public static void stripTrackingTags(CompoundTag tag) {
+        tag.remove(EQUIPPED_TAG);
+        tag.remove(KEY_TAG);
+    }
+
+    public static boolean isEquipped(ItemStack stack) {
+        return stack.hasTag() && stack.getTag().getBoolean(EQUIPPED_TAG);
+    }
+
+    private static String keyOf(EquipmentType type, CatalogEntry entry) {
+        return type.name() + "/" + entry.getName();
+    }
+
+    private static String keyOf(EquipmentType type, EquipmentManager.Pick pick) {
+        return type.name() + "/" + pick.id();
+    }
+
+    private static String keyOf(AttachmentEntry attachment) {
+        return ATTACHMENT_KEY + "/" + attachment.getName();
+    }
+
+    /** Removes every main inventory stack handed out for the pick with the given key */
+    private static void remove(ServerPlayer player, String key) {
+        remove(player.getInventory().items, key);
+    }
+
+    private static void remove(List<ItemStack> inventory, String key) {
+        for (int i = 0; i < inventory.size(); i++) {
+            ItemStack stack = inventory.get(i);
+            if (stack.hasTag() && key.equals(stack.getTag().getString(KEY_TAG))) {
+                inventory.set(i, ItemStack.EMPTY);
+            }
         }
-        for (int i = 0; i < 9; i++) {
-            if (inventory.getItem(i).isEmpty()) return i;
+    }
+
+    /** The slot name as a tag in front of a message, so it stands apart from the item names */
+    private static String slotTag(EquipmentType type) {
+        return "&6[" + GameManager.instance().slotName(type) + "] ";
+    }
+
+    private static void send(ServerPlayer player, String message) {
+        player.sendSystemMessage(Component.literal(TextUtils.translateColorCodes(message)));
+    }
+
+    /** Tells every other player what the player selected, if announcements are enabled */
+    private static void announce(ServerPlayer player, String label, String name) {
+        broadcast(player, String.format("&f%s &7selected %s: &f%s", player.getScoreboardName(), label, name));
+    }
+
+    /** Like {@link #announce}, but with the slot tag in front like the player's own message */
+    private static void announceSlot(ServerPlayer player, EquipmentType type, String name) {
+        broadcast(player, String.format("%s&f%s &7selected &f%s", slotTag(type), player.getScoreboardName(), name));
+    }
+
+    private static void broadcast(ServerPlayer player, String text) {
+        if (!GameManager.instance().isAnnounceEquipment() || player.server == null) return;
+
+        Component message = Component.literal(TextUtils.translateColorCodes(text));
+        player.server.getPlayerList().getPlayers().stream()
+            .filter(other -> other != player)
+            .forEach(other -> other.sendSystemMessage(message));
+    }
+
+    private static void confirm(ServerPlayer player, String message, SoundEvent sound) {
+        send(player, "&a" + message);
+        ServerSoundPlayer.playFor(player, sound, 1f, 1f);
+    }
+
+    private static void deny(ServerPlayer player, String message) {
+        send(player, "&c" + message);
+        ServerSoundPlayer.playFor(player, SoundEvents.VILLAGER_NO, 1f, 1f);
+    }
+
+    // Weapons (both modes)
+
+    public static void equipGun(ServerPlayer player, GunEntry gun, boolean secondary) {
+        EquipmentType type = secondary ? EquipmentType.SECONDARY_WEAPON : EquipmentType.MAIN_WEAPON;
+        if (isLocked(player)) return;
+
+        giveGun(player, type, gun);
+        syncInventory(player);
+        confirm(player, slotTag(type) + "&aSelected &f" + gun.getName(), SoundEvents.EXPERIENCE_ORB_PICKUP);
+        announceSlot(player, type, gun.getName());
+    }
+
+    private static void giveGun(ServerPlayer player, EquipmentType type, GunEntry gun) {
+        EquipmentManager.PlayerEquipment equipment = EquipmentManager.instance().getEquipment(player);
+
+        GunEntry previous = equipment.get(type);
+        if (previous != null) remove(player, keyOf(type, previous));
+
+        setSlot(player, type.slot, tag(gun.getGunItem(), keyOf(type, gun)));
+        ItemStack ammo = gun.getAmmoItem();
+        if (!ammo.isEmpty()) {
+            setSlot(player, type.slot + 9 * 3, tag(ammo, keyOf(type, gun))); // above that slot
+        }
+        equipment.set(type, gun);
+    }
+
+    // Items (kit-based gadget and build-a-class item slots)
+
+    public static void equipGadget(ServerPlayer player, ItemEntry gadget) {
+        if (isLocked(player) || isWrongMode(player, EquipmentMode.KITS)) return;
+
+        giveItem(player, EquipmentType.KIT_GADGET, gadget);
+        syncInventory(player);
+        confirm(player, slotTag(EquipmentType.KIT_GADGET) + "&aSelected &f" + gadget.getName(), SoundEvents.EXPERIENCE_ORB_PICKUP);
+        announceSlot(player, EquipmentType.KIT_GADGET, gadget.getName());
+    }
+
+    /** Armor replaces the selected set, equipment slot items are toggled */
+    public static void equipBuildItem(ServerPlayer player, EquipmentType type, CatalogType catalog, CatalogEntry entry) {
+        if (isLocked(player) || isWrongMode(player, EquipmentMode.BUILDER)) return;
+
+        if (type.equipmentIndex() >= 0) {
+            togglePick(player, type, new EquipmentManager.Pick(catalog, (ItemEntry) entry));
+            return;
+        }
+
+        giveArmor(player, (ArmorEntry) entry);
+        syncInventory(player);
+        confirm(player, slotTag(type) + "&aSelected &f" + entry.getName(), SoundEvents.EXPERIENCE_ORB_PICKUP);
+        announceSlot(player, type, entry.getName());
+    }
+
+    /**
+     * Selects the item in the equipment slot, or deselects it if it is already selected. A full slot with a max of 1
+     * gets its item replaced, a full slot with a higher max rejects the pick.
+     */
+    private static void togglePick(ServerPlayer player, EquipmentType type, EquipmentManager.Pick pick) {
+        List<EquipmentManager.Pick> picks = EquipmentManager.instance().getEquipment(player).getPicks(type);
+        String tag = slotTag(type);
+        int max = GameManager.instance().slotMax(type);
+        ItemEntry item = pick.item;
+
+        Optional<EquipmentManager.Pick> selected = picks.stream().filter(p -> p.id().equals(pick.id())).findFirst();
+
+        List<EquipmentManager.Pick> updated = new ArrayList<>(picks);
+        if (selected.isPresent()) {
+            updated.remove(selected.get());
+            if (!layoutPicks(player, type, picks, updated)) remove(player, keyOf(type, selected.get()));
+            send(player, String.format("%s&7Deselected &f%s%s", tag, item.getName(), countOf(updated, max)));
+        } else {
+            EquipmentManager.Pick replaced = null;
+            if (picks.size() >= max) {
+                if (max > 1) {
+                    deny(player, tag + "&cYou can select up to " + max + " items");
+                    return;
+                }
+                replaced = picks.get(0);
+            }
+
+            if (isDuplicate(player, type, pick)) return;
+
+            if (replaced != null) updated.remove(replaced);
+            updated.add(pick);
+            if (!layoutPicks(player, type, picks, updated)) {
+                deny(player, tag + "&cNot enough inventory space");
+                return;
+            }
+            confirm(player, String.format("%s&aSelected &f%s%s", tag, item.getName(), countOf(updated, max)), SoundEvents.EXPERIENCE_ORB_PICKUP);
+            announceSlot(player, type, item.getName());
+        }
+
+        picks.clear();
+        picks.addAll(updated);
+        syncInventory(player);
+    }
+
+    private static String countOf(List<EquipmentManager.Pick> picks, int max) {
+        return max > 1 ? String.format(" &7(%d/%d)", picks.size(), max) : "";
+    }
+
+    /** Rejects an item of a catalog already selected in another equipment slot, unless the same equipment is allowed */
+    private static boolean isDuplicate(ServerPlayer player, EquipmentType type, EquipmentManager.Pick pick) {
+        if (GameManager.instance().isAllowSameEquipment()) return false;
+
+        Optional<EquipmentType> other = EquipmentManager.instance().getEquipment(player).getAllPicks().entrySet().stream()
+            .filter(picks -> !type.equals(picks.getKey()))
+            .filter(picks -> picks.getValue().stream().anyMatch(p -> p.id().equals(pick.id())))
+            .map(Map.Entry::getKey)
+            .findFirst();
+        if (other.isEmpty()) return false;
+
+        deny(player, "Already selected in " + slotTag(other.get()).trim());
+        return true;
+    }
+
+    private static void giveItem(ServerPlayer player, EquipmentType type, ItemEntry item) {
+        EquipmentManager.PlayerEquipment equipment = EquipmentManager.instance().getEquipment(player);
+
+        ItemEntry previous = equipment.get(type);
+        if (previous != null) remove(player, keyOf(type, previous));
+
+        placeInColumn(player, type.slot, stacksOf(item, keyOf(type, item)));
+        equipment.set(type, item);
+    }
+
+    /** The item and its additional items, tagged with the key */
+    private static List<ItemStack> stacksOf(ItemEntry item, String key) {
+        List<ItemStack> stacks = new ArrayList<>();
+        stacks.add(tag(item.getItemStack(), key));
+        item.getAdditionalItemStacks().forEach(extra -> stacks.add(tag(extra, key)));
+        return stacks;
+    }
+
+    private static boolean layoutPicks(ServerPlayer player, EquipmentType type, List<EquipmentManager.Pick> oldPicks, List<EquipmentManager.Pick> picks) {
+        List<ItemStack> inventory = new ArrayList<>(player.getInventory().items);
+        oldPicks.forEach(pick -> remove(inventory, keyOf(type, pick)));
+
+        List<ItemStack> stacks = new ArrayList<>();
+        picks.forEach(pick -> stacks.addAll(stacksOf(pick.item, keyOf(type, pick))));
+        return giveBuildStacks(player, type, inventory, stacks);
+    }
+
+    private static boolean giveBuildStacks(ServerPlayer player, EquipmentType type, List<ItemStack> inventory, List<ItemStack> stacks) {
+        if (!placeBuildStacks(type, GameManager.instance().getBuildLayout().size(), inventory, stacks)) return false;
+
+        for (int i = 0; i < inventory.size(); i++)
+            player.getInventory().items.set(i, inventory.get(i));
+        return true;
+    }
+
+    /** Places the changed slot and refits later slots in its column using their existing stacks. */
+    static boolean placeBuildStacks(EquipmentType type, int presetSize, List<ItemStack> inventory, List<ItemStack> stacks) {
+        int index = type.equipmentIndex();
+        int columnWidth = EquipmentType.EQUIPMENT_PER_ROW;
+        int column = index % columnWidth;
+        int next = index;
+        Map<Integer, List<ItemStack>> grants = new LinkedHashMap<>();
+        grants.put(index, stacks);
+
+        if (type.slot >= 0) {
+            List<String> earlier = new ArrayList<>();
+            for (int i = column; i < index; i += columnWidth)
+                earlier.add(EquipmentType.equipment(i).name());
+
+            for (int i = column, slot; (slot = EquipmentType.preferredInventorySlot(i)) >= 0; i += columnWidth) {
+                if (earlier.contains(buildSlotName(inventory.get(slot)))) next = Math.max(next, i + columnWidth);
+            }
+
+            for (int i = index + columnWidth; i < presetSize && EquipmentType.preferredInventorySlot(i) >= 0; i += columnWidth)
+                grants.put(i, takeBuildStacks(inventory, EquipmentType.equipment(i)));
+        }
+
+        List<ItemStack> displaced = new ArrayList<>();
+        for (Map.Entry<Integer, List<ItemStack>> grant : grants.entrySet()) {
+            int start = grant.getKey();
+            next = Math.max(next, start);
+            for (ItemStack stack : grant.getValue()) {
+                if (stack.isEmpty()) continue;
+
+                int target = EquipmentType.preferredInventorySlot(next);
+                if (target >= 0 && next == start) {
+                    ItemStack previous = inventory.get(target);
+                    if (!previous.isEmpty()) displaced.add(previous);
+                } else {
+                    while (target >= 0 && !inventory.get(target).isEmpty()) {
+                        next += columnWidth;
+                        target = EquipmentType.preferredInventorySlot(next);
+                    }
+                }
+
+                if (target >= 0) next += columnWidth;
+                else target = firstFreeSlot(inventory);
+                if (target < 0) return false;
+                inventory.set(target, stack);
+            }
+        }
+
+        for (ItemStack stack : displaced) {
+            int target = firstFreeSlot(inventory);
+            if (target < 0) return false;
+            inventory.set(target, stack);
+        }
+        return true;
+    }
+
+    private static String buildSlotName(ItemStack stack) {
+        if (!stack.hasTag()) return "";
+        String key = stack.getTag().getString(KEY_TAG);
+        if (key.startsWith(ITEMS_KEY + "/")) return key.substring(ITEMS_KEY.length() + 1);
+
+        int slash = key.indexOf('/');
+        return slash < 0 ? "" : key.substring(0, slash);
+    }
+
+    private static List<ItemStack> takeBuildStacks(List<ItemStack> inventory, EquipmentType type) {
+        List<ItemStack> stacks = new ArrayList<>();
+        String slotName = type.name();
+        // Column stacks precede stacks already placed in the overflow area.
+        for (int i = type.equipmentIndex(), slot; (slot = EquipmentType.preferredInventorySlot(i)) >= 0; i += EquipmentType.EQUIPMENT_PER_ROW)
+            takeBuildStack(inventory, slot, slotName, stacks);
+        for (int i = 0; i < inventory.size(); i++)
+            takeBuildStack(inventory, storageFirst(i, inventory.size()), slotName, stacks);
+        return stacks;
+    }
+
+    private static void takeBuildStack(List<ItemStack> inventory, int slot, String slotName, List<ItemStack> stacks) {
+        ItemStack stack = inventory.get(slot);
+        if (slotName.equals(buildSlotName(stack))) stacks.add(inventory.set(slot, ItemStack.EMPTY));
+    }
+
+    /**
+     * Puts the stacks into the hotbar slot and then up the column above it (bottom storage row first), the ones that
+     * don't fit into the column go into free slots
+     */
+    private static void placeInColumn(ServerPlayer player, int hotbarSlot, List<ItemStack> stacks) {
+        int[] column = {hotbarSlot, hotbarSlot + 27, hotbarSlot + 18, hotbarSlot + 9};
+        for (int i = 0; i < stacks.size(); i++) {
+            if (i < column.length) setSlot(player, column[i], stacks.get(i));
+            else giveFree(player, stacks.get(i));
+        }
+    }
+
+    /** Puts the stack into the first free slot, or drops it if the inventory is full */
+    private static void giveFree(ServerPlayer player, ItemStack stack) {
+        int free = firstFreeSlot(player.getInventory().items);
+        if (free >= 0) player.getInventory().items.set(free, stack);
+        else player.drop(stack, false, false);
+    }
+
+    /**
+     * Puts the stack into a fixed slot; whatever was there moves to a free slot, or is dropped if the inventory is full
+     * (without triggering a toss event, which would put equipped items back into the inventory)
+     */
+    private static void setSlot(ServerPlayer player, int slot, ItemStack stack) {
+        NonNullList<ItemStack> inventory = player.getInventory().items;
+        ItemStack previous = inventory.get(slot);
+        inventory.set(slot, stack);
+        if (!previous.isEmpty()) giveFree(player, previous);
+    }
+
+    /** First empty main inventory slot, storage before hotbar. */
+    private static int firstFreeSlot(List<ItemStack> inventory) {
+        for (int i = 0; i < inventory.size(); i++) {
+            int slot = storageFirst(i, inventory.size());
+            if (inventory.get(slot).isEmpty()) return slot;
         }
         return -1;
     }
 
-    private static String attachmentKey(AttachmentEntry attachment) {
-        return "ATTACHMENT/" + attachment.getName();
+    private static int storageFirst(int index, int size) {
+        return (index + 9) % size;
     }
 
-    private static void removeTagged(ServerPlayer player, String key) {
-        Inventory inventory = player.getInventory();
-        for (int i = 0; i < inventory.items.size(); i++) {
-            ItemStack item = inventory.getItem(i);
-            if (item.hasTag() && key.equals(item.getTag().getString(EQUIPPED_TAG))) {
-                inventory.setItem(i, ItemStack.EMPTY);
+    // Attachments (both modes)
+
+    /** Selects the attachment, or deselects it if it is already selected */
+    public static void toggleAttachment(ServerPlayer player, AttachmentEntry attachment) {
+        if (isLocked(player)) return;
+
+        List<AttachmentEntry> attachments = EquipmentManager.instance().getEquipment(player).getAttachments();
+
+        Optional<AttachmentEntry> selected = attachments.stream()
+            .filter(a -> a.getName().equals(attachment.getName()))
+            .findFirst();
+
+        if (selected.isPresent()) {
+            attachments.remove(selected.get());
+            remove(player, keyOf(selected.get()));
+            send(player, String.format("&7Deselected attachment: &f%s &7(%d/%d)", attachment.getName(), attachments.size(), GameManager.instance().getMaxAttachments()));
+        } else {
+            int max = GameManager.instance().getMaxAttachments();
+            if (attachments.size() >= max) {
+                deny(player, "You can select up to " + max + " attachments");
+                return;
             }
+            if (!giveAttachment(player, attachment)) {
+                deny(player, "No free inventory slot for the attachment");
+                return;
+            }
+
+            attachments.add(attachment);
+            confirm(player, String.format("Selected attachment: &f%s &7(%d/%d)", attachment.getName(), attachments.size(), max), SoundEvents.EXPERIENCE_ORB_PICKUP);
+            announce(player, "attachment", attachment.getName());
         }
-    }
-
-    private static void deny(ServerPlayer player, String message) {
-        player.sendSystemMessage(Component.literal(TextUtils.translateColorCodes("&c" + message)));
-        ServerSoundPlayer.playFor(player, SoundEvents.VILLAGER_NO, 1f, 1f);
-    }
-
-    /** @return false if equipping is blocked (round in progress) */
-    public static boolean equip(ServerPlayer player, EquipmentType type, EquippableEntry equipment) {
-        if (GameManager.instance().isRunning()) {
-            player.sendSystemMessage(Component.literal(TextUtils.translateColorCodes(
-                "&cCannot change equipment while the round is active"
-            )));
-            return false;
-        }
-
-        var playerEquipment = EquipmentManager.instance().getEquipment(player);
-
-        EquippableEntry previous = playerEquipment.getEquipment(type);
-        if (previous != null)
-            removeEquipment(player, type, previous);
-
-        giveEquipment(player, type, equipment);
-        playerEquipment.setEquipment(type, equipment);
 
         syncInventory(player);
+    }
+
+    public static void deselectAttachments(ServerPlayer player) {
+        if (isLocked(player)) return;
+
+        List<AttachmentEntry> attachments = EquipmentManager.instance().getEquipment(player).getAttachments();
+        if (attachments.isEmpty()) {
+            send(player, "&7No attachments selected");
+            return;
+        }
+
+        attachments.forEach(attachment -> remove(player, keyOf(attachment)));
+        attachments.clear();
+        syncInventory(player);
+        send(player, "&7Attachments deselected");
+    }
+
+    /** Puts the attachment into the first free slot, storage before hotbar; returns false if the inventory is full */
+    private static boolean giveAttachment(ServerPlayer player, AttachmentEntry attachment) {
+        int free = firstFreeSlot(player.getInventory().items);
+        if (free < 0) return false;
+
+        player.getInventory().items.set(free, tag(attachment.getItemStack(), keyOf(attachment)));
         return true;
     }
 
-    private static void removeEquipment(ServerPlayer player, EquipmentType type, EquippableEntry equipment) {
-        Inventory inventory = player.getInventory();
+    // Armor (build-a-class)
 
-        if (type != EquipmentType.ARMOR) {
-            for (int i = 0; i < inventory.items.size(); i++) {
-                ItemStack item = inventory.getItem(i);
+    private static void giveArmor(ServerPlayer player, ArmorEntry armor) {
+        NonNullList<ItemStack> armorInventory = player.getInventory().armor;
+        List<ItemStack> pieces = armor.getArmorStacks();
 
-                if (ItemStack.matches(item, equipment.getItemStack()) ||
-                    equipment.getAdditionalItemStacks().stream().anyMatch(it -> ItemStack.matches(item, it))
-                ) {
-                    inventory.setItem(i, ItemStack.EMPTY);
-                }
-            }
-        } else if (equipment instanceof ArmorEntry) {
-            inventory.armor.set(EquipmentType.ArmorType.BOOTS.slot, ItemStack.EMPTY);
-            inventory.armor.set(EquipmentType.ArmorType.LEGGINGS.slot, ItemStack.EMPTY);
-            inventory.armor.set(EquipmentType.ArmorType.CHESTPLATE.slot, ItemStack.EMPTY);
-            inventory.armor.set(EquipmentType.ArmorType.HELMET.slot, ItemStack.EMPTY);
-
-            //syncArmorSlots(player);
+        for (int i = 0; i < armorInventory.size(); i++) {
+            ItemStack piece = i < pieces.size() ? pieces.get(i) : ItemStack.EMPTY;
+            armorInventory.set(i, piece.isEmpty() ? ItemStack.EMPTY : tag(piece, keyOf(EquipmentType.ARMOR, armor)));
         }
 
-        syncInventory(player);
+        EquipmentManager.instance().getEquipment(player).set(EquipmentType.ARMOR, armor);
     }
 
-    private static void giveEquipment(ServerPlayer player, EquipmentType type, EquippableEntry equipment) {
-        Inventory inventory = player.getInventory();
+    // Kits
 
-        if (type != EquipmentType.ARMOR) {
-            inventory.setItem(type.slot, equipment.getItemStack());
+    public static void equipKit(ServerPlayer player, KitEntry kit) {
+        if (isLocked(player) || isWrongMode(player, EquipmentMode.KITS)) return;
 
-            int extraSlot = type.slot + 9 * 3;
-            var extraItems = equipment.getAdditionalItemStacks();
-            for (int i = 0; i < extraItems.size() && i < 3; i++) {
-                inventory.setItem(extraSlot, extraItems.get(i));
-                extraSlot -= 9;
-            }
-        } else if (equipment instanceof ArmorEntry armor) {
-            inventory.armor.set(EquipmentType.ArmorType.BOOTS.slot, armor.getBootsItemStack());
-            inventory.armor.set(EquipmentType.ArmorType.LEGGINGS.slot, armor.getLeggingsItemStack());
-            inventory.armor.set(EquipmentType.ArmorType.CHESTPLATE.slot, armor.getChestplateItemStack());
-            inventory.armor.set(EquipmentType.ArmorType.HELMET.slot, armor.getHelmetItemStack());
+        Optional<Kit> contents = KitManager.instance().find(kit.getKitId());
+        if (contents.isEmpty()) {
+            GuncoreMod.LOGGER.error("Kit '{}' of catalog entry '{}' is not defined in kits.json", kit.getKitId(), kit.getName());
+            deny(player, "Kit '" + kit.getKitId() + "' does not exist");
+            return;
+        }
+
+        // the selection is given back on top of the kit, the previous kit's slots are emptied first
+        EquipmentManager.PlayerEquipment equipment = EquipmentManager.instance().getEquipment(player);
+        removeSelection(player);
+        clearKit(player, equipment.getKit());
+        KitGiver.give(player, contents.get());
+        equipment.setKit(kit);
+        giveSelection(player);
+        syncInventory(player);
+        confirm(player, "Selected kit: &f" + kit.getName(), SoundEvents.PLAYER_LEVELUP);
+        announce(player, "kit", kit.getName());
+    }
+
+    /** Gives the items of an "items" slot, replacing the ones it gave before */
+    public static void giveSlotItems(ServerPlayer player, EquipmentType type) {
+        if (isLocked(player) || isWrongMode(player, EquipmentMode.BUILDER)) return;
+
+        int index = type.equipmentIndex();
+        List<BuildSlot> layout = GameManager.instance().getBuildLayout();
+        if (index < 0 || index >= layout.size() || layout.get(index).kind != BuildSlot.Kind.ITEMS) return;
+
+        String key = ITEMS_KEY + "/" + type.name();
+        List<ItemStack> inventory = new ArrayList<>(player.getInventory().items);
+        remove(inventory, key);
+
+        List<ItemStack> stacks = new ArrayList<>();
+        layout.get(index).items.forEach(item -> stacks.add(tag(item.getItemStack(), key)));
+        if (!giveBuildStacks(player, type, inventory, stacks)) {
+            deny(player, slotTag(type) + "&cNot enough inventory space");
+            return;
         }
 
         syncInventory(player);
+        confirm(player, slotTag(type) + "&aItems given", SoundEvents.PLAYER_LEVELUP);
+    }
+
+    // Deselecting
+
+    /** Removes everything selected for {@code type} from the inventory and the selection */
+    public static void deselect(ServerPlayer player, EquipmentType type) {
+        if (isLocked(player)) return;
+
+        EquipmentManager.PlayerEquipment equipment = EquipmentManager.instance().getEquipment(player);
+        if (type.equipmentIndex() >= 0) {
+            if (isWrongMode(player, EquipmentMode.BUILDER) || type.equipmentIndex() >= GameManager.instance().getBuildLayout().size()) return;
+            deselectPicks(player, type, equipment.getAllPicks().getOrDefault(type, Collections.emptyList()));
+            return;
+        }
+
+        CatalogEntry entry = equipment.get(type);
+        if (entry == null) {
+            send(player, slotTag(type) + "&7Nothing selected");
+            return;
+        }
+
+        removeEntry(player, type, entry);
+        equipment.getAll().remove(type);
+        syncInventory(player);
+        send(player, slotTag(type) + "&7Deselected &f" + entry.getName());
+    }
+
+    private static void deselectPicks(ServerPlayer player, EquipmentType type, List<EquipmentManager.Pick> picks) {
+        String tag = slotTag(type);
+        if (picks.isEmpty()) {
+            send(player, tag + "&7Nothing selected");
+            return;
+        }
+
+        if (!layoutPicks(player, type, picks, Collections.emptyList()))
+            picks.forEach(pick -> remove(player, keyOf(type, pick)));
+        picks.clear();
+        syncInventory(player);
+        send(player, tag + "&7Deselected everything");
+    }
+
+    /** Empties the kit's slots and gives back the selected weapons, gadget and attachments */
+    public static void deselectKit(ServerPlayer player) {
+        if (isLocked(player) || isWrongMode(player, EquipmentMode.KITS)) return;
+
+        EquipmentManager.PlayerEquipment equipment = EquipmentManager.instance().getEquipment(player);
+        if (equipment.getKit() == null) {
+            send(player, "&7No kit selected");
+            return;
+        }
+
+        removeSelection(player);
+        clearKit(player, equipment.getKit());
+        equipment.setKit(null);
+        giveSelection(player);
+        syncInventory(player);
+        send(player, "&7Kit deselected");
+    }
+
+    /** Empties the kit's slots, or the whole inventory if the kit is no longer defined */
+    private static void clearKit(ServerPlayer player, KitEntry kit) {
+        if (kit == null) return;
+
+        Optional<Kit> contents = KitManager.instance().find(kit.getKitId());
+        if (contents.isPresent()) KitGiver.clear(player, contents.get());
+        else player.getInventory().clearContent();
+    }
+
+    // Whole selection (build-a-class)
+
+    /** Gives back everything that is selected, removing the old copies from the inventory first */
+    public static void restoreSelection(ServerPlayer player) {
+        if (isLocked(player) || isWrongMode(player, EquipmentMode.BUILDER)) return;
+
+        removeSelection(player);
+        boolean restored = giveSelection(player);
+        syncInventory(player);
+        if (restored) confirm(player, "Selection restored", SoundEvents.PLAYER_LEVELUP);
+        else deny(player, "Not enough inventory space to restore all selected equipment");
+    }
+
+    /** Removes everything that is selected from the inventory and forgets the selection */
+    public static void resetSelection(ServerPlayer player) {
+        if (isLocked(player) || isWrongMode(player, EquipmentMode.BUILDER)) return;
+
+        removeSelection(player);
+        EquipmentManager.instance().getEquipment(player).clear();
+        syncInventory(player);
+        send(player, "&7Selection reset");
+        ServerSoundPlayer.playFor(player, SoundEvents.ANVIL_PLACE, 1f, 1f);
+    }
+
+    /** Gives back selected entries and reports whether all of them fit. */
+    private static boolean giveSelection(ServerPlayer player) {
+        EquipmentManager.PlayerEquipment equipment = EquipmentManager.instance().getEquipment(player);
+        for (Map.Entry<EquipmentType, CatalogEntry> selected : new ArrayList<>(equipment.getAll().entrySet())) {
+            EquipmentType type = selected.getKey();
+            CatalogEntry entry = selected.getValue();
+            equipment.getAll().remove(type);
+
+            if (entry instanceof GunEntry gun) giveGun(player, type, gun);
+            else if (entry instanceof ArmorEntry armor) giveArmor(player, armor);
+            else if (entry instanceof ItemEntry item) giveItem(player, type, item);
+        }
+
+        boolean allFit = true;
+        for (Map.Entry<EquipmentType, List<EquipmentManager.Pick>> selected : equipment.getAllPicks().entrySet()) {
+            List<EquipmentManager.Pick> picks = selected.getValue();
+            if (!layoutPicks(player, selected.getKey(), picks, picks)) allFit = false;
+        }
+
+        // Give attachments after the slots so the slots get first choice of space.
+        boolean attachmentsRemoved = equipment.getAttachments().removeIf(attachment -> !giveAttachment(player, attachment));
+        return allFit && !attachmentsRemoved;
+    }
+
+    private static void removeSelection(ServerPlayer player) {
+        EquipmentManager.PlayerEquipment equipment = EquipmentManager.instance().getEquipment(player);
+        equipment.getAll().forEach((type, entry) -> removeEntry(player, type, entry));
+        equipment.getAllPicks().forEach((type, picks) -> picks.forEach(pick -> remove(player, keyOf(type, pick))));
+        equipment.getAttachments().forEach(attachment -> remove(player, keyOf(attachment)));
+    }
+
+    private static void removeEntry(ServerPlayer player, EquipmentType type, CatalogEntry entry) {
+        if (entry instanceof ArmorEntry) player.getInventory().armor.clear();
+        else remove(player, keyOf(type, entry));
     }
 
     public static void syncInventory(ServerPlayer player) {
