@@ -39,7 +39,7 @@ They target different Minecraft versions and different underlying weapon mods, s
 | Player profiles + global stats | ✅ | ✅ |
 | Menu sections (categories, classes, maps) from config | ✅ | ✅ |
 | Spawnpoint utility commands | ✅ | ✅ |
-| Weapon mod | Any, referenced by item ID (e.g. Vic's Modern Warfare) | Depends on TACZ |
+| Weapon mod | Any, referenced by item ID (e.g. Vic's Modern Warfare) | Any, with native TACZ & Vic's Point Blank support (or any mod via item ID/NBT) |
 
 The **1.12.2 version of the mod is the upstream version**, while the `1.20.1` branch is the port to modern Minecraft. With time features from 1.12.2 are ported to 1.20.1, and potentially other more modern versions will be added in the future.
 
@@ -57,9 +57,17 @@ Targets Minecraft Forge 1.20.1.
 
 ## Dependencies
 
-- [TACZ (Timeless and Classics Zero)](https://www.curseforge.com/minecraft/mc-mods/tacz) - source of guns, ammo and attachments, and the kill-attribution event Guncore listens to for stats (`EntityKillByGunEvent`).
+None required. Kits are handled by Guncore itself (see [`kits.json`](#kitsjson)).
 
-Kits are handled by Guncore itself (see [`kits.json`](#kitsjson)); no external kit mod is required.
+### Weapon mod (optional)
+
+Guncore has no hard weapon mod dependency and works with any 1.20.1 weapon mod (or even vanilla items):
+
+- **[TACZ (Timeless and Classics Zero)](https://www.curseforge.com/minecraft/mc-mods/tacz)** - detected automatically at runtime to hook TACZ's gun kill event (`EntityKillByGunEvent`), with shorthand `taczGunId` / `taczFireMode` / `taczAmmoId` and `taczAttachmentId` fields in the weapon and attachment catalogs.
+- **[Vic's Point Blank](https://www.curseforge.com/minecraft/mc-mods/vics-point-blank)** - supported directly via standard `gunItemId`, `ammoItemId` and `itemId` fields (e.g. `pointblank:m4a1`, `pointblank:ammo556`, `pointblank:moa`); Point Blank already attributes gun kills through standard Minecraft `LivingDeathEvent`.
+- **Any other weapon mod** - reference its guns, ammo and attachments by registry ID (`gunItemId`, `ammoItemId`, `itemId`) with optional `gunNbtData` / `ammoNbtData` / `nbtData` SNBT.
+
+The generated example catalogs only use vanilla items (a bow, arrows and a spyglass) so the mod works out of the box without any weapon mod installed.
 
 ## Commands
 
@@ -128,8 +136,8 @@ config/guncore/
 └── catalog/
     ├── kits.json               # kit-based: loadout kits shown in the menu
     ├── kit-gadgets.json        # kit-based: gadgets
-    ├── main-weapons.json       # both modes: primary TACZ guns + ammo
-    ├── secondary-weapons.json  # both modes: secondary TACZ guns + ammo
+    ├── main-weapons.json       # both modes: primary weapons + ammo (TACZ, Vic's Point Blank, or any mod)
+    ├── secondary-weapons.json  # both modes: secondary weapons + ammo
     ├── attachments.json        # both modes: weapon attachments (several can be selected)
     ├── lethals.json            # build-a-class: explosives and other killing tools
     ├── tacticals.json          # build-a-class: debuff / utility grenades
@@ -236,7 +244,24 @@ Each catalog file is a JSON **array** of entries. Every entry shares `enabled`, 
 ```
 `class` is an `id` from `menus/kit_classes.json`; `tier` is one of `basic`, `advanced`, `complex`, `professional`, `forbidden`, `special`.
 
-**`main-weapons.json` / `secondary-weapons.json`** - `gunId`/`ammoId` are TACZ gun/ammo IDs; `fireMode` is optional (`null` defaults to `"SEMI"`, other values e.g. `"AUTO"`, `"BURST"` depend on what the gun supports). Primary guns go to hotbar slot 1, secondary to slot 2, the ammo is placed above them. The same gun may be listed in both files:
+**`main-weapons.json` / `secondary-weapons.json`** - Primary guns go to hotbar slot 1, secondary to slot 2, and ammo is placed in the column above them (regular ammo items above their max stack size are automatically split into multiple stacks). The same gun may be listed in both files. Ammo fields may be omitted for melee weapons.
+
+For **Vic's Point Blank** or any mod using regular item registry IDs, use `gunItemId` and `ammoItemId` (with optional `gunNbtData` and `ammoNbtData`):
+
+```json
+{
+  "enabled": true,
+  "name": "M4A1",
+  "category": "assault_rifle",
+  "rarity": "rare",
+  "gunItemId": "pointblank:m4a1",
+  "ammoItemId": "pointblank:ammo556",
+  "ammoItemAmount": 90,
+  "descriptionLines": ["&7A reliable, all-purpose assault rifle."]
+}
+```
+
+For **TACZ**, you can use the shorthand `taczGunId` / `taczFireMode` / `taczAmmoId` fields (builds `tacz:modern_kinetic_gun` and `tacz:ammo_box` automatically; `taczFireMode` defaults to `"SEMI"` when `null`):
 
 ```json
 {
@@ -244,16 +269,30 @@ Each catalog file is a JSON **array** of entries. Every entry shares `enabled`, 
   "name": "Glock 17",
   "category": "pistol",
   "rarity": "common",
-  "gunId": "tacz:glock_17",
-  "fireMode": null,
-  "ammoId": "tacz:9mm",
-  "ammoAmount": 32,
+  "taczGunId": "tacz:glock_17",
+  "taczFireMode": null,
+  "taczAmmoId": "tacz:9mm",
+  "ammoItemAmount": 32,
   "descriptionLines": ["&7The classic pistol"]
 }
 ```
-`category` is an `id` from `menus/gun_categories.json`; `rarity` uses the shared values below. Optional `ammoNbtData` merges SNBT onto the issued ammo stack.
+`category` is an `id` from `menus/gun_categories.json`; `rarity` uses the shared values below.
 
-**`attachments.json`** - weapon attachments. Use `attachmentId` for TACZ attachments (e.g. `"tacz:sight_sro_dot"`), or `itemId` (with optional `nbtData`) for non-TACZ items. `compatibleWith` (list of gun names) is optional and only shown in the tooltip, the mod doesn't check it:
+**`attachments.json`** - weapon attachments. Use `itemId` (with optional `nbtData`) for **Vic's Point Blank** (e.g. `"pointblank:moa"`) or any mod using regular item IDs, or use `taczAttachmentId` as shorthand for **TACZ** attachments (e.g. `"tacz:sight_sro_dot"`). `compatibleWith` (list of gun names) is optional and only shown in the tooltip, the mod doesn't check it:
+
+```json
+{
+  "enabled": true,
+  "name": "MOA Scope",
+  "type": "sights",
+  "rarity": "rare",
+  "itemId": "pointblank:moa",
+  "compatibleWith": ["M4A1"],
+  "descriptionLines": ["&7Magnified optic."]
+}
+```
+
+TACZ shorthand example:
 
 ```json
 {
@@ -261,7 +300,7 @@ Each catalog file is a JSON **array** of entries. Every entry shares `enabled`, 
   "name": "SRO Red Dot",
   "type": "sights",
   "rarity": "uncommon",
-  "attachmentId": "tacz:sight_sro_dot",
+  "taczAttachmentId": "tacz:sight_sro_dot",
   "compatibleWith": ["Glock 17"],
   "descriptionLines": ["&7Compact reflex sight for pistols."]
 }

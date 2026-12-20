@@ -6,7 +6,7 @@ import io.github.duckysmacky.guncore.server.menu.BaseMenuPage;
 import io.github.duckysmacky.guncore.server.menu.MenuPageContainer;
 import io.github.duckysmacky.guncore.client.gui.menu.MenuPageScreen;
 import io.github.duckysmacky.guncore.common.network.PacketHandler;
-import io.github.duckysmacky.guncore.server.ServerEventHandler;
+import io.github.duckysmacky.guncore.server.compat.TaczCompat;
 import io.github.duckysmacky.guncore.server.menu.pages.MainMenuPage;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.core.registries.Registries;
@@ -22,6 +22,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -62,7 +63,10 @@ public class GuncoreMod {
         MENUS.register(modEventBus);
 
         MinecraftForge.EVENT_BUS.register(this);
-        MinecraftForge.EVENT_BUS.register(new ServerEventHandler());
+
+        if (ModList.get().isLoaded("tacz")) {
+            TaczCompat.register();
+        }
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {

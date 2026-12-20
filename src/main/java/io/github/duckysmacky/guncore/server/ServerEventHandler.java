@@ -1,9 +1,9 @@
 package io.github.duckysmacky.guncore.server;
 
-import com.tacz.guns.api.event.common.EntityKillByGunEvent;
 import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
 import io.github.duckysmacky.guncore.common.util.TextUtils;
+import io.github.duckysmacky.guncore.server.compat.TaczCompat;
 import io.github.duckysmacky.guncore.server.game.ChatPrompt;
 import io.github.duckysmacky.guncore.server.game.EquipmentController;
 import io.github.duckysmacky.guncore.server.game.GameManager;
@@ -23,15 +23,21 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.LogicalSide;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 @Mod.EventBusSubscriber(modid = GuncoreMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ServerEventHandler {
     private static int tickCount = 0;
+    private static final Map<UUID, Integer> lastDeathTick = new HashMap<>();
 
     @SubscribeEvent
     public static void onServerStarting(ServerStartingEvent event) {
+        lastDeathTick.clear();
         ConfigManager.instance().load();
         StatsDatabase.instance().open();
         GameManager.applyWorldSettings(event.getServer());
@@ -107,21 +113,21 @@ public class ServerEventHandler {
     @SubscribeEvent
     public static void onPlayerDeath(LivingDeathEvent event) {
         if (event.getEntity() instanceof ServerPlayer victim) {
-            // getEntity() is the one responsible for the damage (e.g. the shooter of an arrow), unlike getDirectEntity() (the arrow itself)
+            // TACZ fires EntityKillByGunEvent right after hurt() for bullet kills
+            if (ModList.get().isLoaded("tacz") && TaczCompat.isGunDamage(event.getSource())) {
+                return;
+            }
+
+            // getEntity() is the one responsible for the damage (e.g. the shooter of an arrow or bullet)
             registerPlayerDeath(victim, event.getSource().getEntity());
         }
     }
 
-    @SubscribeEvent
-    public void onGunKill(EntityKillByGunEvent event) {
-        if (event.getLogicalSide() != LogicalSide.SERVER) return;
+    public static void registerPlayerDeath(ServerPlayer victim, Entity killerEntity) {
+        int currentTick = victim.server.getTickCount();
+        Integer previousTick = lastDeathTick.put(victim.getUUID(), currentTick);
+        if (previousTick != null && previousTick == currentTick) return;
 
-        if (event.getKilledEntity() instanceof ServerPlayer victim) {
-            registerPlayerDeath(victim, event.getAttacker());
-        }
-    }
-
-    private static void registerPlayerDeath(ServerPlayer victim, Entity killerEntity) {
         if (killerEntity instanceof ServerPlayer killer && killer != victim) {
             GameManager.instance().onPlayerKill(killer, victim);
         } else {

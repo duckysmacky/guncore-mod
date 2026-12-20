@@ -204,11 +204,11 @@ public final class EquipmentController {
         GunEntry previous = equipment.get(type);
         if (previous != null) remove(player, keyOf(type, previous));
 
-        setSlot(player, type.slot, tag(gun.getGunItem(), keyOf(type, gun)));
-        ItemStack ammo = gun.getAmmoItem();
-        if (!ammo.isEmpty()) {
-            setSlot(player, type.slot + 9 * 3, tag(ammo, keyOf(type, gun))); // above that slot
-        }
+        String key = keyOf(type, gun);
+        List<ItemStack> stacks = new ArrayList<>();
+        stacks.add(tag(gun.getGunItem(), key));
+        gun.getAmmoItems().forEach(ammo -> stacks.add(tag(ammo, key)));
+        placeInColumn(player, type.slot, stacks);
         equipment.set(type, gun);
     }
 

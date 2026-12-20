@@ -99,7 +99,7 @@ jarJar.enable()
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
-    implementation fg.deobf('curse.maven:timeless-and-classics-zero-1028108:8141310')
+    compileOnly fg.deobf('curse.maven:timeless-and-classics-zero-1028108:8141310')
 
     minecraftLibrary 'org.xerial:sqlite-jdbc:3.41.2.2'
     jarJar(group: 'org.xerial', name: 'sqlite-jdbc', version: '[3.41.2.2,3.42)')

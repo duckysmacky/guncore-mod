@@ -11,16 +11,25 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Weapon catalog entry. Supports two formats:
+ * - Generic / Vic's Point Blank / any mod: {@code gunItemId} (+ optional {@code gunNbtData}) and {@code ammoItemId} (+ optional {@code ammoNbtData})
+ * - TACZ shorthand: {@code taczGunId} (+ optional {@code taczFireMode}) and {@code taczAmmoId}
+ */
 public class GunEntry extends CatalogEntry implements EquippableEntry {
     private final String category;
     private final Rarity rarity;
-    private final String gunId;
-    private final String fireMode;
-    private final String ammoId;
-    private final int ammoAmount;
+    private final String gunItemId;
+    private final String gunNbtData;
+    private final String taczGunId;
+    private final String taczFireMode;
+    private final String ammoItemId;
+    private final String taczAmmoId;
+    private final int ammoItemAmount;
     private final String ammoNbtData;
 
     public GunEntry(
@@ -28,49 +37,45 @@ public class GunEntry extends CatalogEntry implements EquippableEntry {
         String name,
         String category,
         Rarity rarity,
-        String gunId,
-        String fireMode,
-        String ammoId,
-        int ammoAmount,
-        List<String> descriptionLines
-    ) {
-        this(enabled, name, category, rarity, gunId, fireMode, ammoId, ammoAmount, null, descriptionLines);
-    }
-
-    public GunEntry(
-        boolean enabled,
-        String name,
-        String category,
-        Rarity rarity,
-        String gunId,
-        String fireMode,
-        String ammoId,
-        int ammoAmount,
+        String gunItemId,
+        String gunNbtData,
+        String taczGunId,
+        String taczFireMode,
+        String ammoItemId,
+        String taczAmmoId,
+        int ammoItemAmount,
         String ammoNbtData,
         List<String> descriptionLines
     ) {
         super(enabled, name, descriptionLines);
         this.category = Objects.requireNonNull(category);
         this.rarity = Objects.requireNonNull(rarity);
-        this.gunId = Objects.requireNonNull(gunId);
-        this.fireMode = fireMode;
-        this.ammoId = Objects.requireNonNull(ammoId);
-        this.ammoAmount = ammoAmount;
+        this.gunItemId = gunItemId;
+        this.gunNbtData = gunNbtData;
+        this.taczGunId = taczGunId;
+        this.taczFireMode = taczFireMode;
+        this.ammoItemId = ammoItemId;
+        this.taczAmmoId = taczAmmoId;
+        this.ammoItemAmount = ammoItemAmount;
         this.ammoNbtData = ammoNbtData;
     }
 
     public static GunEntry createExample() {
         return new GunEntry(
             true,
-            "Glock 17",
-            "pistol",
+            "Bow",
+            "sniper_rifle",
             Rarity.COMMON,
-            "tacz:glock_17",
+            "minecraft:bow",
             null,
-            "tacz:9mm",
+            null,
+            null,
+            "minecraft:arrow",
+            null,
             32,
+            null,
             List.of(
-                "&7The classic pistol"
+                "&7This is an example weapon."
             )
         );
     }
@@ -81,12 +86,24 @@ public class GunEntry extends CatalogEntry implements EquippableEntry {
         if (name == null || name.trim().isEmpty()) problems.add("missing 'name'");
         if (category == null || category.trim().isEmpty()) problems.add("missing 'category'");
         if (rarity == null) problems.add("missing 'rarity'");
-        if (gunId == null || gunId.trim().isEmpty()) problems.add("missing 'gunId'");
+        if (isBlank(taczGunId) && isBlank(gunItemId)) problems.add("missing 'gunItemId' or 'taczGunId'");
         return problems;
     }
 
+    private static boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
+    }
+
     public ItemStack getGunItem() {
-        ItemStack item = ItemUtils.getTACZGun(gunId, fireMode);
+        ItemStack item;
+        if (!isBlank(taczGunId)) {
+            item = ItemUtils.getTACZGun(taczGunId, taczFireMode);
+            if (!isBlank(gunNbtData)) ItemEntry.mergeNBT(item, gunNbtData);
+        } else {
+            item = ItemUtils.findItemStack(gunItemId);
+            if (item.isEmpty()) item = ItemUtils.placeholderItem();
+            if (!isBlank(gunNbtData)) ItemEntry.applyNBT(item, gunNbtData);
+        }
 
         CompoundTag displayTag = item.getOrCreateTagElement("display");
 
@@ -104,9 +121,10 @@ public class GunEntry extends CatalogEntry implements EquippableEntry {
             loreList.add(StringTag.valueOf(Component.Serializer.toJson(Component.literal(""))));
         }
 
-        if (ammoId != null && !ammoId.trim().isEmpty() && ammoAmount > 0) {
-            ItemStack ammo = getAmmoItem();
-            String ammoLine = TextUtils.translateColorCodes(String.format("&aIncluded ammo: &f%dx %s", ammoAmount, ammo.getDisplayName().getString()));
+        List<ItemStack> ammoStacks = getAmmoItems();
+        if (!ammoStacks.isEmpty()) {
+            String ammoName = ammoStacks.get(0).getDisplayName().getString();
+            String ammoLine = TextUtils.translateColorCodes(String.format("&aIncluded ammo: &f%dx %s", ammoItemAmount, ammoName));
             loreList.add(StringTag.valueOf(Component.Serializer.toJson(Component.literal(ammoLine))));
             loreList.add(StringTag.valueOf(Component.Serializer.toJson(Component.literal(""))));
         }
@@ -120,13 +138,33 @@ public class GunEntry extends CatalogEntry implements EquippableEntry {
         return item;
     }
 
-    public ItemStack getAmmoItem() {
-        if (ammoId == null || ammoId.trim().isEmpty() || ammoAmount <= 0) return ItemStack.EMPTY;
-        ItemStack ammo = ItemUtils.getTACZAmmo(ammoId, ammoAmount);
-        if (ammoNbtData != null && !ammoNbtData.trim().isEmpty()) {
-            ItemEntry.mergeNBT(ammo, ammoNbtData);
+    /** Builds the ammo stack(s) for this weapon, splitting regular items by max stack size when needed */
+    public List<ItemStack> getAmmoItems() {
+        if (ammoItemAmount <= 0) return Collections.emptyList();
+
+        if (!isBlank(taczAmmoId)) {
+            ItemStack ammo = ItemUtils.getTACZAmmo(taczAmmoId, ammoItemAmount);
+            if (!isBlank(ammoNbtData)) ItemEntry.mergeNBT(ammo, ammoNbtData);
+            return List.of(ammo);
         }
-        return ammo;
+
+        if (isBlank(ammoItemId)) return Collections.emptyList();
+
+        ItemStack template = ItemUtils.findItemStack(ammoItemId);
+        if (template.isEmpty()) template = ItemUtils.placeholderItem();
+        if (!isBlank(ammoNbtData)) ItemEntry.applyNBT(template, ammoNbtData);
+
+        int maxStack = Math.max(1, template.getMaxStackSize());
+        List<ItemStack> stacks = new ArrayList<>();
+        int remaining = ammoItemAmount;
+        while (remaining > 0) {
+            int count = Math.min(remaining, maxStack);
+            ItemStack stack = template.copy();
+            stack.setCount(count);
+            stacks.add(stack);
+            remaining -= count;
+        }
+        return stacks;
     }
 
     /** Id of a {@code GUN_CATEGORIES} menu section */
@@ -134,6 +172,7 @@ public class GunEntry extends CatalogEntry implements EquippableEntry {
         return category;
     }
 
+    @Override
     public Rarity getRarity() {
         return rarity;
     }
@@ -150,7 +189,6 @@ public class GunEntry extends CatalogEntry implements EquippableEntry {
 
     @Override
     public List<ItemStack> getAdditionalItemStacks() {
-        ItemStack ammo = getAmmoItem();
-        return ammo.isEmpty() ? List.of() : List.of(ammo);
+        return getAmmoItems();
     }
 }

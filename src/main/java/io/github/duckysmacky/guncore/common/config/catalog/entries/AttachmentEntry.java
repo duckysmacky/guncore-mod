@@ -17,14 +17,14 @@ import java.util.Objects;
 
 /**
  * Weapon attachment; several can be selected at once.
- * Supports TACZ attachments via {@code attachmentId}, or arbitrary items via {@code itemId} + optional {@code nbtData}.
+ * Supports TACZ attachments via {@code taczAttachmentId}, or arbitrary items via {@code itemId} + optional {@code nbtData}.
  */
 public class AttachmentEntry extends CatalogEntry implements EquippableEntry {
     public static final String DEFAULT_TYPE = "other";
 
     private final String type;
     private final Rarity rarity;
-    private final String attachmentId;
+    private final String taczAttachmentId;
     private final String itemId;
     private final String nbtData;
     private final List<String> compatibleWith;
@@ -34,7 +34,7 @@ public class AttachmentEntry extends CatalogEntry implements EquippableEntry {
         String name,
         String type,
         Rarity rarity,
-        String attachmentId,
+        String taczAttachmentId,
         String itemId,
         String nbtData,
         List<String> compatibleWith,
@@ -43,7 +43,7 @@ public class AttachmentEntry extends CatalogEntry implements EquippableEntry {
         super(enabled, name, descriptionLines);
         this.type = type;
         this.rarity = Objects.requireNonNull(rarity);
-        this.attachmentId = attachmentId;
+        this.taczAttachmentId = taczAttachmentId;
         this.itemId = itemId;
         this.nbtData = nbtData;
         this.compatibleWith = compatibleWith;
@@ -52,15 +52,15 @@ public class AttachmentEntry extends CatalogEntry implements EquippableEntry {
     public static AttachmentEntry createExample() {
         return new AttachmentEntry(
             true,
-            "SRO Red Dot",
+            "Spyglass",
             "sights",
             Rarity.UNCOMMON,
-            "tacz:sight_sro_dot",
             null,
+            "minecraft:spyglass",
             null,
-            List.of("Glock 17"),
+            List.of("Bow"),
             List.of(
-                "&7Compact reflex sight for pistols.",
+                "&7Lets you see further.",
                 "&7This is an example attachment."
             )
         );
@@ -71,9 +71,9 @@ public class AttachmentEntry extends CatalogEntry implements EquippableEntry {
         List<String> problems = new ArrayList<>();
         if (name == null || name.trim().isEmpty()) problems.add("missing 'name'");
         if (rarity == null) problems.add("missing 'rarity'");
-        boolean hasAttachmentId = attachmentId != null && !attachmentId.trim().isEmpty();
+        boolean hasTaczAttachmentId = taczAttachmentId != null && !taczAttachmentId.trim().isEmpty();
         boolean hasItemId = itemId != null && !itemId.trim().isEmpty();
-        if (!hasAttachmentId && !hasItemId) problems.add("missing 'attachmentId' or 'itemId'");
+        if (!hasTaczAttachmentId && !hasItemId) problems.add("missing 'itemId' or 'taczAttachmentId'");
         return problems;
     }
 
@@ -98,8 +98,8 @@ public class AttachmentEntry extends CatalogEntry implements EquippableEntry {
     @Override
     public ItemStack getItemStack() {
         ItemStack item;
-        if (attachmentId != null && !attachmentId.trim().isEmpty()) {
-            item = ItemUtils.getTACZAttachment(attachmentId);
+        if (taczAttachmentId != null && !taczAttachmentId.trim().isEmpty()) {
+            item = ItemUtils.getTACZAttachment(taczAttachmentId);
             if (nbtData != null && !nbtData.trim().isEmpty()) ItemEntry.mergeNBT(item, nbtData);
         } else {
             item = ItemUtils.findItemStack(itemId);
