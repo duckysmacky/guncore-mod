@@ -20,6 +20,7 @@ import io.github.duckysmacky.guncore.server.kits.KitGiver;
 import io.github.duckysmacky.guncore.server.kits.KitManager;
 import io.github.duckysmacky.guncore.server.kits.data.Kit;
 import io.github.duckysmacky.guncore.server.menu.MenuManager;
+import io.github.duckysmacky.guncore.server.stats.Profiles;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -60,7 +61,8 @@ public class ModCommands {
         "&f/game spawnpoint [player] &7- Sets a spawnpoint, survival mode, and bedrock at the target's location",
         "&f/game spawnpoint_all &7- Same, but for every online player",
         "&f/game scoreboard &7- Prints the scoreboard",
-        "&f/game teams &7- Prints team rosters"
+        "&f/game teams &7- Prints team rosters",
+        "&f/game stats [player] &7- Opens a player's profile (available to all players)"
     };
 
     @SubscribeEvent
@@ -151,46 +153,65 @@ public class ModCommands {
             })
         );
 
-        // game control
+        // game control (/game stats is open to everyone; all other subcommands require op level 2)
         dispatcher.register(Commands.literal("game")
-            .requires(src -> src.hasPermission(2))
+            .requires(src -> src.hasPermission(0))
+            .then(Commands.literal("stats")
+                .executes(ctx -> {
+                    Profiles.show(ctx.getSource(), null);
+                    return 1;
+                })
+                .then(Commands.argument("player", StringArgumentType.word())
+                    .executes(ctx -> {
+                        Profiles.show(ctx.getSource(), StringArgumentType.getString(ctx, "player"));
+                        return 1;
+                    })
+                )
+            )
             .then(Commands.literal("start")
+                .requires(src -> src.hasPermission(2))
                 .executes(ctx -> {
                     GameManager.instance().startRound();
                     return 1;
                 })
             )
             .then(Commands.literal("end")
+                .requires(src -> src.hasPermission(2))
                 .executes(ctx -> {
                     GameManager.instance().endRound();
                     return 1;
                 })
             )
             .then(Commands.literal("reset")
+                .requires(src -> src.hasPermission(2))
                 .executes(ctx -> {
                     GameManager.instance().resetRound();
                     return 1;
                 })
             )
             .then(Commands.literal("pause")
+                .requires(src -> src.hasPermission(2))
                 .executes(ctx -> {
                     GameManager.instance().toggleRoundPause();
                     return 1;
                 })
             )
             .then(Commands.literal("scoreboard")
+                .requires(src -> src.hasPermission(2))
                 .executes(ctx -> {
                     GameManager.instance().printGameScoreboard();
                     return 1;
                 })
             )
             .then(Commands.literal("teams")
+                .requires(src -> src.hasPermission(2))
                 .executes(ctx -> {
                     GameManager.instance().printTeams();
                     return 1;
                 })
             )
             .then(Commands.literal("mode")
+                .requires(src -> src.hasPermission(2))
                 .then(Commands.argument("mode", StringArgumentType.word())
                     .executes(ctx -> {
                         String arg = StringArgumentType.getString(ctx, "mode");
@@ -207,6 +228,7 @@ public class ModCommands {
                 )
             )
             .then(Commands.literal("mode_variant")
+                .requires(src -> src.hasPermission(2))
                 .then(Commands.argument("variant", StringArgumentType.word())
                     .executes(ctx -> {
                         String arg = StringArgumentType.getString(ctx, "variant");
@@ -223,6 +245,7 @@ public class ModCommands {
                 )
             )
             .then(Commands.literal("equipment")
+                .requires(src -> src.hasPermission(2))
                 .then(Commands.argument("mode", StringArgumentType.word())
                     .executes(ctx -> {
                         String arg = StringArgumentType.getString(ctx, "mode");
@@ -241,6 +264,7 @@ public class ModCommands {
                 )
             )
             .then(Commands.literal("loadout_system")
+                .requires(src -> src.hasPermission(2))
                 .then(Commands.argument("system", StringArgumentType.word())
                     .executes(ctx -> {
                         String arg = StringArgumentType.getString(ctx, "system");
@@ -259,6 +283,7 @@ public class ModCommands {
                 )
             )
             .then(Commands.literal("mythics")
+                .requires(src -> src.hasPermission(2))
                 .then(Commands.argument("enabled", BoolArgumentType.bool())
                     .executes(ctx -> {
                         GameManager.instance().setMythicsEnabled(BoolArgumentType.getBool(ctx, "enabled"));
@@ -267,6 +292,7 @@ public class ModCommands {
                 )
             )
             .then(Commands.literal("announce_equipment")
+                .requires(src -> src.hasPermission(2))
                 .then(Commands.argument("enabled", BoolArgumentType.bool())
                     .executes(ctx -> {
                         GameManager.instance().setAnnounceEquipment(BoolArgumentType.getBool(ctx, "enabled"));
@@ -275,6 +301,7 @@ public class ModCommands {
                 )
             )
             .then(Commands.literal("same_equipment")
+                .requires(src -> src.hasPermission(2))
                 .then(Commands.argument("enabled", BoolArgumentType.bool())
                     .executes(ctx -> {
                         GameManager.instance().setAllowSameEquipment(BoolArgumentType.getBool(ctx, "enabled"));
@@ -283,6 +310,7 @@ public class ModCommands {
                 )
             )
             .then(Commands.literal("register_kill")
+                .requires(src -> src.hasPermission(2))
                 .then(Commands.argument("victim", EntityArgument.player())
                     .executes(ctx -> registerKill(ctx, ctx.getSource().getPlayer()))
                     .then(Commands.argument("killer", EntityArgument.player())
@@ -291,6 +319,7 @@ public class ModCommands {
                 )
             )
             .then(Commands.literal("kill_only_lives")
+                .requires(src -> src.hasPermission(2))
                 .then(Commands.argument("enabled", BoolArgumentType.bool())
                     .executes(ctx -> {
                         GameManager.instance().setKillOnlyLifeLoss(BoolArgumentType.getBool(ctx, "enabled"));
@@ -299,6 +328,7 @@ public class ModCommands {
                 )
             )
             .then(Commands.literal("world")
+                .requires(src -> src.hasPermission(2))
                 .then(Commands.literal("setup")
                     .executes(ctx -> {
                         GameManager.setupWorldSettings();
@@ -321,6 +351,7 @@ public class ModCommands {
                 )
             )
             .then(Commands.literal("item_pickup")
+                .requires(src -> src.hasPermission(2))
                 .then(Commands.argument("enabled", BoolArgumentType.bool())
                     .executes(ctx -> {
                         GameManager.instance().setItemPickup(BoolArgumentType.getBool(ctx, "enabled"));
@@ -329,6 +360,7 @@ public class ModCommands {
                 )
             )
             .then(Commands.literal("item_cleanup")
+                .requires(src -> src.hasPermission(2))
                 .then(Commands.argument("enabled", BoolArgumentType.bool())
                     .executes(ctx -> {
                         GameManager.instance().setItemCleanup(BoolArgumentType.getBool(ctx, "enabled"));
@@ -337,6 +369,7 @@ public class ModCommands {
                 )
             )
             .then(Commands.literal("clear_items")
+                .requires(src -> src.hasPermission(2))
                 .executes(ctx -> {
                     GameManager.instance().clearDroppedItems();
                     ctx.getSource().sendSuccess(() -> Component.literal(TextUtils.translateColorCodes("&aCleared dropped items and falling blocks")), false);
@@ -344,12 +377,14 @@ public class ModCommands {
                 })
             )
             .then(Commands.literal("spawnpoint")
+                .requires(src -> src.hasPermission(2))
                 .executes(ctx -> setSpawnpoint(ctx, ctx.getSource().getPlayer()))
                 .then(Commands.argument("player", EntityArgument.player())
                     .executes(ctx -> setSpawnpoint(ctx, EntityArgument.getPlayer(ctx, "player")))
                 )
             )
             .then(Commands.literal("spawnpoint_all")
+                .requires(src -> src.hasPermission(2))
                 .executes(ctx -> {
                     ctx.getSource().getServer().getPlayerList().getPlayers().forEach(GameManager.instance()::setSpawnpoint);
                     return 1;
@@ -357,12 +392,15 @@ public class ModCommands {
             )
             // kills / lives / deaths <add|remove|set> <player> <amount>
             .then(Commands.literal("kills")
+                .requires(src -> src.hasPermission(2))
                 .then(makeStatCommand("kills"))
             )
             .then(Commands.literal("lives")
+                .requires(src -> src.hasPermission(2))
                 .then(makeStatCommand("lives"))
             )
             .then(Commands.literal("deaths")
+                .requires(src -> src.hasPermission(2))
                 .then(makeStatCommand("deaths"))
             )
         );

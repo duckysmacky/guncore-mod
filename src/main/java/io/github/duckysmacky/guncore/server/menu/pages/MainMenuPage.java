@@ -6,6 +6,8 @@ import io.github.duckysmacky.guncore.server.game.GameManager;
 import io.github.duckysmacky.guncore.server.menu.StaticMenuPage;
 import io.github.duckysmacky.guncore.server.menu.entries.ActionEntry;
 import io.github.duckysmacky.guncore.server.menu.entries.SubpageEntry;
+import io.github.duckysmacky.guncore.server.stats.Profiles;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -25,7 +27,7 @@ public class MainMenuPage extends StaticMenuPage {
                 if (GameManager.instance().getEquipmentMode() == EquipmentMode.KITS) kitMenu.open(player);
                 else builderMenu.open(player);
             }
-        ), 1, 1);
+        ), 1, 0);
 
         addEntry(new SubpageEntry(
             new ItemStackCustomizer(new ItemStack(Items.COMPASS))
@@ -33,7 +35,17 @@ public class MainMenuPage extends StaticMenuPage {
                 .addLoreLine("&7Choose a location to fight in")
                 .getItemStack(),
             new MapsMenuPage(this)
-        ), 1, 3);
+        ), 1, 2);
+
+        addEntry(new ActionEntry(ItemStack.EMPTY, player -> Profiles.openOwn(player, this)) {
+            @Override
+            public ItemStack getIcon(ServerPlayer player) {
+                return ProfileMenuPage.playerHead(player.server, player.getScoreboardName())
+                    .setName("&f&lProfile")
+                    .addLoreLine("&7Your stats and favorite loadouts")
+                    .getItemStack();
+            }
+        }, 1, 4);
 
         addEntry(new SubpageEntry(
             new ItemStackCustomizer(new ItemStack(Items.CLOCK))
@@ -41,7 +53,7 @@ public class MainMenuPage extends StaticMenuPage {
                 .addLoreLine("&7Set the game modes, join teams and other")
                 .getItemStack(),
             new GameMenuPage(this)
-        ), 1, 5);
+        ), 1, 6);
 
         addEntry(new SubpageEntry(
             new ItemStackCustomizer(new ItemStack(Items.COMPARATOR))
@@ -49,6 +61,6 @@ public class MainMenuPage extends StaticMenuPage {
                 .addLoreLine("&7Adjust different settings")
                 .getItemStack(),
             new SettingsMenuPage(this)
-        ), 1, 7);
+        ), 1, 8);
     }
 }
