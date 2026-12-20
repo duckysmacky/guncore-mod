@@ -5,6 +5,7 @@ import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogManager;
 import io.github.duckysmacky.guncore.common.config.menus.MenuSectionManager;
 import io.github.duckysmacky.guncore.common.config.registry.Registry;
+import io.github.duckysmacky.guncore.server.kits.KitManager;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -63,6 +64,8 @@ public class ConfigManager {
             GuncoreMod.LOGGER.warn("[{}] '{}' had missing or invalid values, filled them in with defaults", ID, MOD_CONFIG_FILE);
             loader.writeJSON(MOD_CONFIG_FILE, modConfig);
         }
+
+        KitManager.instance().load();
     }
 
     public void saveSettings() {

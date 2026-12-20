@@ -1,5 +1,6 @@
 package io.github.duckysmacky.guncore.common.config;
 
+import io.github.duckysmacky.guncore.common.game.EquipmentMode;
 import io.github.duckysmacky.guncore.common.game.GameMode;
 
 import java.util.LinkedHashMap;
@@ -11,6 +12,7 @@ import java.util.Map;
 public class Settings {
     public GameSettings game;
     public WorldSettings world;
+    public EquipmentSettings equipment;
 
     public static Settings createDefault() {
         Settings settings = new Settings();
@@ -31,6 +33,9 @@ public class Settings {
         settings.world.gamerules.put("doTileDrops", false);
         settings.world.gamerules.put("naturalRegeneration", true);
         settings.world.gamerules.put("doMobSpawning", false);
+
+        settings.equipment = new EquipmentSettings();
+        settings.equipment.mode = EquipmentMode.BUILDER;
 
         return settings;
     }
@@ -69,6 +74,10 @@ public class Settings {
                 Boolean configured = settings.world.gamerules.get(rule);
                 return configured != null ? configured : value;
             });
+        }
+
+        if (settings.equipment != null) {
+            if (settings.equipment.mode != null) defaults.equipment.mode = settings.equipment.mode;
         }
 
         return defaults;
@@ -127,5 +136,9 @@ public class Settings {
                 config.killTarget > 0 ? config.killTarget : defaults.killTarget
             );
         }
+    }
+
+    public static class EquipmentSettings {
+        public EquipmentMode mode;
     }
 }

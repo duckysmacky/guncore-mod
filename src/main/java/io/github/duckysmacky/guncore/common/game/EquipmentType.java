@@ -9,6 +9,7 @@ import io.github.duckysmacky.guncore.common.config.catalog.entries.ItemEntry;
 public enum EquipmentType {
     MAIN_WEAPON("Main weapon", 0, GunEntry.class, CatalogType.MAIN_WEAPONS),
     SECONDARY_WEAPON("Secondary weapon", 1, GunEntry.class, CatalogType.SECONDARY_WEAPONS),
+    KIT_GADGET("Gadget", 4, ItemEntry.class, CatalogType.KIT_GADGETS),
     LETHAL("Lethal equipment", 2, ItemEntry.class, CatalogType.LETHALS),
     TACTICAL("Tactical equipment", 3, ItemEntry.class, CatalogType.TACTICALS),
     GADGET("Gadget", 4, ItemEntry.class, CatalogType.GADGETS),

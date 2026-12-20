@@ -9,10 +9,15 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
+import io.github.duckysmacky.guncore.common.game.EquipmentMode;
 import io.github.duckysmacky.guncore.common.game.GameMode;
 import io.github.duckysmacky.guncore.common.game.PlayerStats;
 import io.github.duckysmacky.guncore.common.util.TextUtils;
+import io.github.duckysmacky.guncore.server.game.EquipmentController;
 import io.github.duckysmacky.guncore.server.game.GameManager;
+import io.github.duckysmacky.guncore.server.kits.KitGiver;
+import io.github.duckysmacky.guncore.server.kits.KitManager;
+import io.github.duckysmacky.guncore.server.kits.data.Kit;
 import io.github.duckysmacky.guncore.server.menu.MenuManager;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -33,10 +38,12 @@ public class ModCommands {
         "&6&l--- Guncore Commands ---",
         "&f/menu &7- Opens the equipment/game menu",
         "&f/guncore config_reload &7- (ops) Reloads the mod config from disk and refreshes menus",
+        "&f/guncore kits <save <id>|list|give <id> [player]|delete <id>> &7- (ops) Manages kits in kits.json",
         "&f/guncore help &7- Shows this list",
         "&f/game start|end|reset|pause &7- Controls the current round",
         "&f/game mode <ffa|tdm|hostage> &7- Sets the game mode",
         "&f/game mode_variant <time|lives|kills> &7- Sets the win condition",
+        "&f/game equipment <kits|builder> &7- Switches the equipment selection mode",
         "&f/game kills|lives|deaths <add|remove|set> <player> <amount> &7- Edits player stats",
         "&f/game register_kill <victim> [killer] &7- Registers a kill and a death",
         "&f/game kill_only_lives <true|false> &7- Toggles life loss on non-player-caused deaths",
@@ -67,6 +74,56 @@ public class ModCommands {
                     ctx.getSource().sendSuccess(() -> Component.literal(TextUtils.translateColorCodes("&a&lGuncore config reloaded")), false);
                     return 1;
                 })
+            )
+            .then(Commands.literal("kits")
+                .requires(src -> src.hasPermission(2))
+                .then(Commands.literal("list")
+                    .executes(ctx -> {
+                        KitManager kits = KitManager.instance();
+                        if (kits.getIds().isEmpty()) {
+                            ctx.getSource().sendSuccess(() -> Component.literal(TextUtils.translateColorCodes("&7No kits defined")), false);
+                        } else {
+                            String msg = String.format("&aKits (%d): &f%s", kits.getIds().size(), String.join("&7, &f", kits.getIds()));
+                            ctx.getSource().sendSuccess(() -> Component.literal(TextUtils.translateColorCodes(msg)), false);
+                        }
+                        return 1;
+                    })
+                )
+                .then(Commands.literal("save")
+                    .then(Commands.argument("id", StringArgumentType.word())
+                        .executes(ctx -> {
+                            ServerPlayer player = ctx.getSource().getPlayerOrException();
+                            String id = StringArgumentType.getString(ctx, "id");
+                            KitManager kits = KitManager.instance();
+                            boolean exists = kits.find(id).isPresent();
+                            kits.put(KitGiver.capture(id, player));
+                            String msg = String.format("&a%s kit '%s' from your inventory", exists ? "Updated" : "Created", id);
+                            ctx.getSource().sendSuccess(() -> Component.literal(TextUtils.translateColorCodes(msg)), false);
+                            return 1;
+                        })
+                    )
+                )
+                .then(Commands.literal("give")
+                    .then(Commands.argument("id", StringArgumentType.word())
+                        .executes(ctx -> giveKitCommand(ctx, ctx.getSource().getPlayerOrException()))
+                        .then(Commands.argument("player", EntityArgument.player())
+                            .executes(ctx -> giveKitCommand(ctx, EntityArgument.getPlayer(ctx, "player")))
+                        )
+                    )
+                )
+                .then(Commands.literal("delete")
+                    .then(Commands.argument("id", StringArgumentType.word())
+                        .executes(ctx -> {
+                            String id = StringArgumentType.getString(ctx, "id");
+                            if (!KitManager.instance().delete(id)) {
+                                ctx.getSource().sendFailure(Component.literal("Unknown kit '" + id + "'"));
+                                return 0;
+                            }
+                            ctx.getSource().sendSuccess(() -> Component.literal(TextUtils.translateColorCodes("&aDeleted kit '" + id + "'")), false);
+                            return 1;
+                        })
+                    )
+                )
             )
             .then(Commands.literal("help")
                 .executes(ctx -> {
@@ -160,6 +217,24 @@ public class ModCommands {
                     })
                 )
             )
+            .then(Commands.literal("equipment")
+                .then(Commands.argument("mode", StringArgumentType.word())
+                    .executes(ctx -> {
+                        String arg = StringArgumentType.getString(ctx, "mode");
+                        EquipmentMode mode = Arrays.stream(EquipmentMode.values())
+                            .filter(m -> m.id.equalsIgnoreCase(arg))
+                            .findFirst()
+                            .orElse(null);
+                        if (mode == null) {
+                            ctx.getSource().sendFailure(Component.literal("Invalid equipment mode: " + arg));
+                            ctx.getSource().sendFailure(Component.literal("Possible values: kits, builder"));
+                            return 0;
+                        }
+                        GameManager.instance().setEquipmentMode(mode);
+                        return 1;
+                    })
+                )
+            )
             .then(Commands.literal("register_kill")
                 .then(Commands.argument("victim", EntityArgument.player())
                     .executes(ctx -> registerKill(ctx, ctx.getSource().getPlayer()))
@@ -244,6 +319,22 @@ public class ModCommands {
                 .then(makeStatCommand("deaths"))
             )
         );
+    }
+
+    private static int giveKitCommand(CommandContext<CommandSourceStack> ctx, ServerPlayer target) {
+        String id = StringArgumentType.getString(ctx, "id");
+        Kit kit = KitManager.instance().find(id).orElse(null);
+        if (kit == null) {
+            ctx.getSource().sendFailure(Component.literal("Unknown kit '" + id + "'"));
+            return 0;
+        }
+
+        KitGiver.give(target, kit);
+        EquipmentController.syncInventory(target);
+        ctx.getSource().sendSuccess(() -> Component.literal(TextUtils.translateColorCodes(
+            String.format("&aGave kit '%s' to %s", id, target.getScoreboardName())
+        )), false);
+        return 1;
     }
 
     private static int registerKill(CommandContext<CommandSourceStack> ctx, ServerPlayer killer) throws CommandSyntaxException {

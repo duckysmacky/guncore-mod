@@ -7,6 +7,7 @@ import io.github.duckysmacky.guncore.common.game.*;
 import io.github.duckysmacky.guncore.common.network.PacketHandler;
 import io.github.duckysmacky.guncore.common.network.packets.SyncGameInfoPacket;
 import io.github.duckysmacky.guncore.common.util.TextUtils;
+import io.github.duckysmacky.guncore.server.menu.MenuManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -479,6 +480,23 @@ public class GameManager {
 
     public GameMode.Variant getGameModeVariant() {
         return settings().game.variant;
+    }
+
+    public EquipmentMode getEquipmentMode() {
+        return settings().equipment.mode;
+    }
+
+    public void setEquipmentMode(EquipmentMode equipmentMode) {
+        if (state != GameState.RUNNING && state != GameState.PAUSED) {
+            settings().equipment.mode = equipmentMode;
+            ConfigManager.instance().saveSettings();
+            EquipmentManager.instance().clearAll();
+            MenuManager.instance().refreshMenu();
+            announceSetting("Equipment mode", equipmentMode.display);
+        } else {
+            ServerBroadcaster.error("&7There is already a round in progress!");
+            ServerSoundPlayer.playForAll(SoundEvents.VILLAGER_NO, 1f, 1f);
+        }
     }
 
     public boolean isKillOnlyLifeLoss() {

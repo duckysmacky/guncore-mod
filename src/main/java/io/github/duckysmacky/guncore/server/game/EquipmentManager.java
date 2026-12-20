@@ -4,6 +4,7 @@ import io.github.duckysmacky.guncore.common.config.catalog.entries.ArmorEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.EquippableEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.ItemEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.GunEntry;
+import io.github.duckysmacky.guncore.common.config.catalog.entries.KitEntry;
 import io.github.duckysmacky.guncore.common.game.EquipmentType;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -33,9 +34,15 @@ public class EquipmentManager {
         return playerEquipment.computeIfAbsent(uuid, u -> new PlayerEquipment());
     }
 
+    /** Forgets every player's selected equipment, items in inventories stay */
+    public void clearAll() {
+        playerEquipment.clear();
+    }
+
     public static class PlayerEquipment {
         private GunEntry mainWeapon;
         private GunEntry secondaryWeapon;
+        private ItemEntry kitGadget;
         private ItemEntry lethalEquipment;
         private ItemEntry tacticalEquipment;
         private ItemEntry gadget;
@@ -43,13 +50,23 @@ public class EquipmentManager {
         private ItemEntry consumableItem;
         private ItemEntry perk;
         private ArmorEntry armor;
+        private KitEntry kit;
 
         public PlayerEquipment() {}
+
+        public KitEntry getKit() {
+            return kit;
+        }
+
+        public void setKit(KitEntry kit) {
+            this.kit = kit;
+        }
 
         public void setEquipment(EquipmentType type, EquippableEntry equipment) {
             switch (type) {
                 case MAIN_WEAPON -> mainWeapon = (GunEntry) equipment;
                 case SECONDARY_WEAPON -> secondaryWeapon = (GunEntry) equipment;
+                case KIT_GADGET -> kitGadget = (ItemEntry) equipment;
                 case LETHAL -> lethalEquipment = (ItemEntry) equipment;
                 case TACTICAL -> tacticalEquipment = (ItemEntry) equipment;
                 case GADGET -> gadget = (ItemEntry) equipment;
@@ -57,13 +74,14 @@ public class EquipmentManager {
                 case CONSUMABLE -> consumableItem = (ItemEntry) equipment;
                 case PERK -> perk = (ItemEntry) equipment;
                 case ARMOR -> armor = (ArmorEntry) equipment;
-            };
+            }
         }
 
         public EquippableEntry getEquipment(EquipmentType type) {
             return switch (type) {
                 case MAIN_WEAPON -> mainWeapon;
                 case SECONDARY_WEAPON -> secondaryWeapon;
+                case KIT_GADGET -> kitGadget;
                 case LETHAL -> lethalEquipment;
                 case TACTICAL -> tacticalEquipment;
                 case GADGET -> gadget;

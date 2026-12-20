@@ -1,7 +1,10 @@
 package io.github.duckysmacky.guncore.server.menu.pages;
 
+import io.github.duckysmacky.guncore.common.game.EquipmentMode;
 import io.github.duckysmacky.guncore.common.util.ItemStackCustomizer;
+import io.github.duckysmacky.guncore.server.game.GameManager;
 import io.github.duckysmacky.guncore.server.menu.StaticMenuPage;
+import io.github.duckysmacky.guncore.server.menu.entries.ActionEntry;
 import io.github.duckysmacky.guncore.server.menu.entries.SubpageEntry;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -10,12 +13,18 @@ public class MainMenuPage extends StaticMenuPage {
     public MainMenuPage() {
         super("Menu", null, 3, 9);
 
-        addEntry(new SubpageEntry(
+        KitEquipmentMenuPage kitMenu = new KitEquipmentMenuPage(this);
+        EquipmentMenuPage builderMenu = new EquipmentMenuPage(this);
+
+        addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Items.IRON_CHESTPLATE))
                 .setName("&f&lEquipment")
                 .addLoreLine("&7Choose your equipment")
                 .getItemStack(),
-            new EquipmentMenuPage(this)
+            player -> {
+                if (GameManager.instance().getEquipmentMode() == EquipmentMode.KITS) kitMenu.open(player);
+                else builderMenu.open(player);
+            }
         ), 1, 1);
 
         addEntry(new SubpageEntry(
