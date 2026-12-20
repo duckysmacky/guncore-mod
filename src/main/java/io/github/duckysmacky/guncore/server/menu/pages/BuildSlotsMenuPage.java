@@ -9,6 +9,7 @@ import io.github.duckysmacky.guncore.server.game.GameManager;
 import io.github.duckysmacky.guncore.server.menu.BaseMenuPage;
 import io.github.duckysmacky.guncore.server.menu.DynamicMenuPage;
 import io.github.duckysmacky.guncore.server.menu.entries.ActionEntry;
+import io.github.duckysmacky.guncore.server.menu.entries.RarityScoreEntry;
 import io.github.duckysmacky.guncore.server.menu.pages.dynamic.BuildSelectionMenuPage;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -26,6 +27,8 @@ public class BuildSlotsMenuPage extends DynamicMenuPage {
         for (int i = 0; i < layout.size(); i++) {
             addSlot(EquipmentType.equipment(i), layout.get(i), names.get(i));
         }
+
+        setCenterEntry(new RarityScoreEntry());
     }
 
     private void addSlot(EquipmentType type, BuildSlot slot, String name) {

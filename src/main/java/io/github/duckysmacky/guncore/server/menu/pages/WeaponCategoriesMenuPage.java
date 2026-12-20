@@ -7,8 +7,10 @@ import io.github.duckysmacky.guncore.common.config.menus.MenuSectionEntry;
 import io.github.duckysmacky.guncore.common.config.menus.MenuSectionType;
 import io.github.duckysmacky.guncore.common.game.EquipmentType;
 import io.github.duckysmacky.guncore.server.game.EquipmentController;
+import io.github.duckysmacky.guncore.server.game.GameManager;
 import io.github.duckysmacky.guncore.server.menu.BaseMenuPage;
 import io.github.duckysmacky.guncore.server.menu.DynamicMenuPage;
+import io.github.duckysmacky.guncore.server.menu.entries.RarityScoreEntry;
 import io.github.duckysmacky.guncore.server.menu.entries.SubpageEntry;
 import io.github.duckysmacky.guncore.server.menu.pages.dynamic.WeaponSelectionMenuPage;
 
@@ -28,6 +30,7 @@ public class WeaponCategoriesMenuPage extends DynamicMenuPage {
         for (MenuSectionEntry category : ConfigManager.instance().getMenuSectionManager().getSections(MenuSectionType.GUN_CATEGORIES)) {
             List<GunEntry> categoryGuns = guns.stream()
                 .filter(gun -> gun.getCategory().equals(category.getId()))
+                .filter(gun -> GameManager.instance().isAllowed(gun.getRarity()))
                 .toList();
             if (categoryGuns.isEmpty()) continue;
 
@@ -35,6 +38,7 @@ public class WeaponCategoriesMenuPage extends DynamicMenuPage {
             addEntry(new SubpageEntry(category.getIcon(), new WeaponSelectionMenuPage(this, category, secondary)));
         }
 
+        setCenterEntry(new RarityScoreEntry());
         setDeselectEntry("&7Deselect your " + slot.display.toLowerCase(), player -> EquipmentController.deselect(player, slot));
         setRandomEntry("&7Select a random " + slot.display.toLowerCase(), shownGuns, (player, gun) -> {
             EquipmentController.equipGun(player, gun, secondary);

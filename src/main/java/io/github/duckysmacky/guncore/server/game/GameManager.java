@@ -4,12 +4,18 @@ import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.BuildSlot;
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
 import io.github.duckysmacky.guncore.common.config.Settings;
+import io.github.duckysmacky.guncore.common.config.catalog.Rarity;
 import io.github.duckysmacky.guncore.common.game.*;
 import io.github.duckysmacky.guncore.common.network.PacketHandler;
 import io.github.duckysmacky.guncore.common.network.packets.SyncGameInfoPacket;
 import io.github.duckysmacky.guncore.common.util.TextUtils;
 import io.github.duckysmacky.guncore.server.menu.MenuManager;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -19,6 +25,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
@@ -428,9 +435,6 @@ public class GameManager {
         }
     }
 
-    public static final String MAX_ATTACHMENTS_PROMPT_ID = "equipment.max_attachments";
-    public static final String BUILD_PRESET_PROMPT_ID = "equipment.build_preset";
-
     public static void registerPrompts() {
         for (GameValue value : GameValue.values()) {
             ChatPrompt.register(value.promptId(), player -> {
@@ -442,14 +446,19 @@ public class GameManager {
             });
         }
 
-        ChatPrompt.register(BUILD_PRESET_PROMPT_ID, player -> new ChatPrompt(
+        ChatPrompt.register(LoadoutSystem.PRESET_PROMPT_ID, player -> new ChatPrompt(
+            "Enter the name of the rarity preset to use",
+            answer -> instance().selectRarityPreset(answer) ? null : "Unknown preset"
+        ).withDetail("Available: " + ChatPrompt.options(settings().equipment.rarityPresets.keySet())));
+
+        ChatPrompt.register(LoadoutSystem.BUILD_PRESET_PROMPT_ID, player -> new ChatPrompt(
             "Enter the name of the build-a-class preset to use",
             answer -> instance().selectBuildPreset(answer) ? null : "Unknown preset"
         )
             .withDetail("Available: " + ChatPrompt.options(ConfigManager.instance().getBuildPresets().keySet()))
             .withDetail("Switching presets resets every player's selection"));
 
-        ChatPrompt.register(MAX_ATTACHMENTS_PROMPT_ID, player -> ChatPrompt.integer(
+        ChatPrompt.register(LoadoutSystem.MAX_ATTACHMENTS_PROMPT_ID, player -> ChatPrompt.integer(
             "Enter the new max amount of attachments per player", 0, 99, amount -> instance().setMaxAttachments(amount)
         ));
     }
@@ -513,6 +522,66 @@ public class GameManager {
 
     public boolean isAnnounceEquipment() {
         return settings().equipment.announceEquipment;
+    }
+
+    public boolean isMythicsEnabled() {
+        return settings().equipment.mythicsEnabled;
+    }
+
+    public void setMythicsEnabled(boolean enabled) {
+        settings().equipment.mythicsEnabled = enabled;
+        ConfigManager.instance().saveSettings();
+        MenuManager.instance().refreshMenu();
+        announceSetting("Mythic items", enabled ? "enabled" : "disabled");
+    }
+
+    public boolean isAllowed(Rarity rarity) {
+        return rarity != Rarity.MYTHIC || isMythicsEnabled();
+    }
+
+    public LoadoutSystem getLoadoutSystem() {
+        return settings().equipment.loadoutSystem;
+    }
+
+    public void setLoadoutSystem(LoadoutSystem system) {
+        settings().equipment.loadoutSystem = system;
+        ConfigManager.instance().saveSettings();
+        MenuManager.instance().refreshMenu();
+        announceSetting("Loadout system", system.display);
+    }
+
+    public Settings.RarityPreset getRarityPreset() {
+        return settings().equipment.selectedPreset();
+    }
+
+    public String getRarityPresetName() {
+        return settings().equipment.rarityPreset;
+    }
+
+    public Collection<String> getRarityPresetNames() {
+        return settings().equipment.rarityPresets.keySet();
+    }
+
+    public boolean selectRarityPreset(String name) {
+        if (!settings().equipment.rarityPresets.containsKey(name)) return false;
+
+        settings().equipment.rarityPreset = name;
+        ConfigManager.instance().saveSettings();
+        MenuManager.instance().refreshMenu();
+        announceSetting("Rarity preset", name);
+        return true;
+    }
+
+    public ItemStack withRarityScore(ItemStack icon, Rarity rarity) {
+        if (getLoadoutSystem() != LoadoutSystem.RARITY_SCORE) return icon;
+
+        ItemStack copy = icon.copy();
+        CompoundTag display = copy.getOrCreateTagElement("display");
+        ListTag lore = display.getList("Lore", Tag.TAG_STRING);
+        String line = ChatFormatting.GRAY + "Rarity Score: " + ChatFormatting.WHITE + getRarityPreset().scoreOf(rarity);
+        lore.add(StringTag.valueOf(Component.Serializer.toJson(Component.literal(line))));
+        display.put("Lore", lore);
+        return copy;
     }
 
     public void setAnnounceEquipment(boolean announce) {

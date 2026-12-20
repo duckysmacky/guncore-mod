@@ -10,6 +10,7 @@ import io.github.duckysmacky.guncore.server.game.EquipmentController;
 import io.github.duckysmacky.guncore.server.game.GameManager;
 import io.github.duckysmacky.guncore.server.menu.BaseMenuPage;
 import io.github.duckysmacky.guncore.server.menu.DynamicMenuPage;
+import io.github.duckysmacky.guncore.server.menu.entries.RarityScoreEntry;
 import io.github.duckysmacky.guncore.server.menu.entries.SubpageEntry;
 import io.github.duckysmacky.guncore.server.menu.pages.dynamic.AttachmentsMenuPage;
 import net.minecraft.server.level.ServerPlayer;
@@ -40,10 +41,11 @@ public class AttachmentTypesMenuPage extends DynamicMenuPage {
 
         for (MenuSectionEntry type : ConfigManager.instance().getMenuSectionManager().getSections(MenuSectionType.ATTACHMENT_TYPES)) {
             boolean hasAttachments = attachments.stream()
-                .anyMatch(a -> a.getType().equals(type.getId()));
+                .anyMatch(a -> a.getType().equals(type.getId()) && GameManager.instance().isAllowed(a.getRarity()));
             if (hasAttachments) addEntry(new SubpageEntry(type.getIcon(), new AttachmentsMenuPage(this, type)));
         }
 
+        setCenterEntry(new RarityScoreEntry());
         setDeselectEntry("&7Deselect all of your attachments", EquipmentController::deselectAttachments);
     }
 }

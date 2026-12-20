@@ -3,6 +3,7 @@ package io.github.duckysmacky.guncore.server.menu.pages;
 import io.github.duckysmacky.guncore.common.util.ItemStackCustomizer;
 import io.github.duckysmacky.guncore.server.menu.BaseMenuPage;
 import io.github.duckysmacky.guncore.server.menu.StaticMenuPage;
+import io.github.duckysmacky.guncore.server.menu.entries.RarityScoreEntry;
 import io.github.duckysmacky.guncore.server.menu.entries.SubpageEntry;
 import io.github.duckysmacky.guncore.server.menu.pages.dynamic.KitGadgetsMenuPage;
 import net.minecraft.world.item.ItemStack;
@@ -12,6 +13,8 @@ import net.minecraft.world.level.block.Blocks;
 public class KitEquipmentMenuPage extends StaticMenuPage {
     public KitEquipmentMenuPage(BaseMenuPage parent) {
         super("Equipment", parent, 3, 9);
+
+        addEntry(new RarityScoreEntry(), 0, 4);
 
         addEntry(new SubpageEntry(
             new ItemStackCustomizer(new ItemStack(Blocks.CHEST))

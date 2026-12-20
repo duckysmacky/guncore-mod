@@ -7,6 +7,7 @@ import io.github.duckysmacky.guncore.server.game.EquipmentController;
 import io.github.duckysmacky.guncore.server.menu.BaseMenuPage;
 import io.github.duckysmacky.guncore.server.menu.StaticMenuPage;
 import io.github.duckysmacky.guncore.server.menu.entries.ActionEntry;
+import io.github.duckysmacky.guncore.server.menu.entries.RarityScoreEntry;
 import io.github.duckysmacky.guncore.server.menu.entries.SubpageEntry;
 import io.github.duckysmacky.guncore.server.menu.pages.dynamic.BuildSelectionMenuPage;
 import net.minecraft.world.item.ItemStack;
@@ -21,6 +22,8 @@ public class BuildEquipmentMenuPage extends StaticMenuPage {
 
     public BuildEquipmentMenuPage(BaseMenuPage parent) {
         super("Build a class", parent, 5, 9);
+
+        addEntry(new RarityScoreEntry(), 0, 4);
 
         addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Items.EMERALD))

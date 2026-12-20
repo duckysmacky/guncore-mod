@@ -2,10 +2,13 @@ package io.github.duckysmacky.guncore.server.game;
 
 import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.BuildSlot;
+import io.github.duckysmacky.guncore.common.config.Settings;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
+import io.github.duckysmacky.guncore.common.config.catalog.Rarity;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.*;
 import io.github.duckysmacky.guncore.common.game.EquipmentMode;
 import io.github.duckysmacky.guncore.common.game.EquipmentType;
+import io.github.duckysmacky.guncore.common.game.LoadoutSystem;
 import io.github.duckysmacky.guncore.common.game.ServerSoundPlayer;
 import io.github.duckysmacky.guncore.common.util.TextUtils;
 import io.github.duckysmacky.guncore.server.kits.KitGiver;
@@ -90,6 +93,60 @@ public final class EquipmentController {
         }
     }
 
+    /**
+     * Rejects picks the rarity rules don't allow
+     *
+     * @param slot slot the pick replaces, null for a kit (replaces the previous kit)
+     */
+    private static boolean isDenied(ServerPlayer player, EquipmentType slot, Rarity rarity) {
+        EquipmentManager.PlayerEquipment equipment = EquipmentManager.instance().getEquipment(player);
+
+        Rarity replaced;
+        if (slot != null) {
+            EquippableEntry entry = equipment.get(slot);
+            replaced = entry != null ? entry.getRarity() : null;
+        } else {
+            replaced = equipment.getKit() != null ? equipment.getKit().getRarity() : null;
+        }
+        return exceedsLimits(player, replaced, rarity);
+    }
+
+    /**
+     * Rejects picks of disabled mythics and picks over the rarity score limit
+     *
+     * @param replaced rarity of the selected entry the pick replaces, null if it replaces nothing
+     */
+    private static boolean exceedsLimits(ServerPlayer player, Rarity replaced, Rarity rarity) {
+        GameManager game = GameManager.instance();
+
+        if (rarity == Rarity.MYTHIC && !game.isMythicsEnabled()) {
+            deny(player, "Mythic items are disabled");
+            return true;
+        }
+
+        if (game.getLoadoutSystem() != LoadoutSystem.RARITY_SCORE) return false;
+
+        Settings.RarityPreset preset = game.getRarityPreset();
+        EquipmentManager.PlayerEquipment equipment = EquipmentManager.instance().getEquipment(player);
+
+        int rest = equipment.rarityScore(preset::scoreOf) - (replaced != null ? preset.scoreOf(replaced) : 0);
+        int total = rest + preset.scoreOf(rarity);
+        int max = preset.maxFor(game.getEquipmentMode());
+        if (total <= max) return false;
+
+        deny(player, String.format("Over the rarity score limit: %d/%d", total, max));
+        return true;
+    }
+
+    private static void reportRarityScore(ServerPlayer player) {
+        GameManager game = GameManager.instance();
+        if (game.getLoadoutSystem() != LoadoutSystem.RARITY_SCORE) return;
+
+        Settings.RarityPreset preset = game.getRarityPreset();
+        int score = EquipmentManager.instance().getEquipment(player).rarityScore(preset::scoreOf);
+        send(player, String.format("&7Loadout rarity score: &f%d&7/&f%d", score, preset.maxFor(game.getEquipmentMode())));
+    }
+
     /** The slot name as a tag in front of a message, so it stands apart from the item names */
     private static String slotTag(EquipmentType type) {
         return "&6[" + GameManager.instance().slotName(type) + "] ";
@@ -132,12 +189,13 @@ public final class EquipmentController {
 
     public static void equipGun(ServerPlayer player, GunEntry gun, boolean secondary) {
         EquipmentType type = secondary ? EquipmentType.SECONDARY_WEAPON : EquipmentType.MAIN_WEAPON;
-        if (isLocked(player)) return;
+        if (isLocked(player) || isDenied(player, type, gun.getRarity())) return;
 
         giveGun(player, type, gun);
         syncInventory(player);
         confirm(player, slotTag(type) + "&aSelected &f" + gun.getName(), SoundEvents.EXPERIENCE_ORB_PICKUP);
         announceSlot(player, type, gun.getName());
+        reportRarityScore(player);
     }
 
     private static void giveGun(ServerPlayer player, EquipmentType type, GunEntry gun) {
@@ -157,12 +215,13 @@ public final class EquipmentController {
     // Items (kit-based gadget and build-a-class item slots)
 
     public static void equipGadget(ServerPlayer player, ItemEntry gadget) {
-        if (isLocked(player) || isWrongMode(player, EquipmentMode.KITS)) return;
+        if (isLocked(player) || isWrongMode(player, EquipmentMode.KITS) || isDenied(player, EquipmentType.KIT_GADGET, gadget.getRarity())) return;
 
         giveItem(player, EquipmentType.KIT_GADGET, gadget);
         syncInventory(player);
         confirm(player, slotTag(EquipmentType.KIT_GADGET) + "&aSelected &f" + gadget.getName(), SoundEvents.EXPERIENCE_ORB_PICKUP);
         announceSlot(player, EquipmentType.KIT_GADGET, gadget.getName());
+        reportRarityScore(player);
     }
 
     /** Armor replaces the selected set, equipment slot items are toggled */
@@ -174,10 +233,13 @@ public final class EquipmentController {
             return;
         }
 
+        if (isDenied(player, type, ((EquippableEntry) entry).getRarity())) return;
+
         giveArmor(player, (ArmorEntry) entry);
         syncInventory(player);
         confirm(player, slotTag(type) + "&aSelected &f" + entry.getName(), SoundEvents.EXPERIENCE_ORB_PICKUP);
         announceSlot(player, type, entry.getName());
+        reportRarityScore(player);
     }
 
     /**
@@ -208,6 +270,7 @@ public final class EquipmentController {
             }
 
             if (isDuplicate(player, type, pick)) return;
+            if (exceedsLimits(player, replaced != null ? replaced.item.getRarity() : null, item.getRarity())) return;
 
             if (replaced != null) updated.remove(replaced);
             updated.add(pick);
@@ -222,6 +285,7 @@ public final class EquipmentController {
         picks.clear();
         picks.addAll(updated);
         syncInventory(player);
+        reportRarityScore(player);
     }
 
     private static String countOf(List<EquipmentManager.Pick> picks, int max) {
@@ -423,6 +487,7 @@ public final class EquipmentController {
                 deny(player, "You can select up to " + max + " attachments");
                 return;
             }
+            if (exceedsLimits(player, null, attachment.getRarity())) return;
             if (!giveAttachment(player, attachment)) {
                 deny(player, "No free inventory slot for the attachment");
                 return;
@@ -434,6 +499,7 @@ public final class EquipmentController {
         }
 
         syncInventory(player);
+        reportRarityScore(player);
     }
 
     public static void deselectAttachments(ServerPlayer player) {
@@ -449,6 +515,7 @@ public final class EquipmentController {
         attachments.clear();
         syncInventory(player);
         send(player, "&7Attachments deselected");
+        reportRarityScore(player);
     }
 
     /** Puts the attachment into the first free slot, storage before hotbar; returns false if the inventory is full */
@@ -477,7 +544,7 @@ public final class EquipmentController {
     // Kits
 
     public static void equipKit(ServerPlayer player, KitEntry kit) {
-        if (isLocked(player) || isWrongMode(player, EquipmentMode.KITS)) return;
+        if (isLocked(player) || isWrongMode(player, EquipmentMode.KITS) || isDenied(player, null, kit.getRarity())) return;
 
         Optional<Kit> contents = KitManager.instance().find(kit.getKitId());
         if (contents.isEmpty()) {
@@ -496,6 +563,7 @@ public final class EquipmentController {
         syncInventory(player);
         confirm(player, "Selected kit: &f" + kit.getName(), SoundEvents.PLAYER_LEVELUP);
         announce(player, "kit", kit.getName());
+        reportRarityScore(player);
     }
 
     /** Gives the items of an "items" slot, replacing the ones it gave before */
@@ -544,6 +612,7 @@ public final class EquipmentController {
         equipment.getAll().remove(type);
         syncInventory(player);
         send(player, slotTag(type) + "&7Deselected &f" + entry.getName());
+        reportRarityScore(player);
     }
 
     private static void deselectPicks(ServerPlayer player, EquipmentType type, List<EquipmentManager.Pick> picks) {
@@ -558,6 +627,7 @@ public final class EquipmentController {
         picks.clear();
         syncInventory(player);
         send(player, tag + "&7Deselected everything");
+        reportRarityScore(player);
     }
 
     /** Empties the kit's slots and gives back the selected weapons, gadget and attachments */
@@ -576,6 +646,7 @@ public final class EquipmentController {
         giveSelection(player);
         syncInventory(player);
         send(player, "&7Kit deselected");
+        reportRarityScore(player);
     }
 
     /** Empties the kit's slots, or the whole inventory if the kit is no longer defined */
@@ -609,6 +680,7 @@ public final class EquipmentController {
         syncInventory(player);
         send(player, "&7Selection reset");
         ServerSoundPlayer.playFor(player, SoundEvents.ANVIL_PLACE, 1f, 1f);
+        reportRarityScore(player);
     }
 
     /** Gives back selected entries and reports whether all of them fit. */

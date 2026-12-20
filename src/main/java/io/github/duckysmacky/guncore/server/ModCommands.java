@@ -11,6 +11,7 @@ import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
 import io.github.duckysmacky.guncore.common.game.EquipmentMode;
 import io.github.duckysmacky.guncore.common.game.GameMode;
+import io.github.duckysmacky.guncore.common.game.LoadoutSystem;
 import io.github.duckysmacky.guncore.common.game.PlayerStats;
 import io.github.duckysmacky.guncore.common.util.TextUtils;
 import io.github.duckysmacky.guncore.server.game.EquipmentController;
@@ -44,6 +45,8 @@ public class ModCommands {
         "&f/game mode <ffa|tdm|hostage> &7- Sets the game mode",
         "&f/game mode_variant <time|lives|kills> &7- Sets the win condition",
         "&f/game equipment <kits|builder> &7- Switches the equipment selection mode",
+        "&f/game loadout_system <flexible|rarity_score> &7- Switches how loadouts are limited",
+        "&f/game mythics <true|false> &7- Enables or disables mythic items and kits",
         "&f/game announce_equipment <true|false> &7- Toggles chat announcements for equipment selections",
         "&f/game same_equipment <true|false> &7- Allows or forbids selecting the same item in several build slots",
         "&f/game kills|lives|deaths <add|remove|set> <player> <amount> &7- Edits player stats",
@@ -233,6 +236,32 @@ public class ModCommands {
                             return 0;
                         }
                         GameManager.instance().setEquipmentMode(mode);
+                        return 1;
+                    })
+                )
+            )
+            .then(Commands.literal("loadout_system")
+                .then(Commands.argument("system", StringArgumentType.word())
+                    .executes(ctx -> {
+                        String arg = StringArgumentType.getString(ctx, "system");
+                        LoadoutSystem system = Arrays.stream(LoadoutSystem.values())
+                            .filter(s -> s.id.equalsIgnoreCase(arg))
+                            .findFirst()
+                            .orElse(null);
+                        if (system == null) {
+                            ctx.getSource().sendFailure(Component.literal("Invalid loadout system: " + arg));
+                            ctx.getSource().sendFailure(Component.literal("Possible values: flexible, rarity_score"));
+                            return 0;
+                        }
+                        GameManager.instance().setLoadoutSystem(system);
+                        return 1;
+                    })
+                )
+            )
+            .then(Commands.literal("mythics")
+                .then(Commands.argument("enabled", BoolArgumentType.bool())
+                    .executes(ctx -> {
+                        GameManager.instance().setMythicsEnabled(BoolArgumentType.getBool(ctx, "enabled"));
                         return 1;
                     })
                 )

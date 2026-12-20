@@ -8,9 +8,11 @@ import io.github.duckysmacky.guncore.common.config.catalog.entries.EquippableEnt
 import io.github.duckysmacky.guncore.common.game.EquipmentType;
 import io.github.duckysmacky.guncore.server.game.EquipmentController;
 import io.github.duckysmacky.guncore.server.game.EquipmentManager;
+import io.github.duckysmacky.guncore.server.game.GameManager;
 import io.github.duckysmacky.guncore.server.menu.BaseMenuPage;
 import io.github.duckysmacky.guncore.server.menu.DynamicMenuPage;
 import io.github.duckysmacky.guncore.server.menu.entries.ActionEntry;
+import io.github.duckysmacky.guncore.server.menu.entries.RarityScoreEntry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -34,7 +36,10 @@ public class BuildSelectionMenuPage extends DynamicMenuPage {
         List<Map.Entry<CatalogType, CatalogEntry>> entries = new ArrayList<>();
         for (CatalogType catalog : catalogs) {
             for (CatalogEntry entry : ConfigManager.instance().getCatalogManager().<CatalogEntry>getCatalog(catalog)) {
-                entries.add(new AbstractMap.SimpleEntry<>(catalog, entry));
+                EquippableEntry equippable = (EquippableEntry) entry;
+                if (GameManager.instance().isAllowed(equippable.getRarity())) {
+                    entries.add(new AbstractMap.SimpleEntry<>(catalog, entry));
+                }
             }
         }
         entries.sort(Comparator.comparingInt(entry -> ((EquippableEntry) entry.getValue()).getRarity().sortOrder));
@@ -47,7 +52,9 @@ public class BuildSelectionMenuPage extends DynamicMenuPage {
 
         entries.forEach(entry -> {
             CatalogEntry catalogEntry = entry.getValue();
+            EquippableEntry equippable = (EquippableEntry) catalogEntry;
             ItemStack icon = showCategory ? withCategory(catalogEntry.getIcon(), entry.getKey()) : catalogEntry.getIcon();
+            icon = GameManager.instance().withRarityScore(icon, equippable.getRarity());
             String id = selectionId(type, entry.getKey(), catalogEntry.getName());
 
             addEntry(new ActionEntry(
@@ -57,6 +64,7 @@ public class BuildSelectionMenuPage extends DynamicMenuPage {
             ));
         });
 
+        setCenterEntry(new RarityScoreEntry());
         setDeselectEntry(
             max > 1 ? "&7Deselect everything selected as " + name.toLowerCase() : "&7Deselect your " + name.toLowerCase(),
             player -> EquipmentController.deselect(player, type)
