@@ -58,12 +58,7 @@ public class EquipmentMenuPage extends StaticMenuPage {
         ), row, col);
         addRandomButton(row, col, EquipmentType.MAIN_WEAPON);
 
-        addEntry(new ActionEntry(
-            new ItemStackCustomizer(new ItemStack(Items.IRON_INGOT))
-                .setName("&f&lAttachments")
-                .getItemStack(),
-            p -> p.sendSystemMessage(Component.literal("Coming soon"))
-        ), row, ++col);
+        addEntry(AttachmentTypesMenuPage.button(this), row, ++col);
 
         addEntry(new SubpageEntry(
             new ItemStackCustomizer(new ItemStack(Items.BOW))

@@ -36,6 +36,7 @@ public class Settings {
 
         settings.equipment = new EquipmentSettings();
         settings.equipment.mode = EquipmentMode.BUILDER;
+        settings.equipment.maxAttachments = 3;
 
         return settings;
     }
@@ -78,6 +79,8 @@ public class Settings {
 
         if (settings.equipment != null) {
             if (settings.equipment.mode != null) defaults.equipment.mode = settings.equipment.mode;
+            if (settings.equipment.maxAttachments != null && settings.equipment.maxAttachments >= 0)
+                defaults.equipment.maxAttachments = settings.equipment.maxAttachments;
         }
 
         return defaults;
@@ -140,5 +143,6 @@ public class Settings {
 
     public static class EquipmentSettings {
         public EquipmentMode mode;
+        public Integer maxAttachments;
     }
 }

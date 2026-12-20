@@ -98,4 +98,22 @@ public class ItemUtils {
 
         return ammoStack;
     }
+
+    /**
+     * Creates a TACZ attachment ItemStack with the specified attachment ID (e.g., "tacz:sight_sro_dot").
+     */
+    public static ItemStack getTACZAttachment(String attachmentId) {
+        Item attachmentItem = ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath("tacz", "attachment"));
+
+        if (attachmentItem == null || attachmentItem == Items.AIR) {
+            return placeholderItem();
+        }
+
+        ItemStack stack = new ItemStack(attachmentItem);
+        CompoundTag nbt = new CompoundTag();
+        nbt.putString("AttachmentId", attachmentId);
+        stack.setTag(nbt);
+
+        return stack;
+    }
 }

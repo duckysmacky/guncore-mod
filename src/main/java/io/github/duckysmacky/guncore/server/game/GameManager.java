@@ -427,6 +427,8 @@ public class GameManager {
         }
     }
 
+    public static final String MAX_ATTACHMENTS_PROMPT_ID = "equipment.max_attachments";
+
     public static void registerPrompts() {
         for (GameValue value : GameValue.values()) {
             ChatPrompt.register(value.promptId(), player -> {
@@ -437,6 +439,10 @@ public class GameManager {
                 );
             });
         }
+
+        ChatPrompt.register(MAX_ATTACHMENTS_PROMPT_ID, player -> ChatPrompt.integer(
+            "Enter the new max amount of attachments per player", 0, 99, amount -> instance().setMaxAttachments(amount)
+        ));
     }
 
     public void setGameValue(GameMode mode, GameValue value, int amount) {
@@ -484,6 +490,16 @@ public class GameManager {
 
     public EquipmentMode getEquipmentMode() {
         return settings().equipment.mode;
+    }
+
+    public int getMaxAttachments() {
+        return settings().equipment.maxAttachments;
+    }
+
+    public void setMaxAttachments(int max) {
+        settings().equipment.maxAttachments = max;
+        ConfigManager.instance().saveSettings();
+        announceSetting("Max attachments", String.valueOf(max));
     }
 
     public void setEquipmentMode(EquipmentMode equipmentMode) {

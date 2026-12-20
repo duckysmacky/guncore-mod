@@ -27,5 +27,7 @@ public class WeaponsMenuPage extends StaticMenuPage {
                 .getItemStack(),
             new WeaponCategoriesMenuPage(this, EquipmentType.SECONDARY_WEAPON)
         ), 1, 6);
+
+        addEntry(AttachmentTypesMenuPage.button(this), 1, 4);
     }
 }

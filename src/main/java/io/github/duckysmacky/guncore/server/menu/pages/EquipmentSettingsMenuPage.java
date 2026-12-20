@@ -6,7 +6,9 @@ import io.github.duckysmacky.guncore.server.game.GameManager;
 import io.github.duckysmacky.guncore.server.menu.BaseMenuPage;
 import io.github.duckysmacky.guncore.server.menu.StaticMenuPage;
 import io.github.duckysmacky.guncore.server.menu.entries.ActionEntry;
+import io.github.duckysmacky.guncore.server.menu.entries.PromptEntry;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
 public class EquipmentSettingsMenuPage extends StaticMenuPage {
@@ -36,5 +38,12 @@ public class EquipmentSettingsMenuPage extends StaticMenuPage {
             },
             () -> GameManager.instance().getEquipmentMode() == EquipmentMode.BUILDER
         ), 1, 2);
+
+        addEntry(new PromptEntry(() -> new ItemStackCustomizer(new ItemStack(Items.TRIPWIRE_HOOK))
+            .setName("&f&lMax Attachments")
+            .addLoreLine("&fValue: &a" + GameManager.instance().getMaxAttachments())
+            .addLoreLine("&7How many attachments a player can select")
+            .addLoreLine("&eClick to change the value in chat")
+            .getItemStack(), GameManager.MAX_ATTACHMENTS_PROMPT_ID), 3, 7);
     }
 }

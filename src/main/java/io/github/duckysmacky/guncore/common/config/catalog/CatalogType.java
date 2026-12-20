@@ -19,7 +19,8 @@ public enum CatalogType implements RegistryType {
     CONSUMABLES("consumables.json", ItemEntry.class, ItemEntry::createExample),
     PERKS("perks.json", ItemEntry.class, ItemEntry::createExample),
     ARMOR("armor.json", ArmorEntry.class, ArmorEntry::createExample),
-    LOCATIONS("locations.json", LocationEntry.class, LocationEntry::createExample);
+    LOCATIONS("locations.json", LocationEntry.class, LocationEntry::createExample),
+    ATTACHMENTS("attachments.json", AttachmentEntry.class, AttachmentEntry::createExample);
 
     public final String jsonFile;
     public final Class<? extends CatalogEntry> entryClass;

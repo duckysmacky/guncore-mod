@@ -1,6 +1,7 @@
 package io.github.duckysmacky.guncore.server.game;
 
 import io.github.duckysmacky.guncore.common.config.catalog.entries.ArmorEntry;
+import io.github.duckysmacky.guncore.common.config.catalog.entries.AttachmentEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.EquippableEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.ItemEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.GunEntry;
@@ -8,7 +9,9 @@ import io.github.duckysmacky.guncore.common.config.catalog.entries.KitEntry;
 import io.github.duckysmacky.guncore.common.game.EquipmentType;
 import net.minecraft.server.level.ServerPlayer;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -51,6 +54,7 @@ public class EquipmentManager {
         private ItemEntry perk;
         private ArmorEntry armor;
         private KitEntry kit;
+        private final List<AttachmentEntry> attachments = new ArrayList<>();
 
         public PlayerEquipment() {}
 
@@ -60,6 +64,14 @@ public class EquipmentManager {
 
         public void setKit(KitEntry kit) {
             this.kit = kit;
+        }
+
+        public List<AttachmentEntry> getAttachments() {
+            return attachments;
+        }
+
+        public boolean isSelectedAttachment(String name) {
+            return attachments.stream().anyMatch(a -> a.getName().equals(name));
         }
 
         public void setEquipment(EquipmentType type, EquippableEntry equipment) {

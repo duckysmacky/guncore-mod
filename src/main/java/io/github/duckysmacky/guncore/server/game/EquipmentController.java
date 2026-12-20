@@ -2,6 +2,7 @@ package io.github.duckysmacky.guncore.server.game;
 
 import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.ArmorEntry;
+import io.github.duckysmacky.guncore.common.config.catalog.entries.AttachmentEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.EquippableEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.KitEntry;
 import io.github.duckysmacky.guncore.common.game.EquipmentMode;
@@ -17,6 +18,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.List;
 import java.util.Optional;
 
 public final class EquipmentController {
@@ -92,12 +94,112 @@ public final class EquipmentController {
             EquippableEntry entry = equipment.getEquipment(type);
             if (entry != null) removeEquipment(player, type, entry);
         }
+        equipment.getAttachments().forEach(a -> removeTagged(player, attachmentKey(a)));
     }
 
     private static void giveKitModeSelection(ServerPlayer player, EquipmentManager.PlayerEquipment equipment) {
         for (EquipmentType type : new EquipmentType[]{EquipmentType.MAIN_WEAPON, EquipmentType.SECONDARY_WEAPON, EquipmentType.KIT_GADGET}) {
             EquippableEntry entry = equipment.getEquipment(type);
             if (entry != null) giveEquipment(player, type, entry);
+        }
+        equipment.getAttachments().removeIf(a -> !giveAttachment(player, a));
+    }
+
+    public static void toggleAttachment(ServerPlayer player, AttachmentEntry attachment) {
+        if (GameManager.instance().isRunning()) {
+            deny(player, "Cannot change equipment while the round is active");
+            return;
+        }
+
+        var equipment = EquipmentManager.instance().getEquipment(player);
+        List<AttachmentEntry> selected = equipment.getAttachments();
+
+        AttachmentEntry existing = selected.stream()
+            .filter(a -> a.getName().equals(attachment.getName()))
+            .findFirst()
+            .orElse(null);
+
+        if (existing != null) {
+            removeTagged(player, attachmentKey(existing));
+            selected.remove(existing);
+            syncInventory(player);
+            player.sendSystemMessage(Component.literal(TextUtils.translateColorCodes(
+                "&7Deselected attachment:&r " + attachment.getRarity().color + attachment.getName()
+            )));
+            ServerSoundPlayer.playFor(player, SoundEvents.UI_BUTTON_CLICK.get(), 1f, 1f);
+            return;
+        }
+
+        int max = GameManager.instance().getMaxAttachments();
+        if (selected.size() >= max) {
+            deny(player, "You can select at most " + max + " attachments");
+            return;
+        }
+
+        if (!giveAttachment(player, attachment)) {
+            deny(player, "Not enough inventory space for that attachment");
+            return;
+        }
+
+        selected.add(attachment);
+        syncInventory(player);
+        player.sendSystemMessage(Component.literal(TextUtils.translateColorCodes(
+            "&aAttachment selected:&r " + attachment.getRarity().color + attachment.getName()
+        )));
+        ServerSoundPlayer.playFor(player, SoundEvents.EXPERIENCE_ORB_PICKUP, 1f, 1f);
+    }
+
+    public static void deselectAttachments(ServerPlayer player) {
+        if (GameManager.instance().isRunning()) {
+            deny(player, "Cannot change equipment while the round is active");
+            return;
+        }
+
+        var equipment = EquipmentManager.instance().getEquipment(player);
+        List<AttachmentEntry> selected = equipment.getAttachments();
+        if (selected.isEmpty()) {
+            player.sendSystemMessage(Component.literal(TextUtils.translateColorCodes("&7No attachments selected")));
+            return;
+        }
+
+        selected.forEach(a -> removeTagged(player, attachmentKey(a)));
+        selected.clear();
+        syncInventory(player);
+        player.sendSystemMessage(Component.literal(TextUtils.translateColorCodes("&7Attachments deselected")));
+    }
+
+    private static boolean giveAttachment(ServerPlayer player, AttachmentEntry attachment) {
+        int slot = findFirstFreeSlot(player.getInventory());
+        if (slot == -1) return false;
+
+        ItemStack stack = attachment.getItemStack();
+        stack.getOrCreateTag().putString(EQUIPPED_TAG, attachmentKey(attachment));
+        player.getInventory().setItem(slot, stack);
+        return true;
+    }
+
+    /** Scans main storage (9..35) before the hotbar (0..8) */
+    private static int findFirstFreeSlot(Inventory inventory) {
+        for (int i = 9; i < inventory.items.size(); i++) {
+            if (inventory.getItem(i).isEmpty()) return i;
+        }
+        for (int i = 0; i < 9; i++) {
+            if (inventory.getItem(i).isEmpty()) return i;
+        }
+        return -1;
+    }
+
+    private static String attachmentKey(AttachmentEntry attachment) {
+        return "ATTACHMENT/" + attachment.getName();
+    }
+
+    private static void removeTagged(ServerPlayer player, String key) {
+        Inventory inventory = player.getInventory();
+        for (int i = 0; i < inventory.items.size(); i++) {
+            ItemStack item = inventory.getItem(i);
+            if (item.hasTag() && key.equals(item.getTag().getString(EQUIPPED_TAG))) {
+                inventory.setItem(i, ItemStack.EMPTY);
+            }
         }
     }
 
