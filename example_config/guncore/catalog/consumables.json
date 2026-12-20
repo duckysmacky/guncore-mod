@@ -12,6 +12,17 @@
   },
   {
     "enabled": true,
+    "name": "Torches",
+    "rarity": "common",
+    "itemId": "minecraft:torch",
+    "itemAmount": 64,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Torch"
+    ]
+  },
+  {
+    "enabled": true,
     "name": "Antidote Syringe",
     "rarity": "common",
     "itemId": "hbm:syringe_antidote",
@@ -96,7 +107,7 @@
   {
     "enabled": true,
     "name": "Attachable Fragmentation Grenade",
-    "rarity": "rare",
+    "rarity": "epic",
     "itemId": "combat_drones:frag_grenade",
     "itemAmount": 16,
     "additionalItems": [],
@@ -169,6 +180,73 @@
   },
   {
     "enabled": true,
+    "name": "Artillery Rockets",
+    "rarity": "rare",
+    "itemId": "combat_drones:artillery_rocket",
+    "itemAmount": 60,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Additional ammo for MLRS Launcher"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Interceptor Missiles",
+    "rarity": "epic",
+    "itemId": "combat_drones:interceptor_missile",
+    "itemAmount": 12,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Additional ammo for SAM Launcher"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Stinger Rockets",
+    "rarity": "epic",
+    "itemId": "combat_drones:stinger_missile",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Additional ammo for Stinger"
+    ]
+  },
+  {
+    "enabled": false,
+    "name": "Additional Rockets",
+    "rarity": "epic",
+    "itemId": "usefulbackpacks:backpack",
+    "nbtData": "{Items:[{Slot:1b,id:\"hbm:ammo_rocket_he\",Count:16b,Damage:0s},{Slot:2b,id:\"hbm:ammo_rocket_incendiary\",Count:20b,Damage:0s},{Slot:3b,id:\"hbm:ammo_rocket_phosphorus\",Count:5b,Damage:0s},{Slot:6b,id:\"hbm:ammo_rocket\",Count:24b,Damage:0s},{Slot:7b,id:\"minecraft:paper\",Count:1b,tag:{RepairCost:0,display:{Name:\"Select only ONE TYPE of rockets\"}},Damage:0s},{Slot:8b,id:\"hbm:ammo_rocket_glare\",Count:12b,Damage:0s},{Slot:11b,id:\"hbm:ammo_rocket_rpc\",Count:32b,Damage:0s},{Slot:13b,id:\"hbm:ammo_rocket_sleek\",Count:8b,Damage:0s}]}",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Additional ammo for rocket launcher"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Turret AI chip",
+    "rarity": "epic",
+    "itemId": "hbm:turret_chip",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Additional AI chips to be able to activate more turrets"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "2x Turret AI chip",
+    "rarity": "legendary",
+    "itemId": "hbm:turret_chip",
+    "itemAmount": 2,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Additional AI chips to be able to activate more turrets"
+    ]
+  },
+  {
+    "enabled": true,
     "name": "Painkillers",
     "rarity": "epic",
     "itemId": "healingitems:painkillers",
@@ -187,6 +265,28 @@
     "additionalItems": [],
     "descriptionLines": [
       "&7Combat drug that boosts your damage and toughness for a limited time."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Railgun ammo",
+    "rarity": "legendary",
+    "itemId": "hbm:charge_railgun",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Additional railgun ammo to shoot more times"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "N2 Charge",
+    "rarity": "legendary",
+    "itemId": "hbm:n2_charge",
+    "itemAmount": 12,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Additional N2 charge to make the N2 bomb stronger"
     ]
   },
   {

@@ -61,6 +61,33 @@
   },
   {
     "enabled": true,
+    "name": "Torch bow",
+    "rarity": "uncommon",
+    "itemId": "torchbowmod:torchbow",
+    "itemAmount": 1,
+    "additionalItems": [
+			{
+				"id": "minecraft:torch",
+				"amount": 32
+			}
+		],
+    "descriptionLines": [
+      "&7Shoots torches"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Repair Tool",
+    "rarity": "uncommon",
+    "itemId": "combat_drones:repair_tool",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Allow to repair different vehicles, stations and runways."
+    ]
+  },
+  {
+    "enabled": true,
     "name": "Heavy Steel Insert",
     "rarity": "uncommon",
     "itemId": "hbm:insert_steel",
@@ -147,8 +174,20 @@
   },
   {
     "enabled": true,
+    "name": "Motored Grappling Hook",
+    "rarity": "epic",
+    "itemId": "grapplemod:smarthook",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Swing and reel yourself to new positions in a flash.",
+      "&7Boosts the player towards the desired position"
+    ]
+  },
+  {
+    "enabled": true,
     "name": "Night Vision Goggles",
-    "rarity": "uncommon",
+    "rarity": "rare",
     "itemId": "techguns:nightvisiongoggles",
     "itemAmount": 1,
     "additionalItems": [],
@@ -169,7 +208,7 @@
   {
     "enabled": true,
     "name": "Extra Jetpack Fuel",
-    "rarity": "epic",
+    "rarity": "legendary",
     "itemId": "hbm:jetpack_tank",
     "itemAmount": 1,
     "descriptionLines": [
@@ -179,9 +218,9 @@
     "additionalItems": []
   },
   {
-    "enabled": false,
+    "enabled": true,
     "name": "EMP Gun",
-    "rarity": "rare",
+    "rarity": "uncommon",
     "itemId": "hbm:gun_emp",
     "itemAmount": 1,
     "additionalItems": [
@@ -191,21 +230,8 @@
       }
     ],
     "descriptionLines": [
-      "&7Fires an electromagnetic pulse that disables electronics and tech gear.",
-      "&7Does little damage to players.",
+      "&7Fires an electromagnetic pulse that disables HBM electronics and turrets",
       "&7Does NOT disable drones and planes"
-    ]
-  },
-  {
-    "enabled": true,
-    "name": "IMS Turret",
-    "rarity": "rare",
-    "itemId": "securitycraft:ims",
-    "itemAmount": 8,
-    "additionalItems": [],
-    "descriptionLines": [
-      "&7Intelligent Munitions System that launches mini-missiles at enemies in range.",
-      "&7Limited ammo per unit and it can be destroyed."
     ]
   },
   {
@@ -238,54 +264,29 @@
   },
   {
     "enabled": true,
-    "name": "Carpet Bombing Caller",
+    "name": "Mining Drill",
     "rarity": "rare",
-    "itemId": "hbm:bomb_caller",
-    "itemAmount": 5,
-    "nbtData": "{callerType:0}",
+    "itemId": "techguns:miningdrill",
+    "itemAmount": 1,
+    "nbtData": "{ammo:300s,ammovariant:\"default\",miningHead:0,camo:0b}",
     "additionalItems": [],
     "descriptionLines": [
-      "&7Calls in a bomber to carpet-bomb a line across the target area.",
-      "&7Throw it, then take cover; friendly fire applies."
+      "&7Powered drill for quickly digging through walls and floors.",
+      "&7Breaks any type of block almost instantly in 3x3 grid",
+      "&7Doubles as a weapon and loud to use."
     ]
   },
   {
     "enabled": true,
-    "name": "Napalm Strike Caller",
-    "rarity": "rare",
-    "itemId": "hbm:bomb_caller",
-    "itemAmount": 6,
-    "nbtData": "{callerType:1}",
-    "additionalItems": [],
-    "descriptionLines": [
-      "&7Calls in an airstrike that drops napalm over the target area.",
-      "&7The flames linger and keep the position blocked for a while."
-    ]
-  },
-  {
-    "enabled": true,
-    "name": "Chemical Strike Caller",
-    "rarity": "rare",
-    "itemId": "hbm:bomb_caller",
+    "name": "EMP Field Station",
+    "rarity": "epic",
+    "itemId": "combat_drones:emp_station",
     "itemAmount": 3,
-    "nbtData": "{callerType:2}",
     "additionalItems": [],
     "descriptionLines": [
-      "&7Calls in a bomber that drops poison gas canisters.",
-      "&7Heavy area denial, but the gas drifts and hurts everyone."
-    ]
-  },
-  {
-    "enabled": true,
-    "name": "Agent Orange Caller",
-    "rarity": "rare",
-    "itemId": "hbm:bomb_caller",
-    "itemAmount": 3,
-    "nbtData": "{callerType:3}",
-    "additionalItems": [],
-    "descriptionLines": [
-      "&7A heavier special airstrike than the standard callers.",
-      "&7Large impact zone: do not stand anywhere near the target."
+      "&7A placeable gadget which emits a big EMP field",
+      "&7In contact with the EMP field enemy gadgets get disabled and loose control",
+      "&7While placed down and turned on - discharges at a fixed rate, turn off to recharge"
     ]
   },
   {
@@ -316,7 +317,7 @@
   {
     "enabled": true,
     "name": "Teleportation Station",
-    "rarity": "epic",
+    "rarity": "uncommon",
     "itemId": "hbm:machine_teleporter",
     "itemAmount": 4,
     "additionalItems": [
@@ -382,7 +383,7 @@
   {
     "enabled": true,
     "name": "V1",
-    "rarity": "rare",
+    "rarity": "uncommon",
     "itemId": "hbm:v1",
     "itemAmount": 1,
     "descriptionLines": [
@@ -410,7 +411,7 @@
   {
     "enabled": true,
     "name": "Grappling Hook",
-    "rarity": "epic",
+    "rarity": "rare",
     "itemId": "grapplemod:grapplinghook",
     "itemAmount": 1,
     "nbtData": "{doublehook:0b,motor:0b,phaserope:0b,attract:0b,rocket:0b,hookgravity:1.0d,repelforce:1.0d,attractradius:3.0d,pullbackwards:1b,smartmotor:0b,detachonkeyrelease:0b,angle:20.0d,crc32:2252267022L,rocket_vertical_angle:0.0d,rocket_force:1.0d,rocket_refuel_ratio:15.0d,motorwhencrouching:0b,motorwhennotcrouching:1b,motordampener:0b,rocket_active_time:0.5d,throwspeed:2.0d,motoracceleration:0.2d,enderstaff:0b,oneropepull:0b,sneakingverticalthrowangle:0.0d,smartdoublemotor:1b,repel:0b,sneakingangle:10.0d,motormaxspeed:4.0d,playermovementmult:1.0d,reelin:1b,sticky:0b,verticalthrowangle:0.0d,maxlen:30.0d}",
@@ -452,6 +453,17 @@
   },
   {
     "enabled": true,
+    "name": "Elytra",
+    "rarity": "rare",
+    "itemId": "minecraft:elytra",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Fly!"
+    ]
+  },
+  {
+    "enabled": true,
     "name": "Totem of Undying",
     "rarity": "legendary",
     "itemId": "minecraft:totem_of_undying",
@@ -479,10 +491,10 @@
   },
   {
     "enabled": true,
-    "name": "Recon FPV Drones",
-    "rarity": "legendary",
+    "name": "Recon FPV Drone",
+    "rarity": "epic",
     "itemId": "combat_drones:recon_drone",
-    "itemAmount": 3,
+    "itemAmount": 5,
     "nbtData": "",
     "additionalItems": [
       {
@@ -505,12 +517,41 @@
   },
   {
     "enabled": true,
+    "name": "SAM Launcher",
+    "rarity": "legendary",
+    "itemId": "combat_drones:sam_launcher",
+    "itemAmount": 3,
+    "additionalItems": [
+      {
+        "id": "combat_drones:interceptor_missile",
+        "amount": 16
+      }
+		],
+    "descriptionLines": [
+      "&7Placeable anti-air turret which shoots homing missiles"
+    ]
+  },
+  {
+    "enabled": true,
     "name": "Glitch",
     "rarity": "legendary",
     "itemId": "hbm:glitch",
-    "itemAmount": 5,
+    "itemAmount": 10,
     "descriptionLines": [],
     "additionalItems": []
+  },
+  {
+    "enabled": true,
+    "name": "Teleportation Satellite",
+    "rarity": "legendary",
+    "itemId": "usefulbackpacks:backpack",
+    "itemAmount": 1,
+    "nbtData": "{RepairCost:0,display:{color:8439583,Name:\"Teleportation Satellite Setup\"},Items:[{Slot:0b,id:\"hbm:machine_satlinker\",Count:1b,Damage:0s},{Slot:1b,id:\"hbm:sat_resonator\",Count:1b,Damage:0s},{Slot:2b,id:\"hbm:sat_coord\",Count:1b,Damage:0s},{Slot:5b,id:\"hbm:launch_pad\",Count:1b,Damage:0s},{Slot:6b,id:\"hbm:missile_carrier\",Count:1b,Damage:0s},{Slot:7b,id:\"hbm:battery_creative\",Count:1b,Damage:0s},{Slot:9b,id:\"minecraft:written_book\",Count:1b,tag:{pages:[\"{\\\"text\\\":\\\"Set Radar Survey Satellite and Control Interface to the same frequency using the ID manager\\\\n\\\\nThen set up the launch pad, put carrier rocket in the first slot, satellite in the second and battery in the third\\\\n\\\\nNow you can launch it\\\"}\",\"{\\\"text\\\":\\\"using designator (shift right click on the launch pad) \\\\n\\\\nUse the Control Interface to see radar view of the map\\\"}\"],author:\"MrDuckyRU\",title:\"Guide\"},Damage:0s},{Slot:10b,id:\"hbm:detonator\",Count:1b,tag:{x:157,y:46,z:38},Damage:0s}]}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Teleportation satellite kit with launch pad, carrier rocket and control interface.",
+      "&7Allows player to teleport to ANY coordinates"
+    ]
   },
   {
     "enabled": true,

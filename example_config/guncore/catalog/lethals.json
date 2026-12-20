@@ -7,8 +7,8 @@
     "itemAmount": 32,
     "additionalItems": [
       {
-        "itemId": "minecraft:flint_and_steel",
-        "itemAmount": 1
+        "id": "minecraft:flint_and_steel",
+        "amount": 1
       }
     ],
     "descriptionLines": [
@@ -51,7 +51,7 @@
     ]
   },
   {
-    "enabled": true,
+    "enabled": false,
     "name": "Molotov",
     "rarity": "common",
     "itemId": "army_equip:molotov",
@@ -91,11 +91,11 @@
     "name": "Gas Canister Grenade",
     "rarity": "uncommon",
     "itemId": "hbm:grenade_gascan",
-    "itemAmount": 10,
+    "itemAmount": 16,
     "additionalItems": [],
     "descriptionLines": [
       "&7Canister that floods the area with explosive gas before igniting.",
-      "&7The blast is huge, so throw it from a safe distance."
+      "&7Basically, a very powerful molotov"
     ]
   },
   {
@@ -284,6 +284,26 @@
     "additionalItems": [],
     "descriptionLines": [
       "&7Hmmm"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "N2 Bomb",
+    "rarity": "legendary",
+    "itemId": "hbm:nuke_n2",
+    "itemAmount": 3,
+    "additionalItems": [
+      {
+        "id": "hbm:detonator",
+        "amount": 1
+      },
+      {
+        "id": "hbm:n2_charge",
+        "amount": 20
+      }
+    ],
+    "descriptionLines": [
+      "&7A powerful bomb with a customizable blast radius and power"
     ]
   }
 ]

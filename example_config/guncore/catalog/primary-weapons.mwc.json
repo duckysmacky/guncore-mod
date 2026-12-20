@@ -801,7 +801,7 @@
     "enabled": true,
     "name": "G43 Gewehr",
     "category": "dmr",
-    "rarity": "rare",
+    "rarity": "epic",
     "gunItemId": "mwc:g43_gewehr",
     "ammoItemId": "mwc:g43_gewehr_mag",
     "ammoItemAmount": 12,
@@ -1355,7 +1355,7 @@
       "&7General-purpose close-range shotgun with quick follow-ups.",
       "",
       "&6Server stats",
-      "&7Base damage: &f3.8 per pellet &7(8 pellets per shell)",
+      "&7Base damage: &f5 per pellet &7(8 pellets per shell)",
       "&7Fire rate cap: &f216 RPM &7(before action delays)",
       "&8MWC item-tooltip damage can be stale."
     ]
@@ -1374,7 +1374,7 @@
       "&7Heavy point-blank blast with a wide pattern and slow cycling.",
       "",
       "&6Server stats",
-      "&7Base damage: &f4.5 per pellet &7(12 pellets per shell)",
+      "&7Base damage: &f5.75 per pellet &7(12 pellets per shell)",
       "&7Fire rate cap: &f600 RPM &7(before action delays)",
       "&8MWC item-tooltip damage can be stale."
     ]
@@ -1392,7 +1392,7 @@
       "&7Wide-pattern pump for close-range fights.",
       "",
       "&6Server stats",
-      "&7Base damage: &f4.5 per pellet &7(9 pellets per shell)",
+      "&7Base damage: &f5.75 per pellet &7(9 pellets per shell)",
       "&7Fire rate cap: &f600 RPM &7(before action delays)",
       "&8MWC item-tooltip damage can be stale."
     ]
@@ -1410,7 +1410,7 @@
       "&7Two quick close-range shots before reloading.",
       "",
       "&6Server stats",
-      "&7Base damage: &f4.3 per pellet &7(10 pellets per shell)",
+      "&7Base damage: &f5.6 per pellet &7(10 pellets per shell)",
       "&7Fire rate cap: &f216 RPM &7(before action delays)",
       "&8MWC item-tooltip damage can be stale."
     ]
@@ -1429,7 +1429,7 @@
       "&7Heavier pellets and a tighter pattern for aimed shots farther out.",
       "",
       "&6Server stats",
-      "&7Base damage: &f5.4 per pellet &7(7 pellets per shell)",
+      "&7Base damage: &f6.8 per pellet &7(7 pellets per shell)",
       "&7Fire rate cap: &f600 RPM &7(before action delays)",
       "&8MWC item-tooltip damage can be stale."
     ]
@@ -1448,7 +1448,7 @@
       "&7Tight pattern and repeatable aimed follow-ups at mid-range.",
       "",
       "&6Server stats",
-      "&7Base damage: &f3.2 per pellet &7(10 pellets per shell)",
+      "&7Base damage: &f4.3 per pellet &7(10 pellets per shell)",
       "&7Fire rate cap: &f204 RPM &7(before action delays)",
       "&8MWC item-tooltip damage can be stale."
     ]
@@ -1466,7 +1466,7 @@
       "&7Wide pattern with high impact up close.",
       "",
       "&6Server stats",
-      "&7Base damage: &f4.4 per pellet &7(10 pellets per shell)",
+      "&7Base damage: &f5.6 per pellet &7(10 pellets per shell)",
       "&7Fire rate cap: &f240 RPM &7(before action delays)",
       "&8MWC item-tooltip damage can be stale."
     ]
@@ -1484,7 +1484,7 @@
       "&7Tight two-shot pattern for aimed engagements.",
       "",
       "&6Server stats",
-      "&7Base damage: &f3.9 per pellet &7(10 pellets per shell)",
+      "&7Base damage: &f5.1 per pellet &7(10 pellets per shell)",
       "&7Fire rate cap: &f288 RPM &7(before action delays)",
       "&8MWC item-tooltip damage can be stale."
     ]
@@ -1502,7 +1502,7 @@
       "&7Wide, hard-hitting pump for room distances.",
       "",
       "&6Server stats",
-      "&7Base damage: &f4.7 per pellet &7(10 pellets per shell)",
+      "&7Base damage: &f6 per pellet &7(10 pellets per shell)",
       "&7Fire rate cap: &f600 RPM &7(before action delays)",
       "&8MWC item-tooltip damage can be stale."
     ]
@@ -1522,7 +1522,7 @@
       "&7Large magazine for sustained close-range fights.",
       "",
       "&6Server stats",
-      "&7Base damage: &f4 per pellet &7(8 pellets per shell)",
+      "&7Base damage: &f5.15 per pellet &7(8 pellets per shell)",
       "&7Fire rate cap: &f228 RPM &7(before action delays)",
       "&8MWC item-tooltip damage can be stale."
     ]
@@ -1542,7 +1542,7 @@
       "&7Quick, tighter follow-ups with a small magazine.",
       "",
       "&6Server stats",
-      "&7Base damage: &f4.8 per pellet &7(7 pellets per shell)",
+      "&7Base damage: &f6.15 per pellet &7(7 pellets per shell)",
       "&7Fire rate cap: &f270 RPM &7(before action delays)",
       "&8MWC item-tooltip damage can be stale."
     ]

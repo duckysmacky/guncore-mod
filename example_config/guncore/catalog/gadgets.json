@@ -1,16 +1,19 @@
 [
   {
     "enabled": true,
-    "name": "Mining Drill",
+    "name": "Cryolator",
     "rarity": "common",
-    "itemId": "techguns:miningdrill",
+    "itemId": "hbm:gun_cryolator",
     "itemAmount": 1,
-    "nbtData": "{ammo:300s,ammovariant:\"default\",miningHead:0,camo:0b}",
-    "additionalItems": [],
+    "additionalItems": [
+      {
+        "id": "hbm:gun_cryolator_ammo",
+        "amount": 64
+      }
+    ],
     "descriptionLines": [
-      "&7Powered drill for quickly digging through walls and floors.",
-      "&7Breaks any type of block almost instantly in 3x3 grid",
-      "&7Doubles as a weapon and loud to use."
+      "&7Freezing gun that slows enemies and coats them in ice.",
+      "&7Short range and it burns through ammo quickly."
     ]
   },
   {
@@ -53,38 +56,8 @@
   },
   {
     "enabled": true,
-    "name": "Cryolator",
-    "rarity": "uncommon",
-    "itemId": "hbm:gun_cryolator",
-    "itemAmount": 1,
-    "additionalItems": [
-      {
-        "id": "hbm:gun_cryolator_ammo",
-        "amount": 64
-      }
-    ],
-    "descriptionLines": [
-      "&7Freezing gun that slows enemies and coats them in ice.",
-      "&7Short range and it burns through ammo quickly."
-    ]
-  },
-  {
-    "enabled": true,
-    "name": "EMP Field Station",
-    "rarity": "uncommon",
-    "itemId": "combat_drones:emp_station",
-    "itemAmount": 3,
-    "additionalItems": [],
-    "descriptionLines": [
-      "&7A placeable gadget which emits a big EMP field",
-      "&7In contact with the EMP field enemy gadgets get disabled and loose control",
-      "&7While placed down and turned on - discharges at a fixed rate, turn off to recharge"
-    ]
-  },
-  {
-    "enabled": true,
     "name": "Stinger",
-    "rarity": "uncommon",
+    "rarity": "rare",
     "itemId": "combat_drones:stinger",
     "itemAmount": 1,
     "additionalItems": [
@@ -96,6 +69,70 @@
     "descriptionLines": [
       "&7An anti-air lock-on rocket launcher",
       "&7Mostly one-shots drones, munitions and planes"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "IMS Turret",
+    "rarity": "uncommon",
+    "itemId": "securitycraft:ims",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Intelligent Munitions System that launches mini-missiles at enemies in range.",
+      "&7Limited ammo per unit and it can be destroyed."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Carpet Bombing Caller",
+    "rarity": "rare",
+    "itemId": "hbm:bomb_caller",
+    "itemAmount": 8,
+    "nbtData": "{callerType:0}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Calls in a bomber to carpet-bomb a line across the target area.",
+      "&7Throw it, then take cover; friendly fire applies."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Napalm Strike Caller",
+    "rarity": "uncommon",
+    "itemId": "hbm:bomb_caller",
+    "itemAmount": 8,
+    "nbtData": "{callerType:1}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Calls in an airstrike that drops napalm over the target area.",
+      "&7The flames linger and keep the position blocked for a while."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Chemical Strike Caller",
+    "rarity": "epic",
+    "itemId": "hbm:bomb_caller",
+    "itemAmount": 5,
+    "nbtData": "{callerType:2}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Calls in a bomber that drops poison gas canisters.",
+      "&7Heavy area denial, but the gas drifts and hurts everyone."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Agent Orange Caller",
+    "rarity": "rare",
+    "itemId": "hbm:bomb_caller",
+    "itemAmount": 6,
+    "nbtData": "{callerType:3}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7A heavier special airstrike than the standard callers.",
+      "&7Large impact zone: do not stand anywhere near the target."
     ]
   },
   {
@@ -118,8 +155,8 @@
   },
   {
     "enabled": true,
-    "name": "HK69 Toxic Launcher",
-    "rarity": "rare",
+    "name": "HK69 Gas Launcher",
+    "rarity": "uncommon",
     "itemId": "hbm:gun_hk69",
     "itemAmount": 1,
     "nbtData": "{isReloading:0,magazineType:4,reload:-1,isMouseDown:0,wear:30,magazine:0,dlay:0}",
@@ -147,7 +184,7 @@
     ]
   },
   {
-    "enabled": false,
+    "enabled": true,
     "name": "Mr Topaz Flamethrower",
     "rarity": "uncommon",
     "itemId": "hbm:gun_flamer",
@@ -155,7 +192,7 @@
     "additionalItems": [
       {
         "id": "hbm:ammo_fuel",
-        "amount": 16
+        "amount": 32
       }
     ],
     "descriptionLines": [
@@ -164,8 +201,24 @@
   },
   {
     "enabled": true,
+    "name": "MLRS Launcher",
+    "rarity": "rare",
+    "itemId": "combat_drones:rocket_artillery",
+    "itemAmount": 3,
+    "additionalItems": [
+      {
+        "id": "combat_drones:artilerry_rocket",
+        "amount": 60
+      }
+		],
+    "descriptionLines": [
+      "&7Placeable anti-air turret which shoots homing missiles"
+    ]
+  },
+  {
+    "enabled": true,
     "name": "Quadriple Rocket Launcher",
-    "rarity": "epic",
+    "rarity": "legendary",
     "itemId": "hbm:gun_quadro",
     "itemAmount": 1,
     "additionalItems": [
@@ -225,18 +278,18 @@
   {
     "enabled": true,
     "name": "Chaingun Turret",
-    "rarity": "epic",
+    "rarity": "rare",
     "itemId": "hbm:turret_friendly",
     "itemAmount": 5,
     "additionalItems": [
       {
-        "id": "hbm:ammo_dgk",
-        "amount": 24,
-        "nbtData": "{display:{color:11546150},Items:[{Slot:0b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:1b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:2b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:3b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:4b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:5b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:6b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:7b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:8b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:9b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:10b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:11b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:12b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot：13b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:14b,id:\"hbm：ammo_5mm\",Count：64b,Damage：0s}]}"
+				"id": "usefulbackpacks:backpack",
+        "amount": 1,
+        "nbtData": "{Items:[{Slot:0b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:1b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:2b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:3b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:4b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:5b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:6b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:7b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:8b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:9b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:10b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:11b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:12b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:13b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:14b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s}]}"
       },
       {
         "id": "hbm:turret_chip",
-        "amount": 5
+        "amount": 2
       },
       {
         "id": "hbm:battery_creative",
@@ -244,7 +297,8 @@
       }
     ],
     "descriptionLines": [
-      "&7An automatic turret which fires bullets in close-medium ranges"
+      "&7An automatic turret which fires bullets in close-medium ranges",
+      "&7Slightly inaccurate and with shorter range"
     ]
   },
   {
@@ -260,7 +314,7 @@
       },
       {
         "id": "hbm:turret_chip",
-        "amount": 3
+        "amount": 1
       },
       {
         "id": "hbm:battery_creative",
@@ -268,7 +322,8 @@
       }
     ],
     "descriptionLines": [
-      "&7An automatic accurate double-barrel turret which fires bullets in medium ranges"
+      "&7An automatic accurate double-barrel turret which fires bullets in medium ranges",
+      "&7Accurate and fast"
     ]
   },
   {
@@ -276,19 +331,19 @@
     "name": "Flamethrower Turret",
     "rarity": "epic",
     "itemId": "hbm:turret_fritz",
-    "itemAmount": 4,
+    "itemAmount": 5,
     "additionalItems": [
       {
         "id": "hbm:ammo_fuel",
-        "amount": 16
+        "amount": 12
       },
       {
         "id": "hbm:turret_chip",
-        "amount": 4
+        "amount": 2
       },
       {
         "id": "hbm:battery_creative",
-        "amount": 4
+        "amount": 5
       }
     ],
     "descriptionLines": [
@@ -300,19 +355,19 @@
     "name": "Sniper Turret",
     "rarity": "legendary",
     "itemId": "hbm:turret_jeremy",
-    "itemAmount": 2,
+    "itemAmount": 3,
     "additionalItems": [
       {
-        "id": "hbm:turret_jeremy_ammo",
+        "id": "hbm:ammo_shell",
         "amount": 64
       },
       {
         "id": "hbm:turret_chip",
-        "amount": 2
+        "amount": 1
       },
       {
         "id": "hbm:battery_creative",
-        "amount": 2
+        "amount": 3
       }
     ],
     "descriptionLines": [
@@ -364,7 +419,7 @@
   },
   {
     "enabled": true,
-    "name": "Explosive FPV Drone",
+    "name": "Standard FPV Drone",
     "rarity": "epic",
     "itemId": "combat_drones:standard_drone",
     "itemAmount": 8,
@@ -384,7 +439,34 @@
       }
     ],
     "descriptionLines": [
-      "&7Controllable FPV drone which explode on impact",
+      "&7Controllable FPV drone which explodes on impact",
+      "&l&eA Fragmentation Grenade an be attached for extra explosion power"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Fiber-Optic FPV Drone",
+    "rarity": "epic",
+    "itemId": "combat_drones:fiber_drone",
+    "itemAmount": 8,
+    "nbtData": "",
+    "additionalItems": [
+      {
+        "id": "combat_drones:standard_battery",
+        "amount": 16
+      },
+      {
+        "id": "combat_drones:fpv_remote",
+        "amount": 1
+      },
+      {
+        "id": "combat_drones:fpv_goggles",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Controllable FPV drone which explodes on impact and",
+      "&7Pilot is undetectable by pilot scanner and has much longer range and stronger explosion",
       "&l&eA Fragmentation Grenade an be attached for extra explosion power"
     ]
   },
@@ -393,7 +475,7 @@
     "name": "Racer FPV Drone",
     "rarity": "rare",
     "itemId": "combat_drones:racer_drone",
-    "itemAmount": 10,
+    "itemAmount": 8,
     "nbtData": "",
     "additionalItems": [
       {
@@ -410,7 +492,7 @@
       }
     ],
     "descriptionLines": [
-      "&7Controllable FPV drone which explode on impact",
+      "&7Controllable FPV drone which explodes on impact",
       "&7Smaller and faster drone, but with lower battery life and smaller explosion power"
     ]
   },
@@ -484,16 +566,16 @@
     "name": "Light Loitering Munition",
     "rarity": "epic",
     "itemId": "combat_drones:loitering_light",
-    "itemAmount": 8,
+    "itemAmount": 10,
     "nbtData": "",
     "additionalItems": [
       {
         "id": "combat_drones:avgas_fuel",
-        "amount": 8
+        "amount": 10
       },
       {
         "id": "combat_drones:launch_ramp",
-        "amount": 4
+        "amount": 5
       },
       {
         "id": "combat_drones:mission_planner",
@@ -594,14 +676,14 @@
   {
     "enabled": true,
     "name": "Recon UAV",
-    "rarity": "epic",
+    "rarity": "legendary",
     "itemId": "combat_drones:recon_uav",
-    "itemAmount": 2,
+    "itemAmount": 3,
     "nbtData": "",
     "additionalItems": [
       {
         "id": "combat_drones:light_runway",
-        "amount": 4
+        "amount": 5
       },
       {
         "id": "combat_drones:jet_a1_fuel",
@@ -708,44 +790,12 @@
     "name": "Mark III Life Extender",
     "rarity": "legendary",
     "itemId": "hbm:australium_iii",
+    "damage": 5000,
     "itemAmount": 1,
     "additionalItems": [],
     "descriptionLines": [
       "&7Adds 10 extra points of health to the player, which regenerate every 5 seconds",
       "&7Replaces chestplate, so you will receive more damage"
-    ]
-  },
-  {
-    "enabled": true,
-    "name": "Teleportation Satellite",
-    "rarity": "legendary",
-    "itemId": "usefulbackpacks:backpack",
-    "itemAmount": 1,
-    "nbtData": "{RepairCost:0,display:{color:8439583,Name:\"Teleportation Satellite Setup\"},Items:[{Slot:0b,id:\"hbm:machine_satlinker\",Count:1b,Damage:0s},{Slot:1b,id:\"hbm:sat_resonator\",Count:1b,Damage:0s},{Slot:2b,id:\"hbm:sat_coord\",Count:1b,Damage:0s},{Slot:5b,id:\"hbm:launch_pad\",Count:1b,Damage:0s},{Slot:6b,id:\"hbm:missile_carrier\",Count:1b,Damage:0s},{Slot:7b,id:\"hbm:battery_creative\",Count:1b,Damage:0s},{Slot:9b,id:\"minecraft:written_book\",Count:1b,tag:{pages:[\"{\\\"text\\\":\\\"Set Radar Survey Satellite and Control Interface to the same frequency using the ID manager\\\\n\\\\nThen set up the launch pad, put carrier rocket in the first slot, satellite in the second and battery in the third\\\\n\\\\nNow you can launch it\\\"}\",\"{\\\"text\\\":\\\"using designator (shift right click on the launch pad) \\\\n\\\\nUse the Control Interface to see radar view of the map\\\"}\"],author:\"MrDuckyRU\",title:\"Guide\"},Damage:0s},{Slot:10b,id:\"hbm:detonator\",Count:1b,tag:{x:157,y:46,z:38},Damage:0s}]}",
-    "additionalItems": [],
-    "descriptionLines": [
-      "&7Teleportation satellite kit with launch pad, carrier rocket and control interface.",
-      "&7Allows player to teleport to ANY coordinates"
-    ]
-  },
-  {
-    "enabled": true,
-    "name": "N2 Bomb",
-    "rarity": "legendary",
-    "itemId": "hbm:nuke_n2",
-    "itemAmount": 3,
-    "additionalItems": [
-      {
-        "id": "hbm:detonator",
-        "amount": 1
-      },
-      {
-        "id": "hbm:n2_charge",
-        "amount": 16
-      }
-    ],
-    "descriptionLines": [
-      "&7A powerful bomb with a customizable blast radius and power"
     ]
   },
   {
@@ -770,7 +820,7 @@
     "additionalItems": [
       {
         "id": "hbm:charge_railgun",
-        "amount": 1
+        "amount": 2
       },
       {
         "id": "hbm:designator_manual",
@@ -858,6 +908,18 @@
     "descriptionLines": [
       "&7The biggest nuclear round available for the Fat Man launcher (launcher included).",
       "&7Wipes out most of the area; you will not survive it up close either."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Magnetic Forcefield",
+    "rarity": "mythic",
+    "itemId": "grapplemod:repeller",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7A hand-activated forcefield which pushes you away from all the blocks",
+      "&7Allowes to pretty much fly and move at a crazy speed"
     ]
   },
   {

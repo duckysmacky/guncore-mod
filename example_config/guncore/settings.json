@@ -3,10 +3,11 @@
     "mode": "FFA",
     "variant": "LIVES",
     "killOnlyLifeLoss": true,
+    "statsByUsername": false,
     "ffa": {
       "roundLengthSec": 600,
       "startingLives": 5,
-      "killTarget": 15
+      "killTarget": 10
     },
     "tdm": {
       "roundLengthSec": 900,
@@ -26,7 +27,7 @@
     "gamerules": {
       "doWeatherCycle": false,
       "doDaylightCycle": false,
-      "doFireTick": false,
+      "doFireTick": true,
       "doTileDrops": false,
       "naturalRegeneration": true,
       "doMobSpawning": false
@@ -34,7 +35,8 @@
   },
   "equipment": {
     "mode": "builder",
-    "mythicsEnabled": true,
+    "mythicsEnabled": false,
+    "announceEquipment": true,
     "maxAttachments": 3,
     "loadoutSystem": "rarity_score",
     "rarityPreset": "balanced",
@@ -82,7 +84,7 @@
         }
       }
     },
-    "buildPreset": "default",
+    "buildPreset": "default_flex",
     "allowSameEquipment": false
   }
 }
