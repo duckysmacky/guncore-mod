@@ -1,0 +1,149 @@
+[
+  {
+    "enabled": true,
+    "name": "Explosive Grenade",
+    "rarity": "common",
+    "itemId": "ballistix:grenadecondensive",
+    "itemAmount": 24,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7The classic explosive grenade"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Impact Incendiary Grenade",
+    "rarity": "common",
+    "itemId": "grenadevariety:i_grenade",
+    "itemAmount": 24,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7On impact sets everything in the radius on fire"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "TNT",
+    "rarity": "common",
+    "itemId": "minecraft:tnt",
+    "itemAmount": 32,
+    "additionalItems": [
+      {
+        "id": "minecraft:flint_and_steel",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7A set of 32 TNT to manually explode with flint and steel",
+      "&7Do anything you want with this"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Frag Grenade",
+    "rarity": "uncommon",
+    "itemId": "grenadevariety:frag_grenade",
+    "itemAmount": 24,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Launches sharpnell on explosion, which deals damage over time upon hitting a target"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Highly Explosive Grenade",
+    "rarity": "uncommon",
+    "itemId": "grenadevariety:he_grenade",
+    "itemAmount": 14,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Has a bigger blast radius than the basic explosive grenade"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Incdendiary Grenade",
+    "rarity": "uncommon",
+    "itemId": "ballistix:grenadeincendiary",
+    "itemAmount": 16,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7After delay sets everything in the bigger radius on fire"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Impact Grenade",
+    "rarity": "rare",
+    "itemId": "lrtactical:throwable",
+    "itemAmount": 16,
+    "nbtData": "{ThrowableId:\"lrtactical:rgn\"}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Explodes on impact with an enemy or a block"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Debilitation Grenade",
+    "rarity": "rare",
+    "itemId": "ballistix:grenadedebilitation",
+    "itemAmount": 10,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Creates a poison cloud on impact which will poison the player and apply debuffs"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Plasmanade",
+    "rarity": "rare",
+    "itemId": "zoe:plasmanade",
+    "itemAmount": 24,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7On impact damages everything in a radius with an electric plasma field",
+      "&7Can hit through walls"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Chemical Grenade",
+    "rarity": "epic",
+    "itemId": "ballistix:grenadechemical",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Creates a chemical cloud on impact which will apply strong debuffs and can even kill the player"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Monkey Bomb",
+    "rarity": "epic",
+    "itemId": "perkacola:monkeybomb",
+    "itemAmount": 24,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Monkey bomb"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Airstrike Designator Flare",
+    "rarity": "epic",
+    "itemId": "commandsupport:airstrike_flare",
+    "itemAmount": 24,
+    "additionalItems": [
+      {
+        "id": "commandsupport:radio",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Call in an airstrike to deal a huge explosion",
+      "&7First, place the flare down, then use the Radio to call in the airstrike",
+      "&7The airstrike will be deployed on the spot where the flare was placed"
+    ]
+  }
+]

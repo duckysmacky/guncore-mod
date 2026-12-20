@@ -1,0 +1,172 @@
+[
+  {
+    "enabled": true,
+    "name": "Glock 17",
+    "category": "pistol",
+    "rarity": "common",
+    "taczGunId": "tacz:glock_17",
+    "taczAmmoId": "nitrogen:9x39",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "P250",
+    "category": "pistol",
+    "rarity": "common",
+    "taczGunId": "lradd:p250",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "M1911",
+    "category": "pistol",
+    "rarity": "common",
+    "taczGunId": "tacz:m1911",
+    "taczAmmoId": "tacz:45acp",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "CZ75",
+    "category": "pistol",
+    "rarity": "uncommon",
+    "taczGunId": "tacz:cz75",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "P320 Doctor",
+    "category": "pistol",
+    "rarity": "rare",
+    "taczGunId": "lrl:p320_doctor",
+    "taczAmmoId": "tacz:45acp",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "B93R",
+    "category": "pistol",
+    "rarity": "rare",
+    "taczGunId": "tacz:b93r",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX Pulse",
+    "category": "pistol",
+    "rarity": "rare",
+    "taczGunId": "emxarms:emx_pulse",
+    "taczAmmoId": "emxarms:402x31",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "P-2 Peacemaker",
+    "category": "pistol",
+    "rarity": "rare",
+    "taczGunId": "helldiver2:p2_peacemaker",
+    "taczAmmoId": "helldiver2:pistol_normal",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "X26",
+    "category": "pistol",
+    "rarity": "epic",
+    "taczGunId": "fallout:x26",
+    "taczAmmoId": "lradd:fusion_cell",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Deagle Golden",
+    "category": "pistol",
+    "rarity": "epic",
+    "taczGunId": "tacz:deagle_golden",
+    "taczAmmoId": "tacz:357mag",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Uhhhh",
+    "category": "pistol",
+    "rarity": "legendary",
+    "taczGunId": "helldiver2:authorized_gun",
+    "taczAmmoId": "helldiver2:pistol_normal",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "SR-2M",
+    "category": "smg",
+    "rarity": "uncommon",
+    "taczGunId": "nitrogen:sr_2m",
+    "taczAmmoId": "nitrogen:9x21",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Uzi",
+    "category": "smg",
+    "rarity": "uncommon",
+    "taczGunId": "tacz:uzi",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "P-19 Redeemer",
+    "category": "smg",
+    "rarity": "rare",
+    "taczGunId": "helldiver2:p19_redeemer",
+    "taczAmmoId": "helldiver2:pistol_normal",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Nailgun",
+    "category": "smg",
+    "rarity": "epic",
+    "taczGunId": "lradd:nailgun",
+    "taczAmmoId": "lradd:nail",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "DB-2",
+    "category": "shotgun",
+    "rarity": "rare",
+    "taczGunId": "tacz:db_short",
+    "taczAmmoId": "tacz:12g",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Nitro 505",
+    "category": "special",
+    "rarity": "legendary",
+    "taczGunId": "lradd:nitro_505",
+    "taczAmmoId": "lradd:arrow",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  }
+]

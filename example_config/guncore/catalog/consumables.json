@@ -1,0 +1,170 @@
+[
+  {
+    "enabled": true,
+    "name": "Golden Carrots",
+    "rarity": "common",
+    "itemId": "minecraft:golden_carrot",
+    "itemAmount": 64,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Milk",
+    "rarity": "common",
+    "itemId": "minecraft:milk_bucket",
+    "itemAmount": 10,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Chorus Fruits",
+    "rarity": "uncommon",
+    "itemId": "minecraft:chorus_fruit",
+    "itemAmount": 64,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Eternal Steak",
+    "rarity": "uncommon",
+    "itemId": "artifacts:eternal_steak",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Torches",
+    "rarity": "uncommon",
+    "itemId": "minecraft:torch",
+    "itemAmount": 64,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Building Blocks",
+    "rarity": "rare",
+    "itemId": "minecraft:oxidized_copper",
+    "itemAmount": 128,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Golden Apples",
+    "rarity": "rare",
+    "itemId": "minecraft:golden_apple",
+    "itemAmount": 12,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Fire Resistance Potion",
+    "rarity": "rare",
+    "itemId": "minecraft:potion",
+    "itemAmount": 10,
+    "nbtData": "{Potion:\"minecraft:long_fire_resistance\"}",
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "FPV Drone Explosives",
+    "rarity": "rare",
+    "itemId": "fpvdrone:rpg7",
+    "itemAmount": 16,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Extra explosive power which can be attached to FPV Drone"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Speed Potion",
+    "rarity": "epic",
+    "itemId": "minecraft:potion",
+    "itemAmount": 10,
+    "nbtData": "{Potion:\"minecraft:strong_swiftness\"}",
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Regeneration Potion",
+    "rarity": "epic",
+    "itemId": "minecraft:potion",
+    "itemAmount": 10,
+    "nbtData": "{Potion:\"minecraft:strong_regeneration\"}",
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "40mm Explosive",
+    "rarity": "epic",
+    "itemId": "fpvdrone:40mm_explosive",
+    "itemAmount": 32,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Alternative explosives for the DJI drone"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Turtle Master Potion",
+    "rarity": "legendary",
+    "itemId": "minecraft:potion",
+    "itemAmount": 5,
+    "nbtData": "{Potion:\"minecraft:strong_turtle_master\"}",
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Enchanted Golden Apple",
+    "rarity": "legendary",
+    "itemId": "minecraft:enchanted_golden_apple",
+    "itemAmount": 3,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "FP-1 Rockets",
+    "rarity": "legendary",
+    "itemId": "fpvdrone:70mm_rocket",
+    "itemAmount": 16,
+    "additionalItems": [
+      {
+        "id": "fpvdrone:rocket_pod_mount",
+        "amount": 16
+      }
+    ],
+    "descriptionLines": [
+      "&7Shootable rockets which can be attached to a FP-1 drone"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Ender Pearl",
+    "rarity": "legendary",
+    "itemId": "minecraft:ender_pearl",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Poisonous Potato",
+    "rarity": "mythic",
+    "itemId": "minecraft:poisonous_potato",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": []
+  }
+]

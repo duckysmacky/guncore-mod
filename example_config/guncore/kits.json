@@ -1,0 +1,41 @@
+[
+  {
+    "id": "hunter",
+    "inventory": {
+      "0:1": {
+        "id": "minecraft:iron_sword",
+        "amount": 1
+      },
+      "0:2": {
+        "id": "minecraft:bow",
+        "amount": 1
+      },
+      "1:2": {
+        "id": "minecraft:arrow",
+        "amount": 32
+      },
+      "0:9": {
+        "id": "minecraft:cooked_beef",
+        "amount": 64
+      }
+    },
+    "armor": {
+      "helmet": {
+        "id": "minecraft:leather_helmet",
+        "amount": 1
+      },
+      "chestplate": {
+        "id": "minecraft:leather_chestplate",
+        "amount": 1
+      },
+      "leggings": {
+        "id": "minecraft:leather_leggings",
+        "amount": 1
+      },
+      "boots": {
+        "id": "minecraft:leather_boots",
+        "amount": 1
+      }
+    }
+  }
+]

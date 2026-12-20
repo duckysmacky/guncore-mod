@@ -1,0 +1,1182 @@
+[
+  {
+    "enabled": true,
+    "name": "SCAR-L",
+    "category": "assault_rifle",
+    "rarity": "common",
+    "taczGunId": "tacz:scar_l",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "FAMAS",
+    "category": "assault_rifle",
+    "rarity": "common",
+    "taczGunId": "lradd:famas",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "G36K",
+    "category": "assault_rifle",
+    "rarity": "common",
+    "taczGunId": "tacz:g36k",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "AK-47",
+    "category": "assault_rifle",
+    "rarity": "common",
+    "taczGunId": "tacz:ak47",
+    "taczAmmoId": "tacz:762x39",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "M4A1",
+    "category": "assault_rifle",
+    "rarity": "common",
+    "taczGunId": "tacz:m4a1",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "AUG",
+    "category": "assault_rifle",
+    "rarity": "common",
+    "taczGunId": "tacz:aug",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "AUG A3 CQC",
+    "category": "assault_rifle",
+    "rarity": "uncommon",
+    "taczGunId": "gz:auga3cqc",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "ACR",
+    "category": "assault_rifle",
+    "rarity": "uncommon",
+    "taczGunId": "lradd:acr",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Lightweight M4",
+    "category": "assault_rifle",
+    "rarity": "uncommon",
+    "taczGunId": "gz:lightweight_m4",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Black Market AKM",
+    "category": "assault_rifle",
+    "rarity": "uncommon",
+    "taczGunId": "gz:black_market_akm",
+    "taczAmmoId": "tacz:762x39",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "T81S",
+    "category": "assault_rifle",
+    "rarity": "uncommon",
+    "taczGunId": "gz:t81s",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "HK416D",
+    "category": "assault_rifle",
+    "rarity": "uncommon",
+    "taczGunId": "tacz:hk416d",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Tactical T81S",
+    "category": "assault_rifle",
+    "rarity": "uncommon",
+    "taczGunId": "gz:tactical_t81s",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "RFB",
+    "category": "assault_rifle",
+    "rarity": "rare",
+    "taczGunId": "lradd:rfb",
+    "taczAmmoId": "tacz:762x39",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "M16A2",
+    "category": "assault_rifle",
+    "rarity": "rare",
+    "taczGunId": "gz:m16a2",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Military P416",
+    "category": "assault_rifle",
+    "rarity": "rare",
+    "taczGunId": "gz:military_p416",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "MCX",
+    "category": "assault_rifle",
+    "rarity": "rare",
+    "taczGunId": "lradd:mcx",
+    "taczAmmoId": "tacz:68x51fury",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Custom P416 G3",
+    "category": "assault_rifle",
+    "rarity": "rare",
+    "taczGunId": "gz:custom_p416_g3",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "XM8",
+    "category": "assault_rifle",
+    "rarity": "rare",
+    "taczGunId": "lradd:xm8",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "ASH-12",
+    "category": "assault_rifle",
+    "rarity": "rare",
+    "taczGunId": "lradd:ash12",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "QBZ95 Piano",
+    "category": "assault_rifle",
+    "rarity": "rare",
+    "taczGunId": "lrl:qbz95_piano",
+    "taczAmmoId": "tacz:58x42",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "T97NSR G3",
+    "category": "assault_rifle",
+    "rarity": "rare",
+    "taczGunId": "gz:t97nsrg3",
+    "taczAmmoId": "tacz:58x42",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "MK47",
+    "category": "assault_rifle",
+    "rarity": "epic",
+    "taczGunId": "lradd:mk47",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "ASH-12 Pity",
+    "category": "assault_rifle",
+    "rarity": "epic",
+    "taczGunId": "lrl:ash12_pity",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "QBZ191 EM",
+    "category": "assault_rifle",
+    "rarity": "epic",
+    "taczGunId": "lradd:qbz191_em",
+    "taczAmmoId": "tacz:58x42",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "M4 Exotic T1",
+    "category": "assault_rifle",
+    "rarity": "epic",
+    "taczGunId": "gz:m4_exotic_t1",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "AK-47 Supercharged",
+    "category": "assault_rifle",
+    "rarity": "epic",
+    "taczGunId": "lrl:ak47_supercharged",
+    "taczAmmoId": "tacz:762x39",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "LVOA-C",
+    "category": "assault_rifle",
+    "rarity": "epic",
+    "taczGunId": "gz:lvoa_c",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "AR-23 Liberator",
+    "category": "assault_rifle",
+    "rarity": "epic",
+    "taczGunId": "helldiver2:ar23_liberator",
+    "taczAmmoId": "helldiver2:rifle_normal",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX MK951L",
+    "category": "assault_rifle",
+    "rarity": "epic",
+    "taczGunId": "emxarms:emx_mk951l",
+    "taczAmmoId": "emxarms:339x57fmj",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "ARX200 Nero",
+    "category": "assault_rifle",
+    "rarity": "legendary",
+    "taczGunId": "gz:arx200_nero",
+    "taczAmmoId": "tacz:308",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX MK951R",
+    "category": "assault_rifle",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_mk951r",
+    "taczAmmoId": "emxarms:339x57",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "M4 Exotic T2",
+    "category": "assault_rifle",
+    "rarity": "legendary",
+    "taczGunId": "gz:m4_exotic_t2",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX UMX57",
+    "category": "assault_rifle",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_umx57",
+    "taczAmmoId": "emxarms:339x57",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX Rivet",
+    "category": "assault_rifle",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_rivet",
+    "taczAmmoId": "emxarms:339x57",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "AR-23C Liberator",
+    "category": "assault_rifle",
+    "rarity": "mythic",
+    "taczGunId": "helldiver2:ar23c_liberator",
+    "taczAmmoId": "helldiver2:rifle_normal",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "TXC",
+    "category": "assault_rifle",
+    "rarity": "mythic",
+    "taczGunId": "lradd:txc",
+    "taczAmmoId": "lradd:fusion_cell",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "HK G3",
+    "category": "battle_rifle",
+    "rarity": "common",
+    "taczGunId": "tacz:hk_g3",
+    "taczAmmoId": "tacz:308",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "SCAR-H",
+    "category": "battle_rifle",
+    "rarity": "common",
+    "taczGunId": "tacz:scar_h",
+    "taczAmmoId": "tacz:308",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "SG 553",
+    "category": "battle_rifle",
+    "rarity": "uncommon",
+    "taczGunId": "lradd:sg553",
+    "taczAmmoId": "tacz:762x39",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "SA58",
+    "category": "battle_rifle",
+    "rarity": "uncommon",
+    "taczGunId": "lradd:sa58",
+    "taczAmmoId": "tacz:308",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "XM8",
+    "category": "battle_rifle",
+    "rarity": "rare",
+    "taczGunId": "lradd:xm8",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "ASH-12 Pity",
+    "category": "battle_rifle",
+    "rarity": "rare",
+    "taczGunId": "lrl:ash12_pity",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "NGSW-R Pity",
+    "category": "battle_rifle",
+    "rarity": "rare",
+    "taczGunId": "lrl:ngsw_r_pity",
+    "taczAmmoId": "tacz:68x51fury",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "MDR 308 Dawn",
+    "category": "battle_rifle",
+    "rarity": "epic",
+    "taczGunId": "lrl:mdr_308_dawn",
+    "taczAmmoId": "tacz:308",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "AS Val",
+    "category": "battle_rifle",
+    "rarity": "epic",
+    "taczGunId": "nitrogen:as_val",
+    "taczAmmoId": "nitrogen:9x39",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "AR-23 Liberator",
+    "category": "battle_rifle",
+    "rarity": "legendary",
+    "taczGunId": "helldiver2:ar23_liberator",
+    "taczAmmoId": "helldiver2:rifle_normal",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "AR-23C Liberator",
+    "category": "battle_rifle",
+    "rarity": "mythic",
+    "taczGunId": "helldiver2:ar23c_liberator",
+    "taczAmmoId": "helldiver2:rifle_normal",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "MK14",
+    "category": "dmr",
+    "rarity": "common",
+    "taczGunId": "tacz:mk14",
+    "taczAmmoId": "tacz:308",
+    "ammoItemAmount": 120,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "T81SR",
+    "category": "dmr",
+    "rarity": "uncommon",
+    "taczGunId": "gz:t81sr",
+    "taczAmmoId": "tacz:762x39",
+    "ammoItemAmount": 120,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Classic M1A",
+    "category": "dmr",
+    "rarity": "uncommon",
+    "taczGunId": "gz:classic_m1a",
+    "taczAmmoId": "tacz:308",
+    "ammoItemAmount": 120,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "SPR15HB",
+    "category": "dmr",
+    "rarity": "rare",
+    "taczGunId": "tacz:spr15hb",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 120,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Black Market T81SR",
+    "category": "dmr",
+    "rarity": "rare",
+    "taczGunId": "gz:black_market_t81sr",
+    "taczAmmoId": "tacz:762x39",
+    "ammoItemAmount": 120,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "R63 Diligence",
+    "category": "dmr",
+    "rarity": "epic",
+    "taczGunId": "helldiver2:r63_diligence",
+    "taczAmmoId": "helldiver2:rifle_normal",
+    "ammoItemAmount": 120,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "R63CS Diligence",
+    "category": "dmr",
+    "rarity": "epic",
+    "taczGunId": "helldiver2:r63cs_diligence",
+    "taczAmmoId": "helldiver2:rifle_ap",
+    "ammoItemAmount": 120,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "JAR-5 Dominator",
+    "category": "dmr",
+    "rarity": "mythic",
+    "taczGunId": "helldiver2:jar5_dominator",
+    "taczAmmoId": "helldiver2:explode_ap",
+    "ammoItemAmount": 120,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Classic RPK-74",
+    "category": "lmg",
+    "rarity": "common",
+    "taczGunId": "gz:classic_rpk74",
+    "taczAmmoId": "tacz:762x39",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "M249",
+    "category": "lmg",
+    "rarity": "common",
+    "taczGunId": "tacz:m249",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Black Market RPK-74",
+    "category": "lmg",
+    "rarity": "uncommon",
+    "taczGunId": "gz:black_market_rpk74",
+    "taczAmmoId": "tacz:762x39",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "T81 LMG",
+    "category": "lmg",
+    "rarity": "uncommon",
+    "taczGunId": "gz:t81lmg",
+    "taczAmmoId": "tacz:762x39",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "MG42",
+    "category": "lmg",
+    "rarity": "rare",
+    "taczGunId": "lradd:mg42",
+    "taczAmmoId": "tacz:308",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Ultimax 100",
+    "category": "lmg",
+    "rarity": "rare",
+    "taczGunId": "lradd:ultimax100",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX MK951 LMG",
+    "category": "lmg",
+    "rarity": "epic",
+    "taczGunId": "emxarms:emx_mk951lmg",
+    "taczAmmoId": "emxarms:339x57",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX MG57",
+    "category": "lmg",
+    "rarity": "epic",
+    "taczGunId": "emxarms:emx_mg57",
+    "taczAmmoId": "emxarms:339x57",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX MG90",
+    "category": "lmg",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_mg90",
+    "taczAmmoId": "emxarms:410x57ap",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX SF7B",
+    "category": "lmg",
+    "rarity": "mythic",
+    "taczGunId": "emxarms:emx_sf7b",
+    "taczAmmoId": "emxarms:1045x103belt",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Minigun",
+    "category": "lmg",
+    "rarity": "mythic",
+    "taczGunId": "tacz:minigun",
+    "taczAmmoId": "tacz:308",
+    "ammoItemAmount": 1200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "UMP45",
+    "category": "smg",
+    "rarity": "common",
+    "taczGunId": "tacz:ump45",
+    "taczAmmoId": "tacz:45acp",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "PP-19",
+    "category": "smg",
+    "rarity": "common",
+    "taczGunId": "lradd:pp19",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "P90",
+    "category": "smg",
+    "rarity": "common",
+    "taczGunId": "lradd:p90",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "SMG45",
+    "category": "smg",
+    "rarity": "common",
+    "taczGunId": "lradd:smg45",
+    "taczAmmoId": "tacz:45acp",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "HK MP5A5",
+    "category": "smg",
+    "rarity": "common",
+    "taczGunId": "tacz:hk_mp5a5",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "MP5ST",
+    "category": "smg",
+    "rarity": "uncommon",
+    "taczGunId": "gz:mp5st",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "MP5A2",
+    "category": "smg",
+    "rarity": "uncommon",
+    "taczGunId": "gz:mp5a2",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Navy MP5N",
+    "category": "smg",
+    "rarity": "uncommon",
+    "taczGunId": "gz:navy_mp5n",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "PP-19-01",
+    "category": "smg",
+    "rarity": "uncommon",
+    "taczGunId": "gz:pp19_01",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "T5 SMG",
+    "category": "smg",
+    "rarity": "rare",
+    "taczGunId": "gz:t5smg",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Tactical PP-19-01",
+    "category": "smg",
+    "rarity": "rare",
+    "taczGunId": "gz:tactical_pp19_01",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "1st Vector 45 ACP",
+    "category": "smg",
+    "rarity": "rare",
+    "taczGunId": "gz:1st_vector45acp",
+    "taczAmmoId": "tacz:45acp",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "AUG 9mm",
+    "category": "smg",
+    "rarity": "rare",
+    "taczGunId": "gz:aug_9mm",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "P90",
+    "category": "smg",
+    "rarity": "epic",
+    "taczGunId": "tacz:p90",
+    "taczAmmoId": "tacz:57x28",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "CAR Zero",
+    "category": "smg",
+    "rarity": "epic",
+    "taczGunId": "ttf:car_zero",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX Expel32 SE",
+    "category": "smg",
+    "rarity": "epic",
+    "taczGunId": "emxarms:emx_expel32se",
+    "taczAmmoId": "emxarms:402x31",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "SMG-37 Defender",
+    "category": "smg",
+    "rarity": "epic",
+    "taczGunId": "helldiver2:smg37_defender",
+    "taczAmmoId": "helldiver2:pistol_normal",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Vector 45",
+    "category": "smg",
+    "rarity": "legendary",
+    "taczGunId": "tacz:vector45",
+    "taczAmmoId": "tacz:45acp",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX UMX32",
+    "category": "smg",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_umx32",
+    "taczAmmoId": "emxarms:402x31",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX Expel32",
+    "category": "smg",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_expel32",
+    "taczAmmoId": "emxarms:402x31fmj",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "M870",
+    "category": "shotgun",
+    "rarity": "common",
+    "taczGunId": "tacz:m870",
+    "taczAmmoId": "tacz:12g",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "DB Long",
+    "category": "shotgun",
+    "rarity": "uncommon",
+    "taczGunId": "tacz:db_long",
+    "taczAmmoId": "tacz:12g",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "SASG-12",
+    "category": "shotgun",
+    "rarity": "uncommon",
+    "taczGunId": "gz:sasg_12",
+    "taczAmmoId": "tacz:12g",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "AA12",
+    "category": "shotgun",
+    "rarity": "rare",
+    "taczGunId": "tacz:aa12",
+    "taczAmmoId": "tacz:12g",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "MAG-7",
+    "category": "shotgun",
+    "rarity": "rare",
+    "taczGunId": "lradd:mag7",
+    "taczAmmoId": "tacz:12g",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX Draftsman",
+    "category": "shotgun",
+    "rarity": "epic",
+    "taczGunId": "emxarms:emx_draftsman",
+    "taczAmmoId": "emxarms:x16sg",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "SG-225 Breaker",
+    "category": "shotgun",
+    "rarity": "epic",
+    "taczGunId": "helldiver2:sg225_breaker",
+    "taczAmmoId": "helldiver2:shotgun_normal",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "DB Long Super",
+    "category": "shotgun",
+    "rarity": "legendary",
+    "taczGunId": "lrl:db_long_super",
+    "taczAmmoId": "tacz:12g",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX Enforcer",
+    "category": "shotgun",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_enforcer",
+    "taczAmmoId": "emxarms:x16sg",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX SC Graves",
+    "category": "shotgun",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_scgraves",
+    "taczAmmoId": "emxarms:x16sg",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Cargo Terminal",
+    "category": "shotgun",
+    "rarity": "mythic",
+    "taczGunId": "gz:cargo_terminal",
+    "taczAmmoId": "tacz:12g",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "SG-225IE Breaker",
+    "category": "shotgun",
+    "rarity": "mythic",
+    "taczGunId": "helldiver2:sg225ie_breaker",
+    "taczAmmoId": "helldiver2:shotgun_normal",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "M700",
+    "category": "sniper_rifle",
+    "rarity": "common",
+    "taczGunId": "tacz:m700",
+    "taczAmmoId": "tacz:30_06",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "AI AWP Asiimov",
+    "category": "sniper_rifle",
+    "rarity": "rare",
+    "taczGunId": "lrl:ai_awp_asiimov",
+    "taczAmmoId": "tacz:338",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Springfield 1873",
+    "category": "sniper_rifle",
+    "rarity": "legendary",
+    "taczGunId": "tacz:springfield1873",
+    "taczAmmoId": "tacz:45_70",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": false,
+    "name": "Gauss Rifle",
+    "category": "sniper_rifle",
+    "rarity": "mythic",
+    "taczGunId": "fallout:gauss_rifle",
+    "taczAmmoId": "fallout:2mm_ec",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "M95",
+    "category": "sniper_rifle",
+    "rarity": "mythic",
+    "taczGunId": "tacz:m95",
+    "taczAmmoId": "tacz:50bmg",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX PMG90",
+    "category": "sniper_rifle",
+    "rarity": "mythic",
+    "taczGunId": "emxarms:emx_pmg90",
+    "taczAmmoId": "emxarms:1045x103",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "P320",
+    "category": "pistol",
+    "rarity": "uncommon",
+    "taczGunId": "tacz:p320",
+    "taczAmmoId": "tacz:45acp",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX MAC50",
+    "category": "pistol",
+    "rarity": "rare",
+    "taczGunId": "emxarms:emx_mac50",
+    "taczAmmoId": "emxarms:402x31",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX Kund50",
+    "category": "pistol",
+    "rarity": "rare",
+    "taczGunId": "emxarms:emx_kund50",
+    "taczAmmoId": "emxarms:402x31",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Deagle",
+    "category": "pistol",
+    "rarity": "epic",
+    "taczGunId": "tacz:deagle",
+    "taczAmmoId": "tacz:50ae",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Timeless 50",
+    "category": "pistol",
+    "rarity": "epic",
+    "taczGunId": "tacz:timeless50",
+    "taczAmmoId": "tacz:50ae",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Malorian",
+    "category": "pistol",
+    "rarity": "legendary",
+    "taczGunId": "lradd:malorian",
+    "taczAmmoId": "tacz:50ae",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX Kund50 EX",
+    "category": "pistol",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_kund50ex",
+    "taczAmmoId": "emxarms:402x31",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX MAC100",
+    "category": "pistol",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_mac100",
+    "taczAmmoId": "emxarms:402x31",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX Pulse X2",
+    "category": "pistol",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_pulsex2",
+    "taczAmmoId": "emxarms:402x31",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "RPG-7",
+    "category": "special",
+    "rarity": "epic",
+    "taczGunId": "tacz:rpg7",
+    "taczAmmoId": "tacz:rpg_rocket",
+    "ammoItemAmount": 16,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Throwing Knife",
+    "category": "special",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_tknife",
+    "taczAmmoId": "emxarms:emx_tediore",
+    "ammoItemAmount": 100,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "M202",
+    "category": "special",
+    "rarity": "mythic",
+    "taczGunId": "lradd:m202",
+    "taczAmmoId": "tacz:rpg_rocket",
+    "ammoItemAmount": 24,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "r-36 Eruptor",
+    "category": "special",
+    "rarity": "mythic",
+    "taczGunId": "helldiver2:r36_eruptor",
+    "taczAmmoId": "helldiver2:ap_explode",
+    "ammoItemAmount": 24,
+    "descriptionLines": []
+  }
+]

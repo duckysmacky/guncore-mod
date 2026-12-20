@@ -1,0 +1,52 @@
+{
+  "default": [
+    {
+      "type": "single",
+      "catalog": "lethals"
+    },
+    {
+      "type": "single",
+      "catalog": "tacticals"
+    },
+    {
+      "type": "single",
+      "catalog": "gadgets"
+    },
+    {
+      "type": "single",
+      "catalog": "utility"
+    },
+    {
+      "type": "single",
+      "catalog": "utility"
+    },
+    {
+      "type": "single",
+      "catalog": "consumables"
+    },
+    {
+      "type": "single",
+      "catalog": "perks"
+    }
+  ],
+  "flexible": [
+    {
+      "type": "single",
+      "catalog": "lethals"
+    },
+    {
+      "type": "multiple",
+      "catalog": [
+        "utility",
+        "consumables"
+      ],
+      "max": 2
+    },
+    {
+      "type": "flex"
+    },
+    {
+      "type": "flex"
+    }
+  ]
+}

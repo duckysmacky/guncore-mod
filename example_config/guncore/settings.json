@@ -1,0 +1,93 @@
+{
+  "game": {
+    "mode": "FFA",
+    "variant": "LIVES",
+    "killOnlyLifeLoss": true,
+    "statsByUsername": false,
+    "ffa": {
+      "roundLengthSec": 600,
+      "startingLives": 5,
+      "killTarget": 15
+    },
+    "tdm": {
+      "roundLengthSec": 900,
+      "startingLives": 5,
+      "killTarget": 15
+    },
+    "hostage": {
+      "roundLengthSec": 1200,
+      "startingLives": 3,
+      "killTarget": 15
+    }
+  },
+  "world": {
+    "itemPickup": true,
+    "itemCleanup": false,
+    "itemCleanupIntervalSec": 30,
+    "gamerules": {
+      "doWeatherCycle": false,
+      "doDaylightCycle": false,
+      "doFireTick": false,
+      "doTileDrops": false,
+      "naturalRegeneration": true,
+      "doMobSpawning": false
+    }
+  },
+  "equipment": {
+    "mode": "builder",
+    "mythicsEnabled": true,
+    "announceEquipment": true,
+    "maxAttachments": 3,
+    "loadoutSystem": "flexible",
+    "rarityPreset": "balanced",
+    "rarityPresets": {
+      "tight": {
+        "scores": {
+          "common": 0,
+          "uncommon": 1,
+          "rare": 3,
+          "epic": 6,
+          "legendary": 10,
+          "mythic": 25,
+          "secret": 25
+        },
+        "maxScore": {
+          "kits": 25,
+          "builder": 30
+        }
+      },
+      "balanced": {
+        "scores": {
+          "common": 0,
+          "uncommon": 1,
+          "rare": 2,
+          "epic": 5,
+          "legendary": 8,
+          "mythic": 20,
+          "secret": 20
+        },
+        "maxScore": {
+          "kits": 20,
+          "builder": 24
+        }
+      },
+      "loose": {
+        "scores": {
+          "common": 0,
+          "uncommon": 1,
+          "rare": 2,
+          "epic": 3,
+          "legendary": 5,
+          "mythic": 20,
+          "secret": 20
+        },
+        "maxScore": {
+          "kits": 24,
+          "builder": 32
+        }
+      }
+    },
+    "buildPreset": "default",
+    "allowSameEquipment": false
+  }
+}

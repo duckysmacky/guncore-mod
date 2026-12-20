@@ -1,0 +1,11 @@
+[
+  {
+    "enabled": true,
+    "id": "default",
+    "name": "Default Class",
+    "iconItemId": "minecraft:iron_chestplate",
+    "descriptionLines": [
+      "&7This is an example kit class"
+    ]
+  }
+]

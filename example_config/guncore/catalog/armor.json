@@ -1,0 +1,112 @@
+[
+  {
+    "enabled": true,
+    "name": "Swat Armor",
+    "rarity": "common",
+    "helmetItemId": "marbledsarsenal:swat_armor_helmet",
+    "chestplateItemId": "marbledsarsenal:swat_armor_chestplate",
+    "leggingsItemId": "marbledsarsenal:swat_armor_leggings",
+    "bootsItemId": "marbledsarsenal:swat_armor_boots",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Riot Armor",
+    "rarity": "common",
+    "helmetItemId": "marbledsarsenal:riot_armor_helmet",
+    "chestplateItemId": "marbledsarsenal:riot_armor_chestplate",
+    "leggingsItemId": "marbledsarsenal:riot_armor_leggings",
+    "bootsItemId": "marbledsarsenal:riot_armor_boots",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Winter Military Armor",
+    "rarity": "common",
+    "helmetItemId": "marbledsarsenal:winter_military_armor_helmet",
+    "chestplateItemId": "marbledsarsenal:winter_military_armor_chestplate",
+    "leggingsItemId": "marbledsarsenal:winter_military_armor_leggings",
+    "bootsItemId": "marbledsarsenal:winter_military_armor_boots",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Desert Military Armor",
+    "rarity": "common",
+    "helmetItemId": "marbledsarsenal:desert_military_armor_helmet",
+    "chestplateItemId": "marbledsarsenal:desert_military_armor_chestplate",
+    "leggingsItemId": "marbledsarsenal:desert_military_armor_leggings",
+    "bootsItemId": "marbledsarsenal:desert_military_armor_boots",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Warrior Armor",
+    "rarity": "uncommon",
+    "helmetItemId": "immersive_armors:warrior_helmet",
+    "chestplateItemId": "immersive_armors:warrior_chestplate",
+    "leggingsItemId": "immersive_armors:warrior_leggings",
+    "bootsItemId": "immersive_armors:warrior_boots",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Prismarine Armor",
+    "rarity": "rare",
+    "helmetItemId": "immersive_armors:prismarine_helmet",
+    "chestplateItemId": "immersive_armors:prismarine_chestplate",
+    "leggingsItemId": "immersive_armors:prismarine_leggings",
+    "bootsItemId": "immersive_armors:prismarine_boots",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Heavy Armor",
+    "rarity": "epic",
+    "helmetItemId": "immersive_armors:heavy_helmet",
+    "chestplateItemId": "immersive_armors:heavy_chestplate",
+    "leggingsItemId": "immersive_armors:heavy_leggings",
+    "bootsItemId": "immersive_armors:heavy_boots",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Slime Armor",
+    "rarity": "epic",
+    "helmetItemId": "immersive_armors:slime_helmet",
+    "chestplateItemId": "immersive_armors:slime_chestplate",
+    "leggingsItemId": "immersive_armors:slime_leggings",
+    "bootsItemId": "immersive_armors:slime_boots",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Steampunk Armor",
+    "rarity": "legendary",
+    "helmetItemId": "immersive_armors:steampunk_helmet",
+    "chestplateItemId": "immersive_armors:steampunk_chestplate",
+    "leggingsItemId": "immersive_armors:steampunk_leggings",
+    "bootsItemId": "immersive_armors:steampunk_boots",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Ghillie Suit",
+    "rarity": "legendary",
+    "helmetItemId": "marbledsarsenal:oak_ghillie_helmet",
+    "chestplateItemId": "marbledsarsenal:oak_ghillie_chestplate",
+    "leggingsItemId": "marbledsarsenal:oak_ghillie_leggings",
+    "bootsItemId": "marbledsarsenal:oak_ghillie_boots",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Sentress Armor",
+    "rarity": "mythic",
+    "helmetItemId": "zoe:sentress_helmet",
+    "chestplateItemId": "zoe:sentress_chestplate",
+    "leggingsItemId": "zoe:sentress_leggings",
+    "bootsItemId": "zoe:sentress_boots",
+    "descriptionLines": []
+  }
+]

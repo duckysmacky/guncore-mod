@@ -1,0 +1,13 @@
+[
+  {
+    "enabled": true,
+    "name": "Water Bucket",
+    "rarity": "common",
+    "itemId": "minecraft:water_bucket",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Useful for putting out fires or landing safely from heights."
+    ]
+  }
+]

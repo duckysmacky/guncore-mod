@@ -1,0 +1,139 @@
+[
+  {
+    "enabled": true,
+    "name": "Foam Grenade",
+    "rarity": "common",
+    "itemId": "grenadevariety:foam_grenade",
+    "itemAmount": 24,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Creates a sticky foam bubble on impact"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Anvil Grenade",
+    "rarity": "common",
+    "itemId": "ballistix:grenadeanvil",
+    "itemAmount": 32,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Explodes into falling anvils on impact"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Molotov",
+    "rarity": "common",
+    "itemId": "lrtactical:throwable",
+    "itemAmount": 24,
+    "nbtData": "{ThrowableId:\"lrtactical:molotov\"}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Deploys a fire area on impact which sets any players in contact on fire and make them more flammable"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Smoke Grenade",
+    "rarity": "uncommon",
+    "itemId": "lrtactical:throwable",
+    "itemAmount": 24,
+    "nbtData": "{ThrowableId:\"lrtactical:smoke_grenade\"}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Deploys a smoke cloud on impact which is not see-through"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glow Ink Bomb",
+    "rarity": "uncommon",
+    "itemId": "alexscaves:glow_ink_bomb",
+    "itemAmount": 64,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Blinds and makes the player glow on contant with ink"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mine",
+    "rarity": "uncommon",
+    "itemId": "securitycraft:mine",
+    "itemAmount": 24,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Placable mine which explodes when player steps on it"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Repulsive Grenade",
+    "rarity": "rare",
+    "itemId": "ballistix:grenaderepulsive",
+    "itemAmount": 32,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Pushes players away with great force upon impact"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Attractive Grenade",
+    "rarity": "rare",
+    "itemId": "ballistix:grenadeattractive",
+    "itemAmount": 32,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Pulls players in with great force upon impact"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Flash Grenade",
+    "rarity": "rare",
+    "itemId": "lrtactical:throwable",
+    "itemAmount": 16,
+    "nbtData": "{ThrowableId:\"lrtactical:flash_grenade\"}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Flashes any player lookin at it when it explodes"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Claymore",
+    "rarity": "rare",
+    "itemId": "securitycraft:claymore",
+    "itemAmount": 16,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Explodes when player walks in front of time"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Bouncing Mine",
+    "rarity": "epic",
+    "itemId": "securitycraft:bouncing_betty",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Launches into the air when a player steps on it and creates a big explosion"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Taser",
+    "rarity": "epic",
+    "itemId": "securitycraft:taser",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Debuffs players on hit",
+      "&7Can be used multiple times",
+      "&7Makes the hit player immovable and blind, making them an easy target"
+    ]
+  }
+]

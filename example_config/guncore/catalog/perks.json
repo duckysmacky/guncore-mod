@@ -1,0 +1,157 @@
+[
+  {
+    "enabled": true,
+    "name": "Reset Perks",
+    "rarity": "common",
+    "itemId": "perkacola:reset_detox_bottle",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Use this to reset all the bottle perks"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Speed Cola Bottle",
+    "rarity": "common",
+    "itemId": "perkacola:speed_cola_bottle",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Plastic Drinking Hat",
+    "rarity": "common",
+    "itemId": "artifacts:plastic_drinking_hat",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Free Meal Shake Bottle",
+    "rarity": "common",
+    "itemId": "perkacola:free_meal_shake_bottle",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Antidote Vessel",
+    "rarity": "uncommon",
+    "itemId": "artifacts:antidote_vessel",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Panic Necklace",
+    "rarity": "uncommon",
+    "itemId": "artifacts:panic_necklace",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Steadfast Spikes",
+    "rarity": "rare",
+    "itemId": "artifacts:steadfast_spikes",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Bunny Hoppers",
+    "rarity": "rare",
+    "itemId": "artifacts:bunny_hoppers",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Crusader Ale Bottle",
+    "rarity": "rare",
+    "itemId": "perkacola:crusader_ale_bottle",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Deadshot Daiquiri Bottle",
+    "rarity": "epic",
+    "itemId": "perkacola:deadshot_daiquiri_bottle",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Bounce Moonshine Bottle",
+    "rarity": "epic",
+    "itemId": "perkacola:bounce_moonshine_bottle",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "I4ni Ice Bottle",
+    "rarity": "epic",
+    "itemId": "perkacola:i4ni_ice_bottle",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Toasted Whiskey Bottle",
+    "rarity": "legendary",
+    "itemId": "perkacola:toasted_whiskey_bottle",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Double Tap Bottle",
+    "rarity": "legendary",
+    "itemId": "perkacola:double_tap_bottle",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Cloud In A Bottle",
+    "rarity": "legendary",
+    "itemId": "artifacts:cloud_in_a_bottle",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Running Shoes",
+    "rarity": "legendary",
+    "itemId": "artifacts:running_shoes",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Phd Flopper Bottle",
+    "rarity": "mythic",
+    "itemId": "perkacola:phd_flopper_bottle",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": []
+  }
+]

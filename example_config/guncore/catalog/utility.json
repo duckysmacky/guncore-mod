@@ -1,0 +1,248 @@
+[
+  {
+    "enabled": true,
+    "name": "Flashlight",
+    "rarity": "common",
+    "itemId": "flashlight:flashlight_off",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Headlamp Helmet",
+    "rarity": "common",
+    "itemId": "flashlight:headlamp_helmet",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Galena Gauntlet",
+    "rarity": "uncommon",
+    "itemId": "alexscaves:galena_gauntlet",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Allowes to interract with items from a very big distance"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Infinite Ammo",
+    "rarity": "uncommon",
+    "itemId": "tacz:ammo_box",
+    "itemAmount": 1,
+    "nbtData": "{AllTypeCreative:1b}",
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Nightvision Goggles",
+    "rarity": "uncommon",
+    "itemId": "electrodynamics:nightvisiongoggles",
+    "itemAmount": 1,
+    "nbtData": "{currentbattery:{Count:1b,id:\"electrodynamics:battery\",tag:{maximumcapacity:1666666.0d}},joules:1666666.0d,maximumcapacity:1666666.0d}",
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Trophy System",
+    "rarity": "rare",
+    "itemId": "securitycraft:trophy_system",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7When placed destroys any incoming projectiles and items (excluding bullets)"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Totem Of Undying",
+    "rarity": "rare",
+    "itemId": "minecraft:totem_of_undying",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Security Cameras",
+    "rarity": "rare",
+    "itemId": "securitycraft:security_camera",
+    "itemAmount": 32,
+    "additionalItems": [
+      {
+        "id": "securitycraft:camera_monitor",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Placeable cameras which can be viewed from anywhere in the world"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Electric Drill",
+    "rarity": "rare",
+    "itemId": "electrodynamics:electricdrill",
+    "itemAmount": 1,
+    "nbtData": "{currentbattery:{Count:1b,id:\"electrodynamics:battery\",tag:{maximumcapacity:1666666.0d}},joules:1666666.0d,maximumcapacity:1666666.0d}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Allowes to easly break any kind of block"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Elytra",
+    "rarity": "rare",
+    "itemId": "minecraft:elytra",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Gersh Device",
+    "rarity": "rare",
+    "itemId": "perkacola:gersh_device",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Catch your enemies like pokemon"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "IMS",
+    "rarity": "epic",
+    "itemId": "securitycraft:ims",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7When placed, shoots nearby enemy players with explosive projetiles (up to 4)"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Paraglider",
+    "rarity": "epic",
+    "itemId": "paraglider:paraglider",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Portable Radar",
+    "rarity": "epic",
+    "itemId": "securitycraft:portable_radar",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Detects nearby players when placed"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Servo Leggings",
+    "rarity": "legendary",
+    "itemId": "electrodynamics:servoleggings",
+    "itemAmount": 1,
+    "nbtData": "{currentbattery:{Count:1b,id:\"electrodynamics:battery\",tag:{maximumcapacity:1666666.0d}},joules:1666666.0d,maximumcapacity:1666666.0d}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Provides extra movement speed when equipped"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Heavy Plate Carrier",
+    "rarity": "legendary",
+    "itemId": "marbledsarsenal:olive_plate_carrier_heavy",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Provides extra armor when equipped"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Avarice",
+    "rarity": "legendary",
+    "itemId": "zoe:avarice",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "zoe:software_computator",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Time rollback",
+    "rarity": "legendary",
+    "itemId": "zoe:x_iloveyou_x",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "zoe:software_computator",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "UAV Drone",
+    "rarity": "legendary",
+    "itemId": "fpvdrone:orlan10_drone",
+    "itemAmount": 8,
+    "additionalItems": [
+      {
+        "id": "fpvdrone:ramp",
+        "amount": 8
+      },
+      {
+        "id": "fpvdrone:fuel_can",
+        "amount": 8
+      },
+      {
+        "id": "fpvdrone:betaflight",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Get launchable UAV drones, which you can control and get a view from above.",
+      "&7Place the ramp, then place the UAV. Connect the laptop and choose a route,",
+      "&7then use the \" keybind to toggle combat map from where you can control the drone"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Crystal Heart",
+    "rarity": "mythic",
+    "itemId": "artifacts:crystal_heart",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Mythic Weapon Voucher (1/2)",
+    "rarity": "mythic",
+    "itemId": "minecraft:paper",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7One of two vouchers: one is taken from gadgets, one is taken from utility",
+      "&7When you have both vouchers, you can take any &4&lMythic &7weapon"
+    ]
+  }
+]

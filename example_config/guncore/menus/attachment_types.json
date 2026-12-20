@@ -1,0 +1,93 @@
+[
+  {
+    "enabled": true,
+    "id": "sights",
+    "name": "Sights",
+    "iconItemId": "minecraft:ender_eye",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "id": "muzzles",
+    "name": "Muzzles",
+    "iconItemId": "minecraft:flint_and_steel",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "id": "foregrips",
+    "name": "Foregrips",
+    "iconItemId": "minecraft:stick",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "id": "lasers",
+    "name": "Lasers",
+    "iconItemId": "minecraft:redstone_torch",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "id": "mounts",
+    "name": "Mounts",
+    "iconItemId": "minecraft:rail",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "id": "handguards",
+    "name": "Handguards",
+    "iconItemId": "minecraft:iron_bars",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "id": "stocks",
+    "name": "Stocks",
+    "iconItemId": "minecraft:oak_planks",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "id": "grips",
+    "name": "Grips",
+    "iconItemId": "minecraft:lever",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "id": "receivers",
+    "name": "Receivers",
+    "iconItemId": "minecraft:hopper",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "id": "conversions",
+    "name": "Conversions",
+    "iconItemId": "minecraft:piston",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "id": "magazines",
+    "name": "Magazines",
+    "iconItemId": "minecraft:iron_ingot",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "id": "skins",
+    "name": "Skins",
+    "iconItemId": "minecraft:cyan_dye",
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "id": "other",
+    "name": "Other",
+    "iconItemId": "minecraft:chest",
+    "descriptionLines": []
+  }
+]

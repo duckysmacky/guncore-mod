@@ -1,0 +1,15 @@
+[
+  {
+    "enabled": true,
+    "name": "SRO Red Dot",
+    "type": "sights",
+    "rarity": "uncommon",
+    "taczAttachmentId": "tacz:sight_sro_dot",
+    "compatibleWith": [
+      "Glock 17"
+    ],
+    "descriptionLines": [
+      "&7Compact reflex sight for pistols."
+    ]
+  }
+]

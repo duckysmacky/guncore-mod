@@ -1,0 +1,395 @@
+[
+  {
+    "enabled": true,
+    "name": "Shield",
+    "rarity": "common",
+    "itemId": "minecraft:shield",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Well it blocks incoming bullets..."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Extinction Spear",
+    "rarity": "uncommon",
+    "itemId": "alexscaves:extinction_spear",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Creates a field of fire upon contact with a block",
+      "&7If a player was hit it it, a pterodactyl picks them up and keeps in the air, making them an easy target"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Cloud in a Bottle",
+    "rarity": "uncommon",
+    "itemId": "artifacts:cloud_in_a_bottle",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Overdrive Os",
+    "rarity": "rare",
+    "itemId": "zoe:overdrive_os",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "zoe:software_computator",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Grappling Hook",
+    "rarity": "rare",
+    "itemId": "grapplemod:grapplinghook",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Area Bombardment",
+    "rarity": "rare",
+    "itemId": "artillerysupport:large_howitzer_concentrated_fire_smoke_bomb",
+    "itemAmount": 12,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Upon impact will start heavy bombardment of the area where the flare landed"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Helium Flamingo",
+    "rarity": "rare",
+    "itemId": "artifacts:helium_flamingo",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": false,
+    "name": "Elytra",
+    "rarity": "epic",
+    "itemId": "minecraft:firework_rocket",
+    "itemAmount": 16,
+    "additionalItems": [
+      {
+        "id": "minecraft:elytra",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Parry Shield",
+    "rarity": "epic",
+    "itemId": "zoe:odra_enfili",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Blocks and parries attacks for a short period when used, returning damage to the attacker"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Invisibility Potion",
+    "rarity": "epic",
+    "itemId": "minecraft:potion",
+    "itemAmount": 5,
+    "nbtData": "{Potion:\"minecraft:invisibility\"}",
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Ortholance",
+    "rarity": "epic",
+    "itemId": "alexscaves:ortholance",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Launches the player forward upon use"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Jetpack",
+    "rarity": "epic",
+    "itemId": "electrodynamics:jetpack",
+    "itemAmount": 1,
+    "nbtData": "{Gas:{amount:30000,gas:\"electrodynamics:hydrogen\",pressure:1,temp:293}}",
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Rocket Launcher",
+    "rarity": "epic",
+    "itemId": "tacz:modern_kinetic_gun",
+    "itemAmount": 1,
+    "nbtData": "{GunCurrentAmmoCount:16,GunFireMode:\"SEMI\",GunId:\"fallout:dzj08\",HasBulletInBarrel:1b}",
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Missile Drones",
+    "rarity": "epic",
+    "itemId": "fpvdrone:lancet51_drone",
+    "itemAmount": 16,
+    "additionalItems": [
+      {
+        "id": "fpvdrone:ramp",
+        "amount": 4
+      },
+      {
+        "id": "fpvdrone:betaflight",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Launchable missile drones which explode on impact.",
+      "&7Place the ramp, then place the drone. Connect the laptop and choose a route,",
+      "&7then use the \" keybind to toggle combat map from where you can control the drone"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FPV Drone",
+    "rarity": "epic",
+    "itemId": "fpvdrone:drone",
+    "itemAmount": 16,
+    "additionalItems": [
+      {
+        "id": "fpvdrone:remote_control",
+        "amount": 1
+      },
+      {
+        "id": "fpvdrone:fpv_goggles",
+        "amount": 1
+      },
+      {
+        "id": "fpvdrone:battery",
+        "amount": 16
+      }
+    ],
+    "descriptionLines": [
+      "&7FPV drones which explodes on impact",
+      "&7Get RPG-7 rounds for the drone from consumables"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Scanner",
+    "rarity": "legendary",
+    "itemId": "scannable:scanner",
+    "itemAmount": 1,
+    "nbtData": "{energy:30}",
+    "additionalItems": [
+      {
+        "id": "scannable:entity_module",
+        "amount": 1
+      },
+      {
+        "id": "scannable:range_module",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Allowes to see players through walls for a brief moment if they were scanned",
+      "&7The range modules allowes to extend the range, but consumes more power",
+      "&c&lIMPORTANT&f: You must right click any other player with the Entity Module before the round for it to work"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Hood Of Darkness",
+    "rarity": "legendary",
+    "itemId": "alexscaves:hood_of_darkness",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "alexscaves:cloak_of_darkness",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Allowes you to briefly transform into a shadow entity and fly through blocks",
+      "&c&lIMPORTANT&f: Upon selecting this gadget you are supposed to wear it at all times"
+    ]
+  },
+  {
+    "enabled": false,
+    "name": "Dying Wish Bottle",
+    "rarity": "legendary",
+    "itemId": "perkacola:dying_wish_bottle",
+    "itemAmount": 2,
+    "additionalItems": [],
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Flash Shield",
+    "rarity": "legendary",
+    "itemId": "lrtactical:flash_shield",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7A bullet-proff shield which can also flash enemies"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mystery Box",
+    "rarity": "legendary",
+    "itemId": "perkacola:mystery_box",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Hell yeah, gambling",
+      "&7You can place the item and right click it to open the box",
+      "&7You have a chance of getting either a trash item, either a really good weapon",
+      "&fThis is still work-in-progress and more items will be avaliable soon"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Artilerry Strike",
+    "rarity": "legendary",
+    "itemId": "artillerysupport:large_howitzer_single_fire_smoke_bomb",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Launches a localized artillery strike on the spot of the impact"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FP-1 Drones",
+    "rarity": "legendary",
+    "itemId": "fpvdrone:fp1_drone",
+    "itemAmount": 8,
+    "additionalItems": [
+      {
+        "id": "fpvdrone:ramp",
+        "amount": 4
+      },
+      {
+        "id": "fpvdrone:fuel_can",
+        "amount": 8
+      },
+      {
+        "id": "fpvdrone:betaflight",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Launchable drones which explode on impact with greater explosion and can be",
+      "&7controlled. Can be optionally attached with rockets (see FP-1 Rockets in consumables).",
+      "&7Place the ramp, then place the drone. Connect the laptop and choose a route,",
+      "&7then use the \" keybind to toggle combat map from where you can control the drone"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "DJI Mavik Drone",
+    "rarity": "epic",
+    "itemId": "fpvdrone:mavic_drone",
+    "itemAmount": 4,
+    "additionalItems": [
+      {
+        "id": "fpvdrone:dji_controller",
+        "amount": 1
+      },
+      {
+        "id": "fpvdrone:battery_dji",
+        "amount": 4
+      },
+      {
+        "id": "fpvdrone:rgd5",
+        "amount": 16
+      }
+    ],
+    "descriptionLines": [
+      "&7A controllable drone which can drop bombs on enemies",
+      "&7Additionally accepts the 40mm Explosive rounds from consumables"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Scout Kit",
+    "rarity": "legendary",
+    "itemId": "lrtactical:melee",
+    "itemAmount": 1,
+    "nbtData": "{Damage:0,Enchantments:[{id:\"minecraft:sharpness\",lvl:5s}],MeleeWeaponId:\"lrtactical:baseball_bat\"}",
+    "additionalItems": [
+      {
+        "id": "artifacts:vampiric_glove",
+        "amount": 1
+      },
+      {
+        "id": "artifacts:running_shoes",
+        "amount": 1
+      },
+      {
+        "id": "artifacts:cloud_in_a_bottle",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&c&lTHIS GADGET REPLACES YOUR MAIN WEAPON",
+      "&7Think fast chucklenuts"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Nuclear Bomb",
+    "rarity": "mythic",
+    "itemId": "alexscaves:nuclear_bomb",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "minecraft:flint_and_steel",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Creates a massive explosion and applies radiation effect to all affected"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Empira",
+    "rarity": "mythic",
+    "itemId": "zoe:empira",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7A REALLY powerful energy bow",
+      "&7When fully charged, creates a massive long blast tunnel in the direction shot",
+      "&c&lIMPORTANT&f: For the balance purposes, you can only use the fully charged shot &ltwice&r&f per round",
+      "&fAfter two fully charged shots you are not allowed to use the item again"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mythic Weapon Voucher (1/2)",
+    "rarity": "mythic",
+    "itemId": "minecraft:paper",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7One of two vouchers: one is taken from gadgets, one is taken from utility",
+      "&7When you have both vouchers, you can take any &4&lMythic &7weapon"
+    ]
+  }
+]
