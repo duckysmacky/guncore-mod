@@ -9,6 +9,10 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
+import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
+import io.github.duckysmacky.guncore.common.config.catalog.entries.LocationEntry;
+import io.github.duckysmacky.guncore.common.config.menus.MenuSectionEntry;
+import io.github.duckysmacky.guncore.common.config.menus.MenuSectionType;
 import io.github.duckysmacky.guncore.common.game.EquipmentMode;
 import io.github.duckysmacky.guncore.common.game.GameMode;
 import io.github.duckysmacky.guncore.common.game.LoadoutSystem;
@@ -23,25 +27,41 @@ import io.github.duckysmacky.guncore.server.menu.MenuManager;
 import io.github.duckysmacky.guncore.server.stats.Profiles;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.HoverEvent;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 @Mod.EventBusSubscriber(modid = GuncoreMod.MOD_ID)
 public class ModCommands {
+    private static final List<String> STAT_ACTIONS = List.of("add", "remove", "set");
+
     private static final String[] HELP_LINES = {
         "&6&l--- Guncore Commands ---",
         "&f/menu &7- Opens the equipment/game menu",
         "&f/guncore config_reload &7- (ops) Reloads the mod config from disk and refreshes menus",
+        "&f/guncore location add <map> <name> [<x> <y> <z>] &7- (ops) Adds a catalog location, at your position if no coordinates are given",
         "&f/guncore kits <save <id>|list|give <id> [player]|delete <id>> &7- (ops) Manages kits in kits.json",
         "&f/guncore help &7- Shows this list",
+        "&f/getitemnbt &7- (ops) Prints the held item's id and NBT data",
         "&f/game start|end|reset|pause &7- Controls the current round",
         "&f/game mode <ffa|tdm|hostage> &7- Sets the game mode",
         "&f/game mode_variant <time|lives|kills> &7- Sets the win condition",
@@ -82,6 +102,25 @@ public class ModCommands {
                     return 1;
                 })
             )
+            .then(Commands.literal("location")
+                .requires(src -> src.hasPermission(2))
+                .then(Commands.literal("add")
+                    .then(Commands.argument("map", StringArgumentType.word())
+                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
+                            ConfigManager.instance().getMenuSectionManager()
+                                .getSections(MenuSectionType.MAPS).stream()
+                                .map(MenuSectionEntry::getId),
+                            builder
+                        ))
+                        .then(Commands.argument("name", StringArgumentType.string())
+                            .executes(ctx -> addLocation(ctx, null))
+                            .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                .executes(ctx -> addLocation(ctx, BlockPosArgument.getBlockPos(ctx, "pos")))
+                            )
+                        )
+                    )
+                )
+            )
             .then(Commands.literal("kits")
                 .requires(src -> src.hasPermission(2))
                 .then(Commands.literal("list")
@@ -98,6 +137,7 @@ public class ModCommands {
                 )
                 .then(Commands.literal("save")
                     .then(Commands.argument("id", StringArgumentType.word())
+                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(KitManager.instance().getIds(), builder))
                         .executes(ctx -> {
                             ServerPlayer player = ctx.getSource().getPlayerOrException();
                             String id = StringArgumentType.getString(ctx, "id");
@@ -112,6 +152,7 @@ public class ModCommands {
                 )
                 .then(Commands.literal("give")
                     .then(Commands.argument("id", StringArgumentType.word())
+                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(KitManager.instance().getIds(), builder))
                         .executes(ctx -> giveKitCommand(ctx, ctx.getSource().getPlayerOrException()))
                         .then(Commands.argument("player", EntityArgument.player())
                             .executes(ctx -> giveKitCommand(ctx, EntityArgument.getPlayer(ctx, "player")))
@@ -120,6 +161,7 @@ public class ModCommands {
                 )
                 .then(Commands.literal("delete")
                     .then(Commands.argument("id", StringArgumentType.word())
+                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(KitManager.instance().getIds(), builder))
                         .executes(ctx -> {
                             String id = StringArgumentType.getString(ctx, "id");
                             if (!KitManager.instance().delete(id)) {
@@ -141,10 +183,16 @@ public class ModCommands {
             )
         );
 
+        // held item NBT inspector
+        dispatcher.register(Commands.literal("getitemnbt")
+            .requires(src -> src.hasPermission(2))
+            .executes(ModCommands::getItemNbt)
+        );
+
         // menu
         dispatcher.register(Commands.literal("menu")
             .requires(source -> source.hasPermission(0))
-            .executes(ctx ->  {
+            .executes(ctx -> {
                 if (ctx.getSource().isPlayer()) {
                     ServerPlayer player = ctx.getSource().getPlayer();
                     MenuManager.instance().getMainMenu().open(player);
@@ -162,6 +210,9 @@ public class ModCommands {
                     return 1;
                 })
                 .then(Commands.argument("player", StringArgumentType.word())
+                    .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
+                        ctx.getSource().getServer().getPlayerNames(), builder
+                    ))
                     .executes(ctx -> {
                         Profiles.show(ctx.getSource(), StringArgumentType.getString(ctx, "player"));
                         return 1;
@@ -213,6 +264,9 @@ public class ModCommands {
             .then(Commands.literal("mode")
                 .requires(src -> src.hasPermission(2))
                 .then(Commands.argument("mode", StringArgumentType.word())
+                    .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
+                        Arrays.stream(GameMode.values()).map(m -> m.name().toLowerCase()), builder
+                    ))
                     .executes(ctx -> {
                         String arg = StringArgumentType.getString(ctx, "mode");
                         try {
@@ -230,6 +284,9 @@ public class ModCommands {
             .then(Commands.literal("mode_variant")
                 .requires(src -> src.hasPermission(2))
                 .then(Commands.argument("variant", StringArgumentType.word())
+                    .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
+                        Arrays.stream(GameMode.Variant.values()).map(v -> v.name().toLowerCase()), builder
+                    ))
                     .executes(ctx -> {
                         String arg = StringArgumentType.getString(ctx, "variant");
                         try {
@@ -247,6 +304,9 @@ public class ModCommands {
             .then(Commands.literal("equipment")
                 .requires(src -> src.hasPermission(2))
                 .then(Commands.argument("mode", StringArgumentType.word())
+                    .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
+                        Arrays.stream(EquipmentMode.values()).map(m -> m.id), builder
+                    ))
                     .executes(ctx -> {
                         String arg = StringArgumentType.getString(ctx, "mode");
                         EquipmentMode mode = Arrays.stream(EquipmentMode.values())
@@ -266,6 +326,9 @@ public class ModCommands {
             .then(Commands.literal("loadout_system")
                 .requires(src -> src.hasPermission(2))
                 .then(Commands.argument("system", StringArgumentType.word())
+                    .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
+                        Arrays.stream(LoadoutSystem.values()).map(s -> s.id), builder
+                    ))
                     .executes(ctx -> {
                         String arg = StringArgumentType.getString(ctx, "system");
                         LoadoutSystem system = Arrays.stream(LoadoutSystem.values())
@@ -336,6 +399,7 @@ public class ModCommands {
                     })
                 )
                 .then(Commands.argument("gamerule", StringArgumentType.word())
+                    .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(GameManager.worldGamerules(), builder))
                     .then(Commands.argument("enabled", BoolArgumentType.bool())
                         .executes(ctx -> {
                             String rule = StringArgumentType.getString(ctx, "gamerule");
@@ -406,6 +470,79 @@ public class ModCommands {
         );
     }
 
+    private static int addLocation(CommandContext<CommandSourceStack> ctx, BlockPos explicitPos) {
+        String map = StringArgumentType.getString(ctx, "map");
+        String name = StringArgumentType.getString(ctx, "name");
+
+        if (ConfigManager.instance().getMenuSectionManager().find(MenuSectionType.MAPS, map).isEmpty()) {
+            ctx.getSource().sendFailure(Component.literal("Unknown map '" + map + "'"));
+            return 0;
+        }
+
+        boolean duplicate = ConfigManager.instance().getCatalogManager().<LocationEntry>getCatalog(CatalogType.LOCATIONS).stream()
+            .anyMatch(loc -> loc.getName().equalsIgnoreCase(name));
+        if (duplicate) {
+            ctx.getSource().sendFailure(Component.literal("A location named '" + name + "' already exists"));
+            return 0;
+        }
+
+        BlockPos pos = explicitPos;
+        if (pos == null) {
+            ServerPlayer player = ctx.getSource().getPlayer();
+            if (player == null) {
+                ctx.getSource().sendFailure(Component.literal("Coordinates are required when not run by a player: /guncore location add <map> <name> <x> <y> <z>"));
+                return 0;
+            }
+            pos = player.blockPosition();
+        }
+
+        LocationEntry entry = new LocationEntry(
+            true, map, name, new LocationEntry.LocationCoordinates(pos.getX(), pos.getY(), pos.getZ()), Collections.emptyList()
+        );
+        ConfigManager.instance().getCatalogManager().appendEntry(CatalogType.LOCATIONS, entry);
+        MenuManager.instance().refreshMenu();
+
+        BlockPos saved = pos;
+        ctx.getSource().sendSuccess(() -> Component.literal(TextUtils.translateColorCodes(String.format(
+            "&aAdded location '%s' on map '%s' at (%d, %d, %d)", name, map, saved.getX(), saved.getY(), saved.getZ()
+        ))), false);
+        return 1;
+    }
+
+    private static int getItemNbt(CommandContext<CommandSourceStack> ctx) {
+        ServerPlayer player = ctx.getSource().getPlayer();
+        if (player == null) {
+            ctx.getSource().sendFailure(Component.literal("Only players can use this command"));
+            return 0;
+        }
+
+        ItemStack stack = player.getMainHandItem();
+        if (stack.isEmpty()) {
+            ctx.getSource().sendFailure(Component.literal("Not holding an item"));
+            return 0;
+        }
+
+        CompoundTag tag = stack.getTag();
+        String snbt = tag == null ? "none" : tag.toString();
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        int count = stack.getCount();
+
+        MutableComponent nbtLine = Component.literal(TextUtils.translateColorCodes("&aNBT: &f" + snbt));
+        if (tag != null) {
+            nbtLine.withStyle(style -> style
+                .withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, snbt))
+                .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Click to copy NBT")))
+            );
+        }
+
+        player.sendSystemMessage(Component.literal(TextUtils.translateColorCodes(
+            String.format("&aItem: &f%s &aCount: &f%d", id, count)
+        )));
+        player.sendSystemMessage(nbtLine);
+        GuncoreMod.LOGGER.info("[getitemnbt] {}: Item: {} Count: {} NBT: {}", player.getScoreboardName(), id, count, snbt);
+        return 1;
+    }
+
     private static int giveKitCommand(CommandContext<CommandSourceStack> ctx, ServerPlayer target) {
         String id = StringArgumentType.getString(ctx, "id");
         Kit kit = KitManager.instance().find(id).orElse(null);
@@ -446,6 +583,7 @@ public class ModCommands {
 
     private static ArgumentBuilder<CommandSourceStack, ?> makeStatCommand(String type) {
         return Commands.argument("action", StringArgumentType.word())
+            .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(STAT_ACTIONS, builder))
             .then(Commands.argument("player", EntityArgument.player())
                 .then(Commands.argument("amount", IntegerArgumentType.integer())
                     .executes(ctx -> handleStatCommand(ctx, type))
