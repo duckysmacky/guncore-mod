@@ -426,6 +426,35 @@ public class GameManager {
         }
     }
 
+    public static void registerPrompts() {
+        for (GameValue value : GameValue.values()) {
+            ChatPrompt.register(value.promptId(), player -> {
+                GameMode mode = instance().getGameMode();
+                return ChatPrompt.integer(
+                    String.format("Enter the new %s for &f%s&e, in %s", value.display.toLowerCase(), mode.display, value.unit),
+                    1, 9999, amount -> instance().setGameValue(mode, value, amount)
+                );
+            });
+        }
+    }
+
+    public void setGameValue(GameMode mode, GameValue value, int amount) {
+        Settings.GameModeSettings config = settings().game.configFor(mode);
+        int stored = amount * value.factor;
+
+        switch (value) {
+            case ROUND_TIME -> config.roundLengthSec = stored;
+            case LIVES -> config.startingLives = stored;
+            case KILL_TARGET -> config.killTarget = stored;
+        }
+
+        ConfigManager.instance().saveSettings();
+        syncToClients();
+
+        String shown = value == GameValue.ROUND_TIME ? TextUtils.formatTime(stored) : String.valueOf(stored);
+        announceSetting(value.display + " (" + mode.display + ")", shown);
+    }
+
     public PlayerStats getStats(Player player) {
         UUID uuid = player.getUUID();
         playerStats.computeIfAbsent(uuid, k -> new PlayerStats(player.getScoreboardName()));

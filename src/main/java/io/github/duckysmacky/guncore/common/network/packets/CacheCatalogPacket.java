@@ -31,7 +31,7 @@ public class CacheCatalogPacket {
         ctx.get().enqueueWork(() -> {
             if (ctx.get().getDirection().getReceptionSide().isClient()) {
                 GuncoreMod.LOGGER.info("Caching {} catalog", msg.catalogType.name());
-                ConfigManager.instance().getCatalogManager().cacheCatalog(msg.catalogType, msg.catalogJson);
+                ConfigManager.instance().getCatalogManager().cache(msg.catalogType, msg.catalogJson);
             }
         });
         ctx.get().setPacketHandled(true);

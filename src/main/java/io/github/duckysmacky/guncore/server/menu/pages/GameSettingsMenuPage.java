@@ -1,12 +1,15 @@
 package io.github.duckysmacky.guncore.server.menu.pages;
 
 import io.github.duckysmacky.guncore.common.game.GameMode;
+import io.github.duckysmacky.guncore.common.game.GameValue;
 import io.github.duckysmacky.guncore.common.util.ItemStackCustomizer;
+import io.github.duckysmacky.guncore.common.util.TextUtils;
 import io.github.duckysmacky.guncore.server.game.GameManager;
 import io.github.duckysmacky.guncore.server.menu.BaseMenuPage;
 import io.github.duckysmacky.guncore.server.menu.StaticMenuPage;
 import io.github.duckysmacky.guncore.server.menu.entries.ActionEntry;
 import io.github.duckysmacky.guncore.server.menu.entries.DisplayEntry;
+import io.github.duckysmacky.guncore.server.menu.entries.PromptEntry;
 import io.github.duckysmacky.guncore.server.menu.entries.ToggleButtonEntry;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -93,6 +96,25 @@ public class GameSettingsMenuPage extends StaticMenuPage {
             () -> GameManager.instance().getGameModeVariant() == GameMode.Variant.KILLS
         ), 1, 7);
 
+        // values for the current game mode, click to edit in chat
+        addEntry(new PromptEntry(() -> valueIcon(
+            new ItemStack(Items.FEATHER), "&f&lRound Time",
+            TextUtils.formatTime(GameManager.instance().getRoundLengthSec()),
+            "&7Used by the time-based win condition"
+        ), GameValue.ROUND_TIME.promptId()), 2, 5);
+
+        addEntry(new PromptEntry(() -> valueIcon(
+            new ItemStack(Items.FEATHER), "&f&lLives",
+            String.valueOf(GameManager.instance().getStartingLives()),
+            "&7Used by the life-based win condition"
+        ), GameValue.LIVES.promptId()), 2, 6);
+
+        addEntry(new PromptEntry(() -> valueIcon(
+            new ItemStack(Items.FEATHER), "&f&lKill Target",
+            String.valueOf(GameManager.instance().getKillTarget()),
+            "&7Used by the kill-based win condition"
+        ), GameValue.KILL_TARGET.promptId()), 2, 7);
+
         // life loss rule
         addEntry(new DisplayEntry(
             new ItemStackCustomizer(new ItemStack(Items.SKELETON_SKULL))
@@ -108,5 +130,14 @@ public class GameSettingsMenuPage extends StaticMenuPage {
             () -> GameManager.instance().isKillOnlyLifeLoss(),
             (player, state) -> GameManager.instance().setKillOnlyLifeLoss(state)
         ), 4, 1);
+    }
+
+    private static ItemStack valueIcon(ItemStack item, String name, String value, String usage) {
+        return new ItemStackCustomizer(item)
+            .setName(name)
+            .addLoreLine("&fValue: &a" + value + " &7(" + GameManager.instance().getGameMode().display + ")")
+            .addLoreLine(usage)
+            .addLoreLine("&eClick to change the value in chat")
+            .getItemStack();
     }
 }

@@ -3,9 +3,11 @@ package io.github.duckysmacky.guncore.server;
 import com.tacz.guns.api.event.common.EntityKillByGunEvent;
 import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
+import io.github.duckysmacky.guncore.server.game.ChatPrompt;
 import io.github.duckysmacky.guncore.server.game.GameManager;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraftforge.event.ServerChatEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
@@ -23,11 +25,26 @@ public class ServerEventHandler {
     public static void onServerStarting(ServerStartingEvent event) {
         ConfigManager.instance().load();
         GameManager.applyWorldSettings(event.getServer());
+        GameManager.registerPrompts();
     }
 
     @SubscribeEvent
     public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         GameManager.instance().updatePlayerList();
+    }
+
+    @SubscribeEvent
+    public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            ChatPrompt.clear(player);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onChat(ServerChatEvent event) {
+        if (ChatPrompt.handleChat(event.getPlayer(), event.getRawText())) {
+            event.setCanceled(true);
+        }
     }
 
     @SubscribeEvent

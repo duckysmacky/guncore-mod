@@ -3,7 +3,10 @@ package io.github.duckysmacky.guncore.common.config;
 import com.google.gson.Gson;
 import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogManager;
+import io.github.duckysmacky.guncore.common.config.menus.MenuSectionManager;
+import io.github.duckysmacky.guncore.common.config.registry.Registry;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 public class ConfigManager {
@@ -12,13 +15,18 @@ public class ConfigManager {
     private static final String MOD_CONFIG_FILE = "config.json";
     private static ConfigManager instance;
     private final Gson gson;
+    private final MenuSectionManager menuSectionManager;
     private final CatalogManager catalogManager;
+    /** Load order: registries referencing other registries' ids come after them */
+    private final List<Registry<?>> registries;
     private Settings settings;
     private ModConfig modConfig;
 
     private ConfigManager() {
         this.gson = new Gson();
+        this.menuSectionManager = new MenuSectionManager();
         this.catalogManager = new CatalogManager();
+        this.registries = List.of(menuSectionManager, catalogManager);
         this.settings = Settings.createDefault();
         this.modConfig = ModConfig.createDefault();
     }
@@ -35,7 +43,7 @@ public class ConfigManager {
         GuncoreMod.LOGGER.info("[{}] Loading config", ID);
         ConfigLoader loader = new ConfigLoader();
 
-        catalogManager.load(loader);
+        registries.forEach(registry -> registry.load(loader));
 
         String settingsJson = loader.readJSON(SETTINGS_FILE, Settings::createDefault);
         Settings parsedSettings = parseConfigJson(settingsJson, Settings.class, Settings::createDefault);
@@ -59,6 +67,10 @@ public class ConfigManager {
 
     public void saveSettings() {
         new ConfigLoader().writeJSON(SETTINGS_FILE, settings);
+    }
+
+    public MenuSectionManager getMenuSectionManager() {
+        return menuSectionManager;
     }
 
     public CatalogManager getCatalogManager() {

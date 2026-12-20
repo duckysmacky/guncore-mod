@@ -2,37 +2,40 @@ package io.github.duckysmacky.guncore.server.menu.pages.dynamic;
 
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
-import io.github.duckysmacky.guncore.common.config.catalog.entries.CityMap;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.LocationEntry;
+import io.github.duckysmacky.guncore.common.config.menus.MenuSectionEntry;
 import io.github.duckysmacky.guncore.common.game.CommandExecutor;
 import io.github.duckysmacky.guncore.common.game.ServerSoundPlayer;
 import io.github.duckysmacky.guncore.common.util.TextUtils;
-import io.github.duckysmacky.guncore.server.menu.entries.ActionEntry;
 import io.github.duckysmacky.guncore.server.menu.BaseMenuPage;
 import io.github.duckysmacky.guncore.server.menu.DynamicMenuPage;
+import io.github.duckysmacky.guncore.server.menu.entries.ActionEntry;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.item.ItemStack;
+
+import java.util.List;
 
 public class LocationsMenuPage extends DynamicMenuPage {
-    public LocationsMenuPage(BaseMenuPage parent, CityMap map) {
-        super("Locations", parent, 9, 9);
+    public LocationsMenuPage(BaseMenuPage parent, MenuSectionEntry map) {
+        super(map.getName(), parent, 9, 9);
 
-        ConfigManager.instance().getCatalogManager().<LocationEntry>getCatalog(CatalogType.LOCATIONS).stream()
-            .filter(location -> location.getMap() == map)
-            .forEach(location -> {
-                ItemStack icon = location.getIcon();
+        List<LocationEntry> locations = ConfigManager.instance().getCatalogManager().<LocationEntry>getCatalog(CatalogType.LOCATIONS).stream()
+            .filter(location -> location.getMap().equals(map.getId()))
+            .toList();
 
-                addEntry(new ActionEntry(icon, (player) -> {
-                    LocationEntry.LocationCoordinates coords = location.getCoordinates();
-                    String command = String.format("tp %s %d %d %d", player.getScoreboardName(), coords.x(), coords.y(), coords.z());
-                    CommandExecutor.execute(command);
+        locations.forEach(location -> addEntry(new ActionEntry(location.getIcon(), player -> teleport(player, location))));
+        setRandomEntry("&7Teleport to a random location on this map", locations, LocationsMenuPage::teleport);
+    }
 
-                    player.sendSystemMessage(Component.literal(TextUtils.translateColorCodes(String.format(
-                        "&aTeleporting to:&r %s", icon.getDisplayName().getString()
-                    ))));
-                    ServerSoundPlayer.playFor(player, SoundEvents.ENDERMAN_TELEPORT, 1f, 1f);
-                }));
-            });
+    public static void teleport(ServerPlayer player, LocationEntry location) {
+        LocationEntry.LocationCoordinates coords = location.getCoordinates();
+        String command = String.format("tp %s %d %d %d", player.getScoreboardName(), coords.x(), coords.y(), coords.z());
+        CommandExecutor.execute(command);
+
+        player.sendSystemMessage(Component.literal(TextUtils.translateColorCodes(
+            "&aTeleporting to:&r " + location.getName()
+        )));
+        ServerSoundPlayer.playFor(player, SoundEvents.ENDERMAN_TELEPORT, 1f, 1f);
     }
 }

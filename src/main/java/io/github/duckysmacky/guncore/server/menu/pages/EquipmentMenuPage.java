@@ -54,7 +54,7 @@ public class EquipmentMenuPage extends StaticMenuPage {
             new ItemStackCustomizer(new ItemStack(Items.CROSSBOW))
                 .setName("&f&lMain weapon")
                 .getItemStack(),
-            new MainWeaponsMenuPage(this)
+            new WeaponCategoriesMenuPage(this, EquipmentType.MAIN_WEAPON)
         ), row, col);
         addRandomButton(row, col, EquipmentType.MAIN_WEAPON);
 
@@ -69,7 +69,7 @@ public class EquipmentMenuPage extends StaticMenuPage {
             new ItemStackCustomizer(new ItemStack(Items.BOW))
                 .setName("&f&lSecondary weapon")
                 .getItemStack(),
-            new SecondaryWeaponsMenuPage(this)
+            new WeaponCategoriesMenuPage(this, EquipmentType.SECONDARY_WEAPON)
         ), row, ++col);
         addRandomButton(row, col, EquipmentType.SECONDARY_WEAPON);
 
@@ -111,6 +111,7 @@ public class EquipmentMenuPage extends StaticMenuPage {
 
     private void selectRandom(ServerPlayer player, EquipmentType equipmentType) {
         List<CatalogEntry> entries = ConfigManager.instance().getCatalogManager().getCatalog(equipmentType.catalog);
+        if (entries.isEmpty()) return;
 
         int randomIndex = random.nextInt(entries.size());
         EquippableEntry item = (EquippableEntry) entries.get(randomIndex);

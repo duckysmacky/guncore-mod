@@ -10,6 +10,7 @@ import net.minecraft.nbt.StringTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
@@ -54,7 +55,24 @@ public class ArmorEntry extends CatalogEntry implements EquippableEntry {
         );
     }
 
+    @Override
+    public List<String> getProblems() {
+        List<String> problems = new ArrayList<>();
+        if (name == null || name.trim().isEmpty()) problems.add("missing 'name'");
+        if (rarity == null) problems.add("missing 'rarity'");
+        if (isBlank(helmetItemId) && isBlank(chestplateItemId) && isBlank(leggingsItemId) && isBlank(bootsItemId)) {
+            problems.add("missing armor piece item IDs");
+        }
+        return problems;
+    }
+
+    private static boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
+    }
+
     private ItemStack createItemStack(String itemId) {
+        if (isBlank(itemId)) return ItemStack.EMPTY;
+
         ItemStack item = ItemUtils.findItemStack(itemId);
         if (item.isEmpty()) item = ItemUtils.placeholderItem();
 
@@ -65,8 +83,9 @@ public class ArmorEntry extends CatalogEntry implements EquippableEntry {
 
         ListTag loreList = new ListTag();
 
-        if (!descriptionLines.isEmpty()) {
-            for (String line : descriptionLines) {
+        List<String> lines = getDescriptionLines();
+        if (!lines.isEmpty()) {
+            for (String line : lines) {
                 String coloredLine = TextUtils.translateColorCodes(line);
                 loreList.add(StringTag.valueOf(Component.Serializer.toJson(Component.literal(coloredLine))));
             }
@@ -104,17 +123,22 @@ public class ArmorEntry extends CatalogEntry implements EquippableEntry {
 
     @Override
     public ItemStack getIcon() {
-        return getHelmetItemStack();
+        return Stream.of(chestplateItemId, helmetItemId, leggingsItemId, bootsItemId)
+            .filter(id -> !isBlank(id))
+            .findFirst()
+            .map(this::createItemStack)
+            .orElseGet(ItemUtils::placeholderItem);
     }
 
     @Override
     public ItemStack getItemStack() {
-        return getHelmetItemStack();
+        return getIcon();
     }
 
     @Override
     public List<ItemStack> getAdditionalItemStacks() {
         return Stream.of(helmetItemId, chestplateItemId, leggingsItemId, bootsItemId)
+            .filter(id -> !isBlank(id))
             .map(this::createItemStack)
             .toList();
     }

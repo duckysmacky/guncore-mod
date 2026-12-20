@@ -1,10 +1,13 @@
 package io.github.duckysmacky.guncore.common.config.catalog;
 
 import io.github.duckysmacky.guncore.common.config.catalog.entries.*;
+import io.github.duckysmacky.guncore.common.config.registry.RegistryEntry;
+import io.github.duckysmacky.guncore.common.config.registry.RegistryType;
 
+import java.util.List;
 import java.util.function.Supplier;
 
-public enum CatalogType {
+public enum CatalogType implements RegistryType {
     MAIN_WEAPONS("main-weapons.json", GunEntry.class, GunEntry::createExample),
     SECONDARY_WEAPONS("secondary-weapons.json", GunEntry.class, GunEntry::createExample),
     LETHALS("lethals.json", ItemEntry.class, ItemEntry::createExample),
@@ -28,5 +31,20 @@ public enum CatalogType {
         this.jsonFile = jsonFile;
         this.entryClass = entryClass;
         this.exampleSupplier = exampleSupplier;
+    }
+
+    @Override
+    public String getJsonFile() {
+        return jsonFile;
+    }
+
+    @Override
+    public Class<? extends RegistryEntry> getEntryClass() {
+        return entryClass;
+    }
+
+    @Override
+    public List<? extends RegistryEntry> createDefaults() {
+        return List.of(exampleSupplier.get());
     }
 }

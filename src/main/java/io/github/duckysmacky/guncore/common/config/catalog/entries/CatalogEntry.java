@@ -1,11 +1,13 @@
 package io.github.duckysmacky.guncore.common.config.catalog.entries;
 
+import io.github.duckysmacky.guncore.common.config.registry.RegistryEntry;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-public abstract class CatalogEntry {
+public abstract class CatalogEntry implements RegistryEntry {
     protected final boolean enabled;
     protected final String name;
     protected final List<String> descriptionLines;
@@ -20,17 +22,19 @@ public abstract class CatalogEntry {
         this.descriptionLines = Objects.requireNonNull(descriptionLines);
     }
 
+    @Override
     public boolean isEnabled() {
         return enabled;
     }
 
+    @Override
     public String getName() {
         return name;
     }
 
     public List<String> getDescriptionLines() {
-        return descriptionLines;
+        return descriptionLines != null ? descriptionLines : Collections.emptyList();
     }
 
-    abstract public ItemStack getIcon();
+    public abstract ItemStack getIcon();
 }

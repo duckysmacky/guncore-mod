@@ -1,6 +1,6 @@
 package io.github.duckysmacky.guncore.common.config.catalog.entries;
 
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.catalog.Rarity;
 import io.github.duckysmacky.guncore.common.util.ItemUtils;
 import io.github.duckysmacky.guncore.common.util.TextUtils;
@@ -13,6 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
@@ -64,6 +65,31 @@ public class ItemEntry extends CatalogEntry implements EquippableEntry {
         return rarity;
     }
 
+    public List<AdditionalItem> getAdditionalItems() {
+        return additionalItems != null ? additionalItems : Collections.emptyList();
+    }
+
+    @Override
+    public List<String> getProblems() {
+        List<String> problems = new ArrayList<>();
+
+        if (name == null || name.trim().isEmpty()) problems.add("missing 'name'");
+        if (rarity == null) problems.add("missing 'rarity'");
+        if (itemId == null || itemId.trim().isEmpty()) problems.add("missing 'itemId'");
+
+        List<AdditionalItem> additional = getAdditionalItems();
+        for (int i = 0; i < additional.size(); i++) {
+            AdditionalItem item = additional.get(i);
+            if (item == null) {
+                problems.add("additionalItems[" + i + "] is empty");
+            } else if (item.id() == null || item.id().trim().isEmpty()) {
+                problems.add("additionalItems[" + i + "] is missing 'id'");
+            }
+        }
+
+        return problems;
+    }
+
     @Override
     public ItemStack getIcon() {
         return getItemStack();
@@ -76,7 +102,7 @@ public class ItemEntry extends CatalogEntry implements EquippableEntry {
 
         applyNBT(item, nbtData);
 
-        item.setCount(itemAmount);
+        item.setCount(Math.max(itemAmount, 1));
 
         CompoundTag displayTag = item.getOrCreateTagElement("display");
 
@@ -85,15 +111,16 @@ public class ItemEntry extends CatalogEntry implements EquippableEntry {
 
         ListTag loreList = new ListTag();
 
-        if (!descriptionLines.isEmpty()) {
-            for (String line : descriptionLines) {
+        List<String> lines = getDescriptionLines();
+        if (!lines.isEmpty()) {
+            for (String line : lines) {
                 String coloredLine = TextUtils.translateColorCodes(line);
                 loreList.add(StringTag.valueOf(Component.Serializer.toJson(Component.literal(coloredLine))));
             }
             loreList.add(StringTag.valueOf(Component.Serializer.toJson(Component.literal(""))));
         }
 
-        if (!additionalItems.isEmpty()) {
+        if (!getAdditionalItems().isEmpty()) {
             String additionalItemsLine = ChatFormatting.GREEN + "Additionally includes:";
             loreList.add(StringTag.valueOf(Component.Serializer.toJson(Component.literal(additionalItemsLine))));
             for (ItemStack additionalItem : getAdditionalItemStacks()) {
@@ -114,30 +141,41 @@ public class ItemEntry extends CatalogEntry implements EquippableEntry {
 
     @Override
     public List<ItemStack> getAdditionalItemStacks() {
-        return additionalItems.stream()
+        return getAdditionalItems().stream()
             .map(entry -> {
                 ItemStack item = ItemUtils.findItemStack(entry.id());
                 if (item.isEmpty()) item = new ItemStack(Blocks.DIRT);
                 applyNBT(item, entry.nbtData());
-                item.setCount(entry.amount());
+                item.setCount(Math.max(entry.amount(), 1));
                 return item;
             })
             .collect(Collectors.toList());
     }
 
     public static ItemStack applyNBT(ItemStack itemStack, String nbtString) {
+        if (nbtString == null || nbtString.trim().isEmpty()) {
+            return itemStack;
+        }
         try {
-            if (nbtString == null || nbtString.trim().isEmpty()) {
-                return itemStack;
-            }
-
             CompoundTag nbt = parseNBT(nbtString);
             itemStack.setTag(nbt);
-
-            return itemStack;
         } catch (Exception e) {
-            throw new IllegalArgumentException("Invalid NBT string format: " + nbtString, e);
+            GuncoreMod.LOGGER.warn("Invalid NBT string '{}': {}", nbtString, e.getMessage());
         }
+        return itemStack;
+    }
+
+    public static ItemStack mergeNBT(ItemStack itemStack, String nbtString) {
+        if (nbtString == null || nbtString.trim().isEmpty()) {
+            return itemStack;
+        }
+        try {
+            CompoundTag nbt = parseNBT(nbtString);
+            itemStack.getOrCreateTag().merge(nbt);
+        } catch (Exception e) {
+            GuncoreMod.LOGGER.warn("Invalid NBT string '{}': {}", nbtString, e.getMessage());
+        }
+        return itemStack;
     }
 
     private static CompoundTag parseNBT(String jsonString) {

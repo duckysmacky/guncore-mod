@@ -12,6 +12,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 public class ItemUtils {
     public static ItemStack findItemStack(String registryName) {
+        if (registryName == null || registryName.trim().isEmpty()) return ItemStack.EMPTY;
+
         Item item = findItem(registryName);
 
         if (item != null && item != Items.AIR) {
