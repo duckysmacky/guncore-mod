@@ -1,7 +1,6 @@
 package io.github.duckysmacky.guncore.common.network.packets;
 
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
 import io.github.duckysmacky.guncore.common.config.catalog.attachments.AttachmentEntry;
 import io.github.duckysmacky.guncore.common.network.PacketHandler;
 import io.github.duckysmacky.guncore.server.game.EquipmentController;
@@ -41,7 +40,7 @@ public class EquipAttachmentPacket implements IMessage {
                 FMLCommonHandler.instance().getWorldThread(context.netHandler).addScheduledTask(() -> {
                     EntityPlayerMP player = context.getServerHandler().player;
 
-                    ConfigManager.instance().getCatalogManager().<AttachmentEntry>findEntry(CatalogType.ATTACHMENTS, message.attachmentName)
+                    ConfigManager.instance().getAttachmentCatalogManager().findEntry(message.attachmentName)
                         .ifPresent(attachment -> EquipmentController.toggleAttachment(player, attachment));
 
                     PacketHandler.instance().sendTo(new ReopenMenuPacket(), player);

@@ -122,7 +122,6 @@ config/guncore/
 ├── kits.json               # kit contents (also edited with /guncore kits)
 ├── stats.db                # player profiles (SQLite, written by the mod, see "Player profiles")
 ├── menus/
-│   ├── attachment_types.json   # attachment types shown in the attachments menu
 │   ├── kit_classes.json        # kit classes shown in the kits menu
 │   └── equipment_slots.json    # build-a-class presets: the equipment slots of the builder menu
 └── catalog/
@@ -132,7 +131,8 @@ config/guncore/
     ├── primary-weapons/        # one JSON gun catalog per category in primary-weapons.json
     ├── secondary-weapons.json  # both modes: manifest declaring secondary weapon categories
     ├── secondary-weapons/      # one JSON gun catalog per category in secondary-weapons.json
-    ├── attachments.json        # both modes: weapon attachments (several can be selected)
+    ├── attachments.json        # both modes: manifest declaring attachment types
+    ├── attachments/            # one JSON attachment catalog per type in attachments.json
     ├── equipment.json          # build-a-class: manifest declaring enabled equipment catalogs and metadata
     ├── equipment/              # build-a-class: one JSON item catalog per entry in equipment.json
     │   ├── lethals.json        # default: explosives and other killing tools
@@ -259,20 +259,21 @@ Each catalog file is a JSON **array** of entries. Every entry shares `enabled`, 
 
 Optional `ammoNbtData` applies SNBT to the issued ammo stack. For a 30-round Modern Warfare Cubed magazine, use `"ammoNbtData": "{Ammo:30}"`.
 
-**`attachments.json`** - weapon attachments. `itemId` is the attachment's item registry name. `compatibleWith` (list of gun names) is optional and only shown in the tooltip, the mod doesn't check it:
+**`catalog/attachments.json` & `catalog/attachments/*.json`** - attachment types are declared in `catalog/attachments.json` (same manifest format as `catalog/equipment.json`) and each type's attachments live in `catalog/attachments/<type>.json`. Default types: `sights`, `muzzles`, `foregrips`, `lasers`, `mounts`, `handguards`, `stocks`, `grips`, `receivers`, `conversions`, `magazines`, `skins`, `other`.
+
+`itemId` is the attachment's item registry name. `compatibleWith` (list of gun names) is optional and only shown in the tooltip, the mod doesn't check it:
 
 ```json
 {
   "enabled": true,
   "name": "ACOG Scope",
-  "type": "sights",
   "rarity": "rare",
   "itemId": "mw:acog",
   "compatibleWith": ["M4A1", "AK-47"],
   "descriptionLines": ["&74x magnified optic."]
 }
 ```
-`type` is an `id` from `menus/attachment_types.json` (`other` if omitted); `rarity` uses the same values as items, below.
+`rarity` uses the same values as items, below.
 
 **`catalog/equipment.json` & `catalog/equipment/*.json`** - build-a-class equipment catalogs are declared in `catalog/equipment.json` and stored as individual item files under `catalog/equipment/<catalog>.json`. Any file in `catalog/equipment/` not listed in `equipment.json` is ignored (logged on load), and invalid or missing catalog files are skipped with a warning. `name`, `icon` and `description` are optional metadata used as defaults for menu slots (falling back to the formatted catalog id and a chest icon):
 
@@ -381,7 +382,7 @@ Equipment can't be changed while a round is running (paused and not-started roun
 
 ### Attachments
 
-Both modes have an **Attachments** button (kits: Weapons -> between primary and secondary; builder: next to the armor button). Attachments are grouped by type (`menus/attachment_types.json`). Unlike other equipment, several can be selected at once: click an attachment to select it, click it again to deselect it. Each attachment can be selected only once, up to `equipment.maxAttachments` in total. Every attachment costs rarity score like any other pick. Selected attachments go into the first free inventory slot (main inventory before the hotbar) and are given back by "Restore selection" and when a kit is equipped.
+Both modes have an **Attachments** button (kits: Weapons -> between primary and secondary; builder: next to the armor button). Attachments are grouped by type (`catalog/attachments.json`). Unlike other equipment, several can be selected at once: click an attachment to select it, click it again to deselect it. Each attachment can be selected only once, up to `equipment.maxAttachments` in total. Every attachment costs rarity score like any other pick. Selected attachments go into the first free inventory slot (main inventory before the hotbar) and are given back by "Restore selection" and when a kit is equipped.
 
 ### Rarity Score system
 

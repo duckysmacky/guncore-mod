@@ -31,28 +31,6 @@ public class MenuSectionEntry implements RegistryEntry {
         this.descriptionLines = Objects.requireNonNull(descriptionLines);
     }
 
-    private static MenuSectionEntry of(String id, String name, String iconItemId) {
-        return new MenuSectionEntry(true, id, name, iconItemId, Collections.emptyList());
-    }
-
-    public static List<MenuSectionEntry> defaultAttachmentTypes() {
-        return Arrays.asList(
-            of("sights", "Sights", "minecraft:ender_eye"),
-            of("muzzles", "Muzzles", "minecraft:flint_and_steel"),
-            of("foregrips", "Foregrips", "minecraft:stick"),
-            of("lasers", "Lasers", "minecraft:redstone_torch"),
-            of("mounts", "Mounts", "minecraft:rail"),
-            of("handguards", "Handguards", "minecraft:iron_bars"),
-            of("stocks", "Stocks", "minecraft:planks"),
-            of("grips", "Grips", "minecraft:lever"),
-            of("receivers", "Receivers", "minecraft:hopper"),
-            of("conversions", "Conversions", "minecraft:piston"),
-            of("magazines", "Magazines", "minecraft:iron_ingot"),
-            of("skins", "Skins", "minecraft:dye"),
-            of("other", "Other", "minecraft:chest")
-        );
-    }
-
     public static List<MenuSectionEntry> defaultKitClasses() {
         return Collections.singletonList(new MenuSectionEntry(
             true, "default", "Default Class", "minecraft:iron_chestplate",

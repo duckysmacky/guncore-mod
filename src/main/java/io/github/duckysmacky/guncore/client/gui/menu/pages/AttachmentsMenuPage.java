@@ -6,9 +6,8 @@ import io.github.duckysmacky.guncore.client.gui.menu.DynamicMenu;
 import io.github.duckysmacky.guncore.client.gui.menu.entries.ActionEntry;
 import io.github.duckysmacky.guncore.client.gui.menu.entries.RarityScoreEntry;
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
 import io.github.duckysmacky.guncore.common.config.catalog.attachments.AttachmentEntry;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionEntry;
+import io.github.duckysmacky.guncore.common.config.registry.CatalogManifestEntry;
 import io.github.duckysmacky.guncore.common.network.PacketHandler;
 import io.github.duckysmacky.guncore.common.network.packets.EquipAttachmentPacket;
 import io.github.duckysmacky.guncore.common.network.packets.EquipmentActionPacket;
@@ -19,12 +18,11 @@ import java.util.stream.Collectors;
 
 /** Attachments of one type; clicking toggles the attachment */
 public class AttachmentsMenuPage extends DynamicMenu {
-    public AttachmentsMenuPage(BaseMenu parent, MenuSectionEntry attachmentType) {
-        super(attachmentType.getName(), parent, 6, 9);
+    public AttachmentsMenuPage(BaseMenu parent, CatalogManifestEntry attachmentType) {
+        super(attachmentType.getDisplayName(), parent, 6, 9);
 
         ClientGameInfo info = ClientGameInfo.instance();
-        List<AttachmentEntry> attachments = ConfigManager.instance().getCatalogManager().<AttachmentEntry>getCatalog(CatalogType.ATTACHMENTS).stream()
-            .filter(attachment -> attachment.getType().equals(attachmentType.getId()))
+        List<AttachmentEntry> attachments = ConfigManager.instance().getAttachmentCatalogManager().getCatalog(attachmentType.getCatalog()).stream()
             .filter(attachment -> info.isAllowed(attachment.getRarity()))
             .sorted(Comparator.comparingInt(attachment -> attachment.getRarity().sortOrder))
             .collect(Collectors.toList());

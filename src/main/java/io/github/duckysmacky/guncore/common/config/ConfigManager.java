@@ -2,6 +2,7 @@ package io.github.duckysmacky.guncore.common.config;
 
 import com.google.gson.Gson;
 import io.github.duckysmacky.guncore.GuncoreMod;
+import io.github.duckysmacky.guncore.common.config.catalog.AttachmentCatalogManager;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogManager;
 import io.github.duckysmacky.guncore.common.config.catalog.EquipmentCatalogManager;
 import io.github.duckysmacky.guncore.common.config.catalog.LocationCatalogManager;
@@ -31,6 +32,7 @@ public class ConfigManager {
     private final LocationCatalogManager locationCatalogManager;
     private final WeaponCatalogManager primaryWeaponsCatalogManager;
     private final WeaponCatalogManager secondaryWeaponsCatalogManager;
+    private final AttachmentCatalogManager attachmentCatalogManager;
     /** Load order: registries referencing other registries' ids come after them */
     private final List<Registry<?>> registries;
     private final List<ManifestRegistry<?>> manifestRegistries;
@@ -46,12 +48,14 @@ public class ConfigManager {
         this.locationCatalogManager = new LocationCatalogManager();
         this.primaryWeaponsCatalogManager = WeaponCatalogManager.primary();
         this.secondaryWeaponsCatalogManager = WeaponCatalogManager.secondary();
+        this.attachmentCatalogManager = new AttachmentCatalogManager();
         this.registries = Arrays.asList(menuSectionManager, catalogManager);
         this.manifestRegistries = Arrays.asList(
             equipmentCatalogManager,
             locationCatalogManager,
             primaryWeaponsCatalogManager,
-            secondaryWeaponsCatalogManager
+            secondaryWeaponsCatalogManager,
+            attachmentCatalogManager
         );
         this.settings = Settings.createDefault();
         this.modConfig = ModConfig.createDefault();
@@ -131,6 +135,10 @@ public class ConfigManager {
 
     public WeaponCatalogManager getWeaponsCatalogManager(boolean secondary) {
         return secondary ? secondaryWeaponsCatalogManager : primaryWeaponsCatalogManager;
+    }
+
+    public AttachmentCatalogManager getAttachmentCatalogManager() {
+        return attachmentCatalogManager;
     }
 
     public Registry<?> getRegistry(String id) {

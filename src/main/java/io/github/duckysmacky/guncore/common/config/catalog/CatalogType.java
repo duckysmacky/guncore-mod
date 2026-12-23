@@ -1,7 +1,6 @@
 package io.github.duckysmacky.guncore.common.config.catalog;
 
 import io.github.duckysmacky.guncore.common.config.catalog.armor.ArmorEntry;
-import io.github.duckysmacky.guncore.common.config.catalog.attachments.AttachmentEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.items.ItemEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.kits.KitEntry;
 
@@ -15,8 +14,7 @@ import java.util.function.Supplier;
 public enum CatalogType implements RegistryType {
     KITS("kits.json", KitEntry.class, KitEntry::createExample),
     KIT_GADGETS("kit-gadgets.json", ItemEntry.class, ItemEntry::createExample),
-    ARMOR("armor.json", ArmorEntry.class, ArmorEntry::createExample),
-    ATTACHMENTS("attachments.json", AttachmentEntry.class, AttachmentEntry::createExample);
+    ARMOR("armor.json", ArmorEntry.class, ArmorEntry::createExample);
 
     public final String jsonFile;
     public final Class<? extends CatalogEntry> entryClass;

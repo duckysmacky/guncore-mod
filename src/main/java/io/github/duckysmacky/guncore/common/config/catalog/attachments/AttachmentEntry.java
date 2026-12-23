@@ -12,6 +12,7 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
 import net.minecraft.util.text.TextFormatting;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -19,9 +20,6 @@ import java.util.Objects;
 
 /** Weapon attachment; several can be selected at once */
 public class AttachmentEntry extends CatalogEntry implements EquippableEntry {
-    public static final String DEFAULT_TYPE = "other";
-
-    private final String type;
     private final Rarity rarity;
     private final String itemId;
     private final List<String> compatibleWith;
@@ -29,14 +27,12 @@ public class AttachmentEntry extends CatalogEntry implements EquippableEntry {
     public AttachmentEntry(
         boolean enabled,
         String name,
-        String type,
         Rarity rarity,
         String itemId,
         List<String> compatibleWith,
         List<String> descriptionLines
     ) {
         super(enabled, name, descriptionLines);
-        this.type = type;
         this.rarity = Objects.requireNonNull(rarity);
         this.itemId = Objects.requireNonNull(itemId);
         this.compatibleWith = compatibleWith;
@@ -46,7 +42,6 @@ public class AttachmentEntry extends CatalogEntry implements EquippableEntry {
         return new AttachmentEntry(
             true,
             "Spyglass",
-            "sights",
             Rarity.UNCOMMON,
             "minecraft:ender_eye",
             Collections.singletonList("Bow"),
@@ -57,9 +52,13 @@ public class AttachmentEntry extends CatalogEntry implements EquippableEntry {
         );
     }
 
-    /** Id of an {@code ATTACHMENT_TYPES} menu section */
-    public String getType() {
-        return type != null ? type : DEFAULT_TYPE;
+    @Override
+    public List<String> getProblems() {
+        List<String> problems = new ArrayList<>();
+        if (name == null || name.trim().isEmpty()) problems.add("missing 'name'");
+        if (rarity == null) problems.add("missing 'rarity'");
+        if (itemId == null || itemId.trim().isEmpty()) problems.add("missing 'itemId'");
+        return problems;
     }
 
     public String getItemId() {
@@ -91,7 +90,7 @@ public class AttachmentEntry extends CatalogEntry implements EquippableEntry {
 
         NBTTagList loreList = new NBTTagList();
 
-        if (!descriptionLines.isEmpty()) {
+        if (descriptionLines != null && !descriptionLines.isEmpty()) {
             for (String line : descriptionLines)
                 loreList.appendTag(new NBTTagString(TextUtils.translateColorCodes(line)));
             loreList.appendTag(new NBTTagString(""));

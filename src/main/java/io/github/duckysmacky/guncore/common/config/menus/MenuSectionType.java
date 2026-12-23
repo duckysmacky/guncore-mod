@@ -7,8 +7,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public enum MenuSectionType implements RegistryType {
-    KIT_CLASSES("kit_classes.json", MenuSectionEntry::defaultKitClasses),
-    ATTACHMENT_TYPES("attachment_types.json", MenuSectionEntry::defaultAttachmentTypes);
+    KIT_CLASSES("kit_classes.json", MenuSectionEntry::defaultKitClasses);
 
     public final String jsonFile;
     private final Supplier<List<MenuSectionEntry>> defaultsSupplier;
