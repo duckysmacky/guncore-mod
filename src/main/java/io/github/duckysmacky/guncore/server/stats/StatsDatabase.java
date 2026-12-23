@@ -88,10 +88,41 @@ public final class StatsDatabase {
             }
 
             GuncoreMod.LOGGER.info("[{}] Opened {}", ID, file);
+            migrateEquipmentUsage();
             if (byUsername()) mergeByUsername();
         } catch (SQLException e) {
             GuncoreMod.LOGGER.error("[{}] Failed to open {}, stats won't be saved", ID, file, e);
             connection = null;
+        }
+    }
+
+    /** Folds legacy per-catalog equipment usage rows into the unified equipment category */
+    private void migrateEquipmentUsage() throws SQLException {
+        String legacyFilter = "category IN ('lethal', 'tactical', 'gadget', 'utility', 'consumable', 'perk')";
+
+        try (Statement statement = connection.createStatement();
+             ResultSet result = statement.executeQuery("SELECT COUNT(*) FROM usage WHERE " + legacyFilter)) {
+            if (!result.next() || result.getInt(1) == 0) return;
+        }
+
+        connection.setAutoCommit(false);
+
+        try (Statement statement = connection.createStatement()) {
+            statement.executeUpdate(
+                "INSERT INTO usage (uuid, category, item, uses) "
+                    + "SELECT uuid, '" + UsageCategory.EQUIPMENT.id + "', item, SUM(uses) FROM usage "
+                    + "WHERE " + legacyFilter + " GROUP BY uuid, item "
+                    + "ON CONFLICT(uuid, category, item) DO UPDATE SET uses = uses + excluded.uses"
+            );
+            int migrated = statement.executeUpdate("DELETE FROM usage WHERE " + legacyFilter);
+
+            connection.commit();
+            GuncoreMod.LOGGER.info("[{}] Merged {} legacy equipment usage rows into '{}'", ID, migrated, UsageCategory.EQUIPMENT.id);
+        } catch (SQLException e) {
+            connection.rollback();
+            throw e;
+        } finally {
+            connection.setAutoCommit(true);
         }
     }
 

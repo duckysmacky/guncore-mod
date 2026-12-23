@@ -16,10 +16,9 @@ import java.util.function.DoubleFunction;
 
 public class LeaderboardsMenuPage extends StaticMenuPage {
     private static final UsageCategory[] EQUIPMENT_CATEGORIES = {
-        UsageCategory.LETHAL, UsageCategory.TACTICAL, UsageCategory.GADGET,
-        UsageCategory.UTILITY, UsageCategory.CONSUMABLE, UsageCategory.PERK, UsageCategory.ARMOR
+        UsageCategory.ATTACHMENT, UsageCategory.EQUIPMENT, UsageCategory.ARMOR
     };
-    private static final int[] EQUIPMENT_COLS = {1, 2, 3, 4, 5, 6, 7};
+    private static final int[] EQUIPMENT_COLS = {2, 4, 6};
 
     public LeaderboardsMenuPage(BaseMenuPage parent, Leaderboards boards) {
         super("Global Stats", parent, 6, 9);
@@ -38,14 +37,12 @@ public class LeaderboardsMenuPage extends StaticMenuPage {
             else addEntry(entry, 2, recordCol++);
         }
 
-        addEntry(favoritesEntry(boards, UsageCategory.KIT, Items.CHEST), 3, 1);
-        addEntry(favoritesEntry(boards, UsageCategory.WEAPON, Items.BOW), 3, 3);
-        addEntry(favoritesEntry(boards, UsageCategory.ATTACHMENT, Items.TRIPWIRE_HOOK), 3, 5);
-        addEntry(favoritesEntry(boards, UsageCategory.GAME_MODE, Items.GOLDEN_SWORD), 3, 7);
+        addEntry(favoritesEntry(boards, UsageCategory.KIT, Items.CHEST), 3, 2);
+        addEntry(favoritesEntry(boards, UsageCategory.WEAPON, Items.BOW), 3, 4);
+        addEntry(favoritesEntry(boards, UsageCategory.GAME_MODE, Items.GOLDEN_SWORD), 3, 6);
 
         Item[] icons = {
-            Items.TNT, Items.SNOWBALL, Items.COMPARATOR,
-            Items.SHEARS, Items.GOLDEN_APPLE, Items.EXPERIENCE_BOTTLE, Items.DIAMOND_CHESTPLATE
+            Items.TRIPWIRE_HOOK, Items.ENDER_CHEST, Items.DIAMOND_CHESTPLATE
         };
         for (int i = 0; i < EQUIPMENT_CATEGORIES.length; i++) {
             addEntry(favoritesEntry(boards, EQUIPMENT_CATEGORIES[i], icons[i]), 4, EQUIPMENT_COLS[i]);
