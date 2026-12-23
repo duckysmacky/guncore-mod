@@ -1,3 +1,32 @@
+## v1.0.0
+
+#### Added
+
+- Custom build-a-class equipment catalogs: add your own in `catalog/equipment.json`, each with its own name, icon and description.
+- `sameItemDetection` option in `config.json` to set when two catalog entries count as the same item.
+- `allowSameItemsInSlot` option in `config.json` to control duplicate items from different catalogs in one build-a-class slot.
+- Mod icon in the in-game mod list.
+- A full setup and configuration guide in the GitHub wiki.
+
+#### Changed
+
+- All commands now live under `/guncore`: `/menu` is now `/guncore menu` and `/game ...` is now `/guncore ...`. Every command and group has its own `help`.
+- Weapons, attachments, kits and locations are defined by a manifest file plus one folder of catalogs, for example `catalog/primary-weapons.json` and `catalog/primary-weapons/`. The manifests replace the separate menu section files.
+- `menus/build_a_class.json` is now `menus/equipment_slots.json`.
+- Profile and leaderboard equipment favorites are counted in one "equipment" category.
+- The mod is now licensed under GPL-3.0.
+
+#### Removed
+
+- Kit tiers. Kits use the same rarity values as items.
+
+#### Fixed
+
+- Security: any player could run server commands, including `/op`, and send messages as the server. **Update from 0.9.0 or older.**
+- Only operators can change the game mode, control rounds and change settings from the menu. Players can still choose equipment, teleport and join teams.
+
+Configs from 0.9.0 have to be updated by hand to the new layout.
+
 ## v0.9.0
 
 #### Added
