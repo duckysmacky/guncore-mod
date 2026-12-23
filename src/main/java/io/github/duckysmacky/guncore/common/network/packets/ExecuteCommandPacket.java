@@ -1,6 +1,7 @@
 package io.github.duckysmacky.guncore.common.network.packets;
 
 import io.github.duckysmacky.guncore.common.game.CommandExecutor;
+import io.github.duckysmacky.guncore.common.util.Permissions;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.server.MinecraftServer;
@@ -42,7 +43,8 @@ public class ExecuteCommandPacket implements IMessage {
                     EntityPlayerMP player = context.getServerHandler().player;
                     MinecraftServer server = player.getServer();
 
-                    CommandExecutor.executeAsServer(server, message.command);
+                    if (Permissions.requireOperator(player))
+                        CommandExecutor.executeAsServer(server, message.command);
                 });
             }
             return null;

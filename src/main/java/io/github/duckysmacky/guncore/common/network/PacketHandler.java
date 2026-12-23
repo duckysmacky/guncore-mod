@@ -25,7 +25,6 @@ public final class PacketHandler {
         networkWrapperInstance.registerMessage(RefreshMenuPacket.Handler.class, RefreshMenuPacket.class, packetId++, Side.CLIENT);
 
         networkWrapperInstance.registerMessage(ExecuteCommandPacket.Handler.class, ExecuteCommandPacket.class, packetId++, Side.SERVER);
-        networkWrapperInstance.registerMessage(BroadcastMessagePacket.Handler.class, BroadcastMessagePacket.class, packetId++, Side.SERVER);
         networkWrapperInstance.registerMessage(EquipGunPacket.Handler.class, EquipGunPacket.class, packetId++, Side.SERVER);
         networkWrapperInstance.registerMessage(EquipGadgetPacket.Handler.class, EquipGadgetPacket.class, packetId++, Side.SERVER);
         networkWrapperInstance.registerMessage(EquipKitPacket.Handler.class, EquipKitPacket.class, packetId++, Side.SERVER);
@@ -47,5 +46,6 @@ public final class PacketHandler {
         networkWrapperInstance.registerMessage(EquipAttachmentPacket.Handler.class, EquipAttachmentPacket.class, packetId++, Side.SERVER);
         networkWrapperInstance.registerMessage(SyncManifestRegistryPacket.Handler.class, SyncManifestRegistryPacket.class, packetId++, Side.CLIENT);
         networkWrapperInstance.registerMessage(SyncModConfigPacket.Handler.class, SyncModConfigPacket.class, packetId++, Side.CLIENT);
+        networkWrapperInstance.registerMessage(TeleportPacket.Handler.class, TeleportPacket.class, packetId++, Side.SERVER);
     }
 }

@@ -12,7 +12,7 @@ public final class CommandExecutor {
     private CommandExecutor() {}
 
     public static void execute(String command) {
-        if (FMLCommonHandler.instance().getSide().isServer()) {
+        if (FMLCommonHandler.instance().getEffectiveSide().isServer()) {
             MinecraftServer server = FMLCommonHandler.instance().getMinecraftServerInstance();
             executeAsServer(server, command);
         } else {

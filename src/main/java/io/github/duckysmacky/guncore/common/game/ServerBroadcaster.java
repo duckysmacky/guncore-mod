@@ -1,8 +1,6 @@
 package io.github.duckysmacky.guncore.common.game;
 
 import io.github.duckysmacky.guncore.GuncoreMod;
-import io.github.duckysmacky.guncore.common.network.PacketHandler;
-import io.github.duckysmacky.guncore.common.network.packets.BroadcastMessagePacket;
 import io.github.duckysmacky.guncore.common.util.TextUtils;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.text.TextComponentString;
@@ -40,11 +38,6 @@ public final class ServerBroadcaster {
     }
 
     private static void broadcast(String message) {
-        if (FMLCommonHandler.instance().getSide().isServer()) {
-            MinecraftServer server = FMLCommonHandler.instance().getMinecraftServerInstance();
-            broadcastAsServer(server, message);
-        } else {
-            PacketHandler.instance().sendToServer(new BroadcastMessagePacket(message));
-        }
+        broadcastAsServer(FMLCommonHandler.instance().getMinecraftServerInstance(), message);
     }
 }

@@ -1,6 +1,7 @@
 package io.github.duckysmacky.guncore.common.network.packets;
 
 import io.github.duckysmacky.guncore.server.game.ChatPrompt;
+import io.github.duckysmacky.guncore.common.util.Permissions;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraftforge.fml.common.FMLCommonHandler;
@@ -38,7 +39,10 @@ public class StartPromptPacket implements IMessage {
             if (context.side == Side.SERVER) {
                 EntityPlayerMP player = context.getServerHandler().player;
                 FMLCommonHandler.instance().getWorldThread(context.netHandler).addScheduledTask(
-                    () -> ChatPrompt.start(player, message.promptId)
+                    () -> {
+                        if (Permissions.requireOperator(player))
+                            ChatPrompt.start(player, message.promptId);
+                    }
                 );
             }
             return null;

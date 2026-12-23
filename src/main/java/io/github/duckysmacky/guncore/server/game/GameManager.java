@@ -14,6 +14,8 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityFallingBlock;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.text.TextFormatting;
+import io.github.duckysmacky.guncore.common.util.Permissions;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.SoundEvents;
@@ -376,8 +378,15 @@ public class GameManager {
     }
 
     public void joinTeam(EntityPlayer player, Team team) {
-        if (getGameMode() == GameMode.FFA)
+        if (getGameMode() == GameMode.FFA) {
+            // only operators change the game mode
+            if (!Permissions.isOperator(player)) {
+                player.sendMessage(new TextComponentString(TextFormatting.RED + "There are no teams in Free for all"));
+                return;
+            }
+
             setGameMode(GameMode.TDM);
+        }
 
         ensureVanillaTeams();
         switchTeamTo(player.getUniqueID(), team);
