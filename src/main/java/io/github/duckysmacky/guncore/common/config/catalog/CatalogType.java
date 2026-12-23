@@ -8,13 +8,8 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public enum CatalogType implements RegistryType {
-    KITS("kits.json", KitEntry.class, KitEntry::createExample),
     KIT_GADGETS("kit-gadgets.json", ItemEntry.class, ItemEntry::createExample),
-    MAIN_WEAPONS("main-weapons.json", GunEntry.class, GunEntry::createExample),
-    SECONDARY_WEAPONS("secondary-weapons.json", GunEntry.class, GunEntry::createExample),
-    ARMOR("armor.json", ArmorEntry.class, ArmorEntry::createExample),
-    LOCATIONS("locations.json", LocationEntry.class, LocationEntry::createExample),
-    ATTACHMENTS("attachments.json", AttachmentEntry.class, AttachmentEntry::createExample);
+    ARMOR("armor.json", ArmorEntry.class, ArmorEntry::createExample);
 
     public final String jsonFile;
     public final Class<? extends CatalogEntry> entryClass;

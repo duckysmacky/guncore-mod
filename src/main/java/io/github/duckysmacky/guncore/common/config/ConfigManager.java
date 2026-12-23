@@ -2,9 +2,7 @@ package io.github.duckysmacky.guncore.common.config;
 
 import com.google.gson.Gson;
 import io.github.duckysmacky.guncore.GuncoreMod;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogManager;
-import io.github.duckysmacky.guncore.common.config.catalog.EquipmentCatalogManager;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionManager;
+import io.github.duckysmacky.guncore.common.config.catalog.*;
 import io.github.duckysmacky.guncore.common.config.registry.ManifestRegistry;
 import io.github.duckysmacky.guncore.common.config.registry.Registry;
 import io.github.duckysmacky.guncore.server.kits.KitManager;
@@ -19,10 +17,13 @@ public class ConfigManager {
     private static final String MOD_CONFIG_FILE = "config.json";
     private static ConfigManager instance;
     private final Gson gson;
-    private final MenuSectionManager menuSectionManager;
     private final CatalogManager catalogManager;
     private final EquipmentCatalogManager equipmentCatalogManager;
-    /** Load order: registries referencing other registries' ids come after them */
+    private final LocationCatalogManager locationCatalogManager;
+    private final WeaponCatalogManager primaryWeaponsCatalogManager;
+    private final WeaponCatalogManager secondaryWeaponsCatalogManager;
+    private final AttachmentCatalogManager attachmentCatalogManager;
+    private final KitCatalogManager kitCatalogManager;
     private final List<Registry<?>> registries;
     private final List<ManifestRegistry<?>> manifestRegistries;
     private Settings settings;
@@ -31,11 +32,22 @@ public class ConfigManager {
 
     private ConfigManager() {
         this.gson = new Gson();
-        this.menuSectionManager = new MenuSectionManager();
         this.catalogManager = new CatalogManager();
         this.equipmentCatalogManager = new EquipmentCatalogManager();
-        this.registries = List.of(menuSectionManager, catalogManager);
-        this.manifestRegistries = List.of(equipmentCatalogManager);
+        this.locationCatalogManager = new LocationCatalogManager();
+        this.primaryWeaponsCatalogManager = WeaponCatalogManager.primary();
+        this.secondaryWeaponsCatalogManager = WeaponCatalogManager.secondary();
+        this.attachmentCatalogManager = new AttachmentCatalogManager();
+        this.kitCatalogManager = new KitCatalogManager();
+        this.registries = List.of(catalogManager);
+        this.manifestRegistries = List.of(
+            equipmentCatalogManager,
+            locationCatalogManager,
+            primaryWeaponsCatalogManager,
+            secondaryWeaponsCatalogManager,
+            attachmentCatalogManager,
+            kitCatalogManager
+        );
         this.settings = Settings.createDefault();
         this.modConfig = ModConfig.createDefault();
         this.buildPresets = BuildSlot.createDefault();
@@ -95,16 +107,28 @@ public class ConfigManager {
         new ConfigLoader().writeJSON(SETTINGS_FILE, settings);
     }
 
-    public MenuSectionManager getMenuSectionManager() {
-        return menuSectionManager;
-    }
-
     public CatalogManager getCatalogManager() {
         return catalogManager;
     }
 
     public EquipmentCatalogManager getEquipmentCatalogManager() {
         return equipmentCatalogManager;
+    }
+
+    public LocationCatalogManager getLocationCatalogManager() {
+        return locationCatalogManager;
+    }
+
+    public WeaponCatalogManager getWeaponsCatalogManager(boolean secondary) {
+        return secondary ? secondaryWeaponsCatalogManager : primaryWeaponsCatalogManager;
+    }
+
+    public AttachmentCatalogManager getAttachmentCatalogManager() {
+        return attachmentCatalogManager;
+    }
+
+    public KitCatalogManager getKitCatalogManager() {
+        return kitCatalogManager;
     }
 
     public Settings getSettings() {

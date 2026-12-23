@@ -1,10 +1,9 @@
 package io.github.duckysmacky.guncore.server.menu.pages;
 
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
+import io.github.duckysmacky.guncore.common.config.catalog.KitCatalogManager;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.KitEntry;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionEntry;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionType;
+import io.github.duckysmacky.guncore.common.config.registry.CatalogManifestEntry;
 import io.github.duckysmacky.guncore.server.game.EquipmentController;
 import io.github.duckysmacky.guncore.server.game.GameManager;
 import io.github.duckysmacky.guncore.server.menu.BaseMenuPage;
@@ -20,18 +19,17 @@ public class KitCategoryMenuPage extends DynamicMenuPage {
     public KitCategoryMenuPage(BaseMenuPage parent) {
         super("Kits", parent, 4, 9, true);
 
-        List<KitEntry> kits = ConfigManager.instance().getCatalogManager().getCatalog(CatalogType.KITS);
+        KitCatalogManager kitManager = ConfigManager.instance().getKitCatalogManager();
         List<KitEntry> shownKits = new ArrayList<>();
 
-        for (MenuSectionEntry kitClass : ConfigManager.instance().getMenuSectionManager().getSections(MenuSectionType.KIT_CLASSES)) {
+        for (CatalogManifestEntry kitClass : kitManager.getManifests()) {
             int before = shownKits.size();
-            kits.stream()
-                .filter(kit -> kit.getKitClass().equals(kitClass.getId()))
+            kitManager.getCatalog(kitClass.getCatalog()).stream()
                 .filter(kit -> GameManager.instance().isAllowed(kit.getRarity()))
                 .forEach(shownKits::add);
             if (shownKits.size() == before) continue;
 
-            addEntry(new SubpageEntry(kitClass.getIcon(), new KitsMenuPage(this, kitClass)));
+            addEntry(new SubpageEntry(kitClass.getMenuIcon(), new KitsMenuPage(this, kitClass)));
         }
 
         setCenterEntry(new RarityScoreEntry());

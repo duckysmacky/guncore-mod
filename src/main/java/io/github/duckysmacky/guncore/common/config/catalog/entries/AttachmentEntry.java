@@ -20,9 +20,6 @@ import java.util.Objects;
  * Supports TACZ attachments via {@code taczAttachmentId}, or arbitrary items via {@code itemId} + optional {@code nbtData}.
  */
 public class AttachmentEntry extends CatalogEntry implements EquippableEntry {
-    public static final String DEFAULT_TYPE = "other";
-
-    private final String type;
     private final Rarity rarity;
     private final String taczAttachmentId;
     private final String itemId;
@@ -32,7 +29,6 @@ public class AttachmentEntry extends CatalogEntry implements EquippableEntry {
     public AttachmentEntry(
         boolean enabled,
         String name,
-        String type,
         Rarity rarity,
         String taczAttachmentId,
         String itemId,
@@ -41,7 +37,6 @@ public class AttachmentEntry extends CatalogEntry implements EquippableEntry {
         List<String> descriptionLines
     ) {
         super(enabled, name, descriptionLines);
-        this.type = type;
         this.rarity = Objects.requireNonNull(rarity);
         this.taczAttachmentId = taczAttachmentId;
         this.itemId = itemId;
@@ -53,7 +48,6 @@ public class AttachmentEntry extends CatalogEntry implements EquippableEntry {
         return new AttachmentEntry(
             true,
             "Spyglass",
-            "sights",
             Rarity.UNCOMMON,
             null,
             "minecraft:spyglass",
@@ -75,11 +69,6 @@ public class AttachmentEntry extends CatalogEntry implements EquippableEntry {
         boolean hasItemId = itemId != null && !itemId.trim().isEmpty();
         if (!hasTaczAttachmentId && !hasItemId) problems.add("missing 'itemId' or 'taczAttachmentId'");
         return problems;
-    }
-
-    /** Id of an {@code ATTACHMENT_TYPES} menu section */
-    public String getType() {
-        return type != null && !type.trim().isEmpty() ? type : DEFAULT_TYPE;
     }
 
     public List<String> getCompatibleWith() {

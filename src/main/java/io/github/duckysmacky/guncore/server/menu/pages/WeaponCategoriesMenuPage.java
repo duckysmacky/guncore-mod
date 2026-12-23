@@ -1,10 +1,9 @@
 package io.github.duckysmacky.guncore.server.menu.pages;
 
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
+import io.github.duckysmacky.guncore.common.config.catalog.WeaponCatalogManager;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.GunEntry;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionEntry;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionType;
+import io.github.duckysmacky.guncore.common.config.registry.CatalogManifestEntry;
 import io.github.duckysmacky.guncore.common.game.EquipmentType;
 import io.github.duckysmacky.guncore.server.game.EquipmentController;
 import io.github.duckysmacky.guncore.server.game.GameManager;
@@ -21,21 +20,18 @@ public class WeaponCategoriesMenuPage extends DynamicMenuPage {
     public WeaponCategoriesMenuPage(BaseMenuPage parent, boolean secondary) {
         super(secondary ? "Secondary weapons" : "Primary weapons", parent, 4, 9, true);
 
-        CatalogType catalog = secondary ? CatalogType.SECONDARY_WEAPONS : CatalogType.MAIN_WEAPONS;
         EquipmentType slot = secondary ? EquipmentType.SECONDARY_WEAPON : EquipmentType.MAIN_WEAPON;
-
-        List<GunEntry> guns = ConfigManager.instance().getCatalogManager().getCatalog(catalog);
+        WeaponCatalogManager weaponManager = ConfigManager.instance().getWeaponsCatalogManager(secondary);
         List<GunEntry> shownGuns = new ArrayList<>();
 
-        for (MenuSectionEntry category : ConfigManager.instance().getMenuSectionManager().getSections(MenuSectionType.GUN_CATEGORIES)) {
-            List<GunEntry> categoryGuns = guns.stream()
-                .filter(gun -> gun.getCategory().equals(category.getId()))
+        for (CatalogManifestEntry category : weaponManager.getManifests()) {
+            List<GunEntry> categoryGuns = weaponManager.getCatalog(category.getCatalog()).stream()
                 .filter(gun -> GameManager.instance().isAllowed(gun.getRarity()))
                 .toList();
             if (categoryGuns.isEmpty()) continue;
 
             shownGuns.addAll(categoryGuns);
-            addEntry(new SubpageEntry(category.getIcon(), new WeaponSelectionMenuPage(this, category, secondary)));
+            addEntry(new SubpageEntry(category.getMenuIcon(), new WeaponSelectionMenuPage(this, category, secondary)));
         }
 
         setCenterEntry(new RarityScoreEntry());

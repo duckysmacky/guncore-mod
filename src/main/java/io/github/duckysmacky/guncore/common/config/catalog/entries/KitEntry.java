@@ -1,6 +1,5 @@
 package io.github.duckysmacky.guncore.common.config.catalog.entries;
 
-import com.google.gson.annotations.SerializedName;
 import io.github.duckysmacky.guncore.common.config.catalog.Rarity;
 import io.github.duckysmacky.guncore.common.util.ItemUtils;
 import io.github.duckysmacky.guncore.common.util.TextUtils;
@@ -17,8 +16,6 @@ import java.util.List;
 import java.util.Objects;
 
 public class KitEntry extends CatalogEntry {
-    @SerializedName("class")
-    private final String class_;
     private final KitTier tier;
     private final String kitId;
     private final String iconItemId;
@@ -27,7 +24,6 @@ public class KitEntry extends CatalogEntry {
     public KitEntry(
         boolean enabled,
         String name,
-        String class_,
         KitTier tier,
         String kitId,
         String iconItemId,
@@ -35,7 +31,6 @@ public class KitEntry extends CatalogEntry {
         List<String> descriptionLines
     ) {
         super(enabled, name, descriptionLines);
-        this.class_ = Objects.requireNonNull(class_);
         this.tier = Objects.requireNonNull(tier);
         this.kitId = Objects.requireNonNull(kitId);
         this.iconItemId = Objects.requireNonNull(iconItemId);
@@ -46,7 +41,6 @@ public class KitEntry extends CatalogEntry {
         return new KitEntry(
             true,
             "Hunter",
-            "default",
             KitTier.BASIC,
             "hunter",
             "minecraft:iron_sword",
@@ -62,16 +56,10 @@ public class KitEntry extends CatalogEntry {
     public List<String> getProblems() {
         List<String> problems = new ArrayList<>();
         if (name == null || name.trim().isEmpty()) problems.add("missing 'name'");
-        if (class_ == null || class_.trim().isEmpty()) problems.add("missing 'class'");
         if (tier == null) problems.add("missing 'tier'");
         if (kitId == null || kitId.trim().isEmpty()) problems.add("missing 'kitId'");
         if (iconItemId == null || iconItemId.trim().isEmpty()) problems.add("missing 'iconItemId'");
         return problems;
-    }
-
-    /** Id of a {@code KIT_CLASSES} menu section */
-    public String getKitClass() {
-        return class_;
     }
 
     public KitTier getTier() {

@@ -1,9 +1,8 @@
 package io.github.duckysmacky.guncore.server.menu.pages.dynamic;
 
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.LocationEntry;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionEntry;
+import io.github.duckysmacky.guncore.common.config.registry.CatalogManifestEntry;
 import io.github.duckysmacky.guncore.common.game.CommandExecutor;
 import io.github.duckysmacky.guncore.common.game.ServerSoundPlayer;
 import io.github.duckysmacky.guncore.common.util.TextUtils;
@@ -17,14 +16,12 @@ import net.minecraft.sounds.SoundEvents;
 import java.util.List;
 
 public class LocationsMenuPage extends DynamicMenuPage {
-    public LocationsMenuPage(BaseMenuPage parent, MenuSectionEntry map) {
-        super(map.getName(), parent, 9, 9);
+    public LocationsMenuPage(BaseMenuPage parent, CatalogManifestEntry map) {
+        super(map.getDisplayName(), parent, 9, 9);
 
-        List<LocationEntry> locations = ConfigManager.instance().getCatalogManager().<LocationEntry>getCatalog(CatalogType.LOCATIONS).stream()
-            .filter(location -> location.getMap().equals(map.getId()))
-            .toList();
+        List<LocationEntry> locations = ConfigManager.instance().getLocationCatalogManager().getCatalog(map.getCatalog());
 
-        locations.forEach(location -> addEntry(new ActionEntry(location.getIcon(), player -> teleport(player, location))));
+        locations.forEach(location -> addEntry(new ActionEntry(location.getIcon(map.getDisplayName()), player -> teleport(player, location))));
         setRandomEntry("&7Teleport to a random location on this map", locations, LocationsMenuPage::teleport);
     }
 

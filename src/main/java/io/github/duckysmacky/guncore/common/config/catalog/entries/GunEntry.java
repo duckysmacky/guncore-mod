@@ -21,7 +21,6 @@ import java.util.Objects;
  * - TACZ shorthand: {@code taczGunId} (+ optional {@code taczFireMode}) and {@code taczAmmoId}
  */
 public class GunEntry extends CatalogEntry implements EquippableEntry {
-    private final String category;
     private final Rarity rarity;
     private final String gunItemId;
     private final String gunNbtData;
@@ -35,7 +34,6 @@ public class GunEntry extends CatalogEntry implements EquippableEntry {
     public GunEntry(
         boolean enabled,
         String name,
-        String category,
         Rarity rarity,
         String gunItemId,
         String gunNbtData,
@@ -48,7 +46,6 @@ public class GunEntry extends CatalogEntry implements EquippableEntry {
         List<String> descriptionLines
     ) {
         super(enabled, name, descriptionLines);
-        this.category = Objects.requireNonNull(category);
         this.rarity = Objects.requireNonNull(rarity);
         this.gunItemId = gunItemId;
         this.gunNbtData = gunNbtData;
@@ -64,7 +61,6 @@ public class GunEntry extends CatalogEntry implements EquippableEntry {
         return new GunEntry(
             true,
             "Bow",
-            "sniper_rifle",
             Rarity.COMMON,
             "minecraft:bow",
             null,
@@ -84,7 +80,6 @@ public class GunEntry extends CatalogEntry implements EquippableEntry {
     public List<String> getProblems() {
         List<String> problems = new ArrayList<>();
         if (name == null || name.trim().isEmpty()) problems.add("missing 'name'");
-        if (category == null || category.trim().isEmpty()) problems.add("missing 'category'");
         if (rarity == null) problems.add("missing 'rarity'");
         if (isBlank(taczGunId) && isBlank(gunItemId)) problems.add("missing 'gunItemId' or 'taczGunId'");
         return problems;
@@ -165,11 +160,6 @@ public class GunEntry extends CatalogEntry implements EquippableEntry {
             remaining -= count;
         }
         return stacks;
-    }
-
-    /** Id of a {@code GUN_CATEGORIES} menu section */
-    public String getCategory() {
-        return category;
     }
 
     @Override

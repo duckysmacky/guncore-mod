@@ -9,10 +9,9 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
+import io.github.duckysmacky.guncore.common.config.catalog.LocationCatalogManager;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.LocationEntry;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionEntry;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionType;
+import io.github.duckysmacky.guncore.common.config.registry.CatalogManifestEntry;
 import io.github.duckysmacky.guncore.common.game.EquipmentMode;
 import io.github.duckysmacky.guncore.common.game.GameMode;
 import io.github.duckysmacky.guncore.common.game.LoadoutSystem;
@@ -107,9 +106,7 @@ public class ModCommands {
                 .then(Commands.literal("add")
                     .then(Commands.argument("map", StringArgumentType.word())
                         .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
-                            ConfigManager.instance().getMenuSectionManager()
-                                .getSections(MenuSectionType.MAPS).stream()
-                                .map(MenuSectionEntry::getId),
+                            ConfigManager.instance().getLocationCatalogManager().getCatalogIds(),
                             builder
                         ))
                         .then(Commands.argument("name", StringArgumentType.string())
@@ -474,15 +471,21 @@ public class ModCommands {
         String map = StringArgumentType.getString(ctx, "map");
         String name = StringArgumentType.getString(ctx, "name");
 
-        if (ConfigManager.instance().getMenuSectionManager().find(MenuSectionType.MAPS, map).isEmpty()) {
-            ctx.getSource().sendFailure(Component.literal("Unknown map '" + map + "'"));
+        LocationCatalogManager locationManager = ConfigManager.instance().getLocationCatalogManager();
+        CatalogManifestEntry manifest = locationManager.getManifest(map);
+        if (manifest == null) {
+            if (locationManager.isDisabled(map)) {
+                ctx.getSource().sendFailure(Component.literal("Map '" + map + "' is disabled"));
+            } else {
+                ctx.getSource().sendFailure(Component.literal("Unknown map '" + map + "'"));
+            }
             return 0;
         }
 
-        boolean duplicate = ConfigManager.instance().getCatalogManager().<LocationEntry>getCatalog(CatalogType.LOCATIONS).stream()
+        boolean duplicate = locationManager.getCatalog(manifest.getCatalog()).stream()
             .anyMatch(loc -> loc.getName().equalsIgnoreCase(name));
         if (duplicate) {
-            ctx.getSource().sendFailure(Component.literal("A location named '" + name + "' already exists"));
+            ctx.getSource().sendFailure(Component.literal("A location named '" + name + "' already exists on map '" + manifest.getCatalog() + "'"));
             return 0;
         }
 
@@ -497,14 +500,14 @@ public class ModCommands {
         }
 
         LocationEntry entry = new LocationEntry(
-            true, map, name, new LocationEntry.LocationCoordinates(pos.getX(), pos.getY(), pos.getZ()), Collections.emptyList()
+            true, name, new LocationEntry.LocationCoordinates(pos.getX(), pos.getY(), pos.getZ()), Collections.emptyList()
         );
-        ConfigManager.instance().getCatalogManager().appendEntry(CatalogType.LOCATIONS, entry);
+        locationManager.appendEntry(manifest.getCatalog(), entry);
         MenuManager.instance().refreshMenu();
 
         BlockPos saved = pos;
         ctx.getSource().sendSuccess(() -> Component.literal(TextUtils.translateColorCodes(String.format(
-            "&aAdded location '%s' on map '%s' at (%d, %d, %d)", name, map, saved.getX(), saved.getY(), saved.getZ()
+            "&aAdded location '%s' on map '%s' at (%d, %d, %d)", name, manifest.getCatalog(), saved.getX(), saved.getY(), saved.getZ()
         ))), false);
         return 1;
     }

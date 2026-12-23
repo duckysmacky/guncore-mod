@@ -1,9 +1,8 @@
 package io.github.duckysmacky.guncore.server.menu.pages.dynamic;
 
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.GunEntry;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionEntry;
+import io.github.duckysmacky.guncore.common.config.registry.CatalogManifestEntry;
 import io.github.duckysmacky.guncore.common.game.EquipmentType;
 import io.github.duckysmacky.guncore.server.game.EquipmentController;
 import io.github.duckysmacky.guncore.server.game.EquipmentManager;
@@ -17,14 +16,12 @@ import java.util.Comparator;
 import java.util.List;
 
 public class WeaponSelectionMenuPage extends DynamicMenuPage {
-    public WeaponSelectionMenuPage(BaseMenuPage parent, MenuSectionEntry category, boolean secondary) {
-        super(category.getName(), parent, 9, 9);
+    public WeaponSelectionMenuPage(BaseMenuPage parent, CatalogManifestEntry category, boolean secondary) {
+        super(category.getDisplayName(), parent, 9, 9);
 
-        CatalogType catalog = secondary ? CatalogType.SECONDARY_WEAPONS : CatalogType.MAIN_WEAPONS;
         EquipmentType slot = secondary ? EquipmentType.SECONDARY_WEAPON : EquipmentType.MAIN_WEAPON;
 
-        List<GunEntry> guns = ConfigManager.instance().getCatalogManager().<GunEntry>getCatalog(catalog).stream()
-            .filter(gun -> gun.getCategory().equals(category.getId()))
+        List<GunEntry> guns = ConfigManager.instance().getWeaponsCatalogManager(secondary).getCatalog(category.getCatalog()).stream()
             .filter(gun -> GameManager.instance().isAllowed(gun.getRarity()))
             .sorted(Comparator.comparingInt(gun -> gun.getRarity().sortOrder))
             .toList();

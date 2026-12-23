@@ -1,10 +1,8 @@
 package io.github.duckysmacky.guncore.server.menu.pages;
 
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
-import io.github.duckysmacky.guncore.common.config.catalog.entries.AttachmentEntry;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionEntry;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionType;
+import io.github.duckysmacky.guncore.common.config.catalog.AttachmentCatalogManager;
+import io.github.duckysmacky.guncore.common.config.registry.CatalogManifestEntry;
 import io.github.duckysmacky.guncore.common.util.ItemStackCustomizer;
 import io.github.duckysmacky.guncore.server.game.EquipmentController;
 import io.github.duckysmacky.guncore.server.game.GameManager;
@@ -16,8 +14,6 @@ import io.github.duckysmacky.guncore.server.menu.pages.dynamic.AttachmentsMenuPa
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-
-import java.util.List;
 
 public class AttachmentTypesMenuPage extends DynamicMenuPage {
     /** Button opening this page, for the equipment menus */
@@ -37,12 +33,12 @@ public class AttachmentTypesMenuPage extends DynamicMenuPage {
     public AttachmentTypesMenuPage(BaseMenuPage parent) {
         super("Attachments", parent, 4, 9, true);
 
-        List<AttachmentEntry> attachments = ConfigManager.instance().getCatalogManager().getCatalog(CatalogType.ATTACHMENTS);
+        AttachmentCatalogManager attachmentManager = ConfigManager.instance().getAttachmentCatalogManager();
 
-        for (MenuSectionEntry type : ConfigManager.instance().getMenuSectionManager().getSections(MenuSectionType.ATTACHMENT_TYPES)) {
-            boolean hasAttachments = attachments.stream()
-                .anyMatch(a -> a.getType().equals(type.getId()) && GameManager.instance().isAllowed(a.getRarity()));
-            if (hasAttachments) addEntry(new SubpageEntry(type.getIcon(), new AttachmentsMenuPage(this, type)));
+        for (CatalogManifestEntry type : attachmentManager.getManifests()) {
+            boolean hasAttachments = attachmentManager.getCatalog(type.getCatalog()).stream()
+                .anyMatch(a -> GameManager.instance().isAllowed(a.getRarity()));
+            if (hasAttachments) addEntry(new SubpageEntry(type.getMenuIcon(), new AttachmentsMenuPage(this, type)));
         }
 
         setCenterEntry(new RarityScoreEntry());

@@ -1,9 +1,8 @@
 package io.github.duckysmacky.guncore.server.menu.pages.dynamic;
 
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.KitEntry;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionEntry;
+import io.github.duckysmacky.guncore.common.config.registry.CatalogManifestEntry;
 import io.github.duckysmacky.guncore.server.game.EquipmentController;
 import io.github.duckysmacky.guncore.server.game.EquipmentManager;
 import io.github.duckysmacky.guncore.server.game.GameManager;
@@ -16,11 +15,10 @@ import java.util.Comparator;
 import java.util.List;
 
 public class KitsMenuPage extends DynamicMenuPage {
-    public KitsMenuPage(BaseMenuPage parent, MenuSectionEntry kitClass) {
-        super(kitClass.getName(), parent, 9, 9);
+    public KitsMenuPage(BaseMenuPage parent, CatalogManifestEntry kitClass) {
+        super(kitClass.getDisplayName(), parent, 9, 9);
 
-        List<KitEntry> kits = ConfigManager.instance().getCatalogManager().<KitEntry>getCatalog(CatalogType.KITS).stream()
-            .filter(kit -> kit.getKitClass().equals(kitClass.getId()))
+        List<KitEntry> kits = ConfigManager.instance().getKitCatalogManager().getCatalog(kitClass.getCatalog()).stream()
             .filter(kit -> GameManager.instance().isAllowed(kit.getRarity()))
             .sorted(Comparator.comparingInt(kit -> kit.getTier().sortOrder))
             .toList();
