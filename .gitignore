@@ -28,3 +28,5 @@ forge*changelog.txt
 
 .worktrees/
 .context/
+mods/
+example_config/guncore/stats.db
