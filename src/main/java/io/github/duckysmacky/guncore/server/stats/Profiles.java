@@ -25,7 +25,7 @@ public final class Profiles {
         ServerPlayer senderPlayer = source.getPlayer();
 
         if (self && senderPlayer == null) {
-            source.sendFailure(Component.literal("Console must specify a player: /game stats <player>"));
+            source.sendFailure(Component.literal("Console must specify a player: /guncore stats <player>"));
             return;
         }
 
