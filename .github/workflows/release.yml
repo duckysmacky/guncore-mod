@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*-1.20.1']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - run: ./gradlew build
+
+      # tag v1.0.0-1.20.1 -> version 1.0.0, notes from the "## v1.0.0" changelog section
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${VERSION%-*}"
+          awk -v header="## v$VERSION" '$0 == header { found = 1; next } /^## / { found = 0 } found' CHANGELOG.md > notes.md
+          test -s notes.md
+          gh release create "$GITHUB_REF_NAME" "build/libs/guncore-1.20.1-$VERSION.jar" \
+            --draft --notes-file notes.md --title "v$VERSION for 1.20.1"
