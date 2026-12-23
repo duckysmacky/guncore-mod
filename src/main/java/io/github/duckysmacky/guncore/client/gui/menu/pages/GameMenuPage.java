@@ -106,7 +106,7 @@ public class GameMenuPage extends StaticMenu {
                 .addLoreLine("&7Set every online player's spawnpoint to their current location")
                 .addLoreLine("&7Puts them in survival mode and places bedrock underneath")
                 .getItemStack(),
-            p -> CommandExecutor.execute("game spawnpoint_all")
+            p -> CommandExecutor.execute("guncore spawnpoint_all")
         ), 3, 5);
 
         addEntry(new ActionEntry(

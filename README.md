@@ -65,30 +65,34 @@ Guncore has no weapon mod dependency. Guns and ammo are plain item registry IDs 
 
 ## Commands
 
-- `/menu` - opens the equipment/game GUI
+All commands live under `/guncore`:
+
+- `/guncore menu` - opens the equipment/game GUI
+- `/guncore stats [player]` - opens the profile of yourself or another player (online or offline); the console gets a chat printout
+- `/guncore help` - prints the full command list
+- `/guncore game <start|end|reset|pause>` - (ops) controls the current round
+- `/guncore getitemnbt` - (ops) prints the held item's id, damage and NBT in chat, in the same format as the `nbtData` field of the item catalogs
 - `/guncore config_reload` - (ops) reloads config from disk without a restart and refreshes every player's menu
 - `/guncore location add <map> <name> [<x> <y> <z>]` - (ops) adds an entry to `catalog/locations/<map>.json` and refreshes the menus. Uses your position when no coordinates are given (`~` works). Wrap a name with spaces in double quotes, e.g. `"Main Spawn"`. The command rewrites that map's file, so anything in it that is not a regular location field (e.g. unknown keys) is dropped
 - `/guncore kits save <id>` - (ops) saves your inventory (main, armor, offhand) as a kit in `kits.json`, replacing a kit with the same id. Empty slots are not saved
 - `/guncore kits list` - (ops) lists all kit ids
 - `/guncore kits give <id> [player]` - (ops) gives a kit to you or the given player (see [`kits.json`](#kitsjson))
 - `/guncore kits delete <id>` - (ops) deletes a kit from `kits.json`
-- `/getitemnbt` - (ops) prints the held item's id, damage and NBT in chat, in the same format as the `nbtData` field of the item catalogs
-- `/game start|end|reset|pause` - controls the current round
-- `/game mode <ffa|tdm|hostage>` / `/game mode_variant <time|lives|kills>` - sets gamemode and win condition
-- `/game kills|lives|deaths <add|remove|set> <player> <amount>` - edits player stats
-- `/game equipment <kits|builder>` - switches the equipment selection system (default `builder`; global, saved in `settings.json`, can't be changed during a round)
-- `/game loadout_system <flexible|rarity_score>` - switches how loadouts are limited (default `flexible`, see [Rarity Score system](#rarity-score-system))
-- `/game mythics <true|false>` - enables or disables mythic items and kits (default enabled); disabled mythics are hidden from the menus and can't be equipped
-- `/game announce_equipment <true|false>` - enables or disables chat announcements telling the other players what a player selected (default enabled)
-- `/game same_equipment <true|false>` - allows or forbids selecting the same item in several build-a-class slots (default forbidden)
-- `/game world <gamerule> <true|false>` - sets a world gamerule from `world.gamerules` (saved to `settings.json`); `/game world setup` resets them to defaults and applies them
-- `/game kill_only_lives <true|false>` - toggles whether only player-caused kills cost a life (vs. all deaths)
-- `/game item_pickup <true|false>` - toggles whether players can pick up items (default `true`; useful when other mods still drop items)
-- `/game item_cleanup <true|false>` - toggles automatic removal of all dropped items and falling blocks every `world.itemCleanupIntervalSec` seconds (default `false`)
-- `/game clear_items` - removes all dropped items and falling blocks once (same as the Clear item drops button)
-- `/game spawnpoint [player]` / `/game spawnpoint_all` - sets spawnpoint, survival mode, and bedrock under the target(s)
-- `/game scoreboard` / `/game teams` - prints current stats/team rosters
-- `/game stats [player]` - opens the profile of yourself or another player (online or offline); the console gets a chat printout. The only `/game` subcommand available to non-ops
+- `/guncore mode <ffa|tdm|hostage>` / `/guncore mode_variant <time|lives|kills>` - (ops) sets gamemode and win condition
+- `/guncore kills|lives|deaths <add|remove|set> <player> <amount>` - (ops) edits player stats
+- `/guncore register_kill <victim> [killer]` - (ops) registers a kill and a death
+- `/guncore equipment <kits|builder>` - (ops) switches the equipment selection system (default `builder`; global, saved in `settings.json`, can't be changed during a round)
+- `/guncore loadout_system <flexible|rarity_score>` - (ops) switches how loadouts are limited (default `flexible`, see [Rarity Score system](#rarity-score-system))
+- `/guncore mythics <true|false>` - (ops) enables or disables mythic items and kits (default enabled); disabled mythics are hidden from the menus and can't be equipped
+- `/guncore announce_equipment <true|false>` - (ops) enables or disables chat announcements telling the other players what a player selected (default enabled)
+- `/guncore same_equipment <true|false>` - (ops) allows or forbids selecting the same item in several build-a-class slots (default forbidden)
+- `/guncore world <gamerule> <true|false>` - (ops) sets a world gamerule from `world.gamerules` (saved to `settings.json`); `/guncore world setup` resets them to defaults and applies them
+- `/guncore kill_only_lives <true|false>` - (ops) toggles whether only player-caused kills cost a life (vs. all deaths)
+- `/guncore item_pickup <true|false>` - (ops) toggles whether players can pick up items (default `true`; useful when other mods still drop items)
+- `/guncore item_cleanup <true|false>` - (ops) toggles automatic removal of all dropped items and falling blocks every `world.itemCleanupIntervalSec` seconds (default `false`)
+- `/guncore clear_items` - (ops) removes all dropped items and falling blocks once (same as the Clear item drops button)
+- `/guncore spawnpoint [player]` / `/guncore spawnpoint_all` - (ops) sets spawnpoint, survival mode, and bedrock under the target(s)
+- `/guncore scoreboard` / `/guncore teams` - (ops) prints current stats/team rosters
 
 Run `/guncore help` in-game for the full up-to-date list.
 
@@ -96,13 +100,13 @@ Items handed out by the equipment menu (guns, ammo, attachments, build-a-class i
 
 ## Player profiles
 
-Every player has a persistent profile, opened from the player head in the middle of the main menu or with `/game stats`. It shows:
+Every player has a persistent profile, opened from the player head in the middle of the main menu or with `/guncore stats`. It shows:
 
 - **Stats** - games played, wins, losses, win rate, kills, deaths, K/D
 - **Records** - most kills in a round, best kill streak, times MVP (top player of a round), time played, average kills per round
 - **Favorites** - top 5 game modes, kits, weapons (primary and secondary), attachments, equipment and armor
 
-Stats are saved only when a round **ends** (`/game end` or a win condition), never on `/game reset`. Favorites count the equipment a player had selected when the round **started**, so browsing items before the round doesn't count. In team modes everyone on the winning team gets a win; players on no team and everyone else get a loss.
+Stats are saved only when a round **ends** (`/guncore game end` or a win condition), never on `/guncore game reset`. Favorites count the equipment a player had selected when the round **started**, so browsing items before the round doesn't count. In team modes everyone on the winning team gets a win; players on no team and everyone else get a loss.
 
 The gold block on the profile page (between Stats and Records) opens the **global stats** menu: one button per stat and record showing the top 10 players on the server, plus the 10 most picked kits, weapons, attachments, game modes and equipment across all players. Win rate, K/D and average kills per round only rank players with at least 5 games.
 
@@ -186,7 +190,7 @@ The kits Guncore gives out: a JSON **array**, one object per kit, ids must be un
 ```
 
 - `inventory` keys are `"<line>:<column>"`: line `0` is the hotbar, `1` the storage row right above it, `3` the top row; columns go `1` (left) to `9` (right).
-- Items have an `id` (item registry name) and `amount`; `damage` (metadata) and `nbtData` (SNBT, see `/getitemnbt`) are optional.
+- Items have an `id` (item registry name) and `amount`; `damage` (metadata) and `nbtData` (SNBT, see `/guncore getitemnbt`) are optional.
 - `inventory`, `armor` pieces and `offhand` are all optional. Slots a kit doesn't define are left untouched when it's given, unless `kitsOverrideInventory` is on in `config.json`.
 - Invalid slot keys and unknown item ids are logged on load and skipped when the kit is given.
 
@@ -197,14 +201,14 @@ Created with defaults on first start and rewritten whenever a setting is changed
 - `game.mode` (`FFA`, `TDM`, `HOSTAGE`), `game.variant` (`TIME`, `LIVES`, `KILLS`) and `game.killOnlyLifeLoss` - the current game mode, win condition and life loss rule.
 - `game.ffa` / `game.tdm` / `game.hostage` - per-gamemode `roundLengthSec`, `startingLives`, `killTarget`. Editable in the file or in-game: click the value in Menu -> Settings -> Game and type the new number in chat (round time in minutes; send `cancel` to abort).
 - `game.statsByUsername` - keys lifetime stats by username instead of account UUID, so the same name gets the same stats on `online-mode` true and false servers (`false` by default). Existing stats are merged by name on the next server start, so restart after enabling it; turning it off doesn't split them back.
-- `equipment.mode` (`kits` or `builder`) - updated by `/game equipment`.
-- `equipment.mythicsEnabled` - whether mythic items and kits can be selected, updated by `/game mythics`.
-- `equipment.announceEquipment` - whether every equipment selection is announced to the other players (`true` by default), updated by `/game announce_equipment`.
+- `equipment.mode` (`kits` or `builder`) - updated by `/guncore equipment`.
+- `equipment.mythicsEnabled` - whether mythic items and kits can be selected, updated by `/guncore mythics`.
+- `equipment.announceEquipment` - whether every equipment selection is announced to the other players (`true` by default), updated by `/guncore announce_equipment`.
 - `equipment.maxAttachments` - how many attachments a player can select (`3` by default). Editable in Menu -> Settings -> Equipment.
-- `equipment.loadoutSystem` (`flexible` or `rarity_score`) - updated by `/game loadout_system`.
+- `equipment.loadoutSystem` (`flexible` or `rarity_score`) - updated by `/guncore loadout_system`.
 - `equipment.rarityPreset` / `equipment.rarityPresets` - the selected and all available rarity score presets, see [Rarity Score system](#rarity-score-system).
 - `equipment.buildPreset` - the selected preset from `menus/equipment_slots.json` (`default` by default), see [Build-a-class presets](#build-a-class-presets). Selected in Menu -> Settings -> Equipment (builder mode only).
-- `equipment.allowSameEquipment` - whether the same item (according to `sameItemDetection` in `config.json`) can be selected in several build-a-class slots (`false` by default), updated by `/game same_equipment` and the toggle in Menu -> Settings -> Equipment.
+- `equipment.allowSameEquipment` - whether the same item (according to `sameItemDetection` in `config.json`) can be selected in several build-a-class slots (`false` by default), updated by `/guncore same_equipment` and the toggle in Menu -> Settings -> Equipment.
 - `world.itemPickup` - whether players can pick up items (`true` by default).
 - `world.itemCleanup` / `world.itemCleanupIntervalSec` - whether all dropped items are removed automatically (`false` by default) and how often, in seconds (`30` by default).
 - `world.gamerules` - gamerules (`true`/`false`). Applied to the world on server start and on `/guncore config_reload`. `keepInventory` is always forced to `true` and is not configurable.
@@ -319,7 +323,7 @@ Optional `ammoNbtData` applies SNBT to the issued ammo stack. For a 30-round Mod
 
 ## Equipment modes
 
-Switch with `/game equipment <kits|builder>` (ops, not during a round). `/menu` -> Equipment opens the menu of the active mode.
+Switch with `/guncore equipment <kits|builder>` (ops, not during a round). `/guncore menu` -> Equipment opens the menu of the active mode.
 
 - **kits**: a kit from `kits.json`, a primary + secondary weapon (Weapons -> Primary/Secondary) and a gadget from `kit-gadgets.json`.
 - **builder** (default): pick every slot yourself - primary weapon, secondary weapon, an armor set, and the active preset's slots under **Equipment** (see [Build-a-class presets](#build-a-class-presets)). "Restore selection" gives back everything you selected (e.g. after a round), "Reset selection" removes it all and frees the rarity score. Mythic weapons are meant to need both "Mythic Weapon Voucher" items (one from gadgets, one from utility), this is not enforced by the mod.
@@ -380,7 +384,7 @@ Both modes have an **Attachments** button (kits: Weapons -> between primary and 
 
 ### Rarity Score system
 
-With `/game loadout_system rarity_score` every pick costs points by its rarity, and a loadout can't go over the max score of the active equipment mode. Picks that would go over it are denied, and each accepted pick shows the loadout's score in chat. The equipment menus also show the current score in the middle of the top row. With `flexible` (default) there are no limits. Turning mythics off (`/game mythics false`) works with both systems.
+With `/guncore loadout_system rarity_score` every pick costs points by its rarity, and a loadout can't go over the max score of the active equipment mode. Picks that would go over it are denied, and each accepted pick shows the loadout's score in chat. The equipment menus also show the current score in the middle of the top row. With `flexible` (default) there are no limits. Turning mythics off (`/guncore mythics false`) works with both systems.
 
 - **Kit-based**: the kit, both weapons and the kit gadget count. Picking a kit only replaces the previous kit's cost: the previous kit's slots are emptied, the new kit is given, then the selected weapons, gadget and attachments are given back on top.
 - **Build-a-class**: every slot counts; replacing a slot only counts the new item.

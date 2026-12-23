@@ -11,7 +11,7 @@ public class GameruleToggleEntry extends ToggleButtonEntry {
     public GameruleToggleEntry(BaseMenu menu, String gamerule) {
         super(menu,
             () -> ClientGameInfo.instance().getGamerule(gamerule),
-            (player, state) -> CommandExecutor.execute("game world " + gamerule + " " + state)
+            (player, state) -> CommandExecutor.execute("guncore world " + gamerule + " " + state)
         );
     }
 }

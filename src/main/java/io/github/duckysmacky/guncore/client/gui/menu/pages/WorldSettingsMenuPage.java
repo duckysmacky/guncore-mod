@@ -92,7 +92,7 @@ public class WorldSettingsMenuPage extends StaticMenu {
                 .addLoreLine("&7Automatically setup world settings")
                 .addLoreLine("&7Sets up teams, game rules and other")
                 .getItemStack(),
-            p -> CommandExecutor.execute("game world setup")
+            p -> CommandExecutor.execute("guncore world setup")
         ), 4, 1);
 
         addEntry(new ActionEntry(
@@ -116,7 +116,7 @@ public class WorldSettingsMenuPage extends StaticMenu {
                 .setName("&f&lClear item drops")
                 .addLoreLine("&7Remove all of the dropped items and falling blocks")
                 .getItemStack(),
-            p -> CommandExecutor.execute("game clear_items")
+            p -> CommandExecutor.execute("guncore clear_items")
         ), 4, 4);
     }
 }

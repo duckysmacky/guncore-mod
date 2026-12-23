@@ -25,7 +25,7 @@ public final class Profiles {
         boolean self = targetName == null || targetName.isEmpty();
 
         if (self && !(sender instanceof EntityPlayerMP)) {
-            message(sender, "&cConsole must specify a player: /game stats <player>");
+            message(sender, "&cConsole must specify a player: /guncore stats <player>");
             return;
         }
 

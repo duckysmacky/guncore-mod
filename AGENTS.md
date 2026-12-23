@@ -33,8 +33,7 @@ Single mod, source split by side under `io.github.duckysmacky.guncore`:
 - `common/` - shared code. `config/`, `game/` (enums/DTOs: `GameMode`, `GameState`, `Team`, `EquipmentMode`, 
 `PlayerStats`, `CommandExecutor`), `network/` (packets), `util/`.
 - `server/` - authoritative game logic: `GameManager` (round state machine, teams, stats, lives), 
-`EquipmentManager`/`EquipmentController` (giving kits/builds/guns to players), `commands/` (`/game`, `/guncore`,
-`/menu`), `events/ServerEventHandler`.
+`EquipmentManager`/`EquipmentController` (giving kits/builds/guns to players), `commands/` (`/guncore`), `events/ServerEventHandler`.
 - `client/` - GUI menu (`gui/menu`: `MenuManager`/`MenuGui` + one `*MenuPage` per screen built from `entries/`), 
 HUD overlays (`gui/hud`), keybinds, `game/ClientGameInfo` (client mirror of server state). `ClientProxy` vs `CommonProxy`
 are wired via `@SidedProxy` in `GuncoreMod`.
@@ -45,11 +44,11 @@ are wired via `@SidedProxy` in `GuncoreMod`.
 - `game.json` (`GameConfig`) is server-side only and is written back on load to fill missing fields, and on `setEquipmentMode` (equipment mode persists across restarts).
 - Catalogs are split between flat `Registry`s (`common/config/registry/`, `CatalogType`: `kit-gadgets.json`, `armor.json`, synced via `SyncRegistryPacket`) and manifest-backed `ManifestRegistry`s (`catalog/<name>.json` + `catalog/<name>/*.json`: equipment, locations, primary/secondary weapons, attachments, kits, synced via `SyncManifestRegistryPacket`). `ConfigManager` loads them in order before parsing `menus/equipment_slots.json` (`BuildSlot`).
 - All packets are registered in `PacketHandler.init()`; the `packetId++` order defines the wire IDs, so client and server must run the same mod version and new packets must be appended consistently. Each packet is a nested `Handler` class and does its work in `addScheduledTask` on the world thread.
-- GUI actions are mostly implemented by sending a packet or a command string: `CommandExecutor.execute()` runs the command directly on a server, or sends `ExecuteCommandPacket` from a client, which the server runs **as the server**. New GUI features usually mean either a new packet or a new `/game` subcommand.
+- GUI actions are mostly implemented by sending a packet or a command string: `CommandExecutor.execute()` runs the command directly on a server, or sends `ExecuteCommandPacket` from a client, which the server runs **as the server**. New GUI features usually mean either a new packet or a new `/guncore` subcommand.
 
 ### Equipment modes
 
-`EquipmentMode.KITS` (kit + primary + secondary + kit gadget) vs `BUILDER` (build-a-class: weapon/lethal/tactical/gadget/2 utilities/consumable/armor), switched via `/game equipment`, not allowed while a round is running. Builder mode puts base items into the last inventory column (indexes 8, 17, 26, 35).
+`EquipmentMode.KITS` (kit + primary + secondary + kit gadget) vs `BUILDER` (build-a-class: weapon/lethal/tactical/gadget/2 utilities/consumable/armor), switched via `/guncore equipment`, not allowed while a round is running. Builder mode puts base items into the last inventory column (indexes 8, 17, 26, 35).
 
 ### Kits
 
@@ -58,4 +57,4 @@ are wired via `@SidedProxy` in `GuncoreMod`.
 ## Gotchas
 
 - Dev-environment code uses MCP names; `reobfJar` remaps to SRG for production. Test the built jar (not only `runClient`) before releasing if you touch reflection or obfuscated names.
-- Tab completion and permission checks for commands are implemented per command class in `server/commands/`; new `/game` / `/guncore` subcommands need both.
+- Tab completion and permission checks for commands are implemented in `server/commands/`; new `/guncore` subcommands need both.

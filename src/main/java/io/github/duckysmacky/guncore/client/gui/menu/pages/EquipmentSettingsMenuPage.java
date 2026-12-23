@@ -36,7 +36,7 @@ public class EquipmentSettingsMenuPage extends StaticMenu {
                 .addLoreLine("&7Players choose from premade kits")
                 .addLoreLine("&7Global setting, can't be changed during a round")
                 .getItemStack(),
-            p -> CommandExecutor.execute("game equipment " + EquipmentMode.KITS.id),
+            p -> CommandExecutor.execute("guncore equipment " + EquipmentMode.KITS.id),
             () -> ClientGameInfo.instance().getEquipmentMode() == EquipmentMode.KITS
         ), 1, 1);
 
@@ -46,7 +46,7 @@ public class EquipmentSettingsMenuPage extends StaticMenu {
                 .addLoreLine("&7Players put together their own loadout")
                 .addLoreLine("&7Global setting, can't be changed during a round")
                 .getItemStack(),
-            p -> CommandExecutor.execute("game equipment " + EquipmentMode.BUILDER.id),
+            p -> CommandExecutor.execute("guncore equipment " + EquipmentMode.BUILDER.id),
             () -> ClientGameInfo.instance().getEquipmentMode() == EquipmentMode.BUILDER
         ), 1, 2);
 
@@ -107,7 +107,7 @@ public class EquipmentSettingsMenuPage extends StaticMenu {
                 .setName("&f&l" + LoadoutSystem.FLEXIBLE.display)
                 .addLoreLine("&7Any items can be combined into a loadout")
                 .getItemStack(),
-            p -> CommandExecutor.execute("game loadout_system " + LoadoutSystem.FLEXIBLE.id),
+            p -> CommandExecutor.execute("guncore loadout_system " + LoadoutSystem.FLEXIBLE.id),
             () -> ClientGameInfo.instance().getLoadoutSystem() == LoadoutSystem.FLEXIBLE
         ), 1, 4);
 
@@ -117,7 +117,7 @@ public class EquipmentSettingsMenuPage extends StaticMenu {
                 .addLoreLine("&7Every item costs a rarity score, a loadout can't go over the max score")
                 .addLoreLine("&7Scores come from the selected rarity preset")
                 .getItemStack(),
-            p -> CommandExecutor.execute("game loadout_system " + LoadoutSystem.RARITY_SCORE.id),
+            p -> CommandExecutor.execute("guncore loadout_system " + LoadoutSystem.RARITY_SCORE.id),
             () -> ClientGameInfo.instance().getLoadoutSystem() == LoadoutSystem.RARITY_SCORE
         ), 1, 5);
 
