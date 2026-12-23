@@ -1,28 +1,28 @@
 {
   "default": [
     {
-      "type": "single",
-      "catalog": "lethals"
+      "type": "catalog",
+      "catalogs": ["lethals"]
     },
     {
-      "type": "single",
-      "catalog": "tacticals"
+      "type": "catalog",
+      "catalogs": ["tacticals"]
     },
     {
-      "type": "single",
-      "catalog": "gadgets"
+      "type": "catalog",
+      "catalogs": ["gadgets"]
     },
     {
-      "type": "single",
-      "catalog": "utility"
+      "type": "catalog",
+      "catalogs": ["utility"]
     },
     {
-      "type": "single",
-      "catalog": "utility"
+      "type": "catalog",
+      "catalogs": ["utility"]
     },
     {
-      "type": "single",
-      "catalog": "consumables"
+      "type": "catalog",
+      "catalogs": ["consumables"]
     },
     {
       "name": "Base items",
@@ -61,27 +61,27 @@
   ],
   "default_flex": [
     {
-      "type": "single",
-      "catalog": "lethals"
+      "type": "catalog",
+      "catalogs": ["lethals"]
     },
     {
-      "type": "single",
-      "catalog": "tacticals"
+      "type": "catalog",
+      "catalogs": ["tacticals"]
     },
     {
-      "type": "single",
-      "catalog": "gadgets"
+      "type": "catalog",
+      "catalogs": ["gadgets"]
     },
     {
       "type": "flex"
     },
     {
-      "type": "single",
-      "catalog": "utility"
+      "type": "catalog",
+      "catalogs": ["utility"]
     },
     {
-      "type": "single",
-      "catalog": "consumables"
+      "type": "catalog",
+      "catalogs": ["consumables"]
     },
     {
       "name": "Base items",
@@ -120,36 +120,36 @@
   ],
   "modern": [
     {
-			"name": "Grenades",
-			"description": "Both grenade types",
-      "type": "multiple",
-      "catalog": ["lethals", "tacticals"]
+      "name": "Grenades",
+      "description": "Both grenade types",
+      "type": "catalog",
+      "catalogs": ["lethals", "tacticals"]
     },
     {
-			"name": "Grenades",
-			"description": "Both grenade types",
-      "type": "multiple",
-      "catalog": ["lethals", "tacticals"]
+      "name": "Grenades",
+      "description": "Both grenade types",
+      "type": "catalog",
+      "catalogs": ["lethals", "tacticals"]
     },
     {
-			"name": "Gadget",
-      "type": "single",
-      "catalog": "gadgets"
+      "name": "Gadget",
+      "type": "catalog",
+      "catalogs": ["gadgets"]
     },
     {
-			"name": "Utility",
-      "type": "multiple",
-      "catalog": ["gadgets", "utility"]
+      "name": "Utility",
+      "type": "catalog",
+      "catalogs": ["gadgets", "utility"]
     },
     {
-			"name": "Assistance",
-      "type": "multiple",
-      "catalog": ["utility", "consumables"]
+      "name": "Assistance",
+      "type": "catalog",
+      "catalogs": ["utility", "consumables"]
     },
     {
-			"name": "Consumable",
-      "type": "single",
-      "catalog": "consumables"
+      "name": "Consumable",
+      "type": "catalog",
+      "catalogs": ["consumables"]
     },
     {
       "name": "Base items",
@@ -242,25 +242,25 @@
   ],
   "lite": [
     {
-			"name": "Grenades",
-			"description": "Both grenade types",
-      "type": "multiple",
-      "catalog": ["lethals", "tacticals"]
+      "name": "Grenades",
+      "description": "Both grenade types",
+      "type": "catalog",
+      "catalogs": ["lethals", "tacticals"]
     },
     {
-			"name": "Grenades",
-			"description": "Both grenade types",
-      "type": "multiple",
-      "catalog": ["lethals", "tacticals"]
+      "name": "Grenades",
+      "description": "Both grenade types",
+      "type": "catalog",
+      "catalogs": ["lethals", "tacticals"]
     },
     {
-			"name": "Extra utility",
-      "type": "multiple",
-      "catalog": ["utility", "consumables"]
+      "name": "Extra utility",
+      "type": "catalog",
+      "catalogs": ["utility", "consumables"]
     },
     {
-      "type": "single",
-      "catalog": "consumables"
+      "type": "catalog",
+      "catalogs": ["consumables"]
     },
     {
       "name": "Base items",

@@ -1,0 +1,47 @@
+[
+  {
+    "catalog": "lethals",
+    "enabled": true,
+    "name": "Lethals",
+    "icon": "minecraft:tnt",
+    "description": [
+      "&7Explosives and items made to kill"
+    ]
+  },
+  {
+    "catalog": "tacticals",
+    "enabled": true,
+    "name": "Tacticals",
+    "icon": "minecraft:ender_eye",
+    "description": [
+      "&7Debuff and utility grenades"
+    ]
+  },
+  {
+    "catalog": "gadgets",
+    "enabled": true,
+    "name": "Gadgets",
+    "icon": "minecraft:diamond_pickaxe",
+    "description": [
+      "&7The main special item of your class"
+    ]
+  },
+  {
+    "catalog": "utility",
+    "enabled": true,
+    "name": "Utility",
+    "icon": "minecraft:compass",
+    "description": [
+      "&7A helpful utility item"
+    ]
+  },
+  {
+    "catalog": "consumables",
+    "enabled": true,
+    "name": "Consumables",
+    "icon": "minecraft:golden_apple",
+    "description": [
+      "&7Healing, food, blocks and other single-use items"
+    ]
+  }
+]
