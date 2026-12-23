@@ -6,8 +6,9 @@ This file provides guidance to agents when working with code in this repository.
 
 Guncore is a Forge mod (Minecraft 1.12.2, Java 8, ForgeGradle 3) that adds a game-control layer for gun PVP servers: 
 rounds (FFA / TDM / Hostage), equipment selection (kits or build-a-class), stats, HUD and an in-game GUI menu. It 
-adds no guns itself; it references weapon items from any weapon mod by ID (Vic's Modern Warfare 2.0 in the examples). Kits are its own (`config/guncore/kits.json`, `server/kits/`). See `README.md`
-for the player/admin-facing config and command docs (keep it in sync when changing commands or JSON formats).
+adds no guns itself; it references weapon items from any weapon mod by ID (Vic's Modern Warfare 2.0 in the examples). Kits are its own (`config/guncore/kits.json`, `server/kits/`). The player/admin-facing config and command docs
+are in the GitHub wiki (cloned at `../guncore-mod.wiki`), shared by both versions; keep it in sync when changing commands or
+JSON formats. `media/DESCRIPTION.md` is the CurseForge/Modrinth page text.
 
 Two version branches live in this repo: `1.12.2` (this one) and `1.20.1` (separate codebase, TACZ). Do not port code 
 between them blindly.
