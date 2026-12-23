@@ -1,6 +1,5 @@
 package io.github.duckysmacky.guncore.server.game;
 
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
 import io.github.duckysmacky.guncore.common.config.catalog.Rarity;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.AttachmentEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.CatalogEntry;
@@ -45,10 +44,10 @@ public class EquipmentManager {
 
     /** An item picked in an equipment slot; items of the same name from different catalogs are different picks */
     public static class Pick {
-        public final CatalogType catalog;
+        public final String catalog;
         public final ItemEntry item;
 
-        public Pick(CatalogType catalog, ItemEntry item) {
+        public Pick(String catalog, ItemEntry item) {
             this.catalog = catalog;
             this.item = item;
         }
@@ -58,8 +57,8 @@ public class EquipmentManager {
             return idOf(catalog, item.getName());
         }
 
-        public static String idOf(CatalogType catalog, String name) {
-            return catalog.name() + "/" + name;
+        public static String idOf(String catalog, String name) {
+            return catalog.toLowerCase(Locale.ROOT) + "/" + name;
         }
     }
 

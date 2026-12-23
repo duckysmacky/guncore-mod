@@ -2,63 +2,62 @@ package io.github.duckysmacky.guncore.common.config;
 
 import com.google.gson.*;
 import io.github.duckysmacky.guncore.GuncoreMod;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
+import io.github.duckysmacky.guncore.common.config.catalog.EquipmentCatalogManager;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.BaseItemEntry;
+import io.github.duckysmacky.guncore.common.config.registry.CatalogManifestEntry;
+import io.github.duckysmacky.guncore.common.util.ItemUtils;
 
 import java.util.*;
 
-/** An equipment slot of a build-a-class preset, read from {@code config/guncore/menus/build_a_class.json} */
+/** An equipment slot of a build-a-class preset, read from {@code config/guncore/menus/equipment_slots.json} */
 public class BuildSlot {
-    public static final String FILE = "menus/build_a_class.json";
+    public static final String FILE = "menus/equipment_slots.json";
     private static final Gson GSON = new Gson();
     public static final String DEFAULT_PRESET = "default";
-    public static final List<CatalogType> EQUIPMENT_CATALOGS = List.of(
-        CatalogType.LETHALS, CatalogType.TACTICALS, CatalogType.GADGETS,
-        CatalogType.UTILITY, CatalogType.CONSUMABLES, CatalogType.PERKS
-    );
 
-    public enum Kind { SINGLE, MULTIPLE, FLEX, ITEMS }
+    public enum Kind { CATALOG, FLEX, ITEMS }
 
     public final Kind kind;
-    public final List<CatalogType> catalogs;
+    public final List<String> catalogs;
     /** How many items can be selected in this slot */
     public final int max;
     /** Custom display name, null for the name generated from the kind and catalogs */
     public final String name;
+    /** Custom icon item registry id, null for the default icon */
+    public final String icon;
     /** Custom description lines, null for the description generated from the kind and catalogs */
     public final List<String> description;
     /** Items given all at once by an "items" slot */
     public final List<BaseItemEntry> items;
 
-    public BuildSlot(Kind kind, List<CatalogType> catalogs, int max, String name) {
-        this(kind, catalogs, max, name, null, Collections.emptyList());
+    public BuildSlot(Kind kind, List<String> catalogs, int max, String name) {
+        this(kind, catalogs, max, name, null, null, Collections.emptyList());
     }
 
-    public BuildSlot(Kind kind, List<CatalogType> catalogs, int max, String name, List<String> description, List<BaseItemEntry> items) {
+    public BuildSlot(Kind kind, List<String> catalogs, int max, String name, String icon, List<String> description, List<BaseItemEntry> items) {
         this.kind = kind;
         this.catalogs = List.copyOf(catalogs);
         this.max = max;
         this.name = name;
+        this.icon = icon;
         this.description = description == null ? null : List.copyOf(description);
         this.items = List.copyOf(items);
     }
 
-    /** Equipment id used in the config, the catalog file name without the extension */
-    public static String idOf(CatalogType catalog) {
-        return catalog.jsonFile.substring(0, catalog.jsonFile.length() - ".json".length());
+    public boolean hasCatalog(String catalogId) {
+        return catalogId != null && catalogs.stream().anyMatch(c -> c.equalsIgnoreCase(catalogId));
     }
 
-    public static String displayOf(CatalogType catalog) {
-        String id = idOf(catalog);
-        return Character.toUpperCase(id.charAt(0)) + id.substring(1);
+    public static String displayOf(String catalogId) {
+        CatalogManifestEntry manifest = ConfigManager.instance().getEquipmentCatalogManager().getManifest(catalogId);
+        return manifest != null ? manifest.getDisplayName() : CatalogManifestEntry.formatId(catalogId);
     }
 
     private String baseName() {
         if (name != null) return name;
 
         return switch (kind) {
-            case SINGLE -> displayOf(catalogs.get(0));
-            case MULTIPLE -> "Multi-equipment";
+            case CATALOG -> catalogs.size() == 1 ? displayOf(catalogs.get(0)) : "Multi-equipment";
             case ITEMS -> "Items";
             default -> "Flex equipment";
         };
@@ -82,19 +81,19 @@ public class BuildSlot {
     public static Map<String, List<BuildSlot>> createDefault() {
         Map<String, List<BuildSlot>> presets = new LinkedHashMap<>();
         presets.put(DEFAULT_PRESET, List.of(
-            single(CatalogType.LETHALS),
-            single(CatalogType.TACTICALS),
-            single(CatalogType.GADGETS),
-            single(CatalogType.UTILITY),
-            single(CatalogType.UTILITY),
-            single(CatalogType.CONSUMABLES),
-            new BuildSlot(Kind.ITEMS, Collections.emptyList(), 1, "Base items", null, List.of(BaseItemEntry.createExample()))
+            catalog("lethals"),
+            catalog("tacticals"),
+            catalog("gadgets"),
+            catalog("utility"),
+            catalog("utility"),
+            catalog("consumables"),
+            new BuildSlot(Kind.ITEMS, Collections.emptyList(), 1, "Base items", null, null, List.of(BaseItemEntry.createExample()))
         ));
         return presets;
     }
 
-    private static BuildSlot single(CatalogType catalog) {
-        return new BuildSlot(Kind.SINGLE, List.of(catalog), 1, null);
+    private static BuildSlot catalog(String catalog) {
+        return new BuildSlot(Kind.CATALOG, List.of(catalog), 1, null);
     }
 
     /** Config form of the presets, for writing the default file */
@@ -105,10 +104,10 @@ public class BuildSlot {
             for (BuildSlot slot : slots) {
                 Map<String, Object> entry = new LinkedHashMap<>();
                 entry.put("type", slot.kind.name().toLowerCase());
-                if (slot.kind == Kind.SINGLE) entry.put("catalog", idOf(slot.catalogs.get(0)));
-                if (slot.kind == Kind.MULTIPLE) entry.put("catalog", slot.catalogs.stream().map(BuildSlot::idOf).toArray());
+                if (slot.kind == Kind.CATALOG) entry.put("catalogs", slot.catalogs);
                 if (slot.max > 1) entry.put("max", slot.max);
                 if (slot.name != null) entry.put("name", slot.name);
+                if (slot.icon != null) entry.put("icon", slot.icon);
                 if (slot.description != null) entry.put("description", slot.description);
                 if (slot.kind == Kind.ITEMS) entry.put("items", slot.items);
                 list.add(entry);
@@ -119,7 +118,7 @@ public class BuildSlot {
     }
 
     /** Parses the presets, skipping invalid slots with a warning; falls back to the defaults if nothing is left */
-    public static Map<String, List<BuildSlot>> parse(String json) {
+    public static Map<String, List<BuildSlot>> parse(String json, EquipmentCatalogManager catalogManager) {
         Map<String, List<BuildSlot>> presets = new LinkedHashMap<>();
 
         try {
@@ -133,7 +132,7 @@ public class BuildSlot {
                 List<BuildSlot> slots = new ArrayList<>();
                 JsonArray array = preset.getValue().getAsJsonArray();
                 for (int i = 0; i < array.size(); i++) {
-                    BuildSlot slot = parseSlot(preset.getKey(), i + 1, array.get(i));
+                    BuildSlot slot = parseSlot(preset.getKey(), i + 1, array.get(i), catalogManager);
                     if (slot != null) slots.add(slot);
                 }
                 presets.put(preset.getKey(), slots);
@@ -149,25 +148,51 @@ public class BuildSlot {
         return presets;
     }
 
-    private static BuildSlot parseSlot(String preset, int number, JsonElement element) {
-        BuildSlot slot = parseSlotBody(preset, number, element);
+    private static BuildSlot parseSlot(String preset, int number, JsonElement element, EquipmentCatalogManager catalogManager) {
+        BuildSlot slot = parseSlotBody(preset, number, element, catalogManager);
         if (slot == null) return null;
 
-        JsonElement descriptionElement = element.getAsJsonObject().get("description");
-        if (descriptionElement == null) return slot;
+        JsonObject object = element.getAsJsonObject();
+        String icon = parseIcon(preset, number, object.get("icon"));
+        List<String> description = parseDescription(preset, number, object.get("description"));
+        return new BuildSlot(slot.kind, slot.catalogs, slot.max, slot.name, icon, description, slot.items);
+    }
+
+    private static String parseIcon(String preset, int number, JsonElement iconElement) {
+        if (iconElement == null) return null;
+
+        if (!iconElement.isJsonPrimitive() || !iconElement.getAsJsonPrimitive().isString() || iconElement.getAsString().trim().isEmpty()) {
+            warn(preset, "slot #" + number + " has an invalid icon '" + iconElement + "', using the default icon");
+            return null;
+        }
+
+        String icon = iconElement.getAsString().trim();
+        if (ItemUtils.findItemStack(icon).isEmpty()) {
+            warn(preset, "slot #" + number + " has an unknown icon item '" + icon + "', falling back to chest icon");
+        }
+        return icon;
+    }
+
+    private static List<String> parseDescription(String preset, int number, JsonElement descriptionElement) {
+        if (descriptionElement == null) return null;
 
         List<String> description = new ArrayList<>();
-        if (descriptionElement.isJsonArray()) descriptionElement.getAsJsonArray().forEach(line -> description.add(line.getAsString()));
-        else if (descriptionElement.isJsonPrimitive()) description.add(descriptionElement.getAsString());
+        if (descriptionElement.isJsonArray()) {
+            descriptionElement.getAsJsonArray().forEach(line -> {
+                if (line.isJsonPrimitive()) description.add(line.getAsString());
+            });
+        } else if (descriptionElement.isJsonPrimitive()) {
+            description.add(descriptionElement.getAsString());
+        }
 
         if (description.isEmpty()) {
             warn(preset, "slot #" + number + " has an invalid description '" + descriptionElement + "', using the default description");
-            return slot;
+            return null;
         }
-        return new BuildSlot(slot.kind, slot.catalogs, slot.max, slot.name, description, slot.items);
+        return description;
     }
 
-    private static BuildSlot parseSlotBody(String preset, int number, JsonElement element) {
+    private static BuildSlot parseSlotBody(String preset, int number, JsonElement element, EquipmentCatalogManager catalogManager) {
         String where = "slot #" + number;
         if (!element.isJsonObject() || !element.getAsJsonObject().has("type")) {
             warn(preset, where + " has no type, skipping");
@@ -175,11 +200,17 @@ public class BuildSlot {
         }
 
         JsonObject object = element.getAsJsonObject();
+        JsonElement typeElement = object.get("type");
+        if (!typeElement.isJsonPrimitive() || !typeElement.getAsJsonPrimitive().isString()) {
+            warn(preset, where + " has an invalid type '" + typeElement + "', skipping");
+            return null;
+        }
+
         Kind kind = Arrays.stream(Kind.values())
-            .filter(k -> k.name().equalsIgnoreCase(object.get("type").getAsString()))
+            .filter(k -> k.name().equalsIgnoreCase(typeElement.getAsString()))
             .findFirst().orElse(null);
         if (kind == null) {
-            warn(preset, where + " has an unknown type '" + object.get("type").getAsString() + "' (single, multiple, flex, items), skipping");
+            warn(preset, where + " has an unknown type '" + typeElement.getAsString() + "' (catalog, flex, items), skipping");
             return null;
         }
 
@@ -203,28 +234,40 @@ public class BuildSlot {
             }
         }
 
-        if (kind == Kind.FLEX) return new BuildSlot(kind, EQUIPMENT_CATALOGS, max, name);
+        if (kind == Kind.FLEX) {
+            List<String> all = catalogManager.getCatalogIds();
+            if (all.isEmpty()) {
+                warn(preset, where + " is 'flex' but no equipment catalogs are enabled, skipping");
+                return null;
+            }
+            return new BuildSlot(kind, all, max, name);
+        }
         if (kind == Kind.ITEMS) return parseItems(preset, where, object.get("items"), name);
 
         List<String> ids = new ArrayList<>();
-        JsonElement catalogElement = object.get("catalog");
-        if (catalogElement != null && catalogElement.isJsonArray()) catalogElement.getAsJsonArray().forEach(id -> ids.add(id.getAsString()));
-        else if (catalogElement != null && catalogElement.isJsonPrimitive()) ids.add(catalogElement.getAsString());
+        JsonElement catalogsElement = object.get("catalogs");
+        if (catalogsElement != null && catalogsElement.isJsonArray()) {
+            catalogsElement.getAsJsonArray().forEach(id -> {
+                if (id.isJsonPrimitive()) ids.add(id.getAsString());
+            });
+        } else if (catalogsElement != null && catalogsElement.isJsonPrimitive()) {
+            ids.add(catalogsElement.getAsString());
+        }
 
-        List<CatalogType> catalogs = new ArrayList<>();
+        List<String> catalogs = new ArrayList<>();
         for (String id : ids) {
-            CatalogType catalog = EQUIPMENT_CATALOGS.stream().filter(c -> idOf(c).equalsIgnoreCase(id)).findFirst().orElse(null);
-            if (catalog == null) warn(preset, where + " has an unknown catalog '" + id + "' (" + validIds() + "), ignoring it");
-            else if (!catalogs.contains(catalog)) catalogs.add(catalog);
+            String canonical = catalogManager.canonicalId(id);
+            if (canonical == null) {
+                if (catalogManager.isDisabled(id)) warn(preset, where + " references disabled catalog '" + id + "', ignoring it");
+                else warn(preset, where + " has an unknown catalog '" + id + "' (" + validIds(catalogManager) + "), ignoring it");
+            } else if (!catalogs.contains(canonical)) {
+                catalogs.add(canonical);
+            }
         }
 
         if (catalogs.isEmpty()) {
             warn(preset, where + " has no valid catalog, skipping");
             return null;
-        }
-        if (kind == Kind.SINGLE && catalogs.size() > 1) {
-            warn(preset, where + " is 'single' but lists several catalogs, only '" + idOf(catalogs.get(0)) + "' is used");
-            catalogs = catalogs.subList(0, 1);
         }
         return new BuildSlot(kind, catalogs, max, name);
     }
@@ -253,13 +296,12 @@ public class BuildSlot {
             warn(preset, where + " is 'items' but has no valid items, skipping");
             return null;
         }
-        return new BuildSlot(Kind.ITEMS, Collections.emptyList(), 1, name, null, items);
+        return new BuildSlot(Kind.ITEMS, Collections.emptyList(), 1, name, null, null, items);
     }
 
-    private static String validIds() {
-        StringBuilder ids = new StringBuilder();
-        EQUIPMENT_CATALOGS.forEach(c -> ids.append(ids.length() > 0 ? ", " : "").append(idOf(c)));
-        return ids.toString();
+    private static String validIds(EquipmentCatalogManager catalogManager) {
+        List<String> ids = catalogManager.getCatalogIds();
+        return ids.isEmpty() ? "none" : String.join(", ", ids);
     }
 
     private static void warn(String preset, String message) {
@@ -269,14 +311,15 @@ public class BuildSlot {
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof BuildSlot other)) return false;
-        return kind == other.kind && catalogs.equals(other.catalogs) && max == other.max && Objects.equals(name, other.name)
+        return kind == other.kind && catalogs.equals(other.catalogs) && max == other.max
+            && Objects.equals(name, other.name) && Objects.equals(icon, other.icon)
             && Objects.equals(description, other.description)
             && itemNames().equals(other.itemNames());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(kind, catalogs, max, name, description, itemNames());
+        return Objects.hash(kind, catalogs, max, name, icon, description, itemNames());
     }
 
     private List<String> itemNames() {

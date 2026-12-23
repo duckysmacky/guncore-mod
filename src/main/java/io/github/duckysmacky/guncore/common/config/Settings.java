@@ -187,7 +187,7 @@ public class Settings {
         /** Name of the selected entry of {@link #rarityPresets} */
         public String rarityPreset;
         public Map<String, RarityPreset> rarityPresets;
-        /** Name of the selected build-a-class preset from {@code menus/build_a_class.json} */
+        /** Name of the selected build-a-class preset from {@code menus/equipment_slots.json} */
         public String buildPreset;
         /** Whether the same item can be selected in several build-a-class slots */
         public Boolean allowSameEquipment;

@@ -12,12 +12,6 @@ public enum CatalogType implements RegistryType {
     KIT_GADGETS("kit-gadgets.json", ItemEntry.class, ItemEntry::createExample),
     MAIN_WEAPONS("main-weapons.json", GunEntry.class, GunEntry::createExample),
     SECONDARY_WEAPONS("secondary-weapons.json", GunEntry.class, GunEntry::createExample),
-    LETHALS("lethals.json", ItemEntry.class, ItemEntry::createExample),
-    TACTICALS("tacticals.json", ItemEntry.class, ItemEntry::createExample),
-    GADGETS("gadgets.json", ItemEntry.class, ItemEntry::createExample),
-    UTILITY("utility.json", ItemEntry.class, ItemEntry::createExample),
-    CONSUMABLES("consumables.json", ItemEntry.class, ItemEntry::createExample),
-    PERKS("perks.json", ItemEntry.class, ItemEntry::createExample),
     ARMOR("armor.json", ArmorEntry.class, ArmorEntry::createExample),
     LOCATIONS("locations.json", LocationEntry.class, LocationEntry::createExample),
     ATTACHMENTS("attachments.json", AttachmentEntry.class, AttachmentEntry::createExample);

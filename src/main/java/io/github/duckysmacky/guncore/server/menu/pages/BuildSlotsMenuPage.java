@@ -1,9 +1,11 @@
 package io.github.duckysmacky.guncore.server.menu.pages;
 
 import io.github.duckysmacky.guncore.common.config.BuildSlot;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
+import io.github.duckysmacky.guncore.common.config.ConfigManager;
+import io.github.duckysmacky.guncore.common.config.registry.CatalogManifestEntry;
 import io.github.duckysmacky.guncore.common.game.EquipmentType;
 import io.github.duckysmacky.guncore.common.util.ItemStackCustomizer;
+import io.github.duckysmacky.guncore.common.util.ItemUtils;
 import io.github.duckysmacky.guncore.server.game.EquipmentController;
 import io.github.duckysmacky.guncore.server.game.GameManager;
 import io.github.duckysmacky.guncore.server.menu.BaseMenuPage;
@@ -15,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -39,18 +42,18 @@ public class BuildSlotsMenuPage extends DynamicMenuPage {
 
         ItemStackCustomizer icon = new ItemStackCustomizer(iconOf(slot)).setName("&f&l" + name);
         if (slot.description != null) slot.description.forEach(line -> icon.addLoreLine("&7" + line));
-        else icon.addLoreLine(defaultDescription(slot));
+        else defaultDescription(slot).forEach(line -> icon.addLoreLine("&7" + line));
         icon.addLoreLine("&7Select up to &f" + slot.max + (slot.max == 1 ? " &7item" : " &7items"));
         icon.addLoreLine(placementLore(type));
 
         addEntry(new ActionEntry(
             icon.getItemStack(),
-            player -> new BuildSelectionMenuPage(this, type, name, slot.catalogs, slot.max).open(player)
+            player -> BuildSelectionMenuPage.equipment(this, type, name, slot.catalogs, slot.max).open(player)
         ));
     }
 
     private void addItemsSlot(EquipmentType type, BuildSlot slot, String name) {
-        ItemStackCustomizer icon = new ItemStackCustomizer(new ItemStack(Items.DIAMOND))
+        ItemStackCustomizer icon = new ItemStackCustomizer(iconOf(slot))
             .setName("&f&l" + name);
         if (slot.description != null) {
             slot.description.forEach(line -> icon.addLoreLine("&7" + line));
@@ -66,12 +69,16 @@ public class BuildSlotsMenuPage extends DynamicMenuPage {
         ));
     }
 
-    private static String defaultDescription(BuildSlot slot) {
-        return switch (slot.kind) {
-            case SINGLE -> loreOf(slot.catalogs.get(0));
-            case MULTIPLE -> "&7Contains: &f" + slot.catalogs.stream().map(BuildSlot::displayOf).collect(Collectors.joining(", "));
-            default -> "&7Any equipment";
-        };
+    private static List<String> defaultDescription(BuildSlot slot) {
+        if (slot.kind == BuildSlot.Kind.FLEX) return Collections.singletonList("&7Any equipment");
+
+        if (slot.catalogs.size() == 1) {
+            CatalogManifestEntry manifest = ConfigManager.instance().getEquipmentCatalogManager().getManifest(slot.catalogs.get(0));
+            if (manifest != null && !manifest.getDescription().isEmpty()) return manifest.getDescription();
+            return Collections.singletonList("&7Contains: &f" + BuildSlot.displayOf(slot.catalogs.get(0)));
+        }
+
+        return Collections.singletonList("&7Contains: &f" + slot.catalogs.stream().map(BuildSlot::displayOf).collect(Collectors.joining(", ")));
     }
 
     private static String placementLore(EquipmentType type) {
@@ -82,27 +89,16 @@ public class BuildSlotsMenuPage extends DynamicMenuPage {
     }
 
     private static ItemStack iconOf(BuildSlot slot) {
-        if (slot.kind == BuildSlot.Kind.MULTIPLE) return new ItemStack(Blocks.CHEST);
+        if (slot.icon != null) {
+            ItemStack custom = ItemUtils.findItemStack(slot.icon);
+            return custom.isEmpty() ? new ItemStack(Blocks.CHEST) : custom;
+        }
+        if (slot.kind == BuildSlot.Kind.ITEMS) return new ItemStack(Items.DIAMOND);
         if (slot.kind == BuildSlot.Kind.FLEX) return new ItemStack(Blocks.ENDER_CHEST);
-
-        return switch (slot.catalogs.get(0)) {
-            case LETHALS -> new ItemStack(Blocks.TNT);
-            case TACTICALS -> new ItemStack(Items.ENDER_EYE);
-            case GADGETS -> new ItemStack(Items.DIAMOND_PICKAXE);
-            case UTILITY -> new ItemStack(Items.COMPASS);
-            case PERKS -> new ItemStack(Items.EXPERIENCE_BOTTLE);
-            default -> new ItemStack(Items.GOLDEN_APPLE);
-        };
-    }
-
-    private static String loreOf(CatalogType catalog) {
-        return switch (catalog) {
-            case LETHALS -> "&7Explosives and items made to kill";
-            case TACTICALS -> "&7Debuff and utility grenades";
-            case GADGETS -> "&7The main special item of your class";
-            case UTILITY -> "&7A helpful utility item";
-            case PERKS -> "&7Passive bonuses and perks";
-            default -> "&7Healing, food, blocks and other single-use items";
-        };
+        if (slot.catalogs.size() == 1) {
+            CatalogManifestEntry manifest = ConfigManager.instance().getEquipmentCatalogManager().getManifest(slot.catalogs.get(0));
+            if (manifest != null) return manifest.getIconStack();
+        }
+        return new ItemStack(Blocks.CHEST);
     }
 }

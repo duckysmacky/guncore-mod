@@ -3,7 +3,9 @@ package io.github.duckysmacky.guncore.common.config;
 import com.google.gson.Gson;
 import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogManager;
+import io.github.duckysmacky.guncore.common.config.catalog.EquipmentCatalogManager;
 import io.github.duckysmacky.guncore.common.config.menus.MenuSectionManager;
+import io.github.duckysmacky.guncore.common.config.registry.ManifestRegistry;
 import io.github.duckysmacky.guncore.common.config.registry.Registry;
 import io.github.duckysmacky.guncore.server.kits.KitManager;
 
@@ -19,8 +21,10 @@ public class ConfigManager {
     private final Gson gson;
     private final MenuSectionManager menuSectionManager;
     private final CatalogManager catalogManager;
+    private final EquipmentCatalogManager equipmentCatalogManager;
     /** Load order: registries referencing other registries' ids come after them */
     private final List<Registry<?>> registries;
+    private final List<ManifestRegistry<?>> manifestRegistries;
     private Settings settings;
     private ModConfig modConfig;
     private Map<String, List<BuildSlot>> buildPresets;
@@ -29,7 +33,9 @@ public class ConfigManager {
         this.gson = new Gson();
         this.menuSectionManager = new MenuSectionManager();
         this.catalogManager = new CatalogManager();
+        this.equipmentCatalogManager = new EquipmentCatalogManager();
         this.registries = List.of(menuSectionManager, catalogManager);
+        this.manifestRegistries = List.of(equipmentCatalogManager);
         this.settings = Settings.createDefault();
         this.modConfig = ModConfig.createDefault();
         this.buildPresets = BuildSlot.createDefault();
@@ -48,6 +54,7 @@ public class ConfigManager {
         ConfigLoader loader = new ConfigLoader();
 
         registries.forEach(registry -> registry.load(loader));
+        manifestRegistries.forEach(registry -> registry.load(loader));
 
         String settingsJson = loader.readJSON(SETTINGS_FILE, Settings::createDefault);
         Settings parsedSettings = parseConfigJson(settingsJson, Settings.class, Settings::createDefault);
@@ -68,7 +75,10 @@ public class ConfigManager {
             loader.writeJSON(MOD_CONFIG_FILE, modConfig);
         }
 
-        buildPresets = BuildSlot.parse(loader.readJSON(BuildSlot.FILE, () -> BuildSlot.toJson(BuildSlot.createDefault())));
+        buildPresets = BuildSlot.parse(
+            loader.readJSON(BuildSlot.FILE, () -> BuildSlot.toJson(BuildSlot.createDefault())),
+            equipmentCatalogManager
+        );
         if (!buildPresets.containsKey(settings.equipment.buildPreset)) {
             String fallback = buildPresets.containsKey(BuildSlot.DEFAULT_PRESET)
                 ? BuildSlot.DEFAULT_PRESET
@@ -91,6 +101,10 @@ public class ConfigManager {
 
     public CatalogManager getCatalogManager() {
         return catalogManager;
+    }
+
+    public EquipmentCatalogManager getEquipmentCatalogManager() {
+        return equipmentCatalogManager;
     }
 
     public Settings getSettings() {

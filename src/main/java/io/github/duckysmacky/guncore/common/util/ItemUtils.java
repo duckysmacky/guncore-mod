@@ -30,11 +30,13 @@ public class ItemUtils {
     }
 
     public static Item findItem(String registryName) {
-        return ForgeRegistries.ITEMS.getValue(ResourceLocation.parse(registryName));
+        ResourceLocation id = ResourceLocation.tryParse(registryName);
+        return id == null ? null : ForgeRegistries.ITEMS.getValue(id);
     }
 
     public static Block findBlock(String registryName) {
-        return ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse(registryName));
+        ResourceLocation id = ResourceLocation.tryParse(registryName);
+        return id == null ? null : ForgeRegistries.BLOCKS.getValue(id);
     }
 
     public static ItemStack placeholderItem() {

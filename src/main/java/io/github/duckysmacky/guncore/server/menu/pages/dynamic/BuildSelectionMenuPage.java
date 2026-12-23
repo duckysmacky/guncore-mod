@@ -5,6 +5,7 @@ import io.github.duckysmacky.guncore.common.config.ConfigManager;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.CatalogEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.EquippableEntry;
+import io.github.duckysmacky.guncore.common.config.catalog.entries.ItemEntry;
 import io.github.duckysmacky.guncore.common.game.EquipmentType;
 import io.github.duckysmacky.guncore.server.game.EquipmentController;
 import io.github.duckysmacky.guncore.server.game.EquipmentManager;
@@ -30,36 +31,61 @@ import java.util.function.BiConsumer;
  * toggled, up to the slot's max.
  */
 public class BuildSelectionMenuPage extends DynamicMenuPage {
-    public BuildSelectionMenuPage(BaseMenuPage parent, EquipmentType type, String name, List<CatalogType> catalogs, int max) {
-        super(name, parent, 9, 9);
+    private static final String ARMOR_CATALOG = "armor";
 
-        List<Map.Entry<CatalogType, CatalogEntry>> entries = new ArrayList<>();
-        for (CatalogType catalog : catalogs) {
-            for (CatalogEntry entry : ConfigManager.instance().getCatalogManager().<CatalogEntry>getCatalog(catalog)) {
-                EquippableEntry equippable = (EquippableEntry) entry;
-                if (GameManager.instance().isAllowed(equippable.getRarity())) {
-                    entries.add(new AbstractMap.SimpleEntry<>(catalog, entry));
+    private record Option(String catalog, String categoryLabel, CatalogEntry entry) {}
+
+    public static BuildSelectionMenuPage armor(BaseMenuPage parent) {
+        List<Option> options = new ArrayList<>();
+        for (CatalogEntry entry : ConfigManager.instance().getCatalogManager().<CatalogEntry>getCatalog(CatalogType.ARMOR)) {
+            EquippableEntry equippable = (EquippableEntry) entry;
+            if (GameManager.instance().isAllowed(equippable.getRarity())) {
+                options.add(new Option(ARMOR_CATALOG, EquipmentType.ARMOR.display, entry));
+            }
+        }
+        return new BuildSelectionMenuPage(parent, EquipmentType.ARMOR, EquipmentType.ARMOR.display, options, 1, false);
+    }
+
+    public static BuildSelectionMenuPage equipment(BaseMenuPage parent, EquipmentType type, String name, List<String> catalogs, int max) {
+        List<Option> options = new ArrayList<>();
+        for (String catalog : catalogs) {
+            String label = BuildSlot.displayOf(catalog);
+            for (ItemEntry entry : ConfigManager.instance().getEquipmentCatalogManager().getCatalog(catalog)) {
+                if (GameManager.instance().isAllowed(entry.getRarity())) {
+                    options.add(new Option(catalog, label, entry));
                 }
             }
         }
-        entries.sort(Comparator.comparingInt(entry -> ((EquippableEntry) entry.getValue()).getRarity().sortOrder));
+        return new BuildSelectionMenuPage(parent, type, name, options, max, catalogs.size() > 1);
+    }
 
-        boolean showCategory = catalogs.size() > 1;
-        BiConsumer<ServerPlayer, Map.Entry<CatalogType, CatalogEntry>> select = (player, entry) -> {
-            EquipmentController.equipBuildItem(player, type, entry.getKey(), entry.getValue());
+    private BuildSelectionMenuPage(
+        BaseMenuPage parent,
+        EquipmentType type,
+        String name,
+        List<Option> options,
+        int max,
+        boolean showCategory
+    ) {
+        super(name, parent, 9, 9);
+
+        options.sort(Comparator.comparingInt(option -> ((EquippableEntry) option.entry()).getRarity().sortOrder));
+
+        BiConsumer<ServerPlayer, Option> select = (player, option) -> {
+            EquipmentController.equipBuildItem(player, type, option.catalog(), option.entry());
             reopen(player);
         };
 
-        entries.forEach(entry -> {
-            CatalogEntry catalogEntry = entry.getValue();
+        options.forEach(option -> {
+            CatalogEntry catalogEntry = option.entry();
             EquippableEntry equippable = (EquippableEntry) catalogEntry;
-            ItemStack icon = showCategory ? withCategory(catalogEntry.getIcon(), entry.getKey()) : catalogEntry.getIcon();
+            ItemStack icon = showCategory ? withCategory(catalogEntry.getIcon(), option.categoryLabel()) : catalogEntry.getIcon();
             icon = GameManager.instance().withRarityScore(icon, equippable.getRarity());
-            String id = selectionId(type, entry.getKey(), catalogEntry.getName());
+            String id = selectionId(type, option.catalog(), catalogEntry.getName());
 
             addEntry(new ActionEntry(
                 icon,
-                player -> select.accept(player, entry),
+                player -> select.accept(player, option),
                 player -> EquipmentManager.instance().getEquipment(player).isSelected(type, id)
             ));
         });
@@ -69,21 +95,20 @@ public class BuildSelectionMenuPage extends DynamicMenuPage {
             max > 1 ? "&7Deselect everything selected as " + name.toLowerCase() : "&7Deselect your " + name.toLowerCase(),
             player -> EquipmentController.deselect(player, type)
         );
-        setRandomEntry("&7Select a random " + name.toLowerCase(), entries, select);
+        setRandomEntry("&7Select a random " + name.toLowerCase(), options, select);
     }
 
     /** Equipment slot picks are keyed by catalog and name, other slots by name */
-    private static String selectionId(EquipmentType type, CatalogType catalog, String name) {
+    private static String selectionId(EquipmentType type, String catalog, String name) {
         return type.equipmentIndex() >= 0 ? EquipmentManager.Pick.idOf(catalog, name) : name;
     }
 
     /** Adds the category the entry comes from above the rarity line, which is the last lore line of catalog icons */
-    private static ItemStack withCategory(ItemStack icon, CatalogType catalog) {
+    private static ItemStack withCategory(ItemStack icon, String label) {
         CompoundTag display = icon.getOrCreateTagElement("display");
         ListTag lore = display.getList("Lore", Tag.TAG_STRING);
 
-        String type = BuildSlot.displayOf(catalog);
-        String category = ChatFormatting.DARK_GRAY + (type.endsWith("s") ? type.substring(0, type.length() - 1) : type);
+        String category = ChatFormatting.DARK_GRAY + label;
         StringTag categoryTag = StringTag.valueOf(Component.Serializer.toJson(Component.literal(category)));
 
         ListTag withCategory = new ListTag();
