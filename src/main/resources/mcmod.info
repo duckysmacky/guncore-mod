@@ -2,14 +2,14 @@
   {
     "modid": "guncore",
     "name": "Guncore",
-    "description": "Forge mod adding a game-control layer for gun PVP servers: rounds, kits and loadouts, stats, HUD and an in-game menu.",
+    "description": "Game control for gun PVP servers: FFA, Team Deathmatch and Hostage rounds, loadouts, stats, HUD and an in-game menu. Brings no guns of its own.",
     "version": "${version}",
     "mcversion": "${mcversion}",
     "url": "https://github.com/duckysmacky/guncore-mod",
     "updateUrl": "",
     "authorList": ["DuckySmacky"],
     "credits": "Based on the Project-G plugin",
-    "logoFile": "",
+    "logoFile": "icon.png",
     "screenshots": [],
     "dependencies": []
   }
