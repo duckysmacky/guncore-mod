@@ -100,7 +100,7 @@ Every player has a persistent profile, opened from the player head in the middle
 
 - **Stats** - games played, wins, losses, win rate, kills, deaths, K/D
 - **Records** - most kills in a round, best kill streak, times MVP (top player of a round), time played, average kills per round
-- **Favorites** - top 5 game modes, kits, weapons (primary and secondary), attachments, lethals, tacticals, gadgets, utility, consumables and armor
+- **Favorites** - top 5 game modes, kits, weapons (primary and secondary), attachments, equipment and armor
 
 Stats are saved only when a round **ends** (`/game end` or a win condition), never on `/game reset`. Favorites count the equipment a player had selected when the round **started**, so browsing items before the round doesn't count. In team modes everyone on the winning team gets a win; players on no team and everyone else get a loss.
 

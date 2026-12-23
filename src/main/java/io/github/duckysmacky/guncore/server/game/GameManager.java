@@ -812,7 +812,7 @@ public class GameManager {
 
                 if (!kits) {
                     equipment.getAllPicks().values().forEach(picks -> picks.forEach(pick ->
-                        selections.add(new StatsDatabase.Selection(UsageCategory.of(pick.catalog), pick.item.getName()))
+                        selections.add(new StatsDatabase.Selection(UsageCategory.EQUIPMENT, pick.item.getName()))
                     ));
                 }
 
