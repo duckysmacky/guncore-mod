@@ -46,5 +46,6 @@ public final class PacketHandler {
         networkWrapperInstance.registerMessage(SyncSelectionPacket.Handler.class, SyncSelectionPacket.class, packetId++, Side.CLIENT);
         networkWrapperInstance.registerMessage(EquipAttachmentPacket.Handler.class, EquipAttachmentPacket.class, packetId++, Side.SERVER);
         networkWrapperInstance.registerMessage(SyncManifestRegistryPacket.Handler.class, SyncManifestRegistryPacket.class, packetId++, Side.CLIENT);
+        networkWrapperInstance.registerMessage(SyncModConfigPacket.Handler.class, SyncModConfigPacket.class, packetId++, Side.CLIENT);
     }
 }

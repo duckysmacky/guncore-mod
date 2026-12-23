@@ -105,6 +105,14 @@ public class ItemEntry extends CatalogEntry implements EquippableEntry {
         return itemAmount;
     }
 
+    public int getDamage() {
+        return damage;
+    }
+
+    public String getNbtData() {
+        return nbtData;
+    }
+
     /** Ids of the main item and all additional items */
     public List<String> getItemIds() {
         List<String> ids = new ArrayList<>();
@@ -188,6 +196,18 @@ public class ItemEntry extends CatalogEntry implements EquippableEntry {
 
         public String getId() {
             return id;
+        }
+
+        public int getAmount() {
+            return amount;
+        }
+
+        public int getDamage() {
+            return damage;
+        }
+
+        public String getNbtData() {
+            return nbtData;
         }
     }
 }

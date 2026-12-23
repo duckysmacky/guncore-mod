@@ -12,6 +12,7 @@ import io.github.duckysmacky.guncore.common.config.registry.ManifestRegistry;
 import io.github.duckysmacky.guncore.common.config.registry.Registry;
 import io.github.duckysmacky.guncore.common.network.PacketHandler;
 import io.github.duckysmacky.guncore.common.network.packets.LoadConfigPacket;
+import io.github.duckysmacky.guncore.common.network.packets.SyncModConfigPacket;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.common.Loader;
 
@@ -102,6 +103,10 @@ public class ConfigManager {
             loader.writeJSON(MOD_CONFIG_FILE, modConfig);
         }
 
+        if (FMLCommonHandler.instance().getMinecraftServerInstance() != null) {
+            PacketHandler.instance().sendToAll(new SyncModConfigPacket(modConfig));
+        }
+
         buildPresets = BuildSlot.parse(
             loader.readJSON(BuildSlot.FILE, () -> BuildSlot.toJson(BuildSlot.createDefault())),
             equipmentCatalogManager
@@ -162,6 +167,10 @@ public class ConfigManager {
 
     public ModConfig getModConfig() {
         return modConfig;
+    }
+
+    public void setModConfig(ModConfig modConfig) {
+        this.modConfig = ModConfig.withDefaults(modConfig);
     }
 
     public Map<String, List<BuildSlot>> getBuildPresets() {

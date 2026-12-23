@@ -150,9 +150,14 @@ Edit the JSON, then run `/guncore config_reload` (or restart) - the server re-re
 
 ### `config.json`
 
-Options for how the mod itself behaves (as opposed to `settings.json`, which defines the game). Only edited in the file: created with defaults on first start, missing values are filled in on load. Apply changes with `/guncore config_reload` (or a restart).
+Options for how the mod itself behaves (as opposed to `settings.json`, which defines the game). Edited in the file on the server and synced to clients on join and `/guncore config_reload`; created with defaults on first start, missing or invalid values are filled in on load.
 
 - `kitsOverrideInventory` - whether giving a kit clears the whole inventory (main, armor and offhand) first. When `false` (default), only the slots the kit defines are overwritten and the rest of the inventory is left as is.
+- `sameItemDetection` - how two equipment catalog entries are compared to determine whether they are the same item (`item` by default):
+  - `item` - same `itemId`, `damage` and `nbtData` (ignores catalog, entry name, amount and rarity)
+  - `name` - same entry `name` (case-insensitive, ignores catalog)
+  - `exact` - full match on `name`, `rarity`, `itemId`, `itemAmount`, `damage`, `nbtData` and `additionalItems` (ignores catalog)
+  - `catalog` - same catalog and entry `name` (items in different catalogs are always treated as distinct)
 
 ### `kits.json`
 
@@ -198,7 +203,7 @@ Created with defaults on first start and rewritten whenever a setting is changed
 - `equipment.loadoutSystem` (`flexible` or `rarity_score`) - updated by `/game loadout_system`.
 - `equipment.rarityPreset` / `equipment.rarityPresets` - the selected and all available rarity score presets, see [Rarity Score system](#rarity-score-system).
 - `equipment.buildPreset` - the selected preset from `menus/equipment_slots.json` (`default` by default), see [Build-a-class presets](#build-a-class-presets). Selected in Menu -> Settings -> Equipment (builder mode only).
-- `equipment.allowSameEquipment` - whether the same item (from the same catalog) can be selected in several build-a-class slots (`false` by default), updated by `/game same_equipment` and the toggle in Menu -> Settings -> Equipment.
+- `equipment.allowSameEquipment` - whether the same item (according to `sameItemDetection` in `config.json`) can be selected in several build-a-class slots (`false` by default), updated by `/game same_equipment` and the toggle in Menu -> Settings -> Equipment.
 - `world.itemPickup` - whether players can pick up items (`true` by default).
 - `world.itemCleanup` / `world.itemCleanupIntervalSec` - whether all dropped items are removed automatically (`false` by default) and how often, in seconds (`30` by default).
 - `world.gamerules` - gamerules (`true`/`false`). Applied to the world on server start and on `/guncore config_reload`. `keepInventory` is always forced to `true` and is not configurable.
@@ -362,7 +367,7 @@ Catalog ids come from `catalog/equipment.json` (by default `lethals`, `tacticals
 }
 ```
 
-The active preset is `equipment.buildPreset` in `settings.json`, also selectable in Menu -> Settings -> Equipment. Switching presets resets every player's selection and isn't allowed during a round. Unless `equipment.allowSameEquipment` is enabled, an item can't be selected in two slots at once. Items count as the same only if they come from the same catalog: an item with the same name in `utility.json` and `consumables.json` is two different items.
+The active preset is `equipment.buildPreset` in `settings.json`, also selectable in Menu -> Settings -> Equipment. Switching presets resets every player's selection and isn't allowed during a round. Unless `equipment.allowSameEquipment` is enabled, the same item can't be selected in two slots at once (what counts as the same item is configured via `sameItemDetection` in `config.json`).
 
 Every selection list has a "Deselect" button left of "Select random" in the top row: it removes that pick and frees its rarity score. Deselecting a kit empties the kit's slots and gives back the selected weapons, gadget and attachments.
 

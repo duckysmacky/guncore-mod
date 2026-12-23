@@ -2,6 +2,8 @@ package io.github.duckysmacky.guncore.server.game;
 
 import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.BuildSlot;
+import io.github.duckysmacky.guncore.common.config.ConfigManager;
+import io.github.duckysmacky.guncore.common.config.SameItemDetection;
 import io.github.duckysmacky.guncore.common.config.Settings;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.EquippableEntry;
@@ -305,13 +307,14 @@ public final class EquipmentController {
         return max > 1 ? String.format(" &7(%d/%d)", picks.size(), max) : "";
     }
 
-    /** Rejects an item of a catalog already selected in another equipment slot, unless the same equipment is allowed */
+    /** Rejects an item already selected in another equipment slot, unless the same equipment is allowed */
     private static boolean isDuplicate(EntityPlayerMP player, EquipmentType type, EquipmentManager.Pick pick) {
         if (GameManager.instance().isAllowSameEquipment()) return false;
 
+        SameItemDetection detection = ConfigManager.instance().getModConfig().sameItemDetection;
         Optional<EquipmentType> other = EquipmentManager.instance().getEquipment(player).getAllPicks().entrySet().stream()
             .filter(picks -> !type.equals(picks.getKey()))
-            .filter(picks -> picks.getValue().stream().anyMatch(p -> p.id().equals(pick.id())))
+            .filter(picks -> picks.getValue().stream().anyMatch(p -> detection.matches(p.catalog, p.item, pick.catalog, pick.item)))
             .map(Map.Entry::getKey)
             .findFirst();
         if (!other.isPresent()) return false;
