@@ -2,7 +2,7 @@
   {
     "enabled": true,
     "name": "Soldier",
-    "tier": "basic",
+    "rarity": "common",
     "kitId": "assault",
     "iconItemId": "minecraft:iron_helmet",
     "variantIds": [],
@@ -13,7 +13,7 @@
   {
     "enabled": true,
     "name": "Cryo",
-    "tier": "advanced",
+    "rarity": "uncommon",
     "kitId": "cryo",
     "iconItemId": "minecraft:packed_ice",
     "variantIds": [],
@@ -24,7 +24,7 @@
   {
     "enabled": true,
     "name": "Smoke",
-    "tier": "advanced",
+    "rarity": "uncommon",
     "kitId": "smoke",
     "iconItemId": "minecraft:web",
     "variantIds": [],
@@ -35,7 +35,7 @@
   {
     "enabled": true,
     "name": "Breach",
-    "tier": "complex",
+    "rarity": "rare",
     "kitId": "breach",
     "iconItemId": "minecraft:shield",
     "variantIds": [],
@@ -46,7 +46,7 @@
   {
     "enabled": true,
     "name": "Spy",
-    "tier": "complex",
+    "rarity": "rare",
     "kitId": "spy",
     "iconItemId": "minecraft:string",
     "variantIds": [],
@@ -57,7 +57,7 @@
   {
     "enabled": true,
     "name": "Recon",
-    "tier": "professional",
+    "rarity": "epic",
     "kitId": "recon",
     "iconItemId": "minecraft:compass",
     "variantIds": [],
@@ -68,7 +68,7 @@
   {
     "enabled": true,
     "name": "Juggernaut",
-    "tier": "professional",
+    "rarity": "epic",
     "kitId": "juggernaut",
     "iconItemId": "minecraft:diamond_chestplate",
     "variantIds": [],

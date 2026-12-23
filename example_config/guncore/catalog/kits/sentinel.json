@@ -2,7 +2,7 @@
   {
     "enabled": true,
     "name": "Medic",
-    "tier": "basic",
+    "rarity": "common",
     "kitId": "medic",
     "iconItemId": "minecraft:golden_apple",
     "variantIds": [],
@@ -13,7 +13,7 @@
   {
     "enabled": true,
     "name": "Bulldozer",
-    "tier": "advanced",
+    "rarity": "uncommon",
     "kitId": "bulldozer",
     "iconItemId": "minecraft:golden_pickaxe",
     "variantIds": [],
@@ -24,7 +24,7 @@
   {
     "enabled": true,
     "name": "Tech",
-    "tier": "advanced",
+    "rarity": "uncommon",
     "kitId": "tech",
     "iconItemId": "minecraft:observer",
     "variantIds": [],
@@ -35,7 +35,7 @@
   {
     "enabled": true,
     "name": "Engineer",
-    "tier": "complex",
+    "rarity": "rare",
     "kitId": "engineer",
     "iconItemId": "minecraft:shulker_shell",
     "variantIds": [],
@@ -46,7 +46,7 @@
   {
     "enabled": true,
     "name": "Missile",
-    "tier": "professional",
+    "rarity": "epic",
     "kitId": "missile",
     "iconItemId": "minecraft:arrow",
     "variantIds": [],
@@ -57,7 +57,7 @@
   {
     "enabled": true,
     "name": "Artillery",
-    "tier": "professional",
+    "rarity": "epic",
     "kitId": "artillery",
     "iconItemId": "minecraft:spectral_arrow",
     "variantIds": [

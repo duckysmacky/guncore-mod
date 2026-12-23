@@ -2,7 +2,7 @@
   {
     "enabled": true,
     "name": "Hostage",
-    "tier": "basic",
+    "rarity": "common",
     "kitId": "hostage",
     "iconItemId": "minecraft:web",
     "variantIds": [],
@@ -14,7 +14,7 @@
   {
     "enabled": true,
     "name": "Nuclear",
-    "tier": "professional",
+    "rarity": "epic",
     "kitId": "nuclear",
     "iconItemId": "minecraft:tnt",
     "variantIds": [

@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class KitEntry extends CatalogEntry {
-    private final KitTier tier;
+    private final Rarity rarity;
     private final String kitId;
     private final String iconItemId;
     private final List<String> variantIds;
@@ -26,14 +26,14 @@ public class KitEntry extends CatalogEntry {
     public KitEntry(
         boolean enabled,
         String name,
-        KitTier tier,
+        Rarity rarity,
         String kitId,
         String iconItemId,
         List<String> variantIds,
         List<String> descriptionLines
     ) {
         super(enabled, name + " Kit", descriptionLines);
-        this.tier = Objects.requireNonNull(tier);
+        this.rarity = Objects.requireNonNull(rarity);
         this.kitId = Objects.requireNonNull(kitId);
         this.iconItemId = Objects.requireNonNull(iconItemId);
         this.variantIds = Objects.requireNonNull(variantIds);
@@ -43,7 +43,7 @@ public class KitEntry extends CatalogEntry {
         return new KitEntry(
             true,
             "Hunter",
-            KitTier.BASIC,
+            Rarity.COMMON,
             "hunter",
             "minecraft:iron_sword",
             Collections.emptyList(),
@@ -58,18 +58,14 @@ public class KitEntry extends CatalogEntry {
     public List<String> getProblems() {
         List<String> problems = new ArrayList<>();
         if (name == null || name.trim().isEmpty()) problems.add("missing 'name'");
-        if (tier == null) problems.add("missing 'tier'");
+        if (rarity == null) problems.add("missing 'rarity'");
         if (kitId == null || kitId.trim().isEmpty()) problems.add("missing 'kitId'");
         if (iconItemId == null || iconItemId.trim().isEmpty()) problems.add("missing 'iconItemId'");
         return problems;
     }
 
-    public KitTier getTier() {
-        return tier;
-    }
-
     public Rarity getRarity() {
-        return tier.rarity;
+        return rarity;
     }
 
     public String getKitId() {
@@ -83,7 +79,7 @@ public class KitEntry extends CatalogEntry {
 
         NBTTagCompound displayTag = new NBTTagCompound();
 
-        String coloredName = getRarity().color + "" + TextFormatting.BOLD + name;
+        String coloredName = rarity.color + "" + TextFormatting.BOLD + name;
         displayTag.setString("Name", coloredName);
 
         NBTTagList loreList = new NBTTagList();
@@ -106,10 +102,7 @@ public class KitEntry extends CatalogEntry {
             loreList.appendTag(new NBTTagString(""));
         }
 
-        String tierLine = tier.color + "" + TextFormatting.BOLD + tier.display.toUpperCase() + " TIER";
-        loreList.appendTag(new NBTTagString(tierLine));
-
-        String rarityLine = getRarity().color + "" + TextFormatting.BOLD + getRarity().display.toUpperCase();
+        String rarityLine = rarity.color + "" + TextFormatting.BOLD + rarity.display.toUpperCase();
         loreList.appendTag(new NBTTagString(rarityLine));
 
         displayTag.setTag("Lore", loreList);

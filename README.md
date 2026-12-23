@@ -241,7 +241,7 @@ Every catalog entry shares `enabled`, `name` and `descriptionLines` (supports `&
 {
   "enabled": true,
   "name": "Hunter",
-  "tier": "basic",
+  "rarity": "common",
   "kitId": "hunter",
   "iconItemId": "minecraft:iron_sword",
   "variantIds": [],
@@ -250,7 +250,7 @@ Every catalog entry shares `enabled`, `name` and `descriptionLines` (supports `&
   ]
 }
 ```
-`tier` is one of `basic`, `advanced`, `complex`, `professional`, `forbidden`, `special`.
+`rarity` uses the same values as items, below.
 
 **`catalog/primary-weapons.json` & `catalog/primary-weapons/*.json` / `catalog/secondary-weapons.json` & `catalog/secondary-weapons/*.json`** - primary and secondary weapon categories are declared in their respective manifest files (same format as `catalog/equipment.json`: `catalog`, `enabled`, optional `name`, `icon`, `description`) and each category's guns live in `catalog/primary-weapons/<category>.json` or `catalog/secondary-weapons/<category>.json`. Default primary categories: `assault_rifle`, `battle_rifle`, `dmr`, `lmg`, `smg`, `shotgun`, `sniper_rifle`, `special`. Default secondary categories: `pistol`, `melee`, `smg`, `shotgun`, `special`.
 
@@ -388,7 +388,6 @@ With `/guncore loadout_system rarity_score` every pick costs points by its rarit
 
 - **Kit-based**: the kit, both weapons and the kit gadget count. Picking a kit only replaces the previous kit's cost: the previous kit's slots are emptied, the new kit is given, then the selected weapons, gadget and attachments are given back on top.
 - **Build-a-class**: every slot counts; replacing a slot only counts the new item.
-- Kits count by tier: basic = common, advanced = uncommon, complex = rare, professional = epic, forbidden = legendary, special = mythic.
 
 Scores come from the selected preset in `equipment.rarityPresets`. The built-in presets keep one mythic per loadout (two mythics always go over the max).
 

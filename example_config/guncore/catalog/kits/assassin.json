@@ -2,7 +2,7 @@
   {
     "enabled": true,
     "name": "Pyro",
-    "tier": "basic",
+    "rarity": "common",
     "kitId": "pyro",
     "iconItemId": "minecraft:lava_bucket",
     "variantIds": [],
@@ -13,7 +13,7 @@
   {
     "enabled": true,
     "name": "Explosive",
-    "tier": "advanced",
+    "rarity": "uncommon",
     "kitId": "explosive",
     "iconItemId": "minecraft:fire_charge",
     "variantIds": [],
@@ -24,7 +24,7 @@
   {
     "enabled": true,
     "name": "Toxic",
-    "tier": "advanced",
+    "rarity": "uncommon",
     "kitId": "toxic",
     "iconItemId": "minecraft:slime_ball",
     "variantIds": [],
@@ -35,7 +35,7 @@
   {
     "enabled": true,
     "name": "Biohazard",
-    "tier": "professional",
+    "rarity": "epic",
     "kitId": "biohazard",
     "iconItemId": "minecraft:wheat_seeds",
     "variantIds": [],
@@ -46,7 +46,7 @@
   {
     "enabled": true,
     "name": "Chainsaw",
-    "tier": "professional",
+    "rarity": "epic",
     "kitId": "chainsaw",
     "iconItemId": "minecraft:nether_star",
     "variantIds": [],
@@ -57,7 +57,7 @@
   {
     "enabled": true,
     "name": "Sniper",
-    "tier": "professional",
+    "rarity": "epic",
     "kitId": "sniper",
     "iconItemId": "minecraft:bow",
     "variantIds": [],

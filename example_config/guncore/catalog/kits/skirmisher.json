@@ -2,7 +2,7 @@
   {
     "enabled": true,
     "name": "Rush",
-    "tier": "basic",
+    "rarity": "common",
     "kitId": "rush",
     "iconItemId": "minecraft:golden_boots",
     "variantIds": [],
@@ -13,7 +13,7 @@
   {
     "enabled": true,
     "name": "Stealth",
-    "tier": "advanced",
+    "rarity": "uncommon",
     "kitId": "stealth",
     "iconItemId": "minecraft:ender_eye",
     "variantIds": [],
@@ -24,7 +24,7 @@
   {
     "enabled": true,
     "name": "Nano",
-    "tier": "advanced",
+    "rarity": "uncommon",
     "kitId": "nano",
     "iconItemId": "minecraft:ender_pearl",
     "variantIds": [],
@@ -35,7 +35,7 @@
   {
     "enabled": true,
     "name": "Jetpack",
-    "tier": "complex",
+    "rarity": "rare",
     "kitId": "jetpack",
     "iconItemId": "minecraft:feather",
     "variantIds": [],
@@ -46,7 +46,7 @@
   {
     "enabled": true,
     "name": "Grapple",
-    "tier": "professional",
+    "rarity": "epic",
     "kitId": "grapple",
     "iconItemId": "minecraft:string",
     "variantIds": [],
@@ -57,7 +57,7 @@
   {
     "enabled": true,
     "name": "Demoman",
-    "tier": "professional",
+    "rarity": "epic",
     "kitId": "demoman",
     "iconItemId": "minecraft:golden_shovel",
     "variantIds": [],
@@ -72,7 +72,7 @@
   {
     "enabled": true,
     "name": "Blade",
-    "tier": "professional",
+    "rarity": "epic",
     "kitId": "blade",
     "iconItemId": "minecraft:diamond_sword",
     "variantIds": [
@@ -88,7 +88,7 @@
   {
     "enabled": true,
     "name": "Enforcer",
-    "tier": "professional",
+    "rarity": "epic",
     "kitId": "enforcer",
     "iconItemId": "minecraft:diamond_axe",
     "variantIds": [],

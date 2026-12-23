@@ -13,7 +13,7 @@ import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 import net.minecraftforge.fml.relauncher.Side;
 
-/** Equips a kit; the kit is looked up on the server by name, so clients can't change its tier */
+/** Equips a kit; the kit is looked up on the server by name, so clients can't change its rarity */
 public class EquipKitPacket implements IMessage {
     private String kitName;
 

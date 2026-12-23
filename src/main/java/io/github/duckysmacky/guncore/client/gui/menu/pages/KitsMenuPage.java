@@ -24,7 +24,7 @@ public class KitsMenuPage extends DynamicMenu {
 
         List<KitEntry> kits = ConfigManager.instance().getKitCatalogManager().getCatalog(kitClass.getCatalog()).stream()
             .filter(kit -> ClientGameInfo.instance().isAllowed(kit.getRarity()))
-            .sorted(Comparator.comparingInt(kit -> kit.getTier().sortOrder))
+            .sorted(Comparator.comparingInt(kit -> kit.getRarity().sortOrder))
             .collect(Collectors.toList());
 
         BiConsumer<EntityPlayer, KitEntry> select = (player, kit) -> {
