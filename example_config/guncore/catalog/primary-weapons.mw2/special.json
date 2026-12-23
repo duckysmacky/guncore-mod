@@ -1,0 +1,52 @@
+[
+  {
+    "enabled": false,
+    "name": "Nether Blaster",
+    "rarity": "legendary",
+    "gunItemId": "techguns:netherblaster",
+    "ammoItemId": "8748:76",
+    "ammoItemAmount": 0,
+    "descriptionLines": [
+      "&c&lWARNING: &7The ammo should be taken from creative separately (in amount of 16)",
+      "&7Advanced energy weapon harnessing nether-based technology.",
+      "&7Capable of firing concentrated blasts of otherworldly energy for devastating effect."
+    ]
+  },
+  {
+    "enabled": false,
+    "name": "Laser Pistol",
+    "rarity": "legendary",
+    "gunItemId": "techguns:laserpistol",
+    "ammoItemId": "8748:125",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&c&lWARNING: &7The ammo should be taken from creative separately (in amount of 16)",
+      "&7Energy weapon firing coherent light projectiles.",
+      "&7Provides silent operation and instant hit capability with advanced laser technology."
+    ]
+  },
+  {
+    "enabled": false,
+    "name": "Grenade Launcher",
+    "rarity": "legendary",
+    "gunItemId": "techguns:grenadelauncher",
+    "ammoItemId": "8748:5",
+    "ammoItemAmount": 32,
+    "descriptionLines": [
+      "&c&lWARNING: &7The ammo should be taken from creative separately (in amount of 16)",
+      "&7Shoulder-fired weapon for launching explosive projectiles.",
+      "&7Capable of engaging groups of enemies or fortified positions with area effect damage."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "XVL1456 Gauss Cannon",
+    "rarity": "mythic",
+    "gunItemId": "hbm:gun_xvl1456",
+    "ammoItemId": "hbm:gun_xvl1456_ammo",
+    "ammoItemAmount": 256,
+    "descriptionLines": [
+      "&7Experimental gauss cannon with enormous piercing power."
+    ]
+  }
+]

@@ -1,0 +1,165 @@
+[
+  {
+    "enabled": true,
+    "name": "HK MP7",
+    "rarity": "common",
+    "gunItemId": "mw:mp7",
+    "ammoItemId": "mw:mp7mag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7German personal defense weapon chambered in 4.6\u00d730mm.",
+      "&7Designed to penetrate body armor while maintaining compact dimensions."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "UMP45",
+    "rarity": "common",
+    "gunItemId": "mw:ump_45",
+    "ammoItemId": "mw:ump45mag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Universal Machine Pistol chambered in .45 ACP.",
+      "&7Provides greater stopping power than 9mm SMGs while maintaining controllability."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK MP5",
+    "rarity": "common",
+    "gunItemId": "mw:mp5a5",
+    "ammoItemId": "mw:mp5a5mag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7An MP5 submachine gun that also accepts the HK drum magazine."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MP-40",
+    "rarity": "common",
+    "gunItemId": "mw:mp40",
+    "ammoItemId": "mw:mp40mag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7A classic submachine gun with a dedicated magazine."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "APC9",
+    "rarity": "uncommon",
+    "gunItemId": "mw:apc9",
+    "ammoItemId": "mw:apc9mag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Swiss-made submachine gun known for its precision engineering.",
+      "&7Features a closed-bolt system and modular design for various configurations."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "UZI",
+    "rarity": "uncommon",
+    "gunItemId": "mw:uzi",
+    "ammoItemId": "mw:uzimag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Iconic Israeli open-bolt submachine gun.",
+      "&7One of the first weapons to use a telescoping bolt design, allowing for compact size."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SIG MPX",
+    "rarity": "uncommon",
+    "gunItemId": "mw:sig_mpx",
+    "ammoItemId": "mw:mpxmag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7A modular submachine gun."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "P90",
+    "rarity": "rare",
+    "gunItemId": "mw:p90",
+    "ammoItemId": "mw:p90mag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Belgian bullpup personal defense weapon with unique top-mounted magazine.",
+      "&7Fires the high-velocity 5.7\u00d728mm round designed to defeat body armor."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Kriss Vector",
+    "rarity": "rare",
+    "gunItemId": "mw:kriss_vector",
+    "ammoItemId": "mw:vectormag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Submachine gun using Super V system to redirect recoil.",
+      "&7Revolutionary design that reduces muzzle climb and perceived recoil by over 40%."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Scorpion EVO3 A1",
+    "rarity": "rare",
+    "gunItemId": "mw:scorpion_evo3_a1",
+    "ammoItemId": "mw:scorpionmag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Czech submachine gun known for its high rate of fire and compact design.",
+      "&7Popular in competitive shooting sports for its reliability and accuracy."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MAC-10",
+    "rarity": "rare",
+    "gunItemId": "mw:mac10",
+    "ammoItemId": "mw:mac10mag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7American machine pistol famous for its extremely high rate of fire.",
+      "&7Often used with a suppressor for clandestine operations."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FMG-9",
+    "rarity": "rare",
+    "gunItemId": "mw:fmg9",
+    "ammoItemId": "mw:glock18cmag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7A folding submachine gun that accepts Glock magazines."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Thompson",
+    "rarity": "epic",
+    "gunItemId": "mw:m1928_thompson",
+    "ammoItemId": "mw:m1928mag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Iconic American submachine gun from the Prohibition era.",
+      "&7Famous as the 'Tommy Gun' used by both law enforcement and organized crime."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "S7-10 Tricun",
+    "rarity": "epic",
+    "gunItemId": "mw:s7_10_tricun",
+    "ammoItemId": "mw:s710tricunmag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7A submachine gun with a dedicated Tricun magazine."
+    ]
+  }
+]

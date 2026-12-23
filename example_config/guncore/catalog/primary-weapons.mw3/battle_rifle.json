@@ -1,0 +1,71 @@
+[
+  {
+    "enabled": true,
+    "name": "SCAR-H",
+    "rarity": "common",
+    "gunItemId": "mw:scar_h_cqc",
+    "ammoItemId": "mw:scarhmag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Close Quarters Combat variant of the SCAR-H battle rifle.",
+      "&7Chambered in 7.62x51mm for enhanced stopping power in compact engagements."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "G3",
+    "rarity": "common",
+    "gunItemId": "mw:g3",
+    "ammoItemId": "mw:g3mag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7A battle rifle with a dedicated G3 magazine."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "KBP 9A_91",
+    "rarity": "uncommon",
+    "gunItemId": "mw:kbp_9a91",
+    "ammoItemId": "mw:kbp9a91mag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Russian compact assault rifle designed for special forces.",
+      "&7Compact design making it ideal for concealed carry operations."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK 417",
+    "rarity": "uncommon",
+    "gunItemId": "mw:hk_417",
+    "ammoItemId": "mw:hk417_mag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7A full-size battle rifle with a dedicated magazine."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FN FAL",
+    "rarity": "rare",
+    "gunItemId": "mw:fnfal",
+    "ammoItemId": "mw:fnfalmag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7The 'Right Arm of the Free World' - legendary battle rifle.",
+      "&7Used by over 90 countries and known for its reliability and power."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Beowulf .50 Cal",
+    "rarity": "rare",
+    "gunItemId": "mw:beowulf_50_cal",
+    "ammoItemId": "mw:beowulfmag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7A heavy carbine with its own magazine."
+    ]
+  }
+]

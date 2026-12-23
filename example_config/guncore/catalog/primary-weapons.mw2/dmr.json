@@ -1,0 +1,134 @@
+[
+  {
+    "enabled": true,
+    "name": "AR-10 Super SASS",
+    "rarity": "common",
+    "gunItemId": "mw:ar10_super_sass",
+    "ammoItemId": "mw:m110mag_2",
+    "ammoItemAmount": 12,
+    "descriptionLines": [
+      "&7Semi-automatic sniper system based on the AR-10 platform.",
+      "&7Designed for precision engagements at medium to long ranges."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mk14",
+    "rarity": "common",
+    "gunItemId": "mw:mk14_ebr",
+    "ammoItemId": "mw:mk14ebrmag_2",
+    "ammoItemAmount": 12,
+    "descriptionLines": [
+      "&7Enhanced Battle Rifle variant of the M14 rifle.",
+      "&7Used by US Navy SEALs and other special operations forces for designated marksman role."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1941 Johnson Rifle",
+    "rarity": "uncommon",
+    "gunItemId": "mw:m1941_johnson_rifle",
+    "ammoItemId": "mw:bullet3006springfield",
+    "ammoItemAmount": 192,
+    "descriptionLines": [
+      "&7American short-recoil operated semi-automatic rifle from WWII.",
+      "&7Known for its unique rotating bolt and 10-round capacity."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M110 SASS",
+    "rarity": "uncommon",
+    "gunItemId": "mw:m110_sass",
+    "ammoItemId": "mw:m110mag_2",
+    "ammoItemAmount": 12,
+    "descriptionLines": [
+      "&7Semi-Automatic Sniper System used by US military.",
+      "&7Provides rapid follow-up shots compared to bolt-action sniper rifles."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK SL8",
+    "rarity": "rare",
+    "gunItemId": "mw:sl8",
+    "ammoItemId": "mw:g36cmag_2",
+    "ammoItemAmount": 12,
+    "descriptionLines": [
+      "&7Civilian and law enforcement variant of the G36 rifle.",
+      "&7Semi-automatic only, designed for precision shooting applications."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1 Garand",
+    "rarity": "rare",
+    "gunItemId": "mw:m1_garand",
+    "ammoItemId": "mw:bullet3006springfield",
+    "ammoItemAmount": 192,
+    "descriptionLines": [
+      "&7Iconic American battle rifle of World War II.",
+      "&7Famous for its distinctive 'ping' sound when the en-bloc clip is ejected."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "G43 Gewehr",
+    "rarity": "rare",
+    "gunItemId": "mw:g43_gewehr",
+    "ammoItemId": "mw:g43_gewehr_mag",
+    "ammoItemAmount": 12,
+    "descriptionLines": [
+      "&7German semi-automatic rifle used during World War II.",
+      "&7Provided German infantry with faster follow-up shots compared to bolt-action rifles."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mare's Leg",
+    "rarity": "rare",
+    "gunItemId": "mw:mares_leg",
+    "ammoItemId": "mw:bullet44",
+    "ammoItemAmount": 192,
+    "descriptionLines": [
+      "&7Shortened lever-action rifle popularized in Western films.",
+      "&7Compact design making it suitable as a handgun alternative with rifle power."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M392",
+    "rarity": "epic",
+    "gunItemId": "mw:m392",
+    "ammoItemId": "mw:bullet762x51",
+    "ammoItemAmount": 192,
+    "descriptionLines": [
+      "&7Designated Marksman Rifle from the Halo universe.",
+      "&7Used by UNSC forces for precision engagements with 7.62x51mm ammunition."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "VSS Vintorez",
+    "rarity": "epic",
+    "gunItemId": "mw:vss_vintorez",
+    "ammoItemId": "mw:vssvintorezmag_2",
+    "ammoItemAmount": 12,
+    "descriptionLines": [
+      "&7Russian special forces sniper rifle with integrated suppressor.",
+      "&7Designed for silent, flashless shooting at ranges up to 400 meters."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "TYPE-51",
+    "rarity": "legendary",
+    "gunItemId": "mw:type51",
+    "ammoItemId": "mw:energycase",
+    "ammoItemAmount": 192,
+    "descriptionLines": [
+      "&7Advanced energy-based designated marksman rifle.",
+      "&7Utilizes cutting-edge technology for silent, high-precision energy projectiles."
+    ]
+  }
+]

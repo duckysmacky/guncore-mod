@@ -1,0 +1,175 @@
+[
+  {
+    "enabled": true,
+    "name": "M1014",
+    "rarity": "common",
+    "gunItemId": "mw:m1014",
+    "ammoItemId": "mw:shotgun12gauge",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7Italian semi-automatic shotgun used by US military as M1014.",
+      "&7Gas-operated system provides reliable cycling with various ammunition types."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "KS-23",
+    "rarity": "common",
+    "gunItemId": "mw:ks23",
+    "ammoItemId": "mw:shotgun4g",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7Russian shotgun based on 23mm aircraft cannon barrels.",
+      "&7Uses 4-gauge ammunition, making it one of the largest bore shotguns in service."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Benelli Supernova",
+    "rarity": "common",
+    "gunItemId": "mw:supernova",
+    "ammoItemId": "mw:shotgun12gauge",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7A pump-action shotgun."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MP-43E",
+    "rarity": "common",
+    "gunItemId": "mw:mp43e",
+    "ammoItemId": "mw:shotgun12gauge",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7A double-barrel shotgun."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Remington-870",
+    "rarity": "uncommon",
+    "gunItemId": "mw:remington870",
+    "ammoItemId": "mw:shotgun12gauge",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7American pump-action shotgun, one of the best-selling in history.",
+      "&7Known for its reliability and versatility in military, law enforcement, and civilian use."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Spas-12",
+    "rarity": "uncommon",
+    "gunItemId": "mw:spas_12",
+    "ammoItemId": "mw:shotgun12gauge",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7Italian combat shotgun capable of both pump-action and semi-automatic operation.",
+      "&7Famous for its distinctive folding stock and appearance in numerous films."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Browning Auto-5",
+    "rarity": "uncommon",
+    "gunItemId": "mw:browning_auto_5",
+    "ammoItemId": "mw:shotgun12gauge",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7A semi-automatic shotgun that takes loose shells."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HS-12",
+    "rarity": "uncommon",
+    "gunItemId": "mw:hs12",
+    "ammoItemId": "mw:shotgun12gauge",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7A double-barrel shotgun that takes loose shells."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1897",
+    "rarity": "uncommon",
+    "gunItemId": "mw:m1897",
+    "ammoItemId": "mw:shotgun12gauge",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7A pump-action shotgun that takes loose shells."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Origin-12",
+    "rarity": "rare",
+    "gunItemId": "mw:origin12",
+    "ammoItemId": "mw:origin12drummag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7American semi-automatic shotgun with high magazine capacity.",
+      "&7Designed for competitive shooting and tactical applications with quick follow-up shots."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "CSA-16",
+    "rarity": "rare",
+    "gunItemId": "mw:csa16",
+    "ammoItemId": "mw:shotgun4g",
+    "ammoItemAmount": 32,
+    "descriptionLines": [
+      "&7Combat shotgun designed for maximum stopping power.",
+      "&7Utilizes large-bore ammunition for devastating close-range effectiveness."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Tokyo 90",
+    "rarity": "rare",
+    "gunItemId": "mw:tokyo_90",
+    "ammoItemId": "mw:shotgun12gauge",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7A shotgun that takes loose 12-gauge shells."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Saiga 12",
+    "rarity": "epic",
+    "gunItemId": "mw:saiga12",
+    "ammoItemId": "mw:saigamag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Russian semi-automatic shotgun based on AK platform.",
+      "&7Gas-operated system allows for reliable cycling of various 12-gauge loads."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HE-SCS",
+    "rarity": "epic",
+    "gunItemId": "mw:he_standard_combat_shotgun",
+    "ammoItemId": "mw:shotgun12gauge",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7A combat shotgun that takes loose shells."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SSG-42 MkII-DS",
+    "rarity": "legendary",
+    "gunItemId": "mw:ssg42",
+    "ammoItemId": "mw:shotgun12gauge",
+    "ammoItemAmount": 32,
+    "descriptionLines": [
+      "&7Advanced tactical shotgun with precision engineering.",
+      "&7MkII Dual-System variant designed for special operations use with enhanced capabilities."
+    ]
+  }
+]

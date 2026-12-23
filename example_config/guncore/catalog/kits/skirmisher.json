@@ -1,0 +1,100 @@
+[
+  {
+    "enabled": true,
+    "name": "Rush",
+    "tier": "basic",
+    "kitId": "rush",
+    "iconItemId": "minecraft:golden_boots",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7Utility gives a lot of movement-based buffs to help rush into the fight"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Stealth",
+    "tier": "advanced",
+    "kitId": "stealth",
+    "iconItemId": "minecraft:ender_eye",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7Provides an ability to turn invisible and flank enemy lines"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Nano",
+    "tier": "advanced",
+    "kitId": "nano",
+    "iconItemId": "minecraft:ender_pearl",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7Utility helps to blind enemies and relocate with ender pearls"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Jetpack",
+    "tier": "complex",
+    "kitId": "jetpack",
+    "iconItemId": "minecraft:feather",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7Provides you a jetpack which you can use in many different ways"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Grapple",
+    "tier": "professional",
+    "kitId": "grapple",
+    "iconItemId": "minecraft:string",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7The grappling hook gives many opportunities to relocate, flank or get into good angles"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Demoman",
+    "tier": "professional",
+    "kitId": "demoman",
+    "iconItemId": "minecraft:golden_shovel",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7For the next three hundred years, people who needed to get to the second",
+      "&7floor used the only method available to them: shooting a rocket",
+      "&7launcher at their feet. Yes, it was ridiculous, crippling,",
+      "&7and awful, but what are you going to do? Not go to the",
+      "&7second floor? That's where your bed is."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Blade",
+    "tier": "professional",
+    "kitId": "blade",
+    "iconItemId": "minecraft:diamond_sword",
+    "variantIds": [
+      "blade_old",
+      "blade_crucible",
+      "blade_shield"
+    ],
+    "descriptionLines": [
+      "&c&lWarning: &fThis kit already provides a main weapon",
+      "&7You are really fast and do a lot of melee damage, but lack in protection"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Enforcer",
+    "tier": "professional",
+    "kitId": "enforcer",
+    "iconItemId": "minecraft:diamond_axe",
+    "variantIds": [],
+    "descriptionLines": [
+      "&c&lWarning: &fThis kit already provides a main weapon",
+      "&7You get a bullet-blocking shield and a powerful two-short sword"
+    ]
+  }
+]

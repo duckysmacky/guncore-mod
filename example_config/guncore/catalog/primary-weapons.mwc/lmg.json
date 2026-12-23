@@ -1,0 +1,166 @@
+[
+  {
+    "enabled": true,
+    "name": "M249",
+    "rarity": "common",
+    "gunItemId": "mwc:m249",
+    "ammoItemId": "mwc:m249mag",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:100}",
+    "descriptionLines": [
+      "&7American version of the FN Minimi light machine gun.",
+      "&7Squad automatic weapon providing sustained fire support with 5.56mm ammunition.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.4 per shot",
+      "&7Fire rate cap: &f792 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Stoner A1",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:stonera1",
+    "ammoItemId": "mwc:stonermag",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:100}",
+    "descriptionLines": [
+      "&7Light machine gun based on Eugene Stoner's AR-15 design.",
+      "&7Provides reliable automatic fire while maintaining reasonable weight and controllability.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.1 per shot",
+      "&7Fire rate cap: &f948 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MG-42",
+    "rarity": "epic",
+    "gunItemId": "mwc:mg42",
+    "ammoItemId": "mwc:mg42mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:50}",
+    "descriptionLines": [
+      "&7German general purpose machine gun from World War II.",
+      "&7Nicknamed 'Hitler's Buzzsaw' for its extremely high rate of fire of 1,200-1,500 RPM.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7.2 per shot",
+      "&7Fire rate cap: &f924 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Bren MkII",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:bren_mkii",
+    "ammoItemId": "mwc:brenmag",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7A light machine gun with a top-mounted magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f9.1 per shot",
+      "&7Fire rate cap: &f600 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "DP-28",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:dp28",
+    "ammoItemId": "mwc:dp28mag",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:47}",
+    "descriptionLines": [
+      "&7A light machine gun with a pan magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f9.8 per shot",
+      "&7Fire rate cap: &f552 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1941 Johnson LMG",
+    "rarity": "rare",
+    "gunItemId": "mwc:m1941_johnson",
+    "ammoItemId": "mwc:johnsonmag",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:20}",
+    "descriptionLines": [
+      "&7Light machine gun using the same short-recoil system as the Johnson rifle.",
+      "&7Featured a unique top-loading magazine and quick-change barrel.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f9.5 per shot",
+      "&7Fire rate cap: &f636 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MG-34",
+    "rarity": "rare",
+    "gunItemId": "mwc:mg34",
+    "ammoItemId": "mwc:mg42mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:50}",
+    "descriptionLines": [
+      "&7A machine gun that accepts MG42 magazines.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7.7 per shot",
+      "&7Fire rate cap: &f756 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M60E4",
+    "rarity": "legendary",
+    "gunItemId": "mwc:m60e4",
+    "ammoItemId": "mwc:m60mag",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:100}",
+    "descriptionLines": [
+      "&7A general-purpose machine gun with a dedicated magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f8.5 per shot",
+      "&7Fire rate cap: &f768 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M138 Minigun",
+    "rarity": "mythic",
+    "gunItemId": "mwc:m134",
+    "ammoItemId": "mwc:m134mag",
+    "ammoItemAmount": 2,
+    "ammoNbtData": "{Ammo:1000}",
+    "descriptionLines": [
+      "&6Server stats",
+      "&7Base damage: &f6.5 per shot",
+      "&7Fire rate cap: &f1,080 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  }
+]

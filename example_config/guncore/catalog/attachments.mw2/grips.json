@@ -1,0 +1,413 @@
+[
+  {
+    "enabled": true,
+    "name": "AK-101 Grip",
+    "rarity": "common",
+    "itemId": "mw:ak101grip",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-47 Grip",
+    "rarity": "uncommon",
+    "itemId": "mw:ak47grip",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FN FAL Grip",
+    "rarity": "uncommon",
+    "itemId": "mw:fnfalgrip",
+    "compatibleWith": [
+      "FN FAL"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "G2 Contender Grip",
+    "rarity": "uncommon",
+    "itemId": "mw:g2contendergrip",
+    "compatibleWith": [
+      "G2 Contender"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock-19 Body",
+    "rarity": "uncommon",
+    "itemId": "mw:glock19body",
+    "compatibleWith": [
+      "Glock-18C",
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock-19 Razorback Body",
+    "rarity": "uncommon",
+    "itemId": "mw:glockrazorbackbody",
+    "compatibleWith": [
+      "Glock-18C",
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock-19X Body",
+    "rarity": "uncommon",
+    "itemId": "mw:glock19xbody",
+    "compatibleWith": [
+      "Glock-18C",
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock18C Body",
+    "rarity": "uncommon",
+    "itemId": "mw:glock18cbody",
+    "compatibleWith": [
+      "Glock-18C",
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Hera Arms Grip",
+    "rarity": "uncommon",
+    "itemId": "mw:heraarmsgrip",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "IMI Desert Eagle Body",
+    "rarity": "uncommon",
+    "itemId": "mw:deserteaglebody",
+    "compatibleWith": [
+      "Desert Eagle"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "K2C1 Grip",
+    "rarity": "uncommon",
+    "itemId": "mw:k2c1grip",
+    "compatibleWith": [
+      "K2C1"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M14 DMR Chassis",
+    "rarity": "uncommon",
+    "itemId": "mw:m14body",
+    "compatibleWith": [
+      "Mk14"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1911 .44 Magnum Body",
+    "rarity": "uncommon",
+    "itemId": "mw:m191144magbody",
+    "compatibleWith": [
+      "Colt M1911"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1911 Body",
+    "rarity": "uncommon",
+    "itemId": "mw:m1911body",
+    "compatibleWith": [
+      "Colt M1911"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4 Grip",
+    "rarity": "uncommon",
+    "itemId": "mw:m4grip",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AR-10 Super SASS",
+      "C8 SFW",
+      "HK 416",
+      "HK G95",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4 Grip (Gray)",
+    "rarity": "uncommon",
+    "itemId": "mw:m4gripgray",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AR-10 Super SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4 Grip (Tan)",
+    "rarity": "uncommon",
+    "itemId": "mw:m4griptan",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AR-10 Super SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M9A1 Body",
+    "rarity": "uncommon",
+    "itemId": "mw:m9a1body",
+    "compatibleWith": [
+      "M9A1 Beretta"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M9A1 Samurai Edge Body",
+    "rarity": "uncommon",
+    "itemId": "mw:samuraiedgebody",
+    "compatibleWith": [
+      "M9A1 Beretta"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M9A1 Samurai Edge Body (Wesker Model)",
+    "rarity": "uncommon",
+    "itemId": "mw:samuraiedgeawbody",
+    "compatibleWith": [
+      "M9A1 Beretta"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MAC-10 Grip",
+    "rarity": "uncommon",
+    "itemId": "mw:mac10grip",
+    "compatibleWith": [
+      "MAC-10"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mk14 EBR Chassis",
+    "rarity": "uncommon",
+    "itemId": "mw:mk14blackbody",
+    "compatibleWith": [
+      "Mk14"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mk14 EBR Chassis (Arctic)",
+    "rarity": "uncommon",
+    "itemId": "mw:mk14snowbody",
+    "compatibleWith": [
+      "Mk14"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mk14 EBR Chassis (Tan)",
+    "rarity": "uncommon",
+    "itemId": "mw:mk14tanbody",
+    "compatibleWith": [
+      "Mk14"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MP5 Hogue Grip",
+    "rarity": "uncommon",
+    "itemId": "mw:mp5hoguegrip",
+    "compatibleWith": [
+      "HK MP5A5"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Origin-12 [HKS-20] Grip",
+    "rarity": "uncommon",
+    "itemId": "mw:hks20grip",
+    "compatibleWith": [
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Origin-12 Grip",
+    "rarity": "uncommon",
+    "itemId": "mw:origin12grip",
+    "compatibleWith": [
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "PB Body",
+    "rarity": "uncommon",
+    "itemId": "mw:makarovpbbody",
+    "compatibleWith": [
+      "Makarov PM"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame.",
+      "&7Requires PB Slide."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "PM Body",
+    "rarity": "uncommon",
+    "itemId": "mw:makarovbody",
+    "compatibleWith": [
+      "Makarov PM"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK Ergo Grip",
+    "rarity": "rare",
+    "itemId": "mw:akergogrip",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "IMI Desert Eagle Body (Extended Muzzle)",
+    "rarity": "rare",
+    "itemId": "mw:deserteaglelongbody",
+    "compatibleWith": [
+      "Desert Eagle"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  }
+]

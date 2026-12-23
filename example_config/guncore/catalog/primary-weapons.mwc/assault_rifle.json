@@ -1,0 +1,501 @@
+[
+  {
+    "enabled": true,
+    "name": "ARX-160",
+    "rarity": "common",
+    "gunItemId": "mwc:arx160",
+    "ammoItemId": "mwc:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7Modern Italian assault rifle known for its lightweight design and modularity.",
+      "&7Features a cold hammer-forged barrel for enhanced accuracy.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.8 per shot",
+      "&7Fire rate cap: &f936 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / 3-round burst / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "CZ-805 Bren",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:cz805_bren",
+    "ammoItemId": "mwc:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7Czech-made modular assault rifle system.",
+      "&7Designed to replace older firearms in the Czech military arsenal.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.35 per shot",
+      "&7Fire rate cap: &f888 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-74",
+    "rarity": "common",
+    "gunItemId": "mwc:ak74",
+    "ammoItemId": "mwc:ak74mag",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7Soviet 5.45\u00d739mm assault rifle developed in the early 1970s.",
+      "&7Successor to the AKM, featuring improved accuracy and lighter ammunition.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6 per shot",
+      "&7Fire rate cap: &f816 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-15",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:ak15",
+    "ammoItemId": "mwc:ak15mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7Modern Russian assault rifle chambered in 7.62\u00d739mm.",
+      "&7Part of the AK-12 family with enhanced ergonomics and reliability.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.65 per shot",
+      "&7Fire rate cap: &f792 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-47",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:ak47",
+    "ammoItemId": "mwc:ak47mag",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7An AK-series rifle with multiple compatible magazines.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.8 per shot",
+      "&7Fire rate cap: &f756 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AR-15",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:ar15",
+    "ammoItemId": "mwc:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7A semi-automatic alternative to the M4A1.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7.2 per shot",
+      "&7Fire rate cap: &f840 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M16A1",
+    "rarity": "common",
+    "gunItemId": "mwc:m16a1",
+    "ammoItemId": "mwc:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7An early M16 variant.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.8 per shot",
+      "&7Fire rate cap: &f972 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4A1",
+    "rarity": "common",
+    "gunItemId": "mwc:m4a1",
+    "ammoItemId": "mwc:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7A general-purpose carbine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6 per shot",
+      "&7Fire rate cap: &f900 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M16A4",
+    "rarity": "rare",
+    "gunItemId": "mwc:m16a4",
+    "ammoItemId": "mwc:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7Standard issue rifle for the US Marine Corps.",
+      "&7Features a flat-top receiver for optical attachments and a sturdy fixed stock.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7 per shot",
+      "&7Fire rate cap: &f960 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / 1-round burst",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Remington ACR",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:acr",
+    "ammoItemId": "mwc:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7Advanced Combat Rifle designed for maximum modularity.",
+      "&7Features quick-change barrels and multiple caliber conversion kits.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.35 per shot",
+      "&7Fire rate cap: &f864 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / 3-round burst / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mk 16 SCAR-L",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:scar_l",
+    "ammoItemId": "mwc:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7Special Operations Forces Combat Assault Rifle in 5.56mm.",
+      "&7Designed for US Special Operations Command with high reliability.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.75 per shot",
+      "&7Fire rate cap: &f804 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-12",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:ak12_kal",
+    "ammoItemId": "mwc:ak12mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7Latest generation of the Kalashnikov rifle series.",
+      "&7Improved ergonomics, accuracy, and modular attachment system.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7 per shot",
+      "&7Fire rate cap: &f750 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-101",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:ak101",
+    "ammoItemId": "mwc:ak101mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7An AK-series rifle with its own standard magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.2 per shot",
+      "&7Fire rate cap: &f876 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Famas F1",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:famas_f1",
+    "ammoItemId": "mwc:famasf1mag",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7A bullpup rifle with a dedicated FAMAS F1 magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6 per shot",
+      "&7Fire rate cap: &f960 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / 3-round burst / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK G36C",
+    "rarity": "rare",
+    "gunItemId": "mwc:g36c",
+    "ammoItemId": "mwc:g36cmag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7A compact rifle in the G36 family.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.1 per shot",
+      "&7Fire rate cap: &f1,008 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / 3-round burst / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SIG MCX",
+    "rarity": "rare",
+    "gunItemId": "mwc:sig_mcx",
+    "ammoItemId": "mwc:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7A modular carbine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.7 per shot",
+      "&7Fire rate cap: &f918 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SIG-556",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:sig556",
+    "ammoItemId": "mwc:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7A service rifle that accepts M4A1 magazines.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6 per shot",
+      "&7Fire rate cap: &f960 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / 3-round burst / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "K2C1",
+    "rarity": "rare",
+    "gunItemId": "mwc:k2c1",
+    "ammoItemId": "mwc:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7South Korean assault rifle serving as the standard infantry weapon.",
+      "&7Improved version of the original K2 with enhanced features.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.5 per shot",
+      "&7Fire rate cap: &f888 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AUG A1",
+    "rarity": "rare",
+    "gunItemId": "mwc:steyr_aug_a1",
+    "ammoItemId": "mwc:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7Austrian bullpup assault rifle with integrated optical sight.",
+      "&7Revolutionary design that influenced modern firearm ergonomics.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.2 per shot",
+      "&7Fire rate cap: &f960 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK G11",
+    "rarity": "legendary",
+    "gunItemId": "mwc:g11",
+    "ammoItemId": "mwc:g11mag",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:50}",
+    "descriptionLines": [
+      "&7Revolutionary German caseless ammunition assault rifle.",
+      "&7Features an extremely high rate of fire in burst mode.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.7 per shot",
+      "&7Fire rate cap: &f1,104 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / 3-round burst / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-12 Prototype",
+    "rarity": "rare",
+    "gunItemId": "mwc:izhmash_ak12",
+    "ammoItemId": "mwc:ak12mag",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:31}",
+    "descriptionLines": [
+      "&7The prototype AK-12 with a dedicated magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.8 per shot",
+      "&7Fire rate cap: &f864 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Malyuk",
+    "rarity": "rare",
+    "gunItemId": "mwc:malyuk",
+    "ammoItemId": "mwc:ak15mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7A bullpup rifle that accepts AK-pattern magazines.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7.2 per shot",
+      "&7Fire rate cap: &f804 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "NGSW-R",
+    "rarity": "epic",
+    "gunItemId": "mwc:ngsw_r",
+    "ammoItemId": "mwc:ngswr_mag",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:20}",
+    "descriptionLines": [
+      "&7A service rifle with a dedicated NGSW-R magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7.85 per shot",
+      "&7Fire rate cap: &f828 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "StG-44",
+    "rarity": "epic",
+    "gunItemId": "mwc:stg44",
+    "ammoItemId": "mwc:stg44mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7An early assault rifle with its own magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f8 per shot",
+      "&7Fire rate cap: &f684 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Type-20",
+    "rarity": "rare",
+    "gunItemId": "mwc:type20",
+    "ammoItemId": "mwc:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7A modular rifle that accepts M4A1 magazines.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.65 per shot",
+      "&7Fire rate cap: &f900 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / 3-round burst / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger",
+    "rarity": "epic",
+    "gunItemId": "mwc:aac_honey_badger",
+    "ammoItemId": "mwc:honeybadgermag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7Compact integrally suppressed personal defense weapon.",
+      "&7Chambered in .300 Blackout for optimal subsonic performance.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.1 per shot",
+      "&7Fire rate cap: &f1,056 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FN F2000",
+    "rarity": "epic",
+    "gunItemId": "mwc:f2000",
+    "ammoItemId": "mwc:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7Belgian bullpup assault rifle with unique forward ejection system.",
+      "&7Ambidextrous design with integrated optical sight and grenade launcher capability.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.2 per shot",
+      "&7Fire rate cap: &f1,020 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  }
+]

@@ -1,0 +1,70 @@
+[
+  {
+    "enabled": true,
+    "name": "Medic",
+    "tier": "basic",
+    "kitId": "medic",
+    "iconItemId": "minecraft:golden_apple",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7Provides utility to heal and support your allies"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Bulldozer",
+    "tier": "advanced",
+    "kitId": "bulldozer",
+    "iconItemId": "minecraft:golden_pickaxe",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7Kit allows to modify the map and build on with with its utility"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Tech",
+    "tier": "advanced",
+    "kitId": "tech",
+    "iconItemId": "minecraft:observer",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7Provides utility to lock down area with traps and view it from cameras"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Engineer",
+    "tier": "complex",
+    "kitId": "engineer",
+    "iconItemId": "minecraft:shulker_shell",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7Kit provides a bunch of turrets which can be placed and will shoot any foes"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Missile",
+    "tier": "professional",
+    "kitId": "missile",
+    "iconItemId": "minecraft:arrow",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7Kit provides powerful missiles which you can point and launch"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Artillery",
+    "tier": "professional",
+    "kitId": "artillery",
+    "iconItemId": "minecraft:spectral_arrow",
+    "variantIds": [
+      "artillery_ray"
+    ],
+    "descriptionLines": [
+      "&7Provides a lot of different airstrikes to use on your enemies"
+    ]
+  }
+]

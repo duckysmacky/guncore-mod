@@ -1,0 +1,197 @@
+[
+  {
+    "enabled": true,
+    "name": "M1014",
+    "rarity": "common",
+    "gunItemId": "mwc:m1014",
+    "ammoItemId": "mwc:shotgun12gauge",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7Italian semi-automatic shotgun used by US military as M1014.",
+      "&7Gas-operated system provides reliable cycling with various ammunition types.",
+      "&7General-purpose close-range shotgun with quick follow-ups.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5 per pellet &7(8 pellets per shell)",
+      "&7Fire rate cap: &f216 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "KS-23",
+    "rarity": "epic",
+    "gunItemId": "mwc:ks23",
+    "ammoItemId": "mwc:shotgun4g",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7Russian shotgun based on 23mm aircraft cannon barrels.",
+      "&7Uses 4-gauge ammunition, making it one of the largest bore shotguns in service.",
+      "&7Heavy point-blank blast with a wide pattern and slow cycling.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.75 per pellet &7(12 pellets per shell)",
+      "&7Fire rate cap: &f600 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Benelli Supernova",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:supernova",
+    "ammoItemId": "mwc:shotgun12gauge",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7A pump-action shotgun.",
+      "&7Wide-pattern pump for close-range fights.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.75 per pellet &7(9 pellets per shell)",
+      "&7Fire rate cap: &f600 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MP-43E",
+    "rarity": "common",
+    "gunItemId": "mwc:mp43e",
+    "ammoItemId": "mwc:shotgun12gauge",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7A double-barrel shotgun.",
+      "&7Two quick close-range shots before reloading.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.6 per pellet &7(10 pellets per shell)",
+      "&7Fire rate cap: &f216 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Remington-870",
+    "rarity": "rare",
+    "gunItemId": "mwc:remington870",
+    "ammoItemId": "mwc:shotgun12gauge",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7American pump-action shotgun, one of the best-selling in history.",
+      "&7Known for its reliability and versatility in military, law enforcement, and civilian use.",
+      "&7Heavier pellets and a tighter pattern for aimed shots farther out.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.8 per pellet &7(7 pellets per shell)",
+      "&7Fire rate cap: &f600 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Spas-12",
+    "rarity": "rare",
+    "gunItemId": "mwc:spas_12",
+    "ammoItemId": "mwc:shotgun12gauge",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7Italian combat shotgun capable of both pump-action and semi-automatic operation.",
+      "&7Famous for its distinctive folding stock and appearance in numerous films.",
+      "&7Tight pattern and repeatable aimed follow-ups at mid-range.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f4.3 per pellet &7(10 pellets per shell)",
+      "&7Fire rate cap: &f204 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Browning Auto-5",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:browning_auto_5",
+    "ammoItemId": "mwc:shotgun12gauge",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7A semi-automatic shotgun that takes loose shells.",
+      "&7Wide pattern with high impact up close.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.6 per pellet &7(10 pellets per shell)",
+      "&7Fire rate cap: &f240 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HS-12",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:hs12",
+    "ammoItemId": "mwc:shotgun12gauge",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7A double-barrel shotgun that takes loose shells.",
+      "&7Tight two-shot pattern for aimed engagements.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.1 per pellet &7(10 pellets per shell)",
+      "&7Fire rate cap: &f288 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1897",
+    "rarity": "rare",
+    "gunItemId": "mwc:m1897",
+    "ammoItemId": "mwc:shotgun12gauge",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7A pump-action shotgun that takes loose shells.",
+      "&7Wide, hard-hitting pump for room distances.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6 per pellet &7(10 pellets per shell)",
+      "&7Fire rate cap: &f600 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Origin-12",
+    "rarity": "epic",
+    "gunItemId": "mwc:origin12",
+    "ammoItemId": "mwc:origin12drummag",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:20}",
+    "descriptionLines": [
+      "&7American semi-automatic shotgun with high magazine capacity.",
+      "&7Designed for competitive shooting and tactical applications with quick follow-up shots.",
+      "&7Large magazine for sustained close-range fights.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.15 per pellet &7(8 pellets per shell)",
+      "&7Fire rate cap: &f228 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Saiga 12",
+    "rarity": "legendary",
+    "gunItemId": "mwc:saiga12",
+    "ammoItemId": "mwc:saigamag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:5}",
+    "descriptionLines": [
+      "&7Russian semi-automatic shotgun based on AK platform.",
+      "&7Gas-operated system allows for reliable cycling of various 12-gauge loads.",
+      "&7Quick, tighter follow-ups with a small magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f6.15 per pellet &7(7 pellets per shell)",
+      "&7Fire rate cap: &f270 RPM &7(before action delays)",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  }
+]

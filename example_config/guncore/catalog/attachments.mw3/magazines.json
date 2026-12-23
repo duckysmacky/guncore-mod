@@ -1,0 +1,372 @@
+[
+  {
+    "enabled": true,
+    "name": "15rnd 9x19mm CPX-2 Magazine",
+    "rarity": "rare",
+    "itemId": "mw:sccycpx2magext",
+    "compatibleWith": [
+      "CPX-2"
+    ],
+    "descriptionLines": [
+      "&7Holds 15 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "20rnd 9x19mm Magazine",
+    "rarity": "rare",
+    "itemId": "mw:glock18cmag_2",
+    "compatibleWith": [
+      "FMG-9",
+      "Glock-18C",
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Holds 20 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "50rnd .45 ACP Magazine (M1928)",
+    "rarity": "epic",
+    "itemId": "mw:m1928mag",
+    "compatibleWith": [
+      "Thompson"
+    ],
+    "descriptionLines": [
+      "&7Holds 50 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "50rnd 5.56x45mm NATO STANAG Drum Magazine",
+    "rarity": "epic",
+    "itemId": "mw:stanag50",
+    "compatibleWith": [
+      "AR-15",
+      "ARX-160",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN F2000",
+      "K2C1",
+      "M16A1",
+      "M16A4",
+      "M38 DMR (HK 416)",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "Remington ACR",
+      "SIG MCX",
+      "SIG-556",
+      "Type-20"
+    ],
+    "descriptionLines": [
+      "&7Holds 50 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "50rnd 7.62x39mm Drum Magazine",
+    "rarity": "epic",
+    "itemId": "mw:ak50mag",
+    "compatibleWith": [
+      "AK-15",
+      "AK-47",
+      "Malyuk"
+    ],
+    "descriptionLines": [
+      "&7Holds 50 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "50rnd 9x19mm HK Drum Magazine",
+    "rarity": "epic",
+    "itemId": "mw:hk50drum",
+    "compatibleWith": [
+      "HK MP5"
+    ],
+    "descriptionLines": [
+      "&7Holds 50 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "100rnd 5.56x45mm NATO STANAG Drum Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:stanag100",
+    "compatibleWith": [
+      "AR-15",
+      "ARX-160",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN F2000",
+      "K2C1",
+      "M16A1",
+      "M16A4",
+      "M38 DMR (HK 416)",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "Remington ACR",
+      "SIG MCX",
+      "SIG-556",
+      "Type-20"
+    ],
+    "descriptionLines": [
+      "&7Holds 100 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "100rnd 7.62x39mm Drum Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:ak100mag",
+    "compatibleWith": [
+      "AK-15",
+      "AK-47",
+      "Malyuk"
+    ],
+    "descriptionLines": [
+      "&7Holds 100 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "10rnd 7.62x51mm DSR-1 Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:dsr1magext",
+    "compatibleWith": [
+      "DSR1"
+    ],
+    "descriptionLines": [
+      "&7Holds 10 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "10rnd 7.62x54mm M700 Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:r700mag10rnd",
+    "compatibleWith": [
+      "Remington-700"
+    ],
+    "descriptionLines": [
+      "&7Holds 10 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "14rnd .45 ACP Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:m45a1mag14",
+    "compatibleWith": [
+      "Colt M1911"
+    ],
+    "descriptionLines": [
+      "&7Holds 14 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "20rnd 12 Gauge Drum Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:origin12drummag",
+    "compatibleWith": [
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Holds 20 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "20rnd 9x39mm Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:asvalmag",
+    "compatibleWith": [
+      "VSS Vintorez"
+    ],
+    "descriptionLines": [
+      "&7Holds 20 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "30rnd 9x19mm Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:m9mag30",
+    "compatibleWith": [
+      "M9A1 Beretta",
+      "MAS-21",
+      "SIG P226"
+    ],
+    "descriptionLines": [
+      "&7Holds 30 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "40rnd 4.6x30mm Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:mp7mag",
+    "compatibleWith": [
+      "HK MP7"
+    ],
+    "descriptionLines": [
+      "&7Holds 40 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "40rnd 7.62x51mm NATO CQC Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:scar40mag",
+    "compatibleWith": [
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Holds 40 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "50rnd .45 ACP Vector Drum Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:vectordrummag",
+    "compatibleWith": [
+      "Kriss Vector"
+    ],
+    "descriptionLines": [
+      "&7Holds 50 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "50rnd 7.62x51mm NATO EBR DRUM Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:m14drum50",
+    "compatibleWith": [
+      "Mk14"
+    ],
+    "descriptionLines": [
+      "&7Holds 50 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "50rnd 9x19mm Drum Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:glockmag50",
+    "compatibleWith": [
+      "FMG-9",
+      "Glock-18C",
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Holds 50 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "60rnd 5.45x39mm 74 Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:ak74mag60",
+    "compatibleWith": [
+      "AK-12",
+      "AK-74"
+    ],
+    "descriptionLines": [
+      "&7Holds 60 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "60rnd 5.56x45mm Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:ak60mag",
+    "compatibleWith": [
+      "AK-101"
+    ],
+    "descriptionLines": [
+      "&7Holds 60 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "60rnd 5.56x45mm NATO STANAG Drum Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:stanag60",
+    "compatibleWith": [
+      "AR-15",
+      "ARX-160",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN F2000",
+      "K2C1",
+      "M16A1",
+      "M16A4",
+      "M38 DMR (HK 416)",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "Remington ACR",
+      "SIG MCX",
+      "SIG-556",
+      "Type-20"
+    ],
+    "descriptionLines": [
+      "&7Holds 60 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "60rnd 7.62x51mm NATO CQC Drum Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:scar60mag",
+    "compatibleWith": [
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Holds 60 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "65rnd 9x19mm Drum Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:m9drummag",
+    "compatibleWith": [
+      "M9A1 Beretta",
+      "MAS-21",
+      "SIG P226"
+    ],
+    "descriptionLines": [
+      "&7Holds 65 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "75rnd 5.45x39mm Drum Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:ak75mag545x39",
+    "compatibleWith": [
+      "AK-12",
+      "AK-74"
+    ],
+    "descriptionLines": [
+      "&7Holds 75 rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "75rnd 7.62x39mm Drum Magazine",
+    "rarity": "legendary",
+    "itemId": "mw:ak75mag",
+    "compatibleWith": [
+      "AK-15",
+      "AK-47",
+      "Malyuk"
+    ],
+    "descriptionLines": [
+      "&7Holds 75 rounds."
+    ]
+  }
+]

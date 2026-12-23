@@ -1,0 +1,190 @@
+[
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Receiver",
+    "rarity": "common",
+    "itemId": "mw:honeybadgerreceiver",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Knights Receiver",
+    "rarity": "uncommon",
+    "itemId": "mw:honeybadgerknightsreceiver",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Knights Receiver (Black)",
+    "rarity": "uncommon",
+    "itemId": "mw:honeybadgerknightsreceiverblack",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Receiver (Black)",
+    "rarity": "uncommon",
+    "itemId": "mw:honeybadgerreceiverblack",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AR-57 Receiver",
+    "rarity": "uncommon",
+    "itemId": "mw:ar57receiver",
+    "compatibleWith": [
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ARX-160 Chassis",
+    "rarity": "uncommon",
+    "itemId": "mw:arx160chassis",
+    "compatibleWith": [
+      "ARX-160"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ARX160 Chassis Olive",
+    "rarity": "uncommon",
+    "itemId": "mw:arx160chassisolive",
+    "compatibleWith": [
+      "ARX-160"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ARX160 Chassis Tan",
+    "rarity": "uncommon",
+    "itemId": "mw:arx160chassistan",
+    "compatibleWith": [
+      "ARX-160"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "C8-SFW Receiver",
+    "rarity": "uncommon",
+    "itemId": "mw:c8sfwreceiver",
+    "compatibleWith": [
+      "C8 SFW"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4 Receiver",
+    "rarity": "uncommon",
+    "itemId": "mw:m4receiver",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "HK 416",
+      "HK G95",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "SOCOM M4A1"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MAC-10 Body",
+    "rarity": "uncommon",
+    "itemId": "mw:mac10body",
+    "compatibleWith": [
+      "MAC-10"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "UMP45 Receiver",
+    "rarity": "uncommon",
+    "itemId": "mw:ump45receiver",
+    "compatibleWith": [
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "UMP9 Receiver",
+    "rarity": "uncommon",
+    "itemId": "mw:ump9receiver",
+    "compatibleWith": [
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "VLTOR Receiver",
+    "rarity": "uncommon",
+    "itemId": "mw:vltorreceiver",
+    "compatibleWith": [
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M16A1 Picatinny Rail",
+    "rarity": "rare",
+    "itemId": "mw:m16a1picatinnyrail",
+    "compatibleWith": [
+      "M16A1"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  }
+]

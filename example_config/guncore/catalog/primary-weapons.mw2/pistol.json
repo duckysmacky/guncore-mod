@@ -1,0 +1,14 @@
+[
+  {
+    "enabled": true,
+    "name": "Nightmare Revolver",
+    "rarity": "legendary",
+    "gunItemId": "hbm:gun_revolver_nightmare",
+    "ammoItemId": "hbm:gun_revolver_nightmare_ammo",
+    "ammoItemAmount": 6,
+    "descriptionLines": [
+      "&7Powerful special revolver with real stopping power.",
+      "&7Only six rounds in reserve. &c&rOne shots enemy players"
+    ]
+  }
+]

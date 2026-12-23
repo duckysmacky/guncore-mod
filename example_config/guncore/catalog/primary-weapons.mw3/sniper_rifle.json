@@ -1,0 +1,166 @@
+[
+  {
+    "enabled": true,
+    "name": "AS50",
+    "rarity": "common",
+    "gunItemId": "mw:as50",
+    "ammoItemId": "mw:as50mag_2",
+    "ammoItemAmount": 12,
+    "descriptionLines": [
+      "&7British semi-automatic anti-materiel rifle.",
+      "&7Designed for rapid engagement of multiple targets at extreme ranges."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "L96A1",
+    "rarity": "common",
+    "gunItemId": "mw:l96a1",
+    "ammoItemId": "mw:l96a1mag_2",
+    "ammoItemAmount": 12,
+    "descriptionLines": [
+      "&7British precision sniper rifle used by military forces worldwide.",
+      "&7Known for its accuracy and reliability in various environmental conditions."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Izhmash SV-98",
+    "rarity": "uncommon",
+    "gunItemId": "mw:sv98",
+    "ammoItemId": "mw:sv98mag_2",
+    "ammoItemAmount": 12,
+    "descriptionLines": [
+      "&7Russian bolt-action sniper rifle designed for precision shooting.",
+      "&7Features a modular design and can be configured for various operational requirements."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M40A6",
+    "rarity": "uncommon",
+    "gunItemId": "mw:m40a6",
+    "ammoItemId": "mw:m40a6mag_2",
+    "ammoItemAmount": 12,
+    "descriptionLines": [
+      "&7Latest iteration of the US Marine Corps M40 sniper rifle series.",
+      "&7Features a folding stock and improved ergonomics over previous versions."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Karabiner-98 Kurz",
+    "rarity": "uncommon",
+    "gunItemId": "mw:kar98k",
+    "ammoItemId": "mw:bullet792x57",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7A bolt-action rifle that loads loose rounds."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M200 Intervention",
+    "rarity": "rare",
+    "gunItemId": "mw:m200_intervention",
+    "ammoItemId": "mw:interventionmag",
+    "ammoItemAmount": 12,
+    "descriptionLines": [
+      "&7American bolt-action sniper rifle system by CheyTac.",
+      "&7Designed for long-range interdiction and holds multiple long-distance shooting records."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Remington-700",
+    "rarity": "rare",
+    "gunItemId": "mw:remington_700",
+    "ammoItemId": "mw:r700mag",
+    "ammoItemAmount": 12,
+    "descriptionLines": [
+      "&7American bolt-action rifle serving as platform for numerous sniper systems.",
+      "&7Widely used by law enforcement and military units for its accuracy and reliability."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1903 Springfield",
+    "rarity": "rare",
+    "gunItemId": "mw:springfield",
+    "ammoItemId": "mw:bullet3006springfield",
+    "ammoItemAmount": 124,
+    "descriptionLines": [
+      "&7American bolt-action rifle used as standard issue in World War I.",
+      "&7Served as both infantry rifle and sniper weapon with Warner & Swasey optics."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SSG-08",
+    "rarity": "rare",
+    "gunItemId": "mw:ssg_08",
+    "ammoItemId": "mw:ssg08mag",
+    "ammoItemAmount": 12,
+    "descriptionLines": [
+      "&7A precision bolt-action rifle with a dedicated magazine."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M82 Barrett",
+    "rarity": "epic",
+    "gunItemId": "mw:m82_barrett",
+    "ammoItemId": "mw:m82mag_2",
+    "ammoItemAmount": 12,
+    "descriptionLines": [
+      "&7American semi-automatic anti-materiel rifle.",
+      "&7Famous for its .50 BMG chambering and ability to engage vehicles and equipment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AX-50",
+    "rarity": "epic",
+    "gunItemId": "mw:ax50",
+    "ammoItemId": "mw:ax50mag",
+    "ammoItemAmount": 12,
+    "descriptionLines": [
+      "&7British .50 BMG precision rifle by Accuracy International.",
+      "&7Designed for extreme long-range accuracy with .50 Browning Machine Gun ammunition."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Krag Jorgensen",
+    "rarity": "epic",
+    "gunItemId": "mw:krag_jorgensen",
+    "ammoItemId": "mw:bullet8x58",
+    "ammoItemAmount": 124,
+    "descriptionLines": [
+      "&7Norwegian bolt-action rifle used by US forces in Spanish-American War.",
+      "&7Notable for its unique side-loading magazine and smooth bolt operation."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "DSR1",
+    "rarity": "epic",
+    "gunItemId": "mw:dsr1",
+    "ammoItemId": "mw:dsr1mag",
+    "ammoItemAmount": 12,
+    "descriptionLines": [
+      "&7A compact precision rifle with standard and extended magazines."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "PGM H\u00e9cate II",
+    "rarity": "legendary",
+    "gunItemId": "mw:pgm_hecate_ii",
+    "ammoItemId": "mw:hecateiimag",
+    "ammoItemAmount": 12,
+    "descriptionLines": [
+      "&7An anti-materiel rifle with a dedicated magazine."
+    ]
+  }
+]

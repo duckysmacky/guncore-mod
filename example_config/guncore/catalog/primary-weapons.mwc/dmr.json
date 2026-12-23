@@ -1,0 +1,240 @@
+[
+  {
+    "enabled": true,
+    "name": "AR-10 Super SASS",
+    "rarity": "common",
+    "gunItemId": "mwc:ar10_super_sass",
+    "ammoItemId": "mwc:m110mag_2",
+    "ammoItemAmount": 12,
+    "ammoNbtData": "{Ammo:10}",
+    "descriptionLines": [
+      "&7Semi-automatic sniper system based on the AR-10 platform.",
+      "&7Designed for precision engagements at medium to long ranges.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f10 per shot",
+      "&7Fire rate cap: &f660 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mk14",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:mk14_ebr",
+    "ammoItemId": "mwc:mk14ebrmag_2",
+    "ammoItemAmount": 12,
+    "ammoNbtData": "{Ammo:20}",
+    "descriptionLines": [
+      "&7Enhanced Battle Rifle variant of the M14 rifle.",
+      "&7Used by US Navy SEALs and other special operations forces for designated marksman role.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f8.5 per shot",
+      "&7Fire rate cap: &f516 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1 Carbine",
+    "rarity": "common",
+    "gunItemId": "mwc:m1_carbine",
+    "ammoItemId": "mwc:m1carbinemag",
+    "ammoItemAmount": 12,
+    "ammoNbtData": "{Ammo:15}",
+    "descriptionLines": [
+      "&7A lightweight semi-automatic rifle.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f8.1 per shot",
+      "&7Fire rate cap: &f648 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1941 Johnson Rifle",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:m1941_johnson_rifle",
+    "ammoItemId": "mwc:bullet3006springfield",
+    "ammoItemAmount": 192,
+    "descriptionLines": [
+      "&7American short-recoil operated semi-automatic rifle from WWII.",
+      "&7Known for its unique rotating bolt and 10-round capacity.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f12.2 per shot",
+      "&7Fire rate cap: &f360 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M110 SASS",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:m110_sass",
+    "ammoItemId": "mwc:m110mag_2",
+    "ammoItemAmount": 12,
+    "ammoNbtData": "{Ammo:10}",
+    "descriptionLines": [
+      "&7Semi-Automatic Sniper System used by US military.",
+      "&7Provides rapid follow-up shots compared to bolt-action sniper rifles.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f10.8 per shot",
+      "&7Fire rate cap: &f600 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M38 DMR (HK 416)",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:m38_dmr",
+    "ammoItemId": "mwc:m38mag_2",
+    "ammoItemAmount": 12,
+    "ammoNbtData": "{Ammo:30}",
+    "descriptionLines": [
+      "&7The HK 416 marksman variant listed as the M38.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7.3 per shot",
+      "&7Fire rate cap: &f684 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SVD Dragunov",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:svd_dragunov",
+    "ammoItemId": "mwc:dragunovmag",
+    "ammoItemAmount": 12,
+    "ammoNbtData": "{Ammo:10}",
+    "descriptionLines": [
+      "&7A semi-automatic marksman rifle.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f12.7 per shot",
+      "&7Fire rate cap: &f324 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1 Garand",
+    "rarity": "epic",
+    "gunItemId": "mwc:m1_garand",
+    "ammoItemId": "mwc:bullet3006springfield",
+    "ammoItemAmount": 192,
+    "descriptionLines": [
+      "&7Iconic American battle rifle of World War II.",
+      "&7Famous for its distinctive 'ping' sound when the en-bloc clip is ejected.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f14.6 per shot",
+      "&7Fire rate cap: &f240 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "G43 Gewehr",
+    "rarity": "epic",
+    "gunItemId": "mwc:g43_gewehr",
+    "ammoItemId": "mwc:g43_gewehr_mag",
+    "ammoItemAmount": 12,
+    "ammoNbtData": "{Ammo:10}",
+    "descriptionLines": [
+      "&7German semi-automatic rifle used during World War II.",
+      "&7Provided German infantry with faster follow-up shots compared to bolt-action rifles.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f13.5 per shot",
+      "&7Fire rate cap: &f300 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mare's Leg",
+    "rarity": "rare",
+    "gunItemId": "mwc:mares_leg",
+    "ammoItemId": "mwc:bullet44",
+    "ammoItemAmount": 192,
+    "descriptionLines": [
+      "&7Shortened lever-action rifle popularized in Western films.",
+      "&7Compact design making it suitable as a handgun alternative with rifle power.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f13.5 per shot",
+      "&7Fire rate cap: &f600 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1873",
+    "rarity": "rare",
+    "gunItemId": "mwc:m1873",
+    "ammoItemId": "mwc:bullet4440",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7A lever-action rifle that loads loose rounds.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f15.8 per shot",
+      "&7Fire rate cap: &f600 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Zbroyar Z10",
+    "rarity": "epic",
+    "gunItemId": "mwc:zbroyar_z10",
+    "ammoItemId": "mwc:z10mag",
+    "ammoItemAmount": 12,
+    "ammoNbtData": "{Ammo:10}",
+    "descriptionLines": [
+      "&7A semi-automatic precision rifle.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f11.8 per shot",
+      "&7Fire rate cap: &f588 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "VSS Vintorez",
+    "rarity": "legendary",
+    "gunItemId": "mwc:vss_vintorez",
+    "ammoItemId": "mwc:vssvintorezmag_2",
+    "ammoItemAmount": 12,
+    "ammoNbtData": "{Ammo:10}",
+    "descriptionLines": [
+      "&7Russian special forces sniper rifle with integrated suppressor.",
+      "&7Designed for silent, flashless shooting at ranges up to 400 meters.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7.9 per shot",
+      "&7Fire rate cap: &f660 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  }
+]

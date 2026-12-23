@@ -1,0 +1,14 @@
+[
+  {
+    "enabled": true,
+    "name": "Advanced Shield",
+    "rarity": "legendary",
+    "gunItemId": "techguns:advanced_shield",
+    "ammoItemId": "mw:fuelcell",
+    "ammoItemAmount": 0,
+    "descriptionLines": [
+      "&7Large shield that blocks gunfire from the front.",
+      "&7Leaves your sides and back exposed."
+    ]
+  }
+]

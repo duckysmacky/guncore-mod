@@ -1,0 +1,127 @@
+[
+  {
+    "enabled": true,
+    "name": "M249",
+    "rarity": "common",
+    "gunItemId": "mw:m249",
+    "ammoItemId": "mw:m249mag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7American version of the FN Minimi light machine gun.",
+      "&7Squad automatic weapon providing sustained fire support with 5.56mm ammunition."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Stoner A1",
+    "rarity": "uncommon",
+    "gunItemId": "mw:stonera1",
+    "ammoItemId": "mw:stonermag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Light machine gun based on Eugene Stoner's AR-15 design.",
+      "&7Provides reliable automatic fire while maintaining reasonable weight and controllability."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MG-42",
+    "rarity": "uncommon",
+    "gunItemId": "mw:mg42",
+    "ammoItemId": "mw:mg42mag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7German general purpose machine gun from World War II.",
+      "&7Nicknamed 'Hitler's Buzzsaw' for its extremely high rate of fire of 1,200-1,500 RPM."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Bren MkII",
+    "rarity": "uncommon",
+    "gunItemId": "mw:bren_mkii",
+    "ammoItemId": "mw:brenmag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7A light machine gun with a top-mounted magazine."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "DP-28",
+    "rarity": "uncommon",
+    "gunItemId": "mw:dp28",
+    "ammoItemId": "mw:dp28mag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7A light machine gun with a pan magazine."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1941 Johnson LMG",
+    "rarity": "rare",
+    "gunItemId": "mw:m1941_johnson",
+    "ammoItemId": "mw:johnsonmag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Light machine gun using the same short-recoil system as the Johnson rifle.",
+      "&7Featured a unique top-loading magazine and quick-change barrel."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MG-34",
+    "rarity": "rare",
+    "gunItemId": "mw:mg34",
+    "ammoItemId": "mw:mg42mag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7A machine gun that accepts MG42 magazines."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HAR-27",
+    "rarity": "epic",
+    "gunItemId": "mw:har_27",
+    "ammoItemId": "mw:bullet556x45",
+    "ammoItemAmount": 768,
+    "descriptionLines": [
+      "&7Heavy Assault Rifle from advanced military technology.",
+      "&7Provides sustained automatic fire with high-capacity energy-efficient ammunition."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M60E4",
+    "rarity": "epic",
+    "gunItemId": "mw:m60e4",
+    "ammoItemId": "mw:m60mag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7A general-purpose machine gun with a dedicated magazine."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M56 ESG",
+    "rarity": "legendary",
+    "gunItemId": "mw:m56",
+    "ammoItemId": "mw:bullet556x45",
+    "ammoItemAmount": 768,
+    "descriptionLines": [
+      "&7Smartgun from the Alien franchise used by Colonial Marines.",
+      "&7Electronically Stabilized Gun with advanced targeting system and high rate of fire."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M138 Minigun",
+    "rarity": "mythic",
+    "gunItemId": "mw:m134",
+    "ammoItemId": "mw:m134mag",
+    "ammoItemAmount": 2,
+    "descriptionLines": []
+  }
+]

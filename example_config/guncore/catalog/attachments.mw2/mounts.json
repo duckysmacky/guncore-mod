@@ -1,0 +1,227 @@
+[
+  {
+    "enabled": true,
+    "name": "AK-101 Dust Cover",
+    "rarity": "uncommon",
+    "itemId": "mw:ak101dustcover",
+    "compatibleWith": [
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-15 Dust Cover",
+    "rarity": "uncommon",
+    "itemId": "mw:ak15dustcover",
+    "compatibleWith": [
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-47 Dust Cover",
+    "rarity": "uncommon",
+    "itemId": "mw:ak47dustcover",
+    "compatibleWith": [
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FAB Defense Mount",
+    "rarity": "uncommon",
+    "itemId": "mw:fabdefensemount",
+    "compatibleWith": [
+      "Glock-18C",
+      "Glock-19",
+      "M9A1 Beretta",
+      "SIG P226"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FN FAL Dust Cover",
+    "rarity": "uncommon",
+    "itemId": "mw:fnfaldustcover",
+    "compatibleWith": [
+      "FN FAL"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Kar98K Rail",
+    "rarity": "uncommon",
+    "itemId": "mw:kar98krail",
+    "compatibleWith": [
+      "Karabiner-98 Kurz"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M14 DMR / Mk14 EBR Scope Mount",
+    "rarity": "uncommon",
+    "itemId": "mw:m14rail",
+    "compatibleWith": [
+      "Mk14"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M16A1 Scope Mount",
+    "rarity": "uncommon",
+    "itemId": "mw:m16a1scopemount",
+    "compatibleWith": [
+      "M16A1"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M60 Rail",
+    "rarity": "uncommon",
+    "itemId": "mw:m60rail",
+    "compatibleWith": [
+      "M60E4"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MI MP5 M Rail",
+    "rarity": "uncommon",
+    "itemId": "mw:mimp5mrail",
+    "compatibleWith": [
+      "HK MP5A5"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MI MP5 TR Rail",
+    "rarity": "uncommon",
+    "itemId": "mw:mimp5trrail",
+    "compatibleWith": [
+      "HK MP5A5"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "OSIPR Scope / Laser Mount",
+    "rarity": "uncommon",
+    "itemId": "mw:osiprmount",
+    "compatibleWith": [
+      "OSIPR"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Rail Riser",
+    "rarity": "uncommon",
+    "itemId": "mw:railriser",
+    "compatibleWith": [
+      "Kriss Vector"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "RPK-16 Dust Cover",
+    "rarity": "uncommon",
+    "itemId": "mw:rpkdustcover",
+    "compatibleWith": [
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SA-58 Dust Cover",
+    "rarity": "uncommon",
+    "itemId": "mw:sa58dustcover",
+    "compatibleWith": [
+      "FN FAL"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Shotgun Rail",
+    "rarity": "uncommon",
+    "itemId": "mw:shotgunrail",
+    "compatibleWith": [
+      "Benelli Supernova",
+      "Remington-870",
+      "Spas-12"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Vepr Dust Cover",
+    "rarity": "uncommon",
+    "itemId": "mw:veprdustcover",
+    "compatibleWith": [
+      "AK-101",
+      "AK-103",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  }
+]

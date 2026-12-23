@@ -1,0 +1,272 @@
+[
+  {
+    "enabled": true,
+    "name": "Angled Grip",
+    "rarity": "rare",
+    "itemId": "mw:angledgrip",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-15",
+      "AK-47",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN FAL",
+      "HK MP5A5",
+      "Izhmash AK-12",
+      "Kriss Vector",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "M60E4",
+      "Mk 16 SCAR-L",
+      "Origin-12",
+      "Remington ACR",
+      "SCAR-H",
+      "Stoner A1"
+    ],
+    "descriptionLines": [
+      "&7Foregrip.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AUG Grip",
+    "rarity": "rare",
+    "itemId": "mw:auggrip",
+    "compatibleWith": [
+      "AUG A1"
+    ],
+    "descriptionLines": [
+      "&7Foregrip."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Foregrip",
+    "rarity": "rare",
+    "itemId": "mw:vgrip",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN FAL",
+      "HK G36C",
+      "HK MP5A5",
+      "Izhmash AK-12",
+      "K2C1",
+      "Kriss Vector",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "M60E4",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "Origin-12",
+      "P90",
+      "Remington ACR",
+      "Remington-870",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Foregrip.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Grip",
+    "rarity": "rare",
+    "itemId": "mw:grip2",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN FAL",
+      "HK G36C",
+      "HK MP5A5",
+      "Izhmash AK-12",
+      "K2C1",
+      "Kriss Vector",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "M60E4",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "Origin-12",
+      "P90",
+      "Remington ACR",
+      "Remington-870",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Foregrip.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Juno Grip",
+    "rarity": "rare",
+    "itemId": "mw:junogrip",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-47",
+      "AR-10 Super SASS",
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Foregrip.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1928 Grip",
+    "rarity": "rare",
+    "itemId": "mw:m1928grip",
+    "compatibleWith": [
+      "Thompson"
+    ],
+    "descriptionLines": [
+      "&7Foregrip."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1A1 Grip",
+    "rarity": "rare",
+    "itemId": "mw:m1a1grip",
+    "compatibleWith": [
+      "Thompson"
+    ],
+    "descriptionLines": [
+      "&7Foregrip."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "P12 Compensator",
+    "rarity": "rare",
+    "itemId": "mw:uspmatchcompensator",
+    "compatibleWith": [
+      "HK P12"
+    ],
+    "descriptionLines": [
+      "&7Foregrip."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Stubby Grip",
+    "rarity": "rare",
+    "itemId": "mw:stubbygrip",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-15",
+      "AK-47",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AUG A1",
+      "CZ-805 Bren",
+      "FN FAL",
+      "HK G36C",
+      "HK G95",
+      "HK MP5A5",
+      "Izhmash AK-12",
+      "K2C1",
+      "Kriss Vector",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "M60E4",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "Origin-12",
+      "P90",
+      "Remington ACR",
+      "Remington-870",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Foregrip.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Bipod",
+    "rarity": "epic",
+    "itemId": "mw:bipod",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-101",
+      "AK-15",
+      "AK-47",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AUG A1",
+      "CZ-805 Bren",
+      "DP-28",
+      "FN FAL",
+      "HK MP5A5",
+      "Izhmash AK-12",
+      "K2C1",
+      "Kriss Vector",
+      "M110 SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M40A6",
+      "M4A1",
+      "M82 Barrett",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "PGM H\u00e9cate II",
+      "Remington ACR",
+      "SCAR-H",
+      "SSG-08",
+      "Stoner A1"
+    ],
+    "descriptionLines": [
+      "&7Foregrip.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  }
+]

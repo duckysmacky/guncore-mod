@@ -1,0 +1,57 @@
+[
+  {
+    "enabled": true,
+    "name": "Baseball Bat",
+    "rarity": "common",
+    "gunItemId": "mw:baseball_bat",
+    "ammoItemId": "minecraft:air",
+    "ammoItemAmount": 0,
+    "descriptionLines": [
+      "&7A plain wooden bat for melee combat."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Night Stick",
+    "rarity": "common",
+    "gunItemId": "mw:night_stick",
+    "ammoItemId": "minecraft:air",
+    "ammoItemAmount": 0,
+    "descriptionLines": [
+      "&7A baton for melee combat."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Tactical Tomahawk",
+    "rarity": "uncommon",
+    "gunItemId": "mw:tactical_tomahawk",
+    "ammoItemId": "minecraft:air",
+    "ammoItemAmount": 0,
+    "descriptionLines": [
+      "&7A melee axe."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Baseball Bat w/ Nails",
+    "rarity": "rare",
+    "gunItemId": "mw:baseball_bat_nails",
+    "ammoItemId": "minecraft:air",
+    "ammoItemAmount": 0,
+    "descriptionLines": [
+      "&7A spiked variant of the baseball bat."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Chainsaw",
+    "rarity": "legendary",
+    "gunItemId": "mw:chainsaw",
+    "ammoItemId": "mw:fuelcell",
+    "ammoItemAmount": 1,
+    "descriptionLines": [
+      "&7One shots enemies on contact"
+    ]
+  }
+]

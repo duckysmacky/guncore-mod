@@ -1,0 +1,70 @@
+[
+  {
+    "enabled": true,
+    "name": "Pyro",
+    "tier": "basic",
+    "kitId": "pyro",
+    "iconItemId": "minecraft:lava_bucket",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7Kit provides a fire thrower and other fire-based utility"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Explosive",
+    "tier": "advanced",
+    "kitId": "explosive",
+    "iconItemId": "minecraft:fire_charge",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7Kit provides a powerful homing rocket launcher and explosive utility"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Toxic",
+    "tier": "advanced",
+    "kitId": "toxic",
+    "iconItemId": "minecraft:slime_ball",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7Utility helps to control and lock down areas with powerful gas grenades"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Biohazard",
+    "tier": "professional",
+    "kitId": "biohazard",
+    "iconItemId": "minecraft:wheat_seeds",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7Kit provides a biogun and some chemical utility"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Chainsaw",
+    "tier": "professional",
+    "kitId": "chainsaw",
+    "iconItemId": "minecraft:nether_star",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7Makima fanboy kit"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Sniper",
+    "tier": "professional",
+    "kitId": "sniper",
+    "iconItemId": "minecraft:bow",
+    "variantIds": [],
+    "descriptionLines": [
+      "&c&lWarning: &fThis kit already provides a main weapon",
+      "&7Kit provides the infamous NTW-20 as the main weapon,",
+      "&7which can one-shot anyone, but you are easier to kill"
+    ]
+  }
+]

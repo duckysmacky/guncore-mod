@@ -1,0 +1,101 @@
+[
+  {
+    "enabled": false,
+    "name": "Automated Turret Gun",
+    "rarity": "rare",
+    "gunItemId": "mw:turretgun",
+    "ammoItemId": "minecraft:air",
+    "ammoItemAmount": 0,
+    "descriptionLines": [
+      "&7Internal weapon used by the automated turret."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "GL-06",
+    "rarity": "epic",
+    "gunItemId": "mw:gl06",
+    "ammoItemId": "mw:grenade40mm",
+    "ammoItemAmount": 8,
+    "descriptionLines": [
+      "&7A single-shot grenade launcher."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M79 GL",
+    "rarity": "epic",
+    "gunItemId": "mw:m79",
+    "ammoItemId": "mw:grenade40mm",
+    "ammoItemAmount": 8,
+    "descriptionLines": [
+      "&7A break-action grenade launcher."
+    ]
+  },
+  {
+    "enabled": false,
+    "name": "Upgraded Automated Turret Gun",
+    "rarity": "epic",
+    "gunItemId": "mw:turretgunupgraded",
+    "ammoItemId": "minecraft:air",
+    "ammoItemAmount": 0,
+    "descriptionLines": [
+      "&7Internal weapon used by the upgraded automated turret."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M32 MGL",
+    "rarity": "legendary",
+    "gunItemId": "mw:m32_mgl",
+    "ammoItemId": "mw:grenade40mm",
+    "ammoItemAmount": 12,
+    "descriptionLines": [
+      "&7A revolving grenade launcher."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "RPG-7",
+    "rarity": "legendary",
+    "gunItemId": "mw:rpg7",
+    "ammoItemId": "mw:rpg7_rocket",
+    "ammoItemAmount": 4,
+    "descriptionLines": [
+      "&7A single-shot rocket launcher."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Fatman",
+    "rarity": "mythic",
+    "gunItemId": "mw:fatman",
+    "ammoItemId": "mw:mininuke",
+    "ammoItemAmount": 1,
+    "descriptionLines": [
+      "&7A fictional launcher that uses Mini-Nukes."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "GPC-A1",
+    "rarity": "mythic",
+    "gunItemId": "mw:gpca1",
+    "ammoItemId": "mw:plasmacapsule",
+    "ammoItemAmount": 12,
+    "descriptionLines": [
+      "&7A fictional Gauss cannon that uses plasma capsules."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M202 FLASH",
+    "rarity": "mythic",
+    "gunItemId": "mw:m202",
+    "ammoItemId": "mw:m202rocket",
+    "ammoItemAmount": 4,
+    "descriptionLines": [
+      "&7A four-tube rocket launcher."
+    ]
+  }
+]

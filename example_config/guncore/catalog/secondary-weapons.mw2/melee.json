@@ -1,0 +1,13 @@
+[
+  {
+    "enabled": true,
+    "name": "Chainsaw",
+    "rarity": "legendary",
+    "gunItemId": "mw:chainsaw",
+    "ammoItemId": "mw:fuelcell",
+    "ammoItemAmount": 1,
+    "descriptionLines": [
+      "&7One shots enemies on contact"
+    ]
+  }
+]

@@ -1,0 +1,113 @@
+[
+  {
+    "enabled": true,
+    "name": "SCAR-H",
+    "rarity": "common",
+    "gunItemId": "mwc:scar_h_cqc",
+    "ammoItemId": "mwc:scarhmag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:20}",
+    "descriptionLines": [
+      "&7Close Quarters Combat variant of the SCAR-H battle rifle.",
+      "&7Chambered in 7.62x51mm for enhanced stopping power in compact engagements.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f8.2 per shot",
+      "&7Fire rate cap: &f648 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "G3",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:g3",
+    "ammoItemId": "mwc:g3mag",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:20}",
+    "descriptionLines": [
+      "&7A battle rifle with a dedicated G3 magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f9.35 per shot",
+      "&7Fire rate cap: &f564 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "KBP 9A_91",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:kbp_9a91",
+    "ammoItemId": "mwc:kbp9a91mag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:20}",
+    "descriptionLines": [
+      "&7Russian compact assault rifle designed for special forces.",
+      "&7Compact design making it ideal for concealed carry operations.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f7.3 per shot",
+      "&7Fire rate cap: &f816 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK 417",
+    "rarity": "rare",
+    "gunItemId": "mwc:hk_417",
+    "ammoItemId": "mwc:hk417_mag",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:20}",
+    "descriptionLines": [
+      "&7A full-size battle rifle with a dedicated magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f8.6 per shot",
+      "&7Fire rate cap: &f720 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FN FAL",
+    "rarity": "epic",
+    "gunItemId": "mwc:fnfal",
+    "ammoItemId": "mwc:fnfalmag",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:20}",
+    "descriptionLines": [
+      "&7The 'Right Arm of the Free World' - legendary battle rifle.",
+      "&7Used by over 90 countries and known for its reliability and power.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f8.9 per shot",
+      "&7Fire rate cap: &f744 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Beowulf .50 Cal",
+    "rarity": "legendary",
+    "gunItemId": "mwc:beowulf_50_cal",
+    "ammoItemId": "mwc:beowulfmag",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:13}",
+    "descriptionLines": [
+      "&7A heavy carbine with its own magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f14.2 per shot",
+      "&7Fire rate cap: &f360 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  }
+]

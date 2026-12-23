@@ -1,0 +1,314 @@
+[
+  {
+    "enabled": true,
+    "name": "SOCOM M4A1",
+    "rarity": "common",
+    "gunItemId": "mw:socom_m4a1",
+    "ammoItemId": "mw:socom_mag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7A versatile and reliable assault rifle favored by special operations forces.",
+      "&7Known for its accuracy and adaptability in various combat scenarios."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ARX-160",
+    "rarity": "common",
+    "gunItemId": "mw:arx160",
+    "ammoItemId": "mw:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Modern Italian assault rifle known for its lightweight design and modularity.",
+      "&7Features a cold hammer-forged barrel for enhanced accuracy."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "C8 SFW",
+    "rarity": "common",
+    "gunItemId": "mw:c8_sfw",
+    "ammoItemId": "mw:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Canadian special forces weapon based on the Colt Canada C8.",
+      "&7Compact design ideal for close quarters combat operations."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "BREN A1",
+    "rarity": "common",
+    "gunItemId": "mw:cz805_bren_a1",
+    "ammoItemId": "mw:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Czech-made modular assault rifle system.",
+      "&7Designed to replace older firearms in the Czech military arsenal."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-74",
+    "rarity": "common",
+    "gunItemId": "mw:ak74",
+    "ammoItemId": "mw:ak74mag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Soviet 5.45\u00d739mm assault rifle developed in the early 1970s.",
+      "&7Successor to the AKM, featuring improved accuracy and lighter ammunition."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-15",
+    "rarity": "common",
+    "gunItemId": "mw:ak15",
+    "ammoItemId": "mw:ak15mag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Modern Russian assault rifle chambered in 7.62\u00d739mm.",
+      "&7Part of the AK-12 family with enhanced ergonomics and reliability."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M16A4",
+    "rarity": "uncommon",
+    "gunItemId": "mw:m16a4",
+    "ammoItemId": "mw:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Standard issue rifle for the US Marine Corps.",
+      "&7Features a flat-top receiver for optical attachments and a sturdy fixed stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Remington ACR",
+    "rarity": "uncommon",
+    "gunItemId": "mw:acr",
+    "ammoItemId": "mw:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Advanced Combat Rifle designed for maximum modularity.",
+      "&7Features quick-change barrels and multiple caliber conversion kits."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mk 16 SCAR-L",
+    "rarity": "uncommon",
+    "gunItemId": "mw:scar_l",
+    "ammoItemId": "mw:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Special Operations Forces Combat Assault Rifle in 5.56mm.",
+      "&7Designed for US Special Operations Command with high reliability."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK G36K",
+    "rarity": "uncommon",
+    "gunItemId": "mw:g36k",
+    "ammoItemId": "mw:g36cmag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7German compact assault rifle used by special forces worldwide.",
+      "&7Features a unique dual-optic sight system for close and long range."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-12",
+    "rarity": "uncommon",
+    "gunItemId": "mw:kalashnikov_ak12",
+    "ammoItemId": "mw:ak15mag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Latest generation of the Kalashnikov rifle series.",
+      "&7Improved ergonomics, accuracy, and modular attachment system."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK G95",
+    "rarity": "uncommon",
+    "gunItemId": "mw:hk_g95",
+    "ammoItemId": "mw:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7German-made assault rifle with advanced fire control system.",
+      "&7Designed for precision and reliability in all combat conditions."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "K2C1",
+    "rarity": "rare",
+    "gunItemId": "mw:k2c1",
+    "ammoItemId": "mw:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7South Korean assault rifle serving as the standard infantry weapon.",
+      "&7Improved version of the original K2 with enhanced features."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "NV4",
+    "rarity": "rare",
+    "gunItemId": "mw:nv4",
+    "ammoItemId": "mw:bullet556x45",
+    "ammoItemAmount": 512,
+    "descriptionLines": [
+      "&7Futuristic assault rifle from advanced military technology.",
+      "&7Features energy-efficient operation and high-capacity ammunition systems."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MA37 ICWS",
+    "rarity": "rare",
+    "gunItemId": "mw:ma37_icws",
+    "ammoItemId": "mw:bullet762x51",
+    "ammoItemAmount": 512,
+    "descriptionLines": [
+      "&7Standard issue rifle for UNSC Marine Corps in the Halo universe.",
+      "&7Individual Combat Weapon System chambered in 7.62x51mm."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M41A",
+    "rarity": "rare",
+    "gunItemId": "mw:m41a",
+    "ammoItemId": "mw:bullet10mm",
+    "ammoItemAmount": 512,
+    "descriptionLines": [
+      "&7Pulse rifle from the Alien franchise used by Colonial Marines.",
+      "&7Combines a 10mm explosive tip caseless ammunition with an underbarrel grenade launcher."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AUG A1",
+    "rarity": "rare",
+    "gunItemId": "mw:steyr_aug_a1",
+    "ammoItemId": "mw:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Austrian bullpup assault rifle with integrated optical sight.",
+      "&7Revolutionary design that influenced modern firearm ergonomics."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK G11",
+    "rarity": "rare",
+    "gunItemId": "mw:g11",
+    "ammoItemId": "mw:g11mag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Revolutionary German caseless ammunition assault rifle.",
+      "&7Features an extremely high rate of fire in burst mode."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-103",
+    "rarity": "rare",
+    "gunItemId": "mw:ak103_bullpup",
+    "ammoItemId": "mw:ak47mag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Modernized AK-47 variant in bullpup configuration.",
+      "&7Combines Kalashnikov reliability with improved ergonomics and compact design."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4A4 Asiimov",
+    "rarity": "epic",
+    "gunItemId": "mw:asiimov_m4a1",
+    "ammoItemId": "mw:m4asiimovmag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Futuristic custom M4 with advanced targeting systems.",
+      "&7Features a distinctive orange and black sci-fi aesthetic design."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AKM Vulcan",
+    "rarity": "epic",
+    "gunItemId": "mw:akm_vulcan",
+    "ammoItemId": "mw:akmvulcanmag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Heavily modified AKM with enhanced fire rate and cooling systems.",
+      "&7Named for its devastating sustained fire capability."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger",
+    "rarity": "epic",
+    "gunItemId": "mw:aac_honey_badger",
+    "ammoItemId": "mw:honeybadgermag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Compact integrally suppressed personal defense weapon.",
+      "&7Chambered in .300 Blackout for optimal subsonic performance."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FN F2000",
+    "rarity": "epic",
+    "gunItemId": "mw:f2000",
+    "ammoItemId": "mw:m4a1mag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Belgian bullpup assault rifle with unique forward ejection system.",
+      "&7Ambidextrous design with integrated optical sight and grenade launcher capability."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "VOLK",
+    "rarity": "epic",
+    "gunItemId": "mw:volk",
+    "ammoItemId": "mw:energycase",
+    "ammoItemAmount": 512,
+    "descriptionLines": [
+      "&7Energy-based assault rifle from advanced future technology.",
+      "&7Uses concentrated energy cells instead of conventional ammunition."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "TYPE-2",
+    "rarity": "legendary",
+    "gunItemId": "mw:type2",
+    "ammoItemId": "mw:energycase",
+    "ammoItemAmount": 512,
+    "descriptionLines": [
+      "&7Advanced energy weapon capable of multiple fire modes.",
+      "&7Cutting-edge technology from future combat developments."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "OSIPR",
+    "rarity": "legendary",
+    "gunItemId": "mw:osipr",
+    "ammoItemId": "mw:bullet762x51",
+    "ammoItemAmount": 512,
+    "descriptionLines": [
+      "&7Overwatch Standard Issue Pulse Rifle from Half-Life 2.",
+      "&7Used by Combine soldiers, features both semi and fully automatic fire modes."
+    ]
+  }
+]

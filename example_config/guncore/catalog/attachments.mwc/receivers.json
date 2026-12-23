@@ -1,0 +1,284 @@
+[
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Receiver",
+    "rarity": "common",
+    "itemId": "mwc:honeybadgerreceiver",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Knights Receiver",
+    "rarity": "uncommon",
+    "itemId": "mwc:honeybadgerknightsreceiver",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Knights Receiver (Black)",
+    "rarity": "uncommon",
+    "itemId": "mwc:honeybadgerknightsreceiverblack",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Receiver (Black)",
+    "rarity": "uncommon",
+    "itemId": "mwc:honeybadgerreceiverblack",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ARX-160 Chassis",
+    "rarity": "uncommon",
+    "itemId": "mwc:arx160chassis",
+    "compatibleWith": [
+      "ARX-160"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Beowulf .50 Cal Receiver",
+    "rarity": "uncommon",
+    "itemId": "mwc:beowulf50calreceiver",
+    "compatibleWith": [
+      "Beowulf .50 Cal"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "CZ-805 Bren Receiver",
+    "rarity": "uncommon",
+    "itemId": "mwc:cz805brenreceiver",
+    "compatibleWith": [
+      "CZ-805 Bren"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK416 Receiver",
+    "rarity": "uncommon",
+    "itemId": "mwc:hk416receiver",
+    "compatibleWith": [
+      "M38 DMR (HK 416)",
+      "SIG MCX"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK417 Receiver",
+    "rarity": "uncommon",
+    "itemId": "mwc:hk417receiver",
+    "compatibleWith": [
+      "HK 417"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK417 Receiver (Tan)",
+    "rarity": "uncommon",
+    "itemId": "mwc:hk417receivertan",
+    "compatibleWith": [
+      "HK 417"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Kriss Vector 5.56x45mm NATO Body",
+    "rarity": "uncommon",
+    "itemId": "mwc:krissvector556handguard",
+    "compatibleWith": [
+      "Kriss Vector"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M110 Receiver",
+    "rarity": "uncommon",
+    "itemId": "mwc:m110receiver",
+    "compatibleWith": [
+      "M110 SASS"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4 Receiver",
+    "rarity": "uncommon",
+    "itemId": "mwc:m4receiver",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "AR-15",
+      "M16A4",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MAC-10 Body",
+    "rarity": "uncommon",
+    "itemId": "mwc:mac10body",
+    "compatibleWith": [
+      "MAC-10"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "NGSWR Rail",
+    "rarity": "uncommon",
+    "itemId": "mwc:ngswrrail",
+    "compatibleWith": [
+      "NGSW-R"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "S7-10 Receiver",
+    "rarity": "uncommon",
+    "itemId": "mwc:s710receiver",
+    "compatibleWith": [
+      "S7-10 Tricun"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SCAR-L Receiver",
+    "rarity": "uncommon",
+    "itemId": "mwc:scarlreceiver",
+    "compatibleWith": [
+      "Mk 16 SCAR-L"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "UMP45 Receiver",
+    "rarity": "uncommon",
+    "itemId": "mwc:ump45receiver",
+    "compatibleWith": [
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "UMP9 Receiver",
+    "rarity": "uncommon",
+    "itemId": "mwc:ump9receiver",
+    "compatibleWith": [
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Vector Receiver",
+    "rarity": "uncommon",
+    "itemId": "mwc:krissvectorreceiver",
+    "compatibleWith": [
+      "Kriss Vector"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "VLTOR Receiver",
+    "rarity": "uncommon",
+    "itemId": "mwc:vltorreceiver",
+    "compatibleWith": [
+      "AR-15",
+      "M16A4",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Famas F1 Picatinny Rail",
+    "rarity": "rare",
+    "itemId": "mwc:famasf1picatinnyrail",
+    "compatibleWith": [
+      "Famas F1"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M16A1 Picatinny Rail",
+    "rarity": "rare",
+    "itemId": "mwc:m16a1picatinnyrail",
+    "compatibleWith": [
+      "M16A1"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  }
+]

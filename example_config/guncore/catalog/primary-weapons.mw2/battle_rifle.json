@@ -1,0 +1,86 @@
+[
+  {
+    "enabled": true,
+    "name": "SCAR-H",
+    "rarity": "common",
+    "gunItemId": "mw:scar_h_cqc",
+    "ammoItemId": "mw:scarhmag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Close Quarters Combat variant of the SCAR-H battle rifle.",
+      "&7Chambered in 7.62x51mm for enhanced stopping power in compact engagements."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "KBP 9A_91",
+    "rarity": "uncommon",
+    "gunItemId": "mw:kbp_9a91",
+    "ammoItemId": "mw:kbp9a91mag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Russian compact assault rifle designed for special forces.",
+      "&7Compact design making it ideal for concealed carry operations."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SR-3",
+    "rarity": "uncommon",
+    "gunItemId": "mw:sr3_vikhr",
+    "ammoItemId": "mw:vssvintorezmag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Russian compact assault rifle derived from the AS Val.",
+      "&7Designed for close quarters battle and special operations use."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FN FAL",
+    "rarity": "rare",
+    "gunItemId": "mw:fnfal",
+    "ammoItemId": "mw:ak47mag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7The 'Right Arm of the Free World' - legendary battle rifle.",
+      "&7Used by over 90 countries and known for its reliability and power."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M8A7",
+    "rarity": "rare",
+    "gunItemId": "mw:m8a7",
+    "ammoItemId": "mw:bullet556x45",
+    "ammoItemAmount": 512,
+    "descriptionLines": [
+      "&7Futuristic bullpup battle rifle from advanced military forces.",
+      "&7Features modular design and advanced fire control systems."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MA5D ICWS",
+    "rarity": "epic",
+    "gunItemId": "mw:ma5d",
+    "ammoItemId": "mw:bullet762x51",
+    "ammoItemAmount": 512,
+    "descriptionLines": [
+      "&7UNSC standard issue rifle in the Halo series.",
+      "&7Individual Combat Weapon System with advanced electronics and high capacity."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "BR-55",
+    "rarity": "epic",
+    "gunItemId": "mw:br55",
+    "ammoItemId": "mw:bullet762x51",
+    "ammoItemAmount": 512,
+    "descriptionLines": [
+      "&7Battle rifle from the Halo universe used by UNSC forces.",
+      "&7Fires 9.5x40mm ammunition in accurate two-round bursts."
+    ]
+  }
+]

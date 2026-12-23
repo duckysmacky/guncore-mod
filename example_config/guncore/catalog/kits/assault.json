@@ -1,0 +1,80 @@
+[
+  {
+    "enabled": true,
+    "name": "Soldier",
+    "tier": "basic",
+    "kitId": "assault",
+    "iconItemId": "minecraft:iron_helmet",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7A swiss knife of a kit - everything you need to fight, survive and win in the same place"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Cryo",
+    "tier": "advanced",
+    "kitId": "cryo",
+    "iconItemId": "minecraft:packed_ice",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7Provides an ability to freeze areas and slowing down the opponents, while having good area control"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Smoke",
+    "tier": "advanced",
+    "kitId": "smoke",
+    "iconItemId": "minecraft:web",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7Excellent utility to block enemies line of sight and deny area with special gas grenades"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Breach",
+    "tier": "complex",
+    "kitId": "breach",
+    "iconItemId": "minecraft:shield",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7Good utility to remove obstacles, breach walls and initiate fights"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Spy",
+    "tier": "complex",
+    "kitId": "spy",
+    "iconItemId": "minecraft:string",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7Provides utility for flanking and stealth attacks"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Recon",
+    "tier": "professional",
+    "kitId": "recon",
+    "iconItemId": "minecraft:compass",
+    "variantIds": [],
+    "descriptionLines": [
+      "&7Utility helps locate enemies and initiate a fight with them"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Juggernaut",
+    "tier": "professional",
+    "kitId": "juggernaut",
+    "iconItemId": "minecraft:diamond_chestplate",
+    "variantIds": [],
+    "descriptionLines": [
+      "&c&lWarning: &fThis kit already provides a main weapon",
+      "&7Haha minigun go brrr"
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "enabled": true,
+    "name": "HK MP7",
+    "rarity": "common",
+    "gunItemId": "mw:mp7",
+    "ammoItemId": "mw:mp7mag",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7German personal defense weapon chambered in 4.6\u00d730mm.",
+      "&7Designed to penetrate body armor while maintaining compact dimensions."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "UZI",
+    "rarity": "uncommon",
+    "gunItemId": "mw:uzi",
+    "ammoItemId": "mw:uzimag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Iconic Israeli open-bolt submachine gun.",
+      "&7One of the first weapons to use a telescoping bolt design, allowing for compact size."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "PP-91 Kedr",
+    "rarity": "epic",
+    "gunItemId": "mw:pp91_kedr",
+    "ammoItemId": "mw:kedrmag_2",
+    "ammoItemAmount": 16,
+    "descriptionLines": [
+      "&7Russian compact submachine gun chambered in 9\u00d718mm Makarov.",
+      "&7Simple blowback operation makes it reliable and inexpensive to manufacture."
+    ]
+  }
+]

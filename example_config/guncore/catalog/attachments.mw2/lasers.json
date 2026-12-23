@@ -1,0 +1,103 @@
+[
+  {
+    "enabled": true,
+    "name": "D&W Laser",
+    "rarity": "rare",
+    "itemId": "mw:danwessonlaser",
+    "compatibleWith": [
+      "Colt Python"
+    ],
+    "descriptionLines": [
+      "&7Laser or light attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "LD19206-IR Tactical Laser",
+    "rarity": "rare",
+    "itemId": "mw:laser2",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "APC9",
+      "AR-10 Super SASS",
+      "ARX-160",
+      "AS50",
+      "AUG A1",
+      "CZ-805 Bren",
+      "HK G36C",
+      "HK MP5A5",
+      "HK MP7",
+      "HK MP7 Black Ice",
+      "HK MP7A1",
+      "M110 SASS",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "M60E4",
+      "Mk 16 SCAR-L",
+      "P90",
+      "Remington ACR",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Laser or light attachment.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "OSIPR Retrofitted Laser Sight",
+    "rarity": "rare",
+    "itemId": "mw:osiprlaser",
+    "compatibleWith": [
+      "OSIPR"
+    ],
+    "descriptionLines": [
+      "&7Laser or light attachment.",
+      "&7Requires OSIPR Scope / Laser Mount."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "UTG Tactical Laser",
+    "rarity": "rare",
+    "itemId": "mw:laser",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "APC9",
+      "ARX-160",
+      "AS50",
+      "AUG A1",
+      "CZ-805 Bren",
+      "Desert Eagle",
+      "Glock-18C",
+      "Glock-19",
+      "HK G36C",
+      "HK MP5A5",
+      "HK MP7",
+      "HK MP7 Black Ice",
+      "HK MP7A1",
+      "M110 SASS",
+      "M16A4",
+      "M27 IAR",
+      "M4A1",
+      "M60E4",
+      "M9A1 Beretta",
+      "Mk 16 SCAR-L",
+      "P90",
+      "Remington ACR",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "SIG P226",
+      "Stoner A1",
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Laser or light attachment.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  }
+]

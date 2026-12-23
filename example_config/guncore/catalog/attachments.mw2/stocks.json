@@ -1,0 +1,693 @@
+[
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Stock",
+    "rarity": "common",
+    "itemId": "mw:honeybadgerstock",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Stock",
+    "rarity": "common",
+    "itemId": "mw:acrstock",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Stock (Black)",
+    "rarity": "uncommon",
+    "itemId": "mw:honeybadgerstockblack",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Fixed Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:acrfixedstocktan",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Fixed Stock (Black)",
+    "rarity": "uncommon",
+    "itemId": "mw:acrfixedstock",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR PDW Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:acrpdwstock",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR PRS Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:acrprsstocktan",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR PRS Stock (Black)",
+    "rarity": "uncommon",
+    "itemId": "mw:acrprsstock",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Stock (Black)",
+    "rarity": "uncommon",
+    "itemId": "mw:acrstockblack",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-101 Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:ak101stock",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-47 Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:ak47stock",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Collapsable MOE Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:collapsablemoestock",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47",
+      "AR-10 Super SASS",
+      "HE-SCS",
+      "K2C1",
+      "Kriss Vector",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M32 MGL",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "Origin-12",
+      "Remington ACR",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FN FAL Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:fnfalstock",
+    "compatibleWith": [
+      "FN FAL"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "G18C DRS-HS",
+    "rarity": "uncommon",
+    "itemId": "mw:glock18cstock",
+    "compatibleWith": [
+      "Glock-18C",
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "G2 Contender Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:g2contenderstock",
+    "compatibleWith": [
+      "G2 Contender"
+    ],
+    "descriptionLines": [
+      "&7Grip or frame."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Hera Arms Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:heraarmsstock",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Stock.",
+      "&7Requires Hera Arms Grip."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK416 Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:hk416stock",
+    "compatibleWith": [
+      "AK-47",
+      "AR-10 Super SASS",
+      "HE-SCS",
+      "HK 416",
+      "HK G95",
+      "K2C1",
+      "Kriss Vector",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M32 MGL",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "Origin-12",
+      "Remington ACR",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK416 Stock (Tan)",
+    "rarity": "uncommon",
+    "itemId": "mw:hk416stocktan",
+    "compatibleWith": [
+      "AK-47",
+      "AR-10 Super SASS",
+      "K2C1",
+      "Kriss Vector",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M32 MGL",
+      "M4A1",
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Kriss Vector Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:vectorstock",
+    "compatibleWith": [
+      "Kriss Vector"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1 [M1A1] Carbine Body",
+    "rarity": "uncommon",
+    "itemId": "mw:m1a1carbinebody",
+    "compatibleWith": [
+      "M1 Carbine"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1 Carbine Body",
+    "rarity": "uncommon",
+    "itemId": "mw:m1carbinebody",
+    "compatibleWith": [
+      "M1 Carbine"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1014 Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:m1014stock",
+    "compatibleWith": [
+      "Benelli Supernova",
+      "M1014",
+      "Spas-12"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M16 Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:m16stock",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M16 Stock (Tan)",
+    "rarity": "uncommon",
+    "itemId": "mw:m16stocktan",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M249 Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:m249stock",
+    "compatibleWith": [
+      "M249",
+      "Stoner A1"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4Benelli Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:m4benellistock",
+    "compatibleWith": [
+      "Benelli Supernova",
+      "M1014",
+      "Spas-12"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MAC-10 Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:mac10stock",
+    "compatibleWith": [
+      "MAC-10"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Magpul CTR Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:magpulctrstock",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47",
+      "AR-10 Super SASS",
+      "HE-SCS",
+      "K2C1",
+      "Kriss Vector",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M32 MGL",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "Origin-12",
+      "Remington ACR",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Magpul CTR Stock (Tan)",
+    "rarity": "uncommon",
+    "itemId": "mw:magpulctrstocktan",
+    "compatibleWith": [
+      "AK-47",
+      "AR-10 Super SASS",
+      "K2C1",
+      "Kriss Vector",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M32 MGL",
+      "M4A1",
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mil-Spec Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:milspecstock",
+    "compatibleWith": [
+      "AK-101",
+      "AK-15",
+      "AK-47",
+      "AR-10 Super SASS",
+      "HE-SCS",
+      "HK MP5A5",
+      "K2C1",
+      "Kriss Vector",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M32 MGL",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "Origin-12",
+      "Remington ACR",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mil-Spec Stock (Tan)",
+    "rarity": "uncommon",
+    "itemId": "mw:milspecstocktan",
+    "compatibleWith": [
+      "AK-47",
+      "AR-10 Super SASS",
+      "K2C1",
+      "Kriss Vector",
+      "M16A1",
+      "M16A4",
+      "M27 IAR",
+      "M32 MGL",
+      "M4A1",
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MP5A3 Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:mp5a3stock",
+    "compatibleWith": [
+      "HK MP5A5"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MP5A4 Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:mp5a4stock",
+    "compatibleWith": [
+      "HK MP5A5"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Origin-12 [HKS-20] Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:hks20stock",
+    "compatibleWith": [
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Stock.",
+      "&7Requires Origin-12 [HKS-20] Grip."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Origin-12 Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:origin12stock",
+    "compatibleWith": [
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Stock.",
+      "&7Requires Origin-12 Grip."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 HK-416 Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:remington870hk416stockstock",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Mil-Spec Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:remington870milspecstock",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Police Magnum Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:remington870policemagnumstock",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Sawed Grip (Sawed Stock)",
+    "rarity": "uncommon",
+    "itemId": "mw:remington870sawedgrip",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Wood Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:remington870stock",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "RPK Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:rpkstock",
+    "compatibleWith": [
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Scar H Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:scarhstock",
+    "compatibleWith": [
+      "Mk 16 SCAR-L",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Scar Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:scarstock",
+    "compatibleWith": [
+      "Mk 16 SCAR-L",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Spas12 Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:spas12stock",
+    "compatibleWith": [
+      "Spas-12"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "UMP45 Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:ump45stock",
+    "compatibleWith": [
+      "UMP45"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "VP-70 Stock",
+    "rarity": "uncommon",
+    "itemId": "mw:vp70stock",
+    "compatibleWith": [
+      "VP-70"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Precision Stock",
+    "rarity": "rare",
+    "itemId": "mw:acrlongrangestock",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AR PRS Precision Stock",
+    "rarity": "rare",
+    "itemId": "mw:arprsprecisionstock",
+    "compatibleWith": [
+      "AR-10 Super SASS"
+    ],
+    "descriptionLines": [
+      "&7Stock."
+    ]
+  }
+]

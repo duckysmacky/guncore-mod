@@ -1,0 +1,1386 @@
+[
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Handguard",
+    "rarity": "common",
+    "itemId": "mw:honeybadgerhandguard",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Handguard",
+    "rarity": "common",
+    "itemId": "mw:acrhandguard",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Matrix Arms Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:honeybadgermatrixarmshandguard",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Handguard (Black)",
+    "rarity": "uncommon",
+    "itemId": "mw:acrhandguardblack",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Polymer Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:acrpolymerhandguardtan",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Polymer Handguard (Black)",
+    "rarity": "uncommon",
+    "itemId": "mw:acrpolymerhandguard",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR SBR Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:acrsbrhandguardtan",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR SBR Handguard (Black)",
+    "rarity": "uncommon",
+    "itemId": "mw:acrsbrhandguard",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Square Drop Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:acrsquaredrophandguardtan",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Square Drop Handguard (Black)",
+    "rarity": "uncommon",
+    "itemId": "mw:acrsquaredrophandguard",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR WE MSK Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:acrwemskhandguardtan",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR WE MSK Handguard (Black)",
+    "rarity": "uncommon",
+    "itemId": "mw:acrwemskhandguard",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK Magpul Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:akmagpulhandleguard",
+    "compatibleWith": [
+      "AK-101",
+      "AK-47",
+      "AK-74"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK Magpul Handguard (Tan)",
+    "rarity": "uncommon",
+    "itemId": "mw:akmagpulhandleguardtan",
+    "compatibleWith": [
+      "AK-101",
+      "AK-47",
+      "AK-74"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-101 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:ak101handguard",
+    "compatibleWith": [
+      "AK-101",
+      "AK-47",
+      "AK-74"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-12 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:ak12kalhandguard",
+    "compatibleWith": [
+      "AK-12"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-12 Prototype Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:ak12handguard",
+    "compatibleWith": [
+      "AK-12 Prototype"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-12B Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:ak12bhandguard",
+    "compatibleWith": [
+      "AK-12 Prototype"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-15 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:ak15handleguard",
+    "compatibleWith": [
+      "AK-101",
+      "AK-12",
+      "AK-15",
+      "AK-74"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-47 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:ak47handleguard",
+    "compatibleWith": [
+      "AK-101",
+      "AK-47",
+      "AK-74"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AK-74 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:ak74handguard",
+    "compatibleWith": [
+      "AK-101",
+      "AK-47",
+      "AK-74"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AR10 Super SASS Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:ar10supersasshandguard",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "Beowulf .50 Cal"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AR15/FN15 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:ar15fn15handguard",
+    "compatibleWith": [
+      "AR-15"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AS VAL Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:asvalhandguard",
+    "compatibleWith": [
+      "VSS Vintorez"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AUG A2 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:auga2handguard",
+    "compatibleWith": [
+      "AUG A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AUG A3 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:auga3handguard",
+    "compatibleWith": [
+      "AUG A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Block 2 SOCOM Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:block2socomhandguard",
+    "compatibleWith": [
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "C8-SFW Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:c8sfwhandguard",
+    "compatibleWith": [
+      "C8 SFW"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "CPX-2 Taped Grip",
+    "rarity": "uncommon",
+    "itemId": "mw:sccycpx2griptape",
+    "compatibleWith": [
+      "CPX-2"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "DSR-1 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:dsr1handguard",
+    "compatibleWith": [
+      "DSR1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "EF-88 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:ef88handguard",
+    "compatibleWith": [
+      "AUG A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FN FAL Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:fnfalhandguard",
+    "compatibleWith": [
+      "FN FAL"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FN FAL PARA Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:fnfalparahandguard",
+    "compatibleWith": [
+      "FN FAL"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "FSS TacLite Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:fsstaclitehandguard",
+    "compatibleWith": [
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "G11 K1 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:g11handguardk1",
+    "compatibleWith": [
+      "HK G11"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "G11 K2 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:g11handguardk2",
+    "compatibleWith": [
+      "HK G11"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK416 Handguard (Black/Tan)",
+    "rarity": "uncommon",
+    "itemId": "mw:hk416handguardblackandtan",
+    "compatibleWith": [
+      "M38 DMR (HK 416)"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK417 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:hk417handguard",
+    "compatibleWith": [
+      "HK 417"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK417 Handguard (Tan)",
+    "rarity": "uncommon",
+    "itemId": "mw:hk417handguardtan",
+    "compatibleWith": [
+      "HK 417"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "K2C1 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:k2c1handguard",
+    "compatibleWith": [
+      "K2C1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "KBP 9A-91 Compact Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:kbp9a91compacthandguard",
+    "compatibleWith": [
+      "KBP 9A_91"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "KBP 9A-91 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:kbp9a91handguard",
+    "compatibleWith": [
+      "KBP 9A_91"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "KBP 9A-91 KulaTac Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:kbp9a91kulatachandguard",
+    "compatibleWith": [
+      "KBP 9A_91"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Long Scorpion Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:scorpionevo3a1handguardlong",
+    "compatibleWith": [
+      "Scorpion EVO3 A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Long SIG MCX Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:sigmcxhandguardshort",
+    "compatibleWith": [
+      "SIG MCX"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "LVOAV Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:lvoavhandguard",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "AR-15",
+      "Beowulf .50 Cal",
+      "M16A4",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1 Carbine Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:m1carbinehandguard",
+    "compatibleWith": [
+      "M1 Carbine"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1 Carbine Ventilated Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:m1carbineventilatedhandguard",
+    "compatibleWith": [
+      "M1 Carbine"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1 Scout Carbine Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:m1scoutcarbinehandguard",
+    "compatibleWith": [
+      "M1 Carbine"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M110 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:m110handguard",
+    "compatibleWith": [
+      "M110 SASS"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M14 DMR Cover",
+    "rarity": "uncommon",
+    "itemId": "mw:m14cover",
+    "compatibleWith": [
+      "Mk14"
+    ],
+    "descriptionLines": [
+      "&7Handguard.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M14 DMR Tri-Rail Cover",
+    "rarity": "uncommon",
+    "itemId": "mw:m14trirailcover",
+    "compatibleWith": [
+      "Mk14"
+    ],
+    "descriptionLines": [
+      "&7Handguard.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M16 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:m16handguard",
+    "compatibleWith": [
+      "AR-15",
+      "Beowulf .50 Cal",
+      "M16A4",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M16A1 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:m16a1handguard",
+    "compatibleWith": [
+      "M16A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M16A4 Quad-Rail Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:m16a4handguard",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "AR-15",
+      "Beowulf .50 Cal",
+      "M16A4"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M249 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:m249handguard",
+    "compatibleWith": [
+      "M249"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M249 Upper Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:m249upperhandguard",
+    "compatibleWith": [
+      "M249"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M38 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:m38handguard",
+    "compatibleWith": [
+      "HK G95",
+      "M38 DMR (HK 416)"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4 Carbine Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:m4carbinehandguard",
+    "compatibleWith": [
+      "AR-15",
+      "Beowulf .50 Cal",
+      "M16A4",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:m4handguard",
+    "compatibleWith": [
+      "AR-15",
+      "Beowulf .50 Cal",
+      "M16A4",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4 Magpul Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:m4magpulhandguard",
+    "compatibleWith": [
+      "AR-15",
+      "Beowulf .50 Cal",
+      "M16A4",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M4 Magpul Handguard (Tan)",
+    "rarity": "uncommon",
+    "itemId": "mw:m4magpulhandguardtan",
+    "compatibleWith": [
+      "AR-15",
+      "Beowulf .50 Cal",
+      "M16A4",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M60 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:m60handguard",
+    "compatibleWith": [
+      "M60E4"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M60E4 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:m60e4guard",
+    "compatibleWith": [
+      "M60E4"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MI MP5 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:mimp5mhandguard",
+    "compatibleWith": [
+      "HK MP5"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MidWest Industries SCAR Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:scarmidwestindustrieshandguard",
+    "compatibleWith": [
+      "Mk 16 SCAR-L",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mk18 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:mk18handguard",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "AR-15",
+      "Beowulf .50 Cal",
+      "M16A4",
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mk18 Handguard (black)",
+    "rarity": "uncommon",
+    "itemId": "mw:mk18handguardblack",
+    "compatibleWith": [
+      "M4A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mk48 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:mk48handguard",
+    "compatibleWith": [
+      "M249"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mk48 Upper Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:mk48upperhandguard",
+    "compatibleWith": [
+      "M249"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MLOK Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:mlokhandguard",
+    "compatibleWith": [
+      "AK-101",
+      "AK-47",
+      "AK-74"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MLOK SCAR Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:scarmlokhandguard",
+    "compatibleWith": [
+      "Mk 16 SCAR-L",
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MP5 Navy Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:mp5navyhandguard",
+    "compatibleWith": [
+      "HK MP5"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MP5A5 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:mp5a5handguard",
+    "compatibleWith": [
+      "HK MP5"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MP5BM Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:mp5bmhandguard",
+    "compatibleWith": [
+      "HK MP5"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MP5SD Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:mp5sdhandguard",
+    "compatibleWith": [
+      "HK MP5"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Origin-12 [HKS-20] Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:hks20handguard",
+    "compatibleWith": [
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Origin-12 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:origin12handguard",
+    "compatibleWith": [
+      "Origin-12"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 FAB Defense Pump",
+    "rarity": "uncommon",
+    "itemId": "mw:remington870fabdefensepump",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Magpul Pump",
+    "rarity": "uncommon",
+    "itemId": "mw:remington870magpulpump",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Police Magnum Pump",
+    "rarity": "uncommon",
+    "itemId": "mw:remington870policemagnumpump",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Wood Pump",
+    "rarity": "uncommon",
+    "itemId": "mw:remington870pump",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "RPK-16 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:rpk16handguard",
+    "compatibleWith": [
+      "AK-12",
+      "AK-15"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "S7-10 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:s710handguard",
+    "compatibleWith": [
+      "S7-10 Tricun"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Scar Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:scarhandguard",
+    "compatibleWith": [
+      "Mk 16 SCAR-L"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Scar-H Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:scarhhandguard",
+    "compatibleWith": [
+      "SCAR-H"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Short Scorpion Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:scorpionevo3a1handguardshort",
+    "compatibleWith": [
+      "Scorpion EVO3 A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SIG MCX Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:sigmcxhandguard",
+    "compatibleWith": [
+      "SIG MCX"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SIG MPX Handguard (MPX Handguard)",
+    "rarity": "uncommon",
+    "itemId": "mw:mpxhandguard",
+    "compatibleWith": [
+      "SIG MPX"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SIG-556 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:sig556handguard",
+    "compatibleWith": [
+      "SIG-556"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SIG-556 KA Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:sig556handguardka",
+    "compatibleWith": [
+      "SIG-556"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SIG-556 Quad-Rail Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:sig556handguardrailed",
+    "compatibleWith": [
+      "SIG-556"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SSG-08 Chassis",
+    "rarity": "uncommon",
+    "itemId": "mw:ssg08chassis",
+    "compatibleWith": [
+      "PGM H\u00e9cate II",
+      "SSG-08"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Stoner A1 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:stonerhandguard",
+    "compatibleWith": [
+      "Stoner A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SVD Dragunov Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:dragunovhandguard",
+    "compatibleWith": [
+      "SVD Dragunov"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SVD Dragunov-98 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:dragunov98handguard",
+    "compatibleWith": [
+      "SVD Dragunov"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Type-20 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:type20handguard",
+    "compatibleWith": [
+      "Type-20"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "UTG Tri Rail Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:utgtrirailhandguard",
+    "compatibleWith": [
+      "HK MP5"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Vector Carbine Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:vectorcarbinehandguard",
+    "compatibleWith": [
+      "Kriss Vector"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Vector Mk1 Modular Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:vectormk1modularhandguard",
+    "compatibleWith": [
+      "Kriss Vector"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "VSS Vintorez Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:vssvintorezhandguard",
+    "compatibleWith": [
+      "VSS Vintorez"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Zbroyar Z10 Handguard",
+    "rarity": "uncommon",
+    "itemId": "mw:z10handguard",
+    "compatibleWith": [
+      "Zbroyar Z10"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Precision Handguard",
+    "rarity": "rare",
+    "itemId": "mw:acrprecisionhandguardtan",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "ACR Precision Handguard (Black)",
+    "rarity": "rare",
+    "itemId": "mw:acrprecisionhandguard",
+    "compatibleWith": [
+      "Remington ACR"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AUG A3 Extended Guard",
+    "rarity": "rare",
+    "itemId": "mw:auga3extguard",
+    "compatibleWith": [
+      "AUG A1"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis.",
+      "&7Requires AUG A3 Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "DSR-1 Railed Handguard",
+    "rarity": "rare",
+    "itemId": "mw:dsr1handguardrailed",
+    "compatibleWith": [
+      "DSR1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "G3 Railed Handguard (G3 Handguard Railed)",
+    "rarity": "rare",
+    "itemId": "mw:g3handguardrailed",
+    "compatibleWith": [
+      "G3"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "G3 Railed Handguard (G3A1 Handguard)",
+    "rarity": "rare",
+    "itemId": "mw:g3a1handguard",
+    "compatibleWith": [
+      "G3"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MLOK Extended Handguard",
+    "rarity": "rare",
+    "itemId": "mw:mlokextendedhandguard",
+    "compatibleWith": [
+      "AK-101",
+      "AK-47",
+      "AK-74"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SIG MPX Extended Handguard",
+    "rarity": "rare",
+    "itemId": "mw:mpxhandguardextended",
+    "compatibleWith": [
+      "SIG MPX"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SIG MPX Handguard (MPX Handguard Railed)",
+    "rarity": "rare",
+    "itemId": "mw:mpxhandguardrailed",
+    "compatibleWith": [
+      "SIG MPX"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  }
+]
