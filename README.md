@@ -69,7 +69,7 @@ All commands live under `/guncore`:
 
 - `/guncore menu` - opens the equipment/game GUI
 - `/guncore stats [player]` - opens the profile of yourself or another player (online or offline); the console gets a chat printout
-- `/guncore help` - prints the full command list
+- `/guncore help` - prints direct `/guncore` subcommands (filtered by permissions); append `help` to any subcommand (e.g. `/guncore kits help` or `/guncore location add help`) for detailed usage and arguments. Running `/guncore` or any command group with no arguments also shows its help
 - `/guncore game <start|end|reset|pause>` - (ops) controls the current round
 - `/guncore getitemnbt` - (ops) prints the held item's id, damage and NBT in chat, in the same format as the `nbtData` field of the item catalogs
 - `/guncore config_reload` - (ops) reloads config from disk without a restart and refreshes every player's menu

@@ -57,4 +57,4 @@ are wired via `@SidedProxy` in `GuncoreMod`.
 ## Gotchas
 
 - Dev-environment code uses MCP names; `reobfJar` remaps to SRG for production. Test the built jar (not only `runClient`) before releasing if you touch reflection or obfuscated names.
-- Tab completion and permission checks for commands are implemented in `server/commands/`; new `/guncore` subcommands need both.
+- Commands are built with the reusable tree builder under `server/commands/framework/` (`CommandNode`, `Args`, `BuiltCommand`, `HelpFormatter`). Permissions, tab completion, usage strings, and contextual `help` are derived directly from each node definition.
