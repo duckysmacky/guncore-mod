@@ -1,0 +1,63 @@
+[
+  {
+    "enabled": true,
+    "name": "Flash Grenade",
+    "rarity": "common",
+    "itemId": "cgm:stun_grenade",
+    "itemAmount": 18,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Flashbang that blinds and deafens anyone nearby.",
+      "&7Opens fights for you, but also affects you if you stand too close."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Strong Flash Grenade",
+    "rarity": "uncommon",
+    "itemId": "mwc:flash",
+    "itemAmount": 16,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Flashbang that blinds and deafens anyone nearby.",
+      "&7Opens fights for you, but also affects you if you stand too close."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Flare Grenade",
+    "rarity": "common",
+    "itemId": "hbm:grenade_flare",
+    "itemAmount": 32,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Burns brightly to light up dark areas.",
+      "&7It reveals your position as well."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Electric Grenade",
+    "rarity": "uncommon",
+    "itemId": "hbm:grenade_electric",
+    "itemAmount": 12,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Discharges an electric pulse on detonation.",
+      "&7Shocks nearby players"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Smoke Grenade",
+    "rarity": "common",
+    "itemId": "gaspunk:grenade",
+    "itemAmount": 24,
+    "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:smoke\"}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Thick smoke cloud that blocks line of sight.",
+      "&7Does no damage; use it to cover a push or a retreat."
+    ]
+  }
+]

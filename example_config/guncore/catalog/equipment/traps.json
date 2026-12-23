@@ -1,0 +1,38 @@
+[
+  {
+    "enabled": true,
+    "name": "Land Mine",
+    "rarity": "uncommon",
+    "itemId": "securitycraft:mine",
+    "itemAmount": 16,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Buried explosive that goes off when stepped on.",
+      "&7Hurts allies too, so remember where you put it."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Claymore Mine",
+    "rarity": "rare",
+    "itemId": "securitycraft:claymore",
+    "itemAmount": 12,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Directional mine that triggers when an enemy walks in front of it.",
+      "&7Sprays shrapnel forward only, so it is safe from behind."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Bouncing Betty",
+    "rarity": "epic",
+    "itemId": "securitycraft:bouncing_betty",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Mine that pops into the air before exploding.",
+      "&7Wide damage radius and hard to spot once placed."
+    ]
+  }
+]

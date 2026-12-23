@@ -1,0 +1,224 @@
+[
+  {
+    "enabled": true,
+    "name": "AS50",
+    "rarity": "rare",
+    "gunItemId": "mwc:as50",
+    "ammoItemId": "mwc:as50mag_2",
+    "ammoItemAmount": 12,
+    "ammoNbtData": "{Ammo:10}",
+    "descriptionLines": [
+      "&7British semi-automatic anti-materiel rifle.",
+      "&7Designed for rapid engagement of multiple targets at extreme ranges.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f20.5 per shot",
+      "&7Fire rate cap: &f126 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "L96A1",
+    "rarity": "common",
+    "gunItemId": "mwc:l96a1",
+    "ammoItemId": "mwc:l96a1mag_2",
+    "ammoItemAmount": 12,
+    "ammoNbtData": "{Ammo:10}",
+    "descriptionLines": [
+      "&7British precision sniper rifle used by military forces worldwide.",
+      "&7Known for its accuracy and reliability in various environmental conditions.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f15.5 per shot",
+      "&7Fire rate cap: &f192 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Izhmash SV-98",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:sv98",
+    "ammoItemId": "mwc:sv98mag_2",
+    "ammoItemAmount": 12,
+    "ammoNbtData": "{Ammo:10}",
+    "descriptionLines": [
+      "&7Russian bolt-action sniper rifle designed for precision shooting.",
+      "&7Features a modular design and can be configured for various operational requirements.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f16.5 per shot",
+      "&7Fire rate cap: &f192 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M40A6",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:m40a6",
+    "ammoItemId": "mwc:m40a6mag_2",
+    "ammoItemAmount": 12,
+    "ammoNbtData": "{Ammo:7}",
+    "descriptionLines": [
+      "&7Latest iteration of the US Marine Corps M40 sniper rifle series.",
+      "&7Features a folding stock and improved ergonomics over previous versions.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f17.5 per shot",
+      "&7Fire rate cap: &f192 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Karabiner-98 Kurz",
+    "rarity": "epic",
+    "gunItemId": "mwc:kar98k",
+    "ammoItemId": "mwc:bullet792x57",
+    "ammoItemAmount": 64,
+    "descriptionLines": [
+      "&7A bolt-action rifle that loads loose rounds.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f22 per shot",
+      "&7Fire rate cap: &f300 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M200 Intervention",
+    "rarity": "rare",
+    "gunItemId": "mwc:m200_intervention",
+    "ammoItemId": "mwc:interventionmag",
+    "ammoItemAmount": 12,
+    "ammoNbtData": "{Ammo:7}",
+    "descriptionLines": [
+      "&7American bolt-action sniper rifle system by CheyTac.",
+      "&7Designed for long-range interdiction and holds multiple long-distance shooting records.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f20 per shot",
+      "&7Fire rate cap: &f168 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Remington-700",
+    "rarity": "rare",
+    "gunItemId": "mwc:remington_700",
+    "ammoItemId": "mwc:r700mag",
+    "ammoItemAmount": 12,
+    "ammoNbtData": "{Ammo:5}",
+    "descriptionLines": [
+      "&7American bolt-action rifle serving as platform for numerous sniper systems.",
+      "&7Widely used by law enforcement and military units for its accuracy and reliability.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f19 per shot",
+      "&7Fire rate cap: &f192 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1903 Springfield",
+    "rarity": "common",
+    "gunItemId": "mwc:springfield",
+    "ammoItemId": "mwc:bullet3006springfield",
+    "ammoItemAmount": 124,
+    "descriptionLines": [
+      "&7American bolt-action rifle used as standard issue in World War I.",
+      "&7Served as both infantry rifle and sniper weapon with Warner & Swasey optics.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f15 per shot",
+      "&7Fire rate cap: &f192 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SSG-08",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:ssg_08",
+    "ammoItemId": "mwc:ssg08mag",
+    "ammoItemAmount": 12,
+    "ammoNbtData": "{Ammo:8}",
+    "descriptionLines": [
+      "&7A precision bolt-action rifle with a dedicated magazine.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f18 per shot",
+      "&7Fire rate cap: &f192 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M82 Barrett",
+    "rarity": "legendary",
+    "gunItemId": "mwc:m82_barrett",
+    "ammoItemId": "mwc:m82mag_2",
+    "ammoItemAmount": 12,
+    "ammoNbtData": "{Ammo:10}",
+    "descriptionLines": [
+      "&7American semi-automatic anti-materiel rifle.",
+      "&7Famous for its .50 BMG chambering and ability to engage vehicles and equipment.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f18 per shot",
+      "&7Fire rate cap: &f120 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Krag Jorgensen",
+    "rarity": "legendary",
+    "gunItemId": "mwc:krag_jorgensen",
+    "ammoItemId": "mwc:bullet8x58",
+    "ammoItemAmount": 124,
+    "descriptionLines": [
+      "&7Norwegian bolt-action rifle used by US forces in Spanish-American War.",
+      "&7Notable for its unique side-loading magazine and smooth bolt operation.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f24 per shot",
+      "&7Fire rate cap: &f24 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "DSR1",
+    "rarity": "epic",
+    "gunItemId": "mwc:dsr1",
+    "ammoItemId": "mwc:dsr1mag",
+    "ammoItemAmount": 12,
+    "ammoNbtData": "{Ammo:5}",
+    "descriptionLines": [
+      "&7A compact precision rifle with standard and extended magazines.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f19.8 per shot",
+      "&7Fire rate cap: &f186 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  }
+]

@@ -1,0 +1,95 @@
+[
+  {
+    "enabled": true,
+    "name": "EMP Gun",
+    "rarity": "uncommon",
+    "itemId": "hbm:gun_emp",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "hbm:gun_emp_ammo",
+        "amount": 32
+      }
+    ],
+    "descriptionLines": [
+      "&7Fires an electromagnetic pulse that disables HBM electronics and turrets",
+      "&7Does NOT disable drones and planes"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "EMP Launcher",
+    "rarity": "epic",
+    "itemId": "combat_drones:emp_gun",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "combat_drones:emp_cell",
+        "amount": 10
+      }
+    ],
+    "descriptionLines": [
+      "&7An anti-air launcher which shoots small EMP fields",
+      "&7EMP field travel forward and disable on impact"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "EMP Field Station",
+    "rarity": "epic",
+    "itemId": "combat_drones:emp_station",
+    "itemAmount": 3,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7A placeable gadget which emits a big EMP field",
+      "&7In contact with the EMP field enemy gadgets get disabled and loose control",
+      "&7While placed down and turned on - discharges at a fixed rate, turn off to recharge"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "EMP Blast",
+    "rarity": "rare",
+    "itemId": "combat_drones:emp_blast",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7A gadget which emits an EMP field on use",
+      "&7In contact with the EMP field enemy gadgets get disabled and loose control",
+      "&7Has a cooldown between uses"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "SAM Launcher",
+    "rarity": "legendary",
+    "itemId": "combat_drones:sam_launcher",
+    "itemAmount": 3,
+    "additionalItems": [
+      {
+        "id": "combat_drones:interceptor_missile",
+        "amount": 16
+      }
+    ],
+    "descriptionLines": [
+      "&7Placeable anti-air turret which shoots homing missiles"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Stinger",
+    "rarity": "rare",
+    "itemId": "combat_drones:stinger",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "combat_drones:stinger_missile",
+        "amount": 8
+      }
+    ],
+    "descriptionLines": [
+      "&7An anti-air lock-on rocket launcher",
+      "&7Mostly one-shots drones, munitions and planes"
+    ]
+  }
+]

@@ -3,7 +3,7 @@
     "mode": "FFA",
     "variant": "LIVES",
     "killOnlyLifeLoss": true,
-    "statsByUsername": false,
+    "statsByUsername": true,
     "ffa": {
       "roundLengthSec": 600,
       "startingLives": 5,
@@ -35,7 +35,7 @@
   },
   "equipment": {
     "mode": "builder",
-    "mythicsEnabled": false,
+    "mythicsEnabled": true,
     "announceEquipment": true,
     "maxAttachments": 3,
     "loadoutSystem": "rarity_score",
@@ -84,7 +84,7 @@
         }
       }
     },
-    "buildPreset": "default_flex",
+    "buildPreset": "custom_all",
     "allowSameEquipment": false
   }
 }

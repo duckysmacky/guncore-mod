@@ -1,0 +1,72 @@
+[
+  {
+    "enabled": true,
+    "name": "Energy Drink",
+    "rarity": "rare",
+    "itemId": "healingitems:energydrink",
+    "itemAmount": 10,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Quick pick-me-up that boosts speed and stamina for a short time.",
+      "&7Short duration."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Speed Pills",
+    "rarity": "epic",
+    "itemId": "healingitems:speedpills",
+    "itemAmount": 10,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Pop one for a short burst of movement speed.",
+      "&7Longer duration + haste"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "OverPower Pills",
+    "rarity": "legendary",
+    "itemId": "healingitems:overpowerpills",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Grants a huge boost to damage, speed and health for a short time."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Psycho Syringe",
+    "rarity": "epic",
+    "itemId": "hbm:syringe_metal_psycho",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Combat drug that boosts your damage and toughness for a limited time."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Med-X Syringe",
+    "rarity": "legendary",
+    "itemId": "hbm:syringe_metal_medx",
+    "itemAmount": 3,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Grants heavy damage resistance for a while.",
+      "&7Does not heal you"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Fire Resistance Potion",
+    "rarity": "uncommon",
+    "itemId": "minecraft:potion",
+    "itemAmount": 10,
+    "nbtData": "{Potion:\"minecraft:fire_resistance\"}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Protect yourself from fire"
+    ]
+  }
+]

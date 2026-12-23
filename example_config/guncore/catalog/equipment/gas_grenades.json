@@ -1,0 +1,113 @@
+[
+  {
+    "enabled": true,
+    "name": "Choke Smoke Grenade",
+    "rarity": "rare",
+    "itemId": "gaspunk:grenade",
+    "itemAmount": 8,
+    "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:choke_smoke\"}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Smoke that chokes anyone breathing it in.",
+      "&7Blocks vision and weakens enemies"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Tear Gas Grenade",
+    "rarity": "uncommon",
+    "itemId": "gaspunk:grenade",
+    "itemAmount": 12,
+    "nbtData": "{\"gaspunk:contained_gas\":\"gaspunk:tear_gas\"}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Tear gas that forces enemies out of cover.",
+      "&7Stay out of the cloud yourself or wear a gas mask."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Gas Grenade",
+    "rarity": "rare",
+    "itemId": "hbm:grenade_gas",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Releases a harmful gas cloud that denies the area.",
+      "&7A gas mask protects you from it."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Poison Grenade",
+    "rarity": "rare",
+    "itemId": "hbm:grenade_poison",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Releases a toxic cloud that poisons everyone inside.",
+      "&7Wears off quickly once the victim gets clear."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mustard Gas Grenade",
+    "rarity": "epic",
+    "itemId": "gaspunk:grenade",
+    "itemAmount": 6,
+    "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:mustard_gas\"}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Very dangerous gas which kills enemies very fast"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Sarin Gas Grenade",
+    "rarity": "epic",
+    "itemId": "gaspunk:grenade",
+    "itemAmount": 5,
+    "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:sarin_gas\"}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Lethal nerve gas cloud that lingers for a long time.",
+      "&7Deadly in enclosed spaces and it does not care whose side you are on."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Cloud Grenade",
+    "rarity": "epic",
+    "itemId": "hbm:grenade_cloud",
+    "itemAmount": 6,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Releases a large lingering cloud over the area.",
+      "&7Anything caught inside suffers until the cloud fades.",
+      "&7Poisons the ground inside the cloud as well"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Gas Canister Grenade",
+    "rarity": "uncommon",
+    "itemId": "hbm:grenade_gascan",
+    "itemAmount": 16,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Canister that floods the area with explosive gas before igniting.",
+      "&7Basically, a very powerful molotov"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Pink cloud Grenade",
+    "rarity": "legendary",
+    "itemId": "hbm:grenade_pink_cloud",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Releases an even larger cloud (now pink!) over the area."
+    ]
+  }
+]

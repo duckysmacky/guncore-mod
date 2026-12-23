@@ -1,0 +1,141 @@
+[
+  {
+    "enabled": true,
+    "name": "Heavy Steel Insert",
+    "rarity": "uncommon",
+    "itemId": "hbm:insert_steel",
+    "itemAmount": 1,
+    "descriptionLines": [
+      "&7Provides extra projectile and exprosion protection, but makes you slightly slower"
+    ],
+    "additionalItems": [
+      {
+        "id": "hbm:machine_armor_table",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "XSAPI Insert",
+    "rarity": "rare",
+    "itemId": "hbm:insert_xsapi",
+    "itemAmount": 1,
+    "descriptionLines": [
+      "&7Provides extra big projectile and overall protection"
+    ],
+    "additionalItems": [
+      {
+        "id": "hbm:machine_armor_table",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Slime Pads",
+    "rarity": "uncommon",
+    "itemId": "hbm:pads_slime",
+    "itemAmount": 1,
+    "descriptionLines": [
+      "&7Bouncy pads that absorb fall damage.",
+      "&7Place them on boots to nullify fall damage"
+    ],
+    "additionalItems": [
+      {
+        "id": "hbm:machine_armor_table",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Velvet Band-Aid",
+    "rarity": "rare",
+    "itemId": "hbm:bandaid",
+    "itemAmount": 1,
+    "descriptionLines": [
+      "&7Can fully heal your health at random when damanged"
+    ],
+    "additionalItems": [
+      {
+        "id": "hbm:machine_armor_table",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Servo Set",
+    "rarity": "epic",
+    "itemId": "hbm:servo_set",
+    "itemAmount": 1,
+    "descriptionLines": [
+      "&7Increases walking speed"
+    ],
+    "additionalItems": [
+      {
+        "id": "hbm:machine_armor_table",
+        "amount": 1
+      },
+      {
+        "id": "minecraft:leather_leggings",
+        "amount": 1,
+        "nbtData": "{ench:[{lvl:3s,id:34s}],display:{color:1908001}}"
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Desh Servo Set",
+    "rarity": "legendary",
+    "itemId": "hbm:servo_set_desh",
+    "itemAmount": 1,
+    "descriptionLines": [
+      "&7Significantly increases walking speed"
+    ],
+    "additionalItems": [
+      {
+        "id": "hbm:machine_armor_table",
+        "amount": 1
+      },
+      {
+        "id": "minecraft:leather_leggings",
+        "amount": 1,
+        "nbtData": "{ench:[{lvl:3s,id:34s}],display:{color:1908001}}"
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "V1",
+    "rarity": "uncommon",
+    "itemId": "hbm:v1",
+    "itemAmount": 1,
+    "descriptionLines": [
+      "&7Fully heal on melee attacks"
+    ],
+    "additionalItems": [
+      {
+        "id": "hbm:machine_armor_table",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Extra Health",
+    "rarity": "legendary",
+    "itemId": "hbm:heart_piece",
+    "itemAmount": 1,
+    "descriptionLines": [
+      "&7Provides 5 extra health points"
+    ],
+    "additionalItems": [
+      {
+        "id": "hbm:machine_armor_table",
+        "amount": 1
+      }
+    ]
+  }
+]

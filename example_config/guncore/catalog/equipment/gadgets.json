@@ -732,6 +732,33 @@
   },
   {
     "enabled": true,
+    "name": "Viper Jet",
+    "rarity": "legendary",
+    "itemId": "combat_drones:fighter_jet",
+    "itemAmount": 2,
+    "nbtData": "",
+    "additionalItems": [
+      {
+        "id": "combat_drones:heavy_runway",
+        "amount": 3
+      },
+      {
+        "id": "usefulbackpacks:backpack",
+        "nbtData": "{Items:[{Slot:0b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:1b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:2b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:3b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:4b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:7b,id:\"combat_drones:jp8_fuel\",Count:16b,Damage:0s},{Slot:10b,id:\"combat_drones:air_missile\",Count:16b,Damage:0s},{Slot:11b,id:\"combat_drones:air_missile\",Count:16b,Damage:0s},{Slot:12b,id:\"combat_drones:air_missile\",Count:16b,Damage:0s},{Slot:13b,id:\"combat_drones:air_missile\",Count:16b,Damage:0s},{Slot:14b,id:\"combat_drones:air_missile\",Count:16b,Damage:0s}]}",
+        "amount": 1
+      },
+      {
+        "id": "combat_drones:mission_planner",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7A figher jet which can shoot bullets and missiles when manually-contolled",
+      "&7Good for killing other players and taking down enemy equipment"
+    ]
+  },
+  {
+    "enabled": true,
     "name": "Gunship",
     "rarity": "legendary",
     "itemId": "combat_drones:gunship",
@@ -754,9 +781,7 @@
     ],
     "descriptionLines": [
       "&7A plane-like gunship which shoots rockets when manually-contolled",
-      "&7Good for map destrucion and killing other players",
-      "&7Use the launch ramp to prepare for launch, fuel it with fuel cans and set up",
-      "&7routes with mission planner. Can be optionally manually controlled"
+      "&7Good for map destrucion and killing other players"
     ]
   },
   {

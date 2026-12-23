@@ -1,0 +1,435 @@
+[
+  {
+    "enabled": true,
+    "name": "AUG Default Kit",
+    "rarity": "rare",
+    "itemId": "mwc:augdefaultkit",
+    "compatibleWith": [
+      "AUG A1"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "CPX-2 Slide (SCCYCPX2 Slide)",
+    "rarity": "rare",
+    "itemId": "mwc:sccycpx2slide",
+    "compatibleWith": [
+      "CPX-2"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "CPX-2 Slide (SCCYCPX2B Slide)",
+    "rarity": "rare",
+    "itemId": "mwc:sccycpx2bslide",
+    "compatibleWith": [
+      "CPX-2"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "DSR1 Barrel",
+    "rarity": "rare",
+    "itemId": "mwc:dsr1barrel",
+    "compatibleWith": [
+      "DSR1"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Five Seven Slide",
+    "rarity": "rare",
+    "itemId": "mwc:fivesevenslide",
+    "compatibleWith": [
+      "FN Five-Seven"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "G2 Contender Barrel",
+    "rarity": "rare",
+    "itemId": "mwc:g2contenderbarrelshort",
+    "compatibleWith": [
+      "G2 Contender"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock Razorback Slide",
+    "rarity": "rare",
+    "itemId": "mwc:glockrazorbackslide",
+    "compatibleWith": [
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock-18C Slide",
+    "rarity": "rare",
+    "itemId": "mwc:glock18cslide",
+    "compatibleWith": [
+      "Glock-18C"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock-18CCNC Slide",
+    "rarity": "rare",
+    "itemId": "mwc:glock18ccncslide",
+    "compatibleWith": [
+      "Glock-18C"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock-19 Ghost Precision Slide",
+    "rarity": "rare",
+    "itemId": "mwc:glock19ghostprecisionslide",
+    "compatibleWith": [
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock-19 Rock Slide (Olive)",
+    "rarity": "rare",
+    "itemId": "mwc:glock19rockslideolive",
+    "compatibleWith": [
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock-19 Slide",
+    "rarity": "rare",
+    "itemId": "mwc:glock19slide",
+    "compatibleWith": [
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glock-19X Slide",
+    "rarity": "rare",
+    "itemId": "mwc:glock19xslide",
+    "compatibleWith": [
+      "Glock-19"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "KS-23 Barrel",
+    "rarity": "rare",
+    "itemId": "mwc:ks23barrel",
+    "compatibleWith": [
+      "KS-23"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1911 Slide",
+    "rarity": "rare",
+    "itemId": "mwc:m1911slide",
+    "compatibleWith": [
+      "Colt M1911"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M9A1 Samurai Edge Slide",
+    "rarity": "rare",
+    "itemId": "mwc:samuraiedgeslide",
+    "compatibleWith": [
+      "M9A1 Beretta"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M9A1 Slide",
+    "rarity": "rare",
+    "itemId": "mwc:m9a1slide",
+    "compatibleWith": [
+      "M9A1 Beretta"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MAC-10 Action",
+    "rarity": "rare",
+    "itemId": "mwc:mac10action",
+    "compatibleWith": [
+      "MAC-10"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part.",
+      "&7Requires MAC-10 Body."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MP443 Slide",
+    "rarity": "rare",
+    "itemId": "mwc:mp443slide",
+    "compatibleWith": [
+      "MP443"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "P226 Slide",
+    "rarity": "rare",
+    "itemId": "mwc:p226slide",
+    "compatibleWith": [
+      "SIG P226"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "P90 Default Kit",
+    "rarity": "rare",
+    "itemId": "mwc:p90defaultkit",
+    "compatibleWith": [
+      "P90"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "PB Slide",
+    "rarity": "rare",
+    "itemId": "mwc:makarovpbslide",
+    "compatibleWith": [
+      "Makarov PM"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "PM Slide",
+    "rarity": "rare",
+    "itemId": "mwc:makarovpmslide",
+    "compatibleWith": [
+      "Makarov PM"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Barrel",
+    "rarity": "rare",
+    "itemId": "mwc:remington870barrel",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Police Magnum Barrel",
+    "rarity": "rare",
+    "itemId": "mwc:remington870policemagnumbarrel",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "R870 Sawed Barrel",
+    "rarity": "rare",
+    "itemId": "mwc:remington870sawedbarrel",
+    "compatibleWith": [
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "RPK Barrel",
+    "rarity": "rare",
+    "itemId": "mwc:rpkbarrel",
+    "compatibleWith": [
+      "AK-47"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AUG A1 Conversion Kit",
+    "rarity": "epic",
+    "itemId": "mwc:auga1",
+    "compatibleWith": [
+      "AUG A1"
+    ],
+    "descriptionLines": [
+      "&7Handguard."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AUG PARA Conversion Kit",
+    "rarity": "epic",
+    "itemId": "mwc:augparaconversion",
+    "compatibleWith": [
+      "AUG A1"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "DSR-1 Extended Barrel",
+    "rarity": "epic",
+    "itemId": "mwc:dsr1barrellong",
+    "compatibleWith": [
+      "DSR1"
+    ],
+    "descriptionLines": [
+      "&7Receiver or chassis."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "G2 Contender Extended Barrel",
+    "rarity": "epic",
+    "itemId": "mwc:g2contenderbarrellong",
+    "compatibleWith": [
+      "G2 Contender"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "KS-23 Extended Barrel",
+    "rarity": "epic",
+    "itemId": "mwc:ks23extendedbarrel",
+    "compatibleWith": [
+      "KS-23"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M1911 .44 Magnum Slide",
+    "rarity": "epic",
+    "itemId": "mwc:m191144magslide",
+    "compatibleWith": [
+      "Colt M1911"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "M32 Extended Barrel",
+    "rarity": "epic",
+    "itemId": "mwc:m32barrel",
+    "compatibleWith": [
+      "M32 MGL"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "P90 Swordfish Kit",
+    "rarity": "epic",
+    "itemId": "mwc:p90swordfish",
+    "compatibleWith": [
+      "P90"
+    ],
+    "descriptionLines": [
+      "&7Mount or rail."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "P90 Terminator Conversion Kit",
+    "rarity": "epic",
+    "itemId": "mwc:p90terminator",
+    "compatibleWith": [
+      "P90"
+    ],
+    "descriptionLines": [
+      "&7Front sight, slide, or barrel part."
+    ]
+  }
+]

@@ -1,0 +1,127 @@
+[
+  {
+    "enabled": true,
+    "name": "Flashlight",
+    "rarity": "common",
+    "itemId": "flashlight:flashlight",
+    "itemAmount": 1,
+    "nbtData": "{batteryLifeTime:12000}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Battery-powered light for dark areas.",
+      "&7The beam gives away your position."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Night Vision Goggles",
+    "rarity": "rare",
+    "itemId": "techguns:nightvisiongoggles",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7See clearly in the dark.",
+      "&7Bright flashes can briefly blind you."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Geiger Counter",
+    "rarity": "common",
+    "itemId": "hbm:geiger_counter",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Clicks faster the more radiation is around you.",
+      "&7Useful near nuclear blasts and fallout."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Gas Mask",
+    "rarity": "uncommon",
+    "itemId": "hbm:gas_mask",
+    "itemAmount": 1,
+    "nbtData": "{hfrFilter:{id:\"hbm:gas_mask_filter\",Count:1b,Damage:0s}}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Filters out poison gas and smoke effects.",
+      "&7The filter wears out over time."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Repair Tool",
+    "rarity": "uncommon",
+    "itemId": "combat_drones:repair_tool",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Allow to repair different vehicles, stations and runways."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Torch bow",
+    "rarity": "uncommon",
+    "itemId": "torchbowmod:torchbow",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "minecraft:torch",
+        "amount": 32
+      }
+    ],
+    "descriptionLines": [
+      "&7Shoots torches"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Torches",
+    "rarity": "common",
+    "itemId": "minecraft:torch",
+    "itemAmount": 64,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Torch"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Water Bucket",
+    "rarity": "common",
+    "itemId": "minecraft:water_bucket",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Puts out fire and cancels fall damage when placed below you.",
+      "&7Single use per placement; pick it back up."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Diamond Pickaxe",
+    "rarity": "common",
+    "itemId": "minecraft:diamond_pickaxe",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Sturdy pickaxe for tunneling to flanking routes."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mining Drill",
+    "rarity": "rare",
+    "itemId": "techguns:miningdrill",
+    "itemAmount": 1,
+    "nbtData": "{ammo:300s,ammovariant:\"default\",miningHead:0,camo:0b}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Powered drill for quickly digging through walls and floors.",
+      "&7Breaks any type of block almost instantly in 3x3 grid",
+      "&7Doubles as a weapon and loud to use."
+    ]
+  }
+]

@@ -1,1 +1,50 @@
-primary-weapons.mwc.json
+[
+  {
+    "catalog": "assault_rifle",
+    "enabled": true,
+    "name": "Assault Rifles",
+    "icon": "mwc:m4a1"
+  },
+  {
+    "catalog": "battle_rifle",
+    "enabled": true,
+    "name": "Battle Rifles",
+    "icon": "mwc:scar_h_cqc"
+  },
+  {
+    "catalog": "dmr",
+    "enabled": true,
+    "name": "DMRs",
+    "icon": "mwc:m110_sass"
+  },
+  {
+    "catalog": "lmg",
+    "enabled": true,
+    "name": "LMGs",
+    "icon": "mwc:mg42"
+  },
+  {
+    "catalog": "smg",
+    "enabled": true,
+    "name": "SMGs",
+    "icon": "mwc:mp7"
+  },
+  {
+    "catalog": "shotgun",
+    "enabled": true,
+    "name": "Shotguns",
+    "icon": "mwc:remington870"
+  },
+  {
+    "catalog": "sniper_rifle",
+    "enabled": true,
+    "name": "Sniper Rifles",
+    "icon": "mwc:m40a6"
+  },
+  {
+    "catalog": "special",
+    "enabled": true,
+    "name": "Special Weapons",
+    "icon": "mwc:rpg7"
+  }
+]

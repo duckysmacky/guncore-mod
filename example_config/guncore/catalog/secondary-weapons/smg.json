@@ -1,0 +1,59 @@
+[
+  {
+    "enabled": true,
+    "name": "HK MP7",
+    "rarity": "rare",
+    "gunItemId": "mwc:mp7",
+    "ammoItemId": "mwc:mp7mag",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:40}",
+    "descriptionLines": [
+      "&7German personal defense weapon chambered in 4.6\u00d730mm.",
+      "&7Designed to penetrate body armor while maintaining compact dimensions.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.25 per shot",
+      "&7Fire rate cap: &f1,056 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "UZI",
+    "rarity": "uncommon",
+    "gunItemId": "mwc:uzi",
+    "ammoItemId": "mwc:uzimag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:32}",
+    "descriptionLines": [
+      "&7Iconic Israeli open-bolt submachine gun.",
+      "&7One of the first weapons to use a telescoping bolt design, allowing for compact size.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.45 per shot",
+      "&7Fire rate cap: &f876 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "PP-91 Kedr",
+    "rarity": "epic",
+    "gunItemId": "mwc:pp91_kedr",
+    "ammoItemId": "mwc:kedrmag_2",
+    "ammoItemAmount": 16,
+    "ammoNbtData": "{Ammo:20}",
+    "descriptionLines": [
+      "&7Russian compact submachine gun chambered in 9\u00d718mm Makarov.",
+      "&7Simple blowback operation makes it reliable and inexpensive to manufacture.",
+      "",
+      "&6Server stats",
+      "&7Base damage: &f5.7 per shot",
+      "&7Fire rate cap: &f1,068 RPM &7(before action delays)",
+      "&7Fire modes: &fSingle / Full auto",
+      "&8MWC item-tooltip damage can be stale."
+    ]
+  }
+]

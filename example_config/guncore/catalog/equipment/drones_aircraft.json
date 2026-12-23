@@ -1,0 +1,302 @@
+[
+  {
+    "enabled": true,
+    "name": "Standard FPV Drone",
+    "rarity": "epic",
+    "itemId": "combat_drones:standard_drone",
+    "itemAmount": 8,
+    "nbtData": "",
+    "additionalItems": [
+      {
+        "id": "combat_drones:standard_battery",
+        "amount": 16
+      },
+      {
+        "id": "combat_drones:fpv_remote",
+        "amount": 1
+      },
+      {
+        "id": "combat_drones:fpv_goggles",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Controllable FPV drone which explodes on impact",
+      "&l&eA Fragmentation Grenade an be attached for extra explosion power"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Fiber-Optic FPV Drone",
+    "rarity": "epic",
+    "itemId": "combat_drones:fiber_drone",
+    "itemAmount": 8,
+    "nbtData": "",
+    "additionalItems": [
+      {
+        "id": "combat_drones:standard_battery",
+        "amount": 16
+      },
+      {
+        "id": "combat_drones:fpv_remote",
+        "amount": 1
+      },
+      {
+        "id": "combat_drones:fpv_goggles",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Controllable FPV drone which explodes on impact and",
+      "&7Pilot is undetectable by pilot scanner and has much longer range and stronger explosion",
+      "&l&eA Fragmentation Grenade an be attached for extra explosion power"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Racer FPV Drone",
+    "rarity": "rare",
+    "itemId": "combat_drones:racer_drone",
+    "itemAmount": 8,
+    "nbtData": "",
+    "additionalItems": [
+      {
+        "id": "combat_drones:light_battery",
+        "amount": 16
+      },
+      {
+        "id": "combat_drones:fpv_remote",
+        "amount": 1
+      },
+      {
+        "id": "combat_drones:fpv_goggles",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Controllable FPV drone which explodes on impact",
+      "&7Smaller and faster drone, but with lower battery life and smaller explosion power"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "DJI Mavic Drone",
+    "rarity": "epic",
+    "itemId": "combat_drones:dji_drone",
+    "itemAmount": 3,
+    "nbtData": "",
+    "additionalItems": [
+      {
+        "id": "usefulbackpacks:backpack",
+        "amount": 1,
+        "nbtData": "{Items:[{Slot:1b,id:\"combat_drones:light_battery\",Count:16,Damage:0s},{Slot:2b,id:\"combat_drones:standard_battery\",Count:8b,Damage:0s},{Slot:3b,id:\"combat_drones:heavy_battery\",Count:4b,Damage:0s},{Slot:6b,id:\"combat_drones:bomb_light\",Count:64b,Damage:0s},{Slot:7b,id:\"combat_drones:bomb\",Count:32b,Damage:0s},{Slot:8b,id:\"combat_drones:bomb_heavy\",Count:16b,Damage:0s}]}"
+      },
+      {
+        "id": "combat_drones:fpv_remote",
+        "amount": 1
+      },
+      {
+        "id": "combat_drones:fpv_goggles",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7A controllable drone which can drop down various explosives",
+      "&7Ment to be recharged and reloaded after use"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Light Loitering Munition",
+    "rarity": "epic",
+    "itemId": "combat_drones:loitering_light",
+    "itemAmount": 10,
+    "nbtData": "",
+    "additionalItems": [
+      {
+        "id": "combat_drones:avgas_fuel",
+        "amount": 10
+      },
+      {
+        "id": "combat_drones:launch_ramp",
+        "amount": 5
+      },
+      {
+        "id": "combat_drones:mission_planner",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7A fast rocket-like loitering munition with point-and-click controls",
+      "&7Use the launch ramp to prepare for launch, fuel it with fuel cans and set up",
+      "&7routes with mission planner. Can be optionally manually controlled"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Heavy Loitering Munition",
+    "rarity": "epic",
+    "itemId": "combat_drones:loitering_heavy",
+    "itemAmount": 8,
+    "nbtData": "",
+    "additionalItems": [
+      {
+        "id": "combat_drones:avgas_fuel",
+        "amount": 8
+      },
+      {
+        "id": "combat_drones:launch_ramp",
+        "amount": 4
+      },
+      {
+        "id": "combat_drones:mission_planner",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7A slower, but stronger loitering munition with plane-like controls",
+      "&7Use the launch ramp to prepare for launch, fuel it with fuel cans and set up",
+      "&7routes with mission planner. Can be optionally manually controlled"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Spitfire Plane",
+    "rarity": "epic",
+    "itemId": "combat_drones:bullet_plane",
+    "itemAmount": 3,
+    "nbtData": "",
+    "additionalItems": [
+      {
+        "id": "combat_drones:light_runway",
+        "amount": 5
+      },
+      {
+        "id": "usefulbackpacks:backpack",
+        "nbtData": "{Items:[{Slot:0b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:1b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:2b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:3b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:4b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:5b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:6b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:7b,id:\"combat_drones:jet_a1_fuel\",Count:16b,Damage:0s},{Slot:8b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:9b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:10b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:11b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:12b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:13b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:14b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s}]}",
+        "amount": 1
+      },
+      {
+        "id": "combat_drones:mission_planner",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7An armed plane which rapidly shoots bullets when manually-contolled",
+      "&7Good for killing other players and taking down enemy equipment",
+      "&7Use the launch ramp to prepare for launch, fuel it with fuel cans and set up",
+      "&7routes with mission planner. Can be optionally manually controlled"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Rocket Striker Plane",
+    "rarity": "epic",
+    "itemId": "combat_drones:rocket_plane",
+    "itemAmount": 3,
+    "nbtData": "",
+    "additionalItems": [
+      {
+        "id": "combat_drones:light_runway",
+        "amount": 5
+      },
+      {
+        "id": "usefulbackpacks:backpack",
+        "nbtData": "{Items:[{Slot:0b,id:\"combat_drones:rocket\",Count:64b,Damage:0s},{Slot:1b,id:\"combat_drones:rocket\",Count:64b,Damage:0s},{Slot:3b,id:\"combat_drones:rocket_heavy\",Count:16b,Damage:0s},{Slot:4b,id:\"combat_drones:rocket_heavy\",Count:16b,Damage:0s},{Slot:5b,id:\"combat_drones:rocket\",Count:64b,Damage:0s},{Slot:6b,id:\"combat_drones:rocket\",Count:64b,Damage:0s},{Slot:7b,id:\"combat_drones:jet_a1_fuel\",Count:16b,Damage:0s},{Slot:8b,id:\"combat_drones:rocket_heavy\",Count:16b,Damage:0s},{Slot:9b,id:\"combat_drones:rocket_heavy\",Count:16b,Damage:0s},{Slot:10b,id:\"combat_drones:rocket\",Count:64b,Damage:0s},{Slot:11b,id:\"combat_drones:rocket\",Count:64b,Damage:0s},{Slot:13b,id:\"combat_drones:rocket_heavy\",Count:16b,Damage:0s},{Slot:14b,id:\"combat_drones:rocket_heavy\",Count:16b,Damage:0s}]}",
+        "amount": 1
+      },
+      {
+        "id": "combat_drones:mission_planner",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7An armed plane which shoots rockets when manually-contolled",
+      "&7Good for map destrucion and killing other players",
+      "&7Use the launch ramp to prepare for launch, fuel it with fuel cans and set up",
+      "&7routes with mission planner. Can be optionally manually controlled"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Stealth Bomber",
+    "rarity": "legendary",
+    "itemId": "combat_drones:stealth_bomber",
+    "itemAmount": 3,
+    "nbtData": "",
+    "additionalItems": [
+      {
+        "id": "combat_drones:heavy_runway",
+        "amount": 6
+      },
+      {
+        "id": "usefulbackpacks:backpack",
+        "nbtData": "{Items:[{Slot:0b,id:\"combat_drones:aerial_bomb_small\",Count:64b,Damage:0s},{Slot:1b,id:\"combat_drones:aerial_bomb_small\",Count:64b,Damage:0s},{Slot:2b,id:\"combat_drones:aerial_bomb_small\",Count:64b,Damage:0s},{Slot:3b,id:\"combat_drones:aerial_bomb_small\",Count:64b,Damage:0s},{Slot:4b,id:\"combat_drones:aerial_bomb_small\",Count:64b,Damage:0s},{Slot:5b,id:\"combat_drones:aerial_bomb_medium\",Count:32b,Damage:0s},{Slot:6b,id:\"combat_drones:aerial_bomb_medium\",Count:32b,Damage:0s},{Slot:7b,id:\"combat_drones:aerial_bomb_medium\",Count:32b,Damage:0s},{Slot:8b,id:\"combat_drones:aerial_bomb_medium\",Count:32b,Damage:0s},{Slot:9b,id:\"combat_drones:aerial_bomb_medium\",Count:32b,Damage:0s},{Slot:10b,id:\"combat_drones:aerial_bomb_large\",Count:16b,Damage:0s},{Slot:11b,id:\"combat_drones:aerial_bomb_large\",Count:16b,Damage:0s},{Slot:12b,id:\"combat_drones:jp8_fuel\",Count:16b,Damage:0s},{Slot:13b,id:\"combat_drones:aerial_bomb_large\",Count:16b,Damage:0s},{Slot:14b,id:\"combat_drones:aerial_bomb_large\",Count:16b,Damage:0s}]}",
+        "amount": 1
+      },
+      {
+        "id": "combat_drones:mission_planner",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7A bomber plane which can drop down bombs manually or via a bomb-run",
+      "&7Use the launch ramp to prepare for launch, fuel it with fuel cans and set up",
+      "&7routes with mission planner. Can be optionally manually controlled"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Gunship",
+    "rarity": "legendary",
+    "itemId": "combat_drones:gunship",
+    "itemAmount": 1,
+    "nbtData": "",
+    "additionalItems": [
+      {
+        "id": "combat_drones:heavy_runway",
+        "amount": 3
+      },
+      {
+        "id": "usefulbackpacks:backpack",
+        "nbtData": "{Items:[{Slot:0b,id:\"combat_drones:cannon_shell\",Count:64b,Damage:0s},{Slot:1b,id:\"combat_drones:rocket\",Count:32b,Damage:0s},{Slot:2b,id:\"combat_drones:howitzer_shell\",Count:8b,Damage:0s},{Slot:5b,id:\"combat_drones:cannon_shell\",Count:64b,Damage:0s},{Slot:6b,id:\"combat_drones:rocket\",Count:32b,Damage:0s},{Slot:7b,id:\"combat_drones:howitzer_shell\",Count:8b,Damage:0s},{Slot:8b,id:\"combat_drones:jp8_fuel\",Count:3b,Damage:0s},{Slot:10b,id:\"combat_drones:cannon_shell\",Count:64b,Damage:0s},{Slot:11b,id:\"combat_drones:rocket\",Count:32b,Damage:0s},{Slot:12b,id:\"combat_drones:howitzer_shell\",Count:8b,Damage:0s}]}",
+        "amount": 1
+      },
+      {
+        "id": "combat_drones:mission_planner",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7A plane-like gunship which shoots rockets when manually-contolled",
+      "&7Good for map destrucion and killing other players"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Viper Jet",
+    "rarity": "legendary",
+    "itemId": "combat_drones:fighter_jet",
+    "itemAmount": 2,
+    "nbtData": "",
+    "additionalItems": [
+      {
+        "id": "combat_drones:heavy_runway",
+        "amount": 3
+      },
+      {
+        "id": "usefulbackpacks:backpack",
+        "nbtData": "{Items:[{Slot:0b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:1b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:2b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:3b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:4b,id:\"combat_drones:rifle_rounds\",Count:64b,Damage:0s},{Slot:7b,id:\"combat_drones:jp8_fuel\",Count:16b,Damage:0s},{Slot:10b,id:\"combat_drones:air_missile\",Count:16b,Damage:0s},{Slot:11b,id:\"combat_drones:air_missile\",Count:16b,Damage:0s},{Slot:12b,id:\"combat_drones:air_missile\",Count:16b,Damage:0s},{Slot:13b,id:\"combat_drones:air_missile\",Count:16b,Damage:0s},{Slot:14b,id:\"combat_drones:air_missile\",Count:16b,Damage:0s}]}",
+        "amount": 1
+      },
+      {
+        "id": "combat_drones:mission_planner",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7A figher jet which can shoot bullets and missiles when manually-contolled",
+      "&7Good for killing other players and taking down enemy equipment"
+    ]
+  }
+]

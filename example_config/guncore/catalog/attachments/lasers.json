@@ -1,0 +1,131 @@
+[
+  {
+    "enabled": true,
+    "name": "CPX-2 Laser",
+    "rarity": "rare",
+    "itemId": "mwc:sccycpx2laser",
+    "compatibleWith": [
+      "CPX-2"
+    ],
+    "descriptionLines": [
+      "&7Laser or light attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "D&W Laser",
+    "rarity": "rare",
+    "itemId": "mwc:danwessonlaser",
+    "compatibleWith": [
+      "Colt Python"
+    ],
+    "descriptionLines": [
+      "&7Laser or light attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "LD19206-IR Tactical Laser",
+    "rarity": "rare",
+    "itemId": "mwc:laser2",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-12 Prototype",
+      "APC9",
+      "AR-10 Super SASS",
+      "AR-15",
+      "ARX-160",
+      "AS50",
+      "AUG A1",
+      "Beowulf .50 Cal",
+      "CZ-805 Bren",
+      "Famas F1",
+      "G3",
+      "HK 417",
+      "HK G36C",
+      "HK MP5",
+      "HK MP7",
+      "K2C1",
+      "M110 SASS",
+      "M16A4",
+      "M249",
+      "M38 DMR (HK 416)",
+      "M4A1",
+      "M60E4",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "NGSW-R",
+      "P90",
+      "Remington ACR",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "SIG MCX",
+      "SIG MPX",
+      "SIG-556",
+      "Stoner A1",
+      "Type-20",
+      "UMP45",
+      "VSS Vintorez",
+      "Zbroyar Z10"
+    ],
+    "descriptionLines": [
+      "&7Laser or light attachment.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "UTG Tactical Laser",
+    "rarity": "rare",
+    "itemId": "mwc:laser",
+    "compatibleWith": [
+      "AAC Honey Badger",
+      "AK-12 Prototype",
+      "APC9",
+      "AR-15",
+      "ARX-160",
+      "AS50",
+      "AUG A1",
+      "CZ-805 Bren",
+      "Desert Eagle",
+      "Famas F1",
+      "FN Five-Seven",
+      "G3",
+      "Glock-18C",
+      "Glock-19",
+      "HK 417",
+      "HK G36C",
+      "HK MP5",
+      "HK MP7",
+      "HK P12",
+      "K2C1",
+      "M110 SASS",
+      "M16A4",
+      "M17",
+      "M249",
+      "M38 DMR (HK 416)",
+      "M4A1",
+      "M60E4",
+      "M9A1 Beretta",
+      "MAS-21",
+      "Mk 16 SCAR-L",
+      "Mk14",
+      "NGSW-R",
+      "P90",
+      "Remington ACR",
+      "SCAR-H",
+      "Scorpion EVO3 A1",
+      "SIG MPX",
+      "SIG P226",
+      "SIG-556",
+      "Stoner A1",
+      "Type-20",
+      "UMP45",
+      "VSS Vintorez"
+    ],
+    "descriptionLines": [
+      "&7Laser or light attachment.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  }
+]

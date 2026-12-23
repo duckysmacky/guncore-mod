@@ -1,28 +1,40 @@
 {
-  "default": [
+  "classic_default": [
     {
       "type": "catalog",
-      "catalogs": ["lethals"]
+      "catalogs": [
+        "lethals"
+      ]
     },
     {
       "type": "catalog",
-      "catalogs": ["tacticals"]
+      "catalogs": [
+        "tacticals"
+      ]
     },
     {
       "type": "catalog",
-      "catalogs": ["gadgets"]
+      "catalogs": [
+        "gadgets"
+      ]
     },
     {
       "type": "catalog",
-      "catalogs": ["utility"]
+      "catalogs": [
+        "utility"
+      ]
     },
     {
       "type": "catalog",
-      "catalogs": ["utility"]
+      "catalogs": [
+        "utility"
+      ]
     },
     {
       "type": "catalog",
-      "catalogs": ["consumables"]
+      "catalogs": [
+        "consumables"
+      ]
     },
     {
       "name": "Base items",
@@ -59,29 +71,46 @@
       ]
     }
   ],
-  "default_flex": [
+  "classic_flex": [
     {
       "type": "catalog",
-      "catalogs": ["lethals"]
+      "catalogs": [
+        "lethals"
+      ]
     },
     {
       "type": "catalog",
-      "catalogs": ["tacticals"]
+      "catalogs": [
+        "tacticals"
+      ]
     },
     {
       "type": "catalog",
-      "catalogs": ["gadgets"]
+      "catalogs": [
+        "gadgets"
+      ]
     },
     {
-      "type": "flex"
+      "name": "Flex",
+      "description": "Gadget, utility or consumable",
+      "type": "catalog",
+      "catalogs": [
+        "gadgets",
+        "utility",
+        "consumables"
+      ]
     },
     {
       "type": "catalog",
-      "catalogs": ["utility"]
+      "catalogs": [
+        "utility"
+      ]
     },
     {
       "type": "catalog",
-      "catalogs": ["consumables"]
+      "catalogs": [
+        "consumables"
+      ]
     },
     {
       "name": "Base items",
@@ -118,38 +147,129 @@
       ]
     }
   ],
-  "modern": [
+  "classic_modern": [
+    {
+      "type": "catalog",
+      "catalogs": [
+        "lethals"
+      ]
+    },
+    {
+      "type": "catalog",
+      "catalogs": [
+        "tacticals"
+      ]
+    },
+    {
+      "type": "catalog",
+      "catalogs": [
+        "gadgets"
+      ]
+    },
+    {
+      "name": "Gadget or Utility",
+      "type": "catalog",
+      "catalogs": [
+        "gadgets",
+        "utility"
+      ]
+    },
+    {
+      "type": "catalog",
+      "catalogs": [
+        "utility"
+      ]
+    },
+    {
+      "type": "catalog",
+      "catalogs": [
+        "consumables"
+      ],
+      "max": 3
+    },
+    {
+      "name": "Base items",
+      "type": "items",
+      "items": [
+        {
+          "enabled": true,
+          "name": "Cooked Beef",
+          "itemId": "minecraft:cooked_beef",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Pickaxe",
+          "itemId": "minecraft:golden_pickaxe",
+          "itemAmount": 1,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Ladders",
+          "itemId": "minecraft:ladder",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Antidote Syringe",
+          "itemId": "hbm:syringe_antidote",
+          "itemAmount": 5,
+          "descriptionLines": []
+        }
+      ]
+    }
+  ],
+  "classic_shared": [
     {
       "name": "Grenades",
       "description": "Both grenade types",
       "type": "catalog",
-      "catalogs": ["lethals", "tacticals"]
+      "catalogs": [
+        "lethals",
+        "tacticals"
+      ]
     },
     {
       "name": "Grenades",
       "description": "Both grenade types",
       "type": "catalog",
-      "catalogs": ["lethals", "tacticals"]
+      "catalogs": [
+        "lethals",
+        "tacticals"
+      ]
     },
     {
       "name": "Gadget",
       "type": "catalog",
-      "catalogs": ["gadgets"]
+      "catalogs": [
+        "gadgets"
+      ]
     },
     {
       "name": "Utility",
       "type": "catalog",
-      "catalogs": ["gadgets", "utility"]
+      "catalogs": [
+        "gadgets",
+        "utility"
+      ]
     },
     {
       "name": "Assistance",
       "type": "catalog",
-      "catalogs": ["utility", "consumables"]
+      "catalogs": [
+        "utility",
+        "consumables"
+      ]
     },
     {
       "name": "Consumable",
       "type": "catalog",
-      "catalogs": ["consumables"]
+      "catalogs": [
+        "consumables"
+      ]
     },
     {
       "name": "Base items",
@@ -240,27 +360,860 @@
       ]
     }
   ],
-  "lite": [
+  "custom_classic": [
     {
-      "name": "Grenades",
-      "description": "Both grenade types",
+      "name": "Lethal",
+      "description": "Explosives and traps made to kill",
+      "icon": "minecraft:tnt",
       "type": "catalog",
-      "catalogs": ["lethals", "tacticals"]
+      "catalogs": [
+        "explosive_grenades",
+        "destruction_grenades",
+        "experimental_grenades",
+        "traps"
+      ]
+    },
+    {
+      "name": "Tactical",
+      "description": "Flashes, smoke and gas",
+      "icon": "minecraft:ender_eye",
+      "type": "catalog",
+      "catalogs": [
+        "tactical_grenades",
+        "gas_grenades"
+      ]
+    },
+    {
+      "name": "Gadget",
+      "description": "The main special item of your class",
+      "icon": "minecraft:diamond_pickaxe",
+      "type": "catalog",
+      "catalogs": [
+        "special_weapons",
+        "strikes",
+        "drones_aircraft",
+        "turrets_and_launchers",
+        "anti_gadget"
+      ]
+    },
+    {
+      "name": "Utility",
+      "description": "A helpful utility item",
+      "icon": "minecraft:compass",
+      "type": "catalog",
+      "catalogs": [
+        "recon",
+        "armor_upgrades",
+        "mobility",
+        "tools",
+        "defense",
+        "placeables"
+      ]
+    },
+    {
+      "name": "Utility",
+      "description": "A helpful utility item",
+      "icon": "minecraft:compass",
+      "type": "catalog",
+      "catalogs": [
+        "recon",
+        "armor_upgrades",
+        "mobility",
+        "tools",
+        "defense",
+        "placeables"
+      ]
+    },
+    {
+      "name": "Consumable",
+      "description": "Healing, buffs, ammo and other extras",
+      "icon": "minecraft:golden_apple",
+      "type": "catalog",
+      "catalogs": [
+        "healing",
+        "buffs",
+        "extra_items"
+      ],
+      "max": 3
+    },
+    {
+      "name": "Base items",
+      "type": "items",
+      "items": [
+        {
+          "enabled": true,
+          "name": "Cooked Beef",
+          "itemId": "minecraft:cooked_beef",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Pickaxe",
+          "itemId": "minecraft:golden_pickaxe",
+          "itemAmount": 1,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Ladders",
+          "itemId": "minecraft:ladder",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Antidote Syringe",
+          "itemId": "hbm:syringe_antidote",
+          "itemAmount": 5,
+          "descriptionLines": []
+        }
+      ]
+    }
+  ],
+  "custom_all": [
+    {
+      "name": "Special Weapons",
+      "description": "Launchers, flamethrowers and other special weapons",
+      "icon": "minecraft:blaze_powder",
+      "type": "catalog",
+      "catalogs": [
+        "special_weapons"
+      ]
+    },
+    {
+      "name": "Strikes",
+      "description": "Air strikes, missiles and nuclear warheads",
+      "icon": "minecraft:fire_charge",
+      "type": "catalog",
+      "catalogs": [
+        "strikes"
+      ]
+    },
+    {
+      "name": "Drones & Aircraft",
+      "description": "FPV drones, loitering munitions and aircraft",
+      "icon": "minecraft:elytra",
+      "type": "catalog",
+      "catalogs": [
+        "drones_aircraft"
+      ]
+    },
+    {
+      "name": "Turrets and Launchers",
+      "description": "Stationary turrets and artillery to set up",
+      "icon": "minecraft:dispenser",
+      "type": "catalog",
+      "catalogs": [
+        "turrets_and_launchers"
+      ]
+    },
+    {
+      "name": "Anti-gadget",
+      "description": "EMP and anti-air to counter enemy gadgets",
+      "icon": "minecraft:observer",
+      "type": "catalog",
+      "catalogs": [
+        "anti_gadget"
+      ]
+    },
+    {
+      "name": "Recon",
+      "description": "Radars, detectors and recon platforms",
+      "icon": "minecraft:spyglass",
+      "type": "catalog",
+      "catalogs": [
+        "recon"
+      ]
+    },
+    {
+      "name": "Armor Upgrades",
+      "description": "Upgrades applied at the armor station",
+      "icon": "minecraft:iron_chestplate",
+      "type": "catalog",
+      "catalogs": [
+        "armor_upgrades"
+      ]
+    },
+    {
+      "name": "Mobility",
+      "description": "Grapples, jetpacks and ways to get around",
+      "icon": "minecraft:leather_boots",
+      "type": "catalog",
+      "catalogs": [
+        "mobility"
+      ]
+    },
+    {
+      "name": "Tools",
+      "description": "Handy tools and utility items",
+      "icon": "minecraft:iron_pickaxe",
+      "type": "catalog",
+      "catalogs": [
+        "tools"
+      ]
+    },
+    {
+      "name": "Defense",
+      "description": "Personal protection and defensive gear",
+      "icon": "minecraft:shield",
+      "type": "catalog",
+      "catalogs": [
+        "defense"
+      ]
+    },
+    {
+      "name": "Placeables",
+      "description": "Items you place down in the world",
+      "icon": "minecraft:iron_bars",
+      "type": "catalog",
+      "catalogs": [
+        "placeables"
+      ]
+    },
+    {
+      "name": "Healing",
+      "description": "Healing, food and medical items",
+      "icon": "minecraft:golden_apple",
+      "type": "catalog",
+      "catalogs": [
+        "healing"
+      ]
+    },
+    {
+      "name": "Buffs",
+      "description": "Stims, pills and temporary buffs",
+      "icon": "minecraft:potion",
+      "type": "catalog",
+      "catalogs": [
+        "buffs"
+      ]
+    },
+    {
+      "name": "Extra Items",
+      "description": "Ammo, reloads and other extra items",
+      "icon": "minecraft:chest",
+      "type": "catalog",
+      "catalogs": [
+        "extra_items"
+      ]
+    },
+    {
+      "name": "Explosive grenades",
+      "description": "Frag, impact and other explosive grenades",
+      "icon": "minecraft:tnt",
+      "type": "catalog",
+      "catalogs": [
+        "explosive_grenades"
+      ]
+    },
+    {
+      "name": "Destruction grenades",
+      "description": "Grenades that tear up the terrain",
+      "icon": "minecraft:iron_pickaxe",
+      "type": "catalog",
+      "catalogs": [
+        "destruction_grenades"
+      ]
+    },
+    {
+      "name": "Gas grenades",
+      "description": "Toxic and lingering gas clouds",
+      "icon": "minecraft:fermented_spider_eye",
+      "type": "catalog",
+      "catalogs": [
+        "gas_grenades"
+      ]
+    },
+    {
+      "name": "Traps",
+      "description": "Mines and traps that trigger on enemies",
+      "icon": "minecraft:tripwire_hook",
+      "type": "catalog",
+      "catalogs": [
+        "traps"
+      ]
+    },
+    {
+      "name": "Tactical grenades",
+      "description": "Flashes, smoke and shock grenades",
+      "icon": "minecraft:ender_eye",
+      "type": "catalog",
+      "catalogs": [
+        "tactical_grenades"
+      ]
+    },
+    {
+      "name": "Experimental grenades",
+      "description": "Strange and unpredictable explosives",
+      "icon": "minecraft:end_crystal",
+      "type": "catalog",
+      "catalogs": [
+        "experimental_grenades"
+      ]
+    },
+    {
+      "name": "Base items",
+      "type": "items",
+      "items": [
+        {
+          "enabled": true,
+          "name": "Cooked Beef",
+          "itemId": "minecraft:cooked_beef",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Pickaxe",
+          "itemId": "minecraft:golden_pickaxe",
+          "itemAmount": 1,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Ladders",
+          "itemId": "minecraft:ladder",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Antidote Syringe",
+          "itemId": "hbm:syringe_antidote",
+          "itemAmount": 5,
+          "descriptionLines": []
+        }
+      ]
+    }
+  ],
+  "custom_one_heavy": [
+    {
+      "name": "Heavy",
+      "description": "One round-winning item, no more",
+      "icon": "minecraft:anvil",
+      "type": "catalog",
+      "catalogs": [
+        "strikes",
+        "drones_aircraft",
+        "turrets_and_launchers"
+      ],
+      "max": 1
+    },
+    {
+      "name": "Weapon",
+      "description": "A strong secondary tool",
+      "icon": "minecraft:iron_sword",
+      "type": "catalog",
+      "catalogs": [
+        "special_weapons",
+        "anti_gadget",
+        "placeables"
+      ],
+      "max": 1
+    },
+    {
+      "name": "Grenade",
+      "description": "Any grenade type",
+      "icon": "minecraft:tnt",
+      "type": "catalog",
+      "catalogs": [
+        "explosive_grenades",
+        "destruction_grenades",
+        "experimental_grenades",
+        "gas_grenades",
+        "tactical_grenades",
+        "traps"
+      ],
+      "max": 2
+    },
+    {
+      "name": "Gear",
+      "description": "Personal gear",
+      "icon": "minecraft:compass",
+      "type": "catalog",
+      "catalogs": [
+        "recon",
+        "mobility",
+        "tools",
+        "armor_upgrades",
+        "defense"
+      ],
+      "max": 2
+    },
+    {
+      "name": "Sustain",
+      "description": "Healing, buffs and ammo",
+      "icon": "minecraft:golden_apple",
+      "type": "catalog",
+      "catalogs": [
+        "healing",
+        "buffs",
+        "extra_items"
+      ],
+      "max": 3
+    },
+    {
+      "name": "Base items",
+      "type": "items",
+      "items": [
+        {
+          "enabled": true,
+          "name": "Cooked Beef",
+          "itemId": "minecraft:cooked_beef",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Pickaxe",
+          "itemId": "minecraft:golden_pickaxe",
+          "itemAmount": 1,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Ladders",
+          "itemId": "minecraft:ladder",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Antidote Syringe",
+          "itemId": "hbm:syringe_antidote",
+          "itemAmount": 5,
+          "descriptionLines": []
+        }
+      ]
+    }
+  ],
+  "custom_tradeoff": [
+    {
+      "name": "Offense",
+      "description": "Raw firepower",
+      "icon": "minecraft:blaze_powder",
+      "type": "catalog",
+      "catalogs": [
+        "special_weapons",
+        "explosive_grenades",
+        "destruction_grenades",
+        "experimental_grenades"
+      ],
+      "max": 1
+    },
+    {
+      "name": "Control",
+      "description": "Hold ground and deny areas",
+      "icon": "minecraft:tripwire_hook",
+      "type": "catalog",
+      "catalogs": [
+        "turrets_and_launchers",
+        "placeables",
+        "traps",
+        "gas_grenades"
+      ],
+      "max": 1
+    },
+    {
+      "name": "Air & Intel",
+      "description": "Eyes in the sky, or a strike from it",
+      "icon": "minecraft:spyglass",
+      "type": "catalog",
+      "catalogs": [
+        "drones_aircraft",
+        "strikes",
+        "recon",
+        "anti_gadget"
+      ],
+      "max": 1
+    },
+    {
+      "name": "Survivability",
+      "description": "Stay alive longer",
+      "icon": "minecraft:shield",
+      "type": "catalog",
+      "catalogs": [
+        "armor_upgrades",
+        "defense",
+        "healing",
+        "buffs"
+      ],
+      "max": 2
+    },
+    {
+      "name": "Movement & Utility",
+      "description": "Get around and get things done",
+      "icon": "minecraft:leather_boots",
+      "type": "catalog",
+      "catalogs": [
+        "mobility",
+        "tools",
+        "tactical_grenades",
+        "extra_items"
+      ],
+      "max": 2
+    },
+    {
+      "name": "Wildcard",
+      "description": "Whatever fills the gaps",
+      "icon": "minecraft:chest",
+      "type": "catalog",
+      "catalogs": [
+        "healing",
+        "buffs",
+        "tools",
+        "tactical_grenades",
+        "extra_items"
+      ],
+      "max": 2
+    },
+    {
+      "name": "Base items",
+      "type": "items",
+      "items": [
+        {
+          "enabled": true,
+          "name": "Cooked Beef",
+          "itemId": "minecraft:cooked_beef",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Pickaxe",
+          "itemId": "minecraft:golden_pickaxe",
+          "itemAmount": 1,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Ladders",
+          "itemId": "minecraft:ladder",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Antidote Syringe",
+          "itemId": "hbm:syringe_antidote",
+          "itemAmount": 5,
+          "descriptionLines": []
+        }
+      ]
+    }
+  ],
+  "custom_lean": [
+    {
+      "name": "Weapon",
+      "description": "Your main weapon or gadget",
+      "icon": "minecraft:iron_sword",
+      "type": "catalog",
+      "catalogs": [
+        "special_weapons",
+        "strikes",
+        "drones_aircraft",
+        "turrets_and_launchers"
+      ],
+      "max": 1
+    },
+    {
+      "name": "Grenade",
+      "description": "Any grenade type",
+      "icon": "minecraft:tnt",
+      "type": "catalog",
+      "catalogs": [
+        "explosive_grenades",
+        "destruction_grenades",
+        "experimental_grenades",
+        "gas_grenades",
+        "tactical_grenades",
+        "traps"
+      ],
+      "max": 2
+    },
+    {
+      "name": "Utility",
+      "description": "Utility and gear",
+      "icon": "minecraft:compass",
+      "type": "catalog",
+      "catalogs": [
+        "recon",
+        "anti_gadget",
+        "mobility",
+        "tools",
+        "placeables",
+        "armor_upgrades",
+        "defense"
+      ],
+      "max": 2
+    },
+    {
+      "name": "Sustain",
+      "description": "Healing, buffs and ammo",
+      "icon": "minecraft:golden_apple",
+      "type": "catalog",
+      "catalogs": [
+        "healing",
+        "buffs",
+        "extra_items"
+      ],
+      "max": 3
+    },
+    {
+      "name": "Base items",
+      "type": "items",
+      "items": [
+        {
+          "enabled": true,
+          "name": "Cooked Beef",
+          "itemId": "minecraft:cooked_beef",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Pickaxe",
+          "itemId": "minecraft:golden_pickaxe",
+          "itemAmount": 1,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Ladders",
+          "itemId": "minecraft:ladder",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Antidote Syringe",
+          "itemId": "hbm:syringe_antidote",
+          "itemAmount": 5,
+          "descriptionLines": []
+        }
+      ]
+    }
+  ],
+  "custom_counterplay": [
+    {
+      "name": "Air",
+      "description": "Strike from above or scout",
+      "icon": "minecraft:elytra",
+      "type": "catalog",
+      "catalogs": [
+        "drones_aircraft",
+        "strikes",
+        "recon"
+      ],
+      "max": 1
+    },
+    {
+      "name": "Ground",
+      "description": "Ground firepower",
+      "icon": "minecraft:dispenser",
+      "type": "catalog",
+      "catalogs": [
+        "special_weapons",
+        "turrets_and_launchers",
+        "placeables",
+        "explosive_grenades",
+        "traps"
+      ],
+      "max": 2
+    },
+    {
+      "name": "Counter",
+      "description": "Answers to enemy gadgets",
+      "icon": "minecraft:shield",
+      "type": "catalog",
+      "catalogs": [
+        "anti_gadget",
+        "defense",
+        "gas_grenades",
+        "tactical_grenades",
+        "armor_upgrades"
+      ],
+      "max": 2
+    },
+    {
+      "name": "Utility",
+      "description": "Utility and tricks",
+      "icon": "minecraft:compass",
+      "type": "catalog",
+      "catalogs": [
+        "mobility",
+        "tools",
+        "recon",
+        "destruction_grenades",
+        "experimental_grenades"
+      ],
+      "max": 2
+    },
+    {
+      "name": "Sustain",
+      "description": "Healing, buffs and ammo",
+      "icon": "minecraft:golden_apple",
+      "type": "catalog",
+      "catalogs": [
+        "healing",
+        "buffs",
+        "extra_items"
+      ],
+      "max": 3
+    },
+    {
+      "name": "Base items",
+      "type": "items",
+      "items": [
+        {
+          "enabled": true,
+          "name": "Cooked Beef",
+          "itemId": "minecraft:cooked_beef",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Pickaxe",
+          "itemId": "minecraft:golden_pickaxe",
+          "itemAmount": 1,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Ladders",
+          "itemId": "minecraft:ladder",
+          "itemAmount": 64,
+          "descriptionLines": []
+        },
+        {
+          "enabled": true,
+          "name": "Antidote Syringe",
+          "itemId": "hbm:syringe_antidote",
+          "itemAmount": 5,
+          "descriptionLines": []
+        }
+      ]
+    }
+  ],
+  "custom_open_slots": [
+    {
+      "name": "Heavy",
+      "description": "One round-winning item, no more",
+      "icon": "minecraft:anvil",
+      "type": "catalog",
+      "catalogs": [
+        "strikes",
+        "drones_aircraft",
+        "turrets_and_launchers"
+      ],
+      "max": 1
     },
     {
       "name": "Grenades",
-      "description": "Both grenade types",
+      "description": "Any grenade type",
+      "icon": "minecraft:tnt",
       "type": "catalog",
-      "catalogs": ["lethals", "tacticals"]
+      "catalogs": [
+        "explosive_grenades",
+        "destruction_grenades",
+        "experimental_grenades",
+        "gas_grenades",
+        "tactical_grenades",
+        "traps"
+      ],
+      "max": 2
     },
     {
-      "name": "Extra utility",
+      "name": "Sustain",
+      "description": "Healing, buffs and ammo",
+      "icon": "minecraft:golden_apple",
       "type": "catalog",
-      "catalogs": ["utility", "consumables"]
+      "catalogs": [
+        "healing",
+        "buffs",
+        "extra_items"
+      ],
+      "max": 2
     },
     {
+      "name": "Free pick",
+      "description": "Anything except the heaviest gadgets",
+      "icon": "minecraft:ender_chest",
       "type": "catalog",
-      "catalogs": ["consumables"]
+      "catalogs": [
+        "special_weapons",
+        "anti_gadget",
+        "recon",
+        "armor_upgrades",
+        "mobility",
+        "tools",
+        "defense",
+        "placeables",
+        "healing",
+        "buffs",
+        "extra_items",
+        "explosive_grenades",
+        "destruction_grenades",
+        "gas_grenades",
+        "traps",
+        "tactical_grenades",
+        "experimental_grenades"
+      ],
+      "max": 1
+    },
+    {
+      "name": "Free pick",
+      "description": "Anything except the heaviest gadgets",
+      "icon": "minecraft:ender_chest",
+      "type": "catalog",
+      "catalogs": [
+        "special_weapons",
+        "anti_gadget",
+        "recon",
+        "armor_upgrades",
+        "mobility",
+        "tools",
+        "defense",
+        "placeables",
+        "healing",
+        "buffs",
+        "extra_items",
+        "explosive_grenades",
+        "destruction_grenades",
+        "gas_grenades",
+        "traps",
+        "tactical_grenades",
+        "experimental_grenades"
+      ],
+      "max": 1
+    },
+    {
+      "name": "Free pick",
+      "description": "Anything except the heaviest gadgets",
+      "icon": "minecraft:ender_chest",
+      "type": "catalog",
+      "catalogs": [
+        "special_weapons",
+        "anti_gadget",
+        "recon",
+        "armor_upgrades",
+        "mobility",
+        "tools",
+        "defense",
+        "placeables",
+        "healing",
+        "buffs",
+        "extra_items",
+        "explosive_grenades",
+        "destruction_grenades",
+        "gas_grenades",
+        "traps",
+        "tactical_grenades",
+        "experimental_grenades"
+      ],
+      "max": 1
     },
     {
       "name": "Base items",

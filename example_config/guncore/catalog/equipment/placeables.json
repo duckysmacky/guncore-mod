@@ -1,0 +1,25 @@
+[
+  {
+    "enabled": true,
+    "name": "Placeable Cover",
+    "rarity": "uncommon",
+    "itemId": "hbm:hadron_plating_striped",
+    "itemAmount": 128,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Placeable armored plating for building instant hard cover."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Area Projector",
+    "rarity": "uncommon",
+    "itemId": "securitycraft:projector",
+    "itemAmount": 32,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Projects a temporary wall of blocks to shape the battlefield.",
+      "&7Needs a moment of setup before it works."
+    ]
+  }
+]

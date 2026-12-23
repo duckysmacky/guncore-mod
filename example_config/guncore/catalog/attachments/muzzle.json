@@ -1,0 +1,250 @@
+[
+  {
+    "enabled": true,
+    "name": ".45 ACP Silencer",
+    "rarity": "epic",
+    "itemId": "mwc:silencer45acp",
+    "compatibleWith": [
+      "Colt M1911",
+      "Kriss Vector"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "12 Gauge Silencer",
+    "rarity": "epic",
+    "itemId": "mwc:silencer12gauge",
+    "compatibleWith": [
+      "Benelli Supernova",
+      "HS-12",
+      "KS-23",
+      "M1014",
+      "M1897",
+      "Origin-12",
+      "Remington-870"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "4.6x30mm Silencer",
+    "rarity": "epic",
+    "itemId": "mwc:silencermp7",
+    "compatibleWith": [
+      "HK MP7"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "5.45x39mm Silencer",
+    "rarity": "epic",
+    "itemId": "mwc:silencer545x39",
+    "compatibleWith": [
+      "AK-12 Prototype",
+      "AK-74"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "5.56x45mm NATO Silencer",
+    "rarity": "epic",
+    "itemId": "mwc:silencer556x45",
+    "compatibleWith": [
+      "AK-101",
+      "AR-15",
+      "ARX-160",
+      "AUG A1",
+      "CZ-805 Bren",
+      "Famas F1",
+      "FN F2000",
+      "HK G36C",
+      "K2C1",
+      "M16A1",
+      "M16A4",
+      "M38 DMR (HK 416)",
+      "M4A1",
+      "Mk 16 SCAR-L",
+      "Remington ACR",
+      "SIG MCX",
+      "SIG-556",
+      "Type-20"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "5.7x28mm Silencer",
+    "rarity": "epic",
+    "itemId": "mwc:silencer57x38",
+    "compatibleWith": [
+      "FN Five-Seven",
+      "P90"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "6.5mm Silencer",
+    "rarity": "epic",
+    "itemId": "mwc:silencer65x39",
+    "compatibleWith": [
+      "NGSW-R"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "7.62x39mm Silencer",
+    "rarity": "epic",
+    "itemId": "mwc:silencer762x39",
+    "compatibleWith": [
+      "AK-12",
+      "AK-15",
+      "AK-47",
+      "Malyuk",
+      "Saiga 12"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "7.62x51mm NATO Silencer",
+    "rarity": "epic",
+    "itemId": "mwc:silencer762x51",
+    "compatibleWith": [
+      "AR-10 Super SASS",
+      "DSR1",
+      "FN FAL",
+      "G3",
+      "HK 417",
+      "M110 SASS",
+      "M40A6",
+      "Mk14",
+      "SCAR-H",
+      "Zbroyar Z10"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "7.62x54mm Silencer",
+    "rarity": "epic",
+    "itemId": "mwc:silencer762x54",
+    "compatibleWith": [
+      "Izhmash SV-98",
+      "SVD Dragunov"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "9(x18/19)mm Silencer",
+    "rarity": "epic",
+    "itemId": "mwc:silencer9mm",
+    "compatibleWith": [
+      "APC9",
+      "CPX-2",
+      "Glock-18C",
+      "Glock-19",
+      "HK MP5",
+      "M17",
+      "M9A1 Beretta",
+      "MAS-21",
+      "MP443",
+      "Scorpion EVO3 A1",
+      "SIG P226"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment.",
+      "&7Requires a compatible mount or weapon part."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "AAC Honey Badger Silencer",
+    "rarity": "epic",
+    "itemId": "mwc:honeybadgersilencer",
+    "compatibleWith": [
+      "AAC Honey Badger"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "KBP 9A-91 Carbine Silencer",
+    "rarity": "epic",
+    "itemId": "mwc:kbp9a91suppressor",
+    "compatibleWith": [
+      "KBP 9A_91"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Samurai Edge Silencer",
+    "rarity": "epic",
+    "itemId": "mwc:samuraiedgesuppressor",
+    "compatibleWith": [
+      "M9A1 Beretta"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment.",
+      "&7Requires Samurai Edge Scope Mount."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": ".50 BMG Silencer",
+    "rarity": "legendary",
+    "itemId": "mwc:silencer50bmg",
+    "compatibleWith": [
+      "AS50",
+      "Beowulf .50 Cal",
+      "M82 Barrett"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "PBS Silencer",
+    "rarity": "legendary",
+    "itemId": "mwc:silencerpbs",
+    "compatibleWith": [
+      "Makarov PM"
+    ],
+    "descriptionLines": [
+      "&7Muzzle attachment.",
+      "&7Requires PB Body."
+    ]
+  }
+]

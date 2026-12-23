@@ -1,0 +1,139 @@
+[
+  {
+    "enabled": true,
+    "name": "Flares",
+    "rarity": "uncommon",
+    "itemId": "combat_drones:flare_cartridge",
+    "itemAmount": 16,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Anti-lock-on flares for aircrafts which can be used to avoid missiles."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Artillery Rockets",
+    "rarity": "rare",
+    "itemId": "combat_drones:artillery_rocket",
+    "itemAmount": 60,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Additional ammo for MLRS Launcher"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Interceptor Missiles",
+    "rarity": "epic",
+    "itemId": "combat_drones:interceptor_missile",
+    "itemAmount": 12,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Additional ammo for SAM Launcher"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Stinger Rockets",
+    "rarity": "epic",
+    "itemId": "combat_drones:stinger_missile",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Additional ammo for Stinger"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Railgun ammo",
+    "rarity": "legendary",
+    "itemId": "hbm:charge_railgun",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Additional railgun ammo to shoot more times"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "N2 Charge",
+    "rarity": "legendary",
+    "itemId": "hbm:n2_charge",
+    "itemAmount": 12,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Additional N2 charge to make the N2 bomb stronger"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Turret AI chip",
+    "rarity": "epic",
+    "itemId": "hbm:turret_chip",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Additional AI chips to be able to activate more turrets"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "2x Turret AI chip",
+    "rarity": "legendary",
+    "itemId": "hbm:turret_chip",
+    "itemAmount": 2,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Additional AI chips to be able to activate more turrets"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Extra Jetpack Fuel",
+    "rarity": "legendary",
+    "itemId": "hbm:jetpack_tank",
+    "itemAmount": 1,
+    "descriptionLines": [
+      "&7Extra fuel for your jetpack.",
+      "&7Refills your jetpack's fuel tank."
+    ],
+    "additionalItems": []
+  },
+  {
+    "enabled": true,
+    "name": "Attachable Fragmentation Grenade",
+    "rarity": "epic",
+    "itemId": "combat_drones:frag_grenade",
+    "itemAmount": 16,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Grenade that can be attached to standard FPV drones for extra impact damage and remote detonation."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Supply Drop Requester",
+    "rarity": "rare",
+    "itemId": "hbm:crate_caller",
+    "itemAmount": 5,
+    "additionalItems": [
+      {
+        "id": "hbm:crowbar",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Request a supply drop from the sky.",
+      "&7Contains random loot, like weapons, grenades, ammo and other items."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Glitch",
+    "rarity": "legendary",
+    "itemId": "hbm:glitch",
+    "itemAmount": 10,
+    "descriptionLines": [],
+    "additionalItems": []
+  }
+]

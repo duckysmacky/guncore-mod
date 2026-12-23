@@ -43,5 +43,185 @@
     "description": [
       "&7Healing, food, blocks and other single-use items"
     ]
+  },
+  {
+    "catalog": "special_weapons",
+    "enabled": true,
+    "name": "Special Weapons",
+    "icon": "minecraft:blaze_powder",
+    "description": [
+      "&7Launchers, flamethrowers and other special weapons"
+    ]
+  },
+  {
+    "catalog": "strikes",
+    "enabled": true,
+    "name": "Strikes",
+    "icon": "minecraft:fire_charge",
+    "description": [
+      "&7Air strikes, missiles and nuclear warheads"
+    ]
+  },
+  {
+    "catalog": "drones_aircraft",
+    "enabled": true,
+    "name": "Drones & Aircraft",
+    "icon": "minecraft:elytra",
+    "description": [
+      "&7FPV drones, loitering munitions and aircraft"
+    ]
+  },
+  {
+    "catalog": "turrets_and_launchers",
+    "enabled": true,
+    "name": "Turrets and Launchers",
+    "icon": "minecraft:dispenser",
+    "description": [
+      "&7Stationary turrets and artillery to set up"
+    ]
+  },
+  {
+    "catalog": "anti_gadget",
+    "enabled": true,
+    "name": "Anti-gadget",
+    "icon": "minecraft:observer",
+    "description": [
+      "&7EMP and anti-air to counter enemy gadgets"
+    ]
+  },
+  {
+    "catalog": "recon",
+    "enabled": true,
+    "name": "Recon",
+    "icon": "minecraft:spyglass",
+    "description": [
+      "&7Radars, detectors and recon platforms"
+    ]
+  },
+  {
+    "catalog": "armor_upgrades",
+    "enabled": true,
+    "name": "Armor Upgrades",
+    "icon": "minecraft:iron_chestplate",
+    "description": [
+      "&7Upgrades applied at the armor station"
+    ]
+  },
+  {
+    "catalog": "mobility",
+    "enabled": true,
+    "name": "Mobility",
+    "icon": "minecraft:leather_boots",
+    "description": [
+      "&7Grapples, jetpacks and ways to get around"
+    ]
+  },
+  {
+    "catalog": "tools",
+    "enabled": true,
+    "name": "Tools",
+    "icon": "minecraft:iron_pickaxe",
+    "description": [
+      "&7Handy tools and utility items"
+    ]
+  },
+  {
+    "catalog": "defense",
+    "enabled": true,
+    "name": "Defense",
+    "icon": "minecraft:shield",
+    "description": [
+      "&7Personal protection and defensive gear"
+    ]
+  },
+  {
+    "catalog": "placeables",
+    "enabled": true,
+    "name": "Placeables",
+    "icon": "minecraft:iron_bars",
+    "description": [
+      "&7Items you place down in the world"
+    ]
+  },
+  {
+    "catalog": "healing",
+    "enabled": true,
+    "name": "Healing",
+    "icon": "minecraft:golden_apple",
+    "description": [
+      "&7Healing, food and medical items"
+    ]
+  },
+  {
+    "catalog": "buffs",
+    "enabled": true,
+    "name": "Buffs",
+    "icon": "minecraft:potion",
+    "description": [
+      "&7Stims, pills and temporary buffs"
+    ]
+  },
+  {
+    "catalog": "extra_items",
+    "enabled": true,
+    "name": "Extra Items",
+    "icon": "minecraft:chest",
+    "description": [
+      "&7Ammo, reloads and other extra items"
+    ]
+  },
+  {
+    "catalog": "explosive_grenades",
+    "enabled": true,
+    "name": "Explosive grenades",
+    "icon": "minecraft:tnt",
+    "description": [
+      "&7Frag, impact and other explosive grenades"
+    ]
+  },
+  {
+    "catalog": "destruction_grenades",
+    "enabled": true,
+    "name": "Destruction grenades",
+    "icon": "minecraft:iron_pickaxe",
+    "description": [
+      "&7Grenades that tear up the terrain"
+    ]
+  },
+  {
+    "catalog": "gas_grenades",
+    "enabled": true,
+    "name": "Gas grenades",
+    "icon": "minecraft:fermented_spider_eye",
+    "description": [
+      "&7Toxic and lingering gas clouds"
+    ]
+  },
+  {
+    "catalog": "traps",
+    "enabled": true,
+    "name": "Traps",
+    "icon": "minecraft:tripwire_hook",
+    "description": [
+      "&7Mines and traps that trigger on enemies"
+    ]
+  },
+  {
+    "catalog": "tactical_grenades",
+    "enabled": true,
+    "name": "Tactical grenades",
+    "icon": "minecraft:ender_eye",
+    "description": [
+      "&7Flashes, smoke and shock grenades"
+    ]
+  },
+  {
+    "catalog": "experimental_grenades",
+    "enabled": true,
+    "name": "Experimental grenades",
+    "icon": "minecraft:end_crystal",
+    "description": [
+      "&7Strange and unpredictable explosives"
+    ]
   }
 ]

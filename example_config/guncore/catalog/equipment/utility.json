@@ -38,6 +38,17 @@
   },
   {
     "enabled": true,
+    "name": "Drone Radar",
+    "rarity": "common",
+    "itemId": "combat_drones:drone_radar",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Detects nearby drones"
+    ]
+  },
+  {
+    "enabled": true,
     "name": "Diamond Pickaxe",
     "rarity": "common",
     "itemId": "minecraft:diamond_pickaxe",

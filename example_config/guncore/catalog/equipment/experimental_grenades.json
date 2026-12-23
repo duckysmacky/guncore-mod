@@ -1,0 +1,44 @@
+[
+  {
+    "enabled": true,
+    "name": "Vortex Grenade",
+    "rarity": "legendary",
+    "itemId": "hbm:grenade_if_hopwire",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Summons a vortex which sucks in blocks and players"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mystery Grenade",
+    "rarity": "legendary",
+    "itemId": "hbm:grenade_if_mystery",
+    "itemAmount": 12,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Hmmm"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "N2 Bomb",
+    "rarity": "legendary",
+    "itemId": "hbm:nuke_n2",
+    "itemAmount": 3,
+    "additionalItems": [
+      {
+        "id": "hbm:detonator",
+        "amount": 1
+      },
+      {
+        "id": "hbm:n2_charge",
+        "amount": 20
+      }
+    ],
+    "descriptionLines": [
+      "&7A powerful bomb with a customizable blast radius and power"
+    ]
+  }
+]

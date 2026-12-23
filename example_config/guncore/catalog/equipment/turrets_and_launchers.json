@@ -1,0 +1,166 @@
+[
+  {
+    "enabled": true,
+    "name": "IMS Turret",
+    "rarity": "uncommon",
+    "itemId": "securitycraft:ims",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Intelligent Munitions System that launches mini-missiles at enemies in range.",
+      "&7Limited ammo per unit and it can be destroyed."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Chaingun Turret",
+    "rarity": "rare",
+    "itemId": "hbm:turret_friendly",
+    "itemAmount": 5,
+    "additionalItems": [
+      {
+        "id": "usefulbackpacks:backpack",
+        "amount": 1,
+        "nbtData": "{Items:[{Slot:0b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:1b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:2b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:3b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:4b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:5b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:6b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:7b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:8b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:9b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:10b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:11b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:12b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:13b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s},{Slot:14b,id:\"hbm:ammo_5mm\",Count:64b,Damage:0s}]}"
+      },
+      {
+        "id": "hbm:turret_chip",
+        "amount": 2
+      },
+      {
+        "id": "hbm:battery_creative",
+        "amount": 5
+      }
+    ],
+    "descriptionLines": [
+      "&7An automatic turret which fires bullets in close-medium ranges",
+      "&7Slightly inaccurate and with shorter range"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Twin Chaingun Turret",
+    "rarity": "legendary",
+    "itemId": "hbm:turret_howard",
+    "itemAmount": 3,
+    "additionalItems": [
+      {
+        "id": "hbm:ammo_dgk",
+        "amount": 24
+      },
+      {
+        "id": "hbm:turret_chip",
+        "amount": 1
+      },
+      {
+        "id": "hbm:battery_creative",
+        "amount": 3
+      }
+    ],
+    "descriptionLines": [
+      "&7An automatic accurate double-barrel turret which fires bullets in medium ranges",
+      "&7Accurate and fast"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Flamethrower Turret",
+    "rarity": "epic",
+    "itemId": "hbm:turret_fritz",
+    "itemAmount": 5,
+    "additionalItems": [
+      {
+        "id": "hbm:ammo_fuel",
+        "amount": 12
+      },
+      {
+        "id": "hbm:turret_chip",
+        "amount": 2
+      },
+      {
+        "id": "hbm:battery_creative",
+        "amount": 5
+      }
+    ],
+    "descriptionLines": [
+      "&7An automatic turret which fires a stream of fire at closer ranges"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Sniper Turret",
+    "rarity": "legendary",
+    "itemId": "hbm:turret_jeremy",
+    "itemAmount": 3,
+    "additionalItems": [
+      {
+        "id": "hbm:ammo_shell",
+        "amount": 64
+      },
+      {
+        "id": "hbm:turret_chip",
+        "amount": 1
+      },
+      {
+        "id": "hbm:battery_creative",
+        "amount": 3
+      }
+    ],
+    "descriptionLines": [
+      "&7An automatic turret which fires powerful 240mm rounds at long range."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Artilerry Kit",
+    "rarity": "epic",
+    "itemId": "usefulbackpacks:backpack",
+    "itemAmount": 1,
+    "nbtData": "{Items:[{Slot:0b,id:\"hbm:turret_spitfire\",Count:1b,Damage:0s},{Slot:1b,id:\"hbm:turret_control\",Count:1b,Damage:0s},{Slot:2b,id:\"hbm:turret_spitfire_ammo\",Count:8b,Damage:0s}]}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Place down a stationary artilerry turrent and control it",
+      "&7Shoots very powerful munition which deal great explosions"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MLRS Launcher",
+    "rarity": "rare",
+    "itemId": "combat_drones:rocket_artillery",
+    "itemAmount": 3,
+    "additionalItems": [
+      {
+        "id": "combat_drones:artilerry_rocket",
+        "amount": 60
+      }
+    ],
+    "descriptionLines": [
+      "&7Placeable anti-air turret which shoots homing missiles"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Railgun",
+    "rarity": "legendary",
+    "itemId": "hbm:railgun_plasma",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "hbm:charge_railgun",
+        "amount": 2
+      },
+      {
+        "id": "hbm:designator_manual",
+        "amount": 1
+      },
+      {
+        "id": "hbm:battery_creative",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7A placeable railgun which allowes for a precise and powerful long-range airstrike on a target"
+    ]
+  }
+]

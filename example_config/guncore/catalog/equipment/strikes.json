@@ -1,0 +1,140 @@
+[
+  {
+    "enabled": true,
+    "name": "Carpet Bombing Caller",
+    "rarity": "rare",
+    "itemId": "hbm:bomb_caller",
+    "itemAmount": 8,
+    "nbtData": "{callerType:0}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Calls in a bomber to carpet-bomb a line across the target area.",
+      "&7Throw it, then take cover; friendly fire applies."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Napalm Strike Caller",
+    "rarity": "uncommon",
+    "itemId": "hbm:bomb_caller",
+    "itemAmount": 8,
+    "nbtData": "{callerType:1}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Calls in an airstrike that drops napalm over the target area.",
+      "&7The flames linger and keep the position blocked for a while."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Chemical Strike Caller",
+    "rarity": "epic",
+    "itemId": "hbm:bomb_caller",
+    "itemAmount": 5,
+    "nbtData": "{callerType:2}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Calls in a bomber that drops poison gas canisters.",
+      "&7Heavy area denial, but the gas drifts and hurts everyone."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Agent Orange Caller",
+    "rarity": "rare",
+    "itemId": "hbm:bomb_caller",
+    "itemAmount": 6,
+    "nbtData": "{callerType:3}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7A heavier special airstrike than the standard callers.",
+      "&7Large impact zone: do not stand anywhere near the target."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Missile Kit",
+    "rarity": "legendary",
+    "itemId": "usefulbackpacks:backpack",
+    "itemAmount": 1,
+    "damage": 1,
+    "nbtData": "{RepairCost:0,display:{color:11546150,Name:\"Missiles\"},Items:[{Slot:0b,id:\"hbm:missile_generic\",Count:1b,Damage:0s},{Slot:1b,id:\"hbm:missile_generic\",Count:1b,Damage:0s},{Slot:2b,id:\"hbm:missile_generic\",Count:1b,Damage:0s},{Slot:3b,id:\"hbm:missile_generic\",Count:1b,Damage:0s},{Slot:4b,id:\"hbm:missile_buster\",Count:1b,Damage:0s},{Slot:5b,id:\"hbm:missile_buster\",Count:1b,Damage:0s},{Slot:6b,id:\"hbm:missile_cluster\",Count:1b,Damage:0s},{Slot:7b,id:\"hbm:missile_cluster\",Count:1b,Damage:0s},{Slot:8b,id:\"hbm:missile_rain\",Count:1b,Damage:0s},{Slot:9b,id:\"hbm:designator_range\",Count:1b,Damage:0s},{Slot:10b,id:\"hbm:designator_range\",Count:1b,Damage:0s},{Slot:11b,id:\"hbm:designator_range\",Count:1b,Damage:0s},{Slot:18b,id:\"hbm:detonator\",Count:1b,Damage:0s},{Slot:19b,id:\"hbm:detonator\",Count:1b,Damage:0s},{Slot:20b,id:\"hbm:detonator\",Count:1b,Damage:0s},{Slot:27b,id:\"hbm:battery_creative\",Count:1b,Damage:0s},{Slot:28b,id:\"hbm:battery_creative\",Count:1b,Damage:0s},{Slot:29b,id:\"hbm:battery_creative\",Count:1b,Damage:0s},{Slot:36b,id:\"hbm:launch_pad\",Count:1b,Damage:0s},{Slot:37b,id:\"hbm:launch_pad\",Count:1b,Damage:0s},{Slot:38b,id:\"hbm:launch_pad\",Count:1b,Damage:0s}]}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Missiles, launch pads, designators and detonators in one backpack.",
+      "&7Needs time to set up a launch site before it pays off."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Orbital Laser Kit",
+    "rarity": "mythic",
+    "itemId": "usefulbackpacks:backpack",
+    "itemAmount": 1,
+    "nbtData": "{RepairCost:0,display:{color:8439583,Name:\"Satellite Radar Setup\"},Items:[{Slot:0b,id:\"hbm:machine_satlinker\",Count:1b,Damage:0s},{Slot:1b,id:\"hbm:sat_laser\",Count:1b,Damage:0s},{Slot:2b,id:\"hbm:sat_interface\",Count:1b,Damage:0s},{Slot:5b,id:\"hbm:launch_pad\",Count:1b,Damage:0s},{Slot:6b,id:\"hbm:missile_carrier\",Count:1b,Damage:0s},{Slot:7b,id:\"hbm:battery_creative\",Count:1b,Damage:0s},{Slot:9b,id:\"minecraft:written_book\",Count:1b,tag:{pages:[\"{\\\"text\\\":\\\"Set Radar Survey Satellite and Control Interface to the same frequency using the ID manager\\\\n\\\\nThen set up the launch pad, put carrier rocket in the first slot, satellite in the second and battery in the third\\\\n\\\\nNow you can launch it\\\"}\",\"{\\\"text\\\":\\\"using designator (shift right click on the launch pad) \\\\n\\\\nUse the Control Interface to see radar view of the map\\\"}\"],author:\"MrDuckyRU\",title:\"Guide\",resolved:1b},Damage:0s},{Slot:10b,id:\"hbm:detonator\",Count:1b,tag:{x:157,y:46,z:38},Damage:0s}]}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Satellite laser uplink kit for striking targets from orbit."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Low-Yield Nuclear Warhead",
+    "rarity": "mythic",
+    "itemId": "hbm:ammo_nuke_low",
+    "itemAmount": 2,
+    "additionalItems": [
+      {
+        "id": "hbm:gun_fatman",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Mini-nuke rounds for the Fat Man launcher (launcher included).",
+      "&7Huge blast and fallout, so fire from a safe distance."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Nuclear Warhead",
+    "rarity": "mythic",
+    "itemId": "hbm:ammo_nuke",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "hbm:gun_fatman",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Full-size nuclear round for the Fat Man launcher (launcher included).",
+      "&7Devastating blast radius and lingering radiation."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Cruise Missile",
+    "rarity": "legendary",
+    "itemId": "combat_drones:cruise_missile",
+    "itemAmount": 5,
+    "nbtData": "",
+    "additionalItems": [
+      {
+        "id": "combat_drones:missile_pad",
+        "amount": 5
+      },
+      {
+        "id": "combat_drones:jp10_fuel",
+        "amount": 5
+      },
+      {
+        "id": "combat_drones:missile_control_tablet",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7A missile which has to be manually launched and then can be",
+      "&7controlled to strike down on enemies from above with a big explosion"
+    ]
+  }
+]

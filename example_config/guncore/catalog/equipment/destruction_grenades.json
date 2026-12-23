@@ -1,0 +1,49 @@
+[
+  {
+    "enabled": true,
+    "name": "Explosive Charge",
+    "rarity": "rare",
+    "itemId": "techguns:explosive_charge",
+    "itemAmount": 12,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Place-and-detonate charge for breaking walls and trapping chokepoints.",
+      "&7Careful when placing it near your own position."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Concussion Grenade",
+    "rarity": "rare",
+    "itemId": "hbm:grenade_if_concussion",
+    "itemAmount": 12,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Explodes in a big consussion blast, destroying and moving blocks",
+      "&7Doesn't damage players"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Pulse Grenade",
+    "rarity": "uncommon",
+    "itemId": "hbm:grenade_pulse",
+    "itemAmount": 16,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Only does destruction, doesn't damage players directly",
+      "&7Plentiful supply, but each blast is on the weak side."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Null Grenade",
+    "rarity": "rare",
+    "itemId": "hbm:grenade_if_null",
+    "itemAmount": 14,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Deletes a portion of the world"
+    ]
+  }
+]

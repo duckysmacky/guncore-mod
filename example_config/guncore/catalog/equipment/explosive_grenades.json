@@ -1,0 +1,195 @@
+[
+  {
+    "enabled": true,
+    "name": "TNT",
+    "rarity": "common",
+    "itemId": "minecraft:tnt",
+    "itemAmount": 32,
+    "additionalItems": [
+      {
+        "id": "minecraft:flint_and_steel",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7The classic combo"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Frag Grenade",
+    "rarity": "common",
+    "itemId": "hbm:grenade_generic",
+    "itemAmount": 18,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Standard fragmentation grenade with a short fuse.",
+      "&7Cheap and reliable, but the blast is small."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Tactical Frag Grenade",
+    "rarity": "common",
+    "itemId": "mwc:m67frag",
+    "itemAmount": 18,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Allowes to pre-cook grenades and throw them more accurately"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Shrapnel Grenade",
+    "rarity": "common",
+    "itemId": "hbm:grenade_shrapnel",
+    "itemAmount": 22,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Sprays metal fragments in all directions.",
+      "&7Shreds exposed players but barely scratches the terrain."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Strong Grenade",
+    "rarity": "uncommon",
+    "itemId": "hbm:grenade_strong",
+    "itemAmount": 12,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Heavy-duty grenade with a noticeably bigger blast radius.",
+      "&7Tough on groups, risky in tight rooms."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "High-Explosive Grenade",
+    "rarity": "rare",
+    "itemId": "hbm:grenade_if_he",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7High-explosive impact grenade with a strong blast.",
+      "&7Small supply, but it wipes out cover and players alike."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "High-Explosive Impact Grenade",
+    "rarity": "legendary",
+    "itemId": "hbm:grenade_if_impact",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Detonates the moment it hits something.",
+      "&7Very big and strong explosion with fire"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Tactical Impact Grenade",
+    "rarity": "epic",
+    "itemId": "mwc:impactgrenade",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Explodes on impact"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Bouncy Grenade",
+    "rarity": "uncommon",
+    "itemId": "hbm:grenade_if_bouncy",
+    "itemAmount": 16,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Rebounds off walls and floors before blowing up.",
+      "&7Great around corners, but the bounce can come back at you."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Cluster Grenade",
+    "rarity": "rare",
+    "itemId": "hbm:grenade_cluster",
+    "itemAmount": 10,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Bursts into several bomblets after the initial blast.",
+      "&7Covers a wide area; stay out of the splash zone."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Burst Grenade",
+    "rarity": "epic",
+    "itemId": "hbm:grenade_burst",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Scatters a burst of smaller charges around the impact point.",
+      "&7Very strong against groups, wasteful against single targets."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "MIRV Grenade",
+    "rarity": "epic",
+    "itemId": "hbm:grenade_mirv",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Splits into multiple warheads that rain down over a wide area.",
+      "&7Devastating on groups; stay clear of the whole splash zone."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Smart Grenade",
+    "rarity": "legendary",
+    "itemId": "hbm:grenade_smart",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Detonates when an enemy gets close to it.",
+      "&7Does not tell friend from foe, so keep your team clear."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Incendiary Grenade",
+    "rarity": "uncommon",
+    "itemId": "hbm:grenade_if_incendiary",
+    "itemAmount": 12,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Sets the target area ablaze on impact.",
+      "&7Fire spreads over flammable blocks, so watch your own cover."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Combustible Lemon",
+    "rarity": "uncommon",
+    "itemId": "hbm:grenade_lemon",
+    "itemAmount": 14,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Explosive lemon"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Breach Grenade",
+    "rarity": "rare",
+    "itemId": "hbm:grenade_breach",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Blasts a hole through walls and doors to open a new angle.",
+      "&7Loud, so everyone knows you are coming."
+    ]
+  }
+]

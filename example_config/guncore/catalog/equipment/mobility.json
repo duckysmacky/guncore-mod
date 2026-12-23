@@ -1,0 +1,124 @@
+[
+  {
+    "enabled": true,
+    "name": "Jetpack",
+    "rarity": "legendary",
+    "itemId": "hbm:jetpack_fly",
+    "itemAmount": 1,
+    "nbtData": "{fuel:500}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Fuel-powered jetpack for flying over the battlefield.",
+      "&7Limited fuel and you are an easy target in the air."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Jumppack",
+    "rarity": "legendary",
+    "itemId": "techguns:jumppack",
+    "itemAmount": 1,
+    "descriptionLines": [
+      "&7Personal propulsion system for enhanced mobility.",
+      "&7Enables rocket-assisted jumps for tactical advantage."
+    ],
+    "additionalItems": []
+  },
+  {
+    "enabled": true,
+    "name": "Elytra",
+    "rarity": "rare",
+    "itemId": "minecraft:elytra",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Fly!"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Grappling Hook",
+    "rarity": "rare",
+    "itemId": "grapplemod:grapplinghook",
+    "itemAmount": 1,
+    "nbtData": "{doublehook:0b,motor:0b,phaserope:0b,attract:0b,rocket:0b,hookgravity:1.0d,repelforce:1.0d,attractradius:3.0d,pullbackwards:1b,smartmotor:0b,detachonkeyrelease:0b,angle:20.0d,crc32:2252267022L,rocket_vertical_angle:0.0d,rocket_force:1.0d,rocket_refuel_ratio:15.0d,motorwhencrouching:0b,motorwhennotcrouching:1b,motordampener:0b,rocket_active_time:0.5d,throwspeed:2.0d,motoracceleration:0.2d,enderstaff:0b,oneropepull:0b,sneakingverticalthrowangle:0.0d,smartdoublemotor:1b,repel:0b,sneakingangle:10.0d,motormaxspeed:4.0d,playermovementmult:1.0d,reelin:1b,sticky:0b,verticalthrowangle:0.0d,maxlen:30.0d}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Swing and reel yourself to new positions in a flash.",
+      "&7Takes practice and leaves you exposed in the air."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Motored Grappling Hook",
+    "rarity": "epic",
+    "itemId": "grapplemod:smarthook",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Swing and reel yourself to new positions in a flash.",
+      "&7Boosts the player towards the desired position"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Ender Pearls",
+    "rarity": "epic",
+    "itemId": "minecraft:ender_pearl",
+    "itemAmount": 12,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Throw to teleport to where it lands.",
+      "&7You take fall damage on arrival."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Teleportation Station",
+    "rarity": "uncommon",
+    "itemId": "hbm:machine_teleporter",
+    "itemAmount": 4,
+    "additionalItems": [
+      {
+        "id": "hbm:linker",
+        "amount": 4
+      },
+      {
+        "id": "hbm:machine_electronium_battery",
+        "amount": 4
+      },
+      {
+        "id": "hbm:battery_creative",
+        "amount": 4
+      }
+    ],
+    "descriptionLines": [
+      "&7Setup multiple teleporation stations and teleport between them instantly."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Teleportation Satellite",
+    "rarity": "legendary",
+    "itemId": "usefulbackpacks:backpack",
+    "itemAmount": 1,
+    "nbtData": "{RepairCost:0,display:{color:8439583,Name:\"Teleportation Satellite Setup\"},Items:[{Slot:0b,id:\"hbm:machine_satlinker\",Count:1b,Damage:0s},{Slot:1b,id:\"hbm:sat_resonator\",Count:1b,Damage:0s},{Slot:2b,id:\"hbm:sat_coord\",Count:1b,Damage:0s},{Slot:5b,id:\"hbm:launch_pad\",Count:1b,Damage:0s},{Slot:6b,id:\"hbm:missile_carrier\",Count:1b,Damage:0s},{Slot:7b,id:\"hbm:battery_creative\",Count:1b,Damage:0s},{Slot:9b,id:\"minecraft:written_book\",Count:1b,tag:{pages:[\"{\\\"text\\\":\\\"Set Radar Survey Satellite and Control Interface to the same frequency using the ID manager\\\\n\\\\nThen set up the launch pad, put carrier rocket in the first slot, satellite in the second and battery in the third\\\\n\\\\nNow you can launch it\\\"}\",\"{\\\"text\\\":\\\"using designator (shift right click on the launch pad) \\\\n\\\\nUse the Control Interface to see radar view of the map\\\"}\"],author:\"MrDuckyRU\",title:\"Guide\"},Damage:0s},{Slot:10b,id:\"hbm:detonator\",Count:1b,tag:{x:157,y:46,z:38},Damage:0s}]}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Teleportation satellite kit with launch pad, carrier rocket and control interface.",
+      "&7Allows player to teleport to ANY coordinates"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Magnetic Forcefield",
+    "rarity": "mythic",
+    "itemId": "grapplemod:repeller",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7A hand-activated forcefield which pushes you away from all the blocks",
+      "&7Allowes to pretty much fly and move at a crazy speed"
+    ]
+  }
+]

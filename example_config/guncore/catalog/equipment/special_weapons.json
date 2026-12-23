@@ -1,0 +1,139 @@
+[
+  {
+    "enabled": true,
+    "name": "Rocket Launcher",
+    "rarity": "rare",
+    "itemId": "hbm:gun_rpg",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "usefulbackpacks:backpack",
+        "nbtData": "{Items:[{Slot:1b,id:\"hbm:ammo_rocket_he\",Count:16b,Damage:0s},{Slot:2b,id:\"hbm:ammo_rocket_incendiary\",Count:20b,Damage:0s},{Slot:3b,id:\"hbm:ammo_rocket_phosphorus\",Count:5b,Damage:0s},{Slot:6b,id:\"hbm:ammo_rocket\",Count:24b,Damage:0s},{Slot:7b,id:\"minecraft:paper\",Count:1b,tag:{RepairCost:0,display:{Name:\"Select only ONE TYPE of rockets\"}},Damage:0s},{Slot:8b,id:\"hbm:ammo_rocket_glare\",Count:12b,Damage:0s},{Slot:11b,id:\"hbm:ammo_rocket_rpc\",Count:32b,Damage:0s},{Slot:13b,id:\"hbm:ammo_rocket_sleek\",Count:8b,Damage:0s}]}",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Standart shoulder-fired rocket launcher.",
+      "&7Comes with a backpack full of rockets - &lselect only ONE type"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Quadriple Rocket Launcher",
+    "rarity": "legendary",
+    "itemId": "hbm:gun_quadro",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "usefulbackpacks:backpack",
+        "nbtData": "{Items:[{Slot:1b,id:\"hbm:ammo_rocket_he\",Count:16b,Damage:0s},{Slot:2b,id:\"hbm:ammo_rocket_incendiary\",Count:20b,Damage:0s},{Slot:3b,id:\"hbm:ammo_rocket_phosphorus\",Count:5b,Damage:0s},{Slot:6b,id:\"hbm:ammo_rocket\",Count:24b,Damage:0s},{Slot:7b,id:\"minecraft:paper\",Count:1b,tag:{RepairCost:0,display:{Name:\"Select only ONE TYPE of rockets\"}},Damage:0s},{Slot:8b,id:\"hbm:ammo_rocket_glare\",Count:12b,Damage:0s},{Slot:11b,id:\"hbm:ammo_rocket_rpc\",Count:32b,Damage:0s},{Slot:13b,id:\"hbm:ammo_rocket_sleek\",Count:8b,Damage:0s}]}",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Quadruple shoulder-fired rocket launcher.",
+      "&7Comes with a backpack full of rockets - &lselect only ONE type"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "HK69 Gas Launcher",
+    "rarity": "uncommon",
+    "itemId": "hbm:gun_hk69",
+    "itemAmount": 1,
+    "nbtData": "{isReloading:0,magazineType:4,reload:-1,isMouseDown:0,wear:30,magazine:0,dlay:0}",
+    "additionalItems": [
+      {
+        "id": "hbm:ammo_grenade_toxic",
+        "amount": 15
+      }
+    ],
+    "descriptionLines": [
+      "&7Single-shot 40mm grenade launcher loaded with toxic grenades."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Cryolator",
+    "rarity": "common",
+    "itemId": "hbm:gun_cryolator",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "hbm:gun_cryolator_ammo",
+        "amount": 64
+      }
+    ],
+    "descriptionLines": [
+      "&7Freezing gun that slows enemies and coats them in ice.",
+      "&7Short range and it burns through ammo quickly."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Flamethrower",
+    "rarity": "common",
+    "itemId": "techguns:flamethrower",
+    "itemAmount": 1,
+    "nbtData": "{ammo:100s,ammovariant:\"default\",camo:0b}",
+    "additionalItems": [
+      {
+        "id": "techguns:itemshared",
+        "amount": 1,
+        "damage": 27
+      }
+    ],
+    "descriptionLines": [
+      "&7Sprays a stream of fire at close range.",
+      "&7Limited fuel and the fire can spread to you."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mr Topaz Flamethrower",
+    "rarity": "uncommon",
+    "itemId": "hbm:gun_flamer",
+    "itemAmount": 1,
+    "additionalItems": [
+      {
+        "id": "hbm:ammo_fuel",
+        "amount": 32
+      }
+    ],
+    "descriptionLines": [
+      "&7A more powerful flamethrower which shoots a bigger stream of fire."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Biogun",
+    "rarity": "uncommon",
+    "itemId": "techguns:biogun",
+    "itemAmount": 1,
+    "nbtData": "{ammo:30s,ammovariant:\"default\",camo:0b}",
+    "additionalItems": [
+      {
+        "id": "techguns:itemshared",
+        "amount": 2,
+        "damage": 25
+      }
+    ],
+    "descriptionLines": [
+      "&7Spits a biological slurry that poisons its targets.",
+      "&7Short range."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Electric Sword",
+    "rarity": "common",
+    "itemId": "hbm:elec_sword",
+    "itemAmount": 1,
+    "nbtData": "{charge:500000L}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Charged blade that can finish an enemy in two hits.",
+      "&7Melee only, and the charge drains with use."
+    ]
+  }
+]

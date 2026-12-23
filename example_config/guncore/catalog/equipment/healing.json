@@ -1,0 +1,139 @@
+[
+  {
+    "enabled": true,
+    "name": "Golden Carrot",
+    "rarity": "common",
+    "itemId": "minecraft:golden_carrot",
+    "itemAmount": 64,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Hearty food with solid saturation."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Bandage",
+    "rarity": "uncommon",
+    "itemId": "healingitems:bandage",
+    "itemAmount": 8,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Quick bandage that patches up minor wounds.",
+      "&7Heals instantly"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Tight Bandage",
+    "rarity": "rare",
+    "itemId": "healingitems:tightbandage",
+    "itemAmount": 6,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Firm compression bandage that heals more than a plain one.",
+      "&7Heals instantly"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "First Aid Kit",
+    "rarity": "rare",
+    "itemId": "healingitems:firstaidkit",
+    "itemAmount": 3,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Full medical kit that restores a large amount of health."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Stimpak",
+    "rarity": "epic",
+    "itemId": "hbm:syringe_metal_stimpak",
+    "itemAmount": 12,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Heals a large amount of health almost instantly."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Antidote Syringe",
+    "rarity": "common",
+    "itemId": "hbm:syringe_antidote",
+    "itemAmount": 16,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Instantly clears negative effects such as poison.",
+      "&7Does nothing against direct damage."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "RadAway Bag",
+    "rarity": "common",
+    "itemId": "hbm:radaway",
+    "itemAmount": 16,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Instantly clears radiation effects."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Painkillers",
+    "rarity": "epic",
+    "itemId": "healingitems:painkillers",
+    "itemAmount": 5,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Provides high regeneration for a short time, but does not heal instantly."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Regeneration Potion",
+    "rarity": "uncommon",
+    "itemId": "minecraft:potion",
+    "itemAmount": 10,
+    "nbtData": "{Potion:\"minecraft:strong_regeneration\"}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Strong regeneration potion for fast healing.",
+      "&7Heals over time, so it will not save you from burst damage."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Vault 13 Canteen",
+    "rarity": "uncommon",
+    "itemId": "hbm:canteen_13",
+    "itemAmount": 1,
+    "descriptionLines": [],
+    "additionalItems": []
+  },
+  {
+    "enabled": true,
+    "name": "Totem of Undying",
+    "rarity": "legendary",
+    "itemId": "minecraft:totem_of_undying",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Extra life!"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Healing Vapor Grenade",
+    "rarity": "legendary",
+    "itemId": "gaspunk:grenade",
+    "itemAmount": 8,
+    "nbtData": "{grenade_skin:0,\"gaspunk:contained_gas\":\"gaspunk:healing_vapor\"}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Releases a healing gas cloud that mends everyone standing in it.",
+      "&7Heals enemies as well as allies."
+    ]
+  }
+]

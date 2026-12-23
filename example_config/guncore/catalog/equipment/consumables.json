@@ -94,6 +94,17 @@
   },
   {
     "enabled": true,
+    "name": "Flares",
+    "rarity": "uncommon",
+    "itemId": "combat_drones:flare_cartridge",
+    "itemAmount": 16,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Anti-lock-on flares for aircrafts which can be used to avoid missiles."
+    ]
+  },
+  {
+    "enabled": true,
     "name": "Tight Bandage",
     "rarity": "rare",
     "itemId": "healingitems:tightbandage",
@@ -205,7 +216,7 @@
     "name": "Stinger Rockets",
     "rarity": "epic",
     "itemId": "combat_drones:stinger_missile",
-    "itemAmount": 5,
+    "itemAmount": 8,
     "additionalItems": [],
     "descriptionLines": [
       "&7Additional ammo for Stinger"

@@ -1,0 +1,105 @@
+[
+  {
+    "enabled": true,
+    "name": "Recon UAV",
+    "rarity": "legendary",
+    "itemId": "combat_drones:recon_uav",
+    "itemAmount": 3,
+    "nbtData": "",
+    "additionalItems": [
+      {
+        "id": "combat_drones:light_runway",
+        "amount": 5
+      },
+      {
+        "id": "combat_drones:jet_a1_fuel",
+        "amount": 16
+      },
+      {
+        "id": "combat_drones:mission_planner",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7A UAV plane to scout for enemy players",
+      "&7Highlights visible to it enemies as dots on the map and in the world",
+      "&7Can lock in onto the enemy to track their positions for 60 seconds",
+      "&7Use the launch ramp to prepare for launch, fuel it with fuel cans and set up",
+      "&7routes with mission planner. Can be optionally manually controlled"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Recon FPV Drone",
+    "rarity": "epic",
+    "itemId": "combat_drones:recon_drone",
+    "itemAmount": 5,
+    "nbtData": "",
+    "additionalItems": [
+      {
+        "id": "combat_drones:heavy_battery",
+        "amount": 16
+      },
+      {
+        "id": "combat_drones:fpv_remote",
+        "amount": 1
+      },
+      {
+        "id": "combat_drones:fpv_goggles",
+        "amount": 1
+      }
+    ],
+    "descriptionLines": [
+      "&7Controllable FPV drone for recon and scanning enemy players",
+      "&7Long-range drone with longer battery life, but with slower speed and almost no impact explosion power"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Pilot detector",
+    "rarity": "epic",
+    "itemId": "combat_drones:pilot_detector",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7A gadget which marks enemies which are controlling a drone through walls",
+      "&7Has a cooldown between uses"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Drone Radar",
+    "rarity": "common",
+    "itemId": "combat_drones:drone_radar",
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Detects nearby drones"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Portable Radar",
+    "rarity": "uncommon",
+    "itemId": "securitycraft:portable_radar",
+    "itemAmount": 16,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Deployable radar that detects nearby players.",
+      "&7Enemies can destroy it if they find it."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Satellite Radar",
+    "rarity": "legendary",
+    "itemId": "usefulbackpacks:backpack",
+    "itemAmount": 1,
+    "nbtData": "{RepairCost:0,display:{color:8439583,Name:\"Satellite Radar Setup\"},Items:[{Slot:0b,id:\"hbm:machine_satlinker\",Count:1b,Damage:0s},{Slot:1b,id:\"hbm:sat_radar\",Count:1b,Damage:0s},{Slot:2b,id:\"hbm:sat_interface\",Count:1b,Damage:0s},{Slot:5b,id:\"hbm:launch_pad\",Count:1b,Damage:0s},{Slot:6b,id:\"hbm:missile_carrier\",Count:1b,Damage:0s},{Slot:7b,id:\"hbm:battery_creative\",Count:1b,Damage:0s},{Slot:9b,id:\"minecraft:written_book\",Count:1b,tag:{pages:[\"{\\\"text\\\":\\\"Set Radar Survey Satellite and Control Interface to the same frequency using the ID manager\\\\n\\\\nThen set up the launch pad, put carrier rocket in the first slot, satellite in the second and battery in the third\\\\n\\\\nNow you can launch it\\\"}\",\"{\\\"text\\\":\\\"using designator (shift right click on the launch pad) \\\\n\\\\nUse the Control Interface to see radar view of the map\\\"}\"],author:\"MrDuckyRU\",title:\"Guide\"},Damage:0s},{Slot:10b,id:\"hbm:detonator\",Count:1b,tag:{x:157,y:46,z:38},Damage:0s}]}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Radar satellite kit with launch pad, carrier rocket and control interface.",
+      "&7Needs a proper setup before it shows anything."
+    ]
+  }
+]

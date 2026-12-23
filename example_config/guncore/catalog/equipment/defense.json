@@ -1,0 +1,40 @@
+[
+  {
+    "enabled": true,
+    "name": "Stealth Devices",
+    "rarity": "epic",
+    "itemId": "hbm:stealth_boy",
+    "itemAmount": 10,
+    "nbtData": "{RepairCost:0,display:{color:4673362,Name:\"Stealth Devices\"},Items:[{Slot:5b,id:\"hbm:stealth_boy\",Count:1b,Damage:0s},{Slot:6b,id:\"hbm:stealth_boy\",Count:1b,Damage:0s},{Slot:7b,id:\"hbm:stealth_boy\",Count:1b,Damage:0s},{Slot:8b,id:\"hbm:stealth_boy\",Count:1b,Damage:0s},{Slot:9b,id:\"hbm:stealth_boy\",Count:1b,Damage:0s}]}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Cloak yourself and flank, but the effect does not last long."
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Mark III Life Extender",
+    "rarity": "legendary",
+    "itemId": "hbm:australium_iii",
+    "damage": 5000,
+    "itemAmount": 1,
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Adds 10 extra points of health to the player, which regenerate every 5 seconds",
+      "&7Replaces chestplate, so you will receive more damage"
+    ]
+  },
+  {
+    "enabled": true,
+    "name": "Riot Shield",
+    "rarity": "epic",
+    "itemId": "techguns:riot_shield",
+    "itemAmount": 1,
+    "nbtData": "{Unbreakable:1,display:{color:1908001}}",
+    "additionalItems": [],
+    "descriptionLines": [
+      "&7Riot shield which blocks most of incoming bullets",
+      "&7Can be broken"
+    ]
+  }
+]
