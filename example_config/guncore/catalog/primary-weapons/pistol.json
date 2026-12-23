@@ -1,0 +1,83 @@
+[
+  {
+    "enabled": true,
+    "name": "P320",
+    "rarity": "uncommon",
+    "taczGunId": "tacz:p320",
+    "taczAmmoId": "tacz:45acp",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX MAC50",
+    "rarity": "rare",
+    "taczGunId": "emxarms:emx_mac50",
+    "taczAmmoId": "emxarms:402x31",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX Kund50",
+    "rarity": "rare",
+    "taczGunId": "emxarms:emx_kund50",
+    "taczAmmoId": "emxarms:402x31",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Deagle",
+    "rarity": "epic",
+    "taczGunId": "tacz:deagle",
+    "taczAmmoId": "tacz:50ae",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Timeless 50",
+    "rarity": "epic",
+    "taczGunId": "tacz:timeless50",
+    "taczAmmoId": "tacz:50ae",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Malorian",
+    "rarity": "legendary",
+    "taczGunId": "lradd:malorian",
+    "taczAmmoId": "tacz:50ae",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX Kund50 EX",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_kund50ex",
+    "taczAmmoId": "emxarms:402x31",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX MAC100",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_mac100",
+    "taczAmmoId": "emxarms:402x31",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX Pulse X2",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_pulsex2",
+    "taczAmmoId": "emxarms:402x31",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  }
+]

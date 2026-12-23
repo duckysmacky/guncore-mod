@@ -73,7 +73,7 @@ The generated example catalogs only use vanilla items (a bow, arrows and a spygl
 
 - `/menu` - opens the equipment/game GUI
 - `/guncore config_reload` - (ops) reloads config from disk without a restart, re-applies world settings and refreshes every player's menu
-- `/guncore location add <map> <name> [<x> <y> <z>]` - (ops) adds an entry to `locations.json` and refreshes the menus. Uses your position when no coordinates are given (`~` works). Wrap a name with spaces in double quotes, e.g. `"Main Spawn"`. The command rewrites the whole file, so anything in it that is not a regular location field (e.g. unknown keys) is dropped
+- `/guncore location add <map> <name> [<x> <y> <z>]` - (ops) adds an entry to `catalog/locations/<map>.json` and refreshes the menus. Uses your position when no coordinates are given (`~` works). Wrap a name with spaces in double quotes, e.g. `"Main Spawn"`. The command rewrites that map's file, so anything in it that is not a regular location field (e.g. unknown keys) is dropped
 - `/guncore kits save <id>` - (ops) saves your inventory (main, armor, offhand) as a kit in `kits.json`, replacing a kit with the same id. Empty slots are not saved
 - `/guncore kits list` - (ops) lists all kit ids
 - `/guncore kits give <id> [player]` - (ops) gives a kit to you or the given player (see [`kits.json`](#kitsjson))
@@ -109,7 +109,7 @@ Every player has a persistent profile, opened from the player head in the middle
 
 - **Stats** - games played, wins, losses, win rate, kills, deaths, K/D
 - **Records** - most kills in a round, best kill streak, times MVP (top player of a round), time played, average kills per round
-- **Favorites** - top 5 game modes, kits, weapons (primary and secondary), attachments, lethals, tacticals, gadgets, utility, consumables, perks and armor
+- **Favorites** - top 5 game modes, kits, weapons (primary and secondary), attachments, equipment and armor
 
 Stats are saved only when a round **ends** (`/game end` or a win condition), never on `/game reset`. Favorites count the equipment a player had selected when the round **started**, so browsing items before the round doesn't count. In team modes everyone on the winning team gets a win; players on no team and everyone else get a loss.
 
@@ -128,34 +128,44 @@ config/guncore/
 ├── kits.json               # kit contents (also edited with /guncore kits)
 ├── stats.db                # player profiles (SQLite, written by the mod, see "Player profiles")
 ├── menus/
-│   ├── gun_categories.json     # weapon categories shown in the weapon menus
-│   ├── attachment_types.json   # attachment types shown in the attachments menu
-│   ├── kit_classes.json        # kit classes shown in the kits menu
-│   ├── build_a_class.json      # build-a-class presets: the equipment slots of the builder menu
-│   └── maps.json               # maps shown in the locations menu
+│   └── equipment_slots.json    # build-a-class presets: the equipment slots of the builder menu
 └── catalog/
-    ├── kits.json               # kit-based: loadout kits shown in the menu
+    ├── kits.json               # kit-based: manifest declaring kit classes
+    ├── kits/                   # one JSON kit catalog per class in kits.json
     ├── kit-gadgets.json        # kit-based: gadgets
-    ├── main-weapons.json       # both modes: primary weapons + ammo (TACZ, Vic's Point Blank, or any mod)
-    ├── secondary-weapons.json  # both modes: secondary weapons + ammo
-    ├── attachments.json        # both modes: weapon attachments (several can be selected)
-    ├── lethals.json            # build-a-class: explosives and other killing tools
-    ├── tacticals.json          # build-a-class: debuff / utility grenades
-    ├── gadgets.json            # build-a-class: main special item (movement, deployables, etc.)
-    ├── utility.json            # build-a-class: helpful items
-    ├── consumables.json        # build-a-class: healing, food, blocks, single-use items
-    ├── perks.json              # build-a-class: passive perks
+    ├── primary-weapons.json    # both modes: manifest declaring primary weapon categories
+    ├── primary-weapons/        # one JSON gun catalog per category in primary-weapons.json
+    ├── secondary-weapons.json  # both modes: manifest declaring secondary weapon categories
+    ├── secondary-weapons/      # one JSON gun catalog per category in secondary-weapons.json
+    ├── attachments.json        # both modes: manifest declaring attachment types
+    ├── attachments/            # one JSON attachment catalog per type in attachments.json
+    ├── equipment.json          # build-a-class: manifest declaring enabled equipment catalogs and metadata
+    ├── equipment/              # build-a-class: one JSON item catalog per entry in equipment.json
+    │   ├── lethals.json        # default: explosives and other killing tools
+    │   ├── tacticals.json      # default: debuff / utility grenades
+    │   ├── gadgets.json        # default: main special item (movement, deployables, etc.)
+    │   ├── utility.json        # default: helpful items
+    │   ├── consumables.json    # default: healing, food, blocks, single-use items
+    │   └── perks.json          # default: passive perks
     ├── armor.json              # build-a-class: full armor sets
-    └── locations.json          # named teleport/spawn points per map
+    ├── locations.json          # manifest declaring maps (id, name, icon, description)
+    └── locations/              # one JSON location list per map in locations.json
+        └── default.json        # default: example map locations
 ```
 
 Edit the JSON, then run `/guncore config_reload` (or restart) - the server re-reads the files, re-applies world settings and refreshes open menus for every connected player, no client-side files or restarts needed.
 
 ### `config.json`
 
-Options for how the mod itself behaves (as opposed to `settings.json`, which defines the game). Only edited in the file: created with defaults on first start, missing values are filled in on load. Apply changes with `/guncore config_reload` (or a restart).
+Options for how the mod itself behaves (as opposed to `settings.json`, which defines the game). Only edited in the file: created with defaults on first start, missing or invalid values are filled in on load. Apply changes with `/guncore config_reload` (or a restart).
 
 - `kitsOverrideInventory` - whether giving a kit clears the whole inventory (main, armor and offhand) first. When `false` (default), only the slots the kit defines are overwritten and the rest of the inventory is left as is.
+- `sameItemDetection` - how two equipment catalog entries are compared to determine whether they are the same item (`item` by default):
+  - `item` - same `itemId` and `nbtData` (ignores catalog, entry name, amount and rarity)
+  - `name` - same entry `name` (case-insensitive, ignores catalog)
+  - `exact` - full match on `name`, `rarity`, `itemId`, `itemAmount`, `nbtData` and `additionalItems` (ignores catalog)
+  - `catalog` - same catalog and entry `name` (items in different catalogs are always treated as distinct)
+- `allowSameItemsInSlot` - whether matching items (according to `sameItemDetection`) from multiple catalogs in the same build-a-class slot are shown and selectable together. When `false` (default), each slot's menu keeps only the first matching entry in `catalogs` order and blocks selecting duplicates within the same slot.
 
 ### `kits.json`
 
@@ -200,39 +210,40 @@ Created with defaults on first start and rewritten whenever a setting is changed
 - `equipment.maxAttachments` - how many attachments a player can select (`3` by default). Editable in Menu -> Settings -> Equipment.
 - `equipment.loadoutSystem` (`flexible` or `rarity_score`) - updated by `/game loadout_system`.
 - `equipment.rarityPreset` / `equipment.rarityPresets` - the selected and all available rarity score presets, see [Rarity Score system](#rarity-score-system).
-- `equipment.buildPreset` - the selected preset from `menus/build_a_class.json` (`default` by default), see [Build-a-class presets](#build-a-class-presets). Selected in Menu -> Settings -> Equipment (builder mode only).
-- `equipment.allowSameEquipment` - whether the same item (from the same catalog) can be selected in several build-a-class slots (`false` by default), updated by `/game same_equipment` and the toggle in Menu -> Settings -> Equipment.
+- `equipment.buildPreset` - the selected preset from `menus/equipment_slots.json` (`default` by default), see [Build-a-class presets](#build-a-class-presets). Selected in Menu -> Settings -> Equipment (builder mode only).
+- `equipment.allowSameEquipment` - whether the same item (according to `sameItemDetection` in `config.json`) can be selected in several build-a-class slots (`false` by default), updated by `/game same_equipment` and the toggle in Menu -> Settings -> Equipment.
 - `world.itemPickup` - whether players can pick up items (`true` by default).
 - `world.itemCleanup` / `world.itemCleanupIntervalSec` - whether all dropped items and falling blocks are removed automatically (`false` by default) and how often, in seconds (`30` by default).
 - `world.gamerules` - gamerules (`true`/`false`). Applied to the world on server start and on `/guncore config_reload`. `keepInventory` is always forced to `true` and is not configurable.
 
-### `menus/*.json`
-
-Sections the menus group catalog entries by: gun categories (`gun_categories.json`), attachment types (`attachment_types.json`), kit classes (`kit_classes.json`) and maps (`maps.json`). Each file is a JSON **array**; the menu shows sections in file order, centered, and hides sections without any catalog entries. Catalog entries reference a section by its `id` (`category` for guns, `type` for attachments, `class` for kits, `mapId` for locations). `iconItemId` is any item registry name, `name` is the display name and `descriptionLines` the tooltip (`&`-color codes):
-
-```json
-{
-  "enabled": true,
-  "id": "assault_rifle",
-  "name": "Assault Rifles",
-  "iconItemId": "minecraft:iron_sword",
-  "descriptionLines": ["&7Versatile automatic rifles"]
-}
-```
-
-Default gun categories: `assault_rifle`, `battle_rifle`, `dmr`, `lmg`, `smg`, `shotgun`, `sniper_rifle`, `pistol`, `melee`, `special`. Default attachment types: `sights`, `muzzles`, `foregrips`, `lasers`, `mounts`, `handguards`, `stocks`, `grips`, `receivers`, `conversions`, `magazines`, `skins`, `other`. Kit classes and maps default to a single `default` placeholder - replace them with your own.
-
 ### `catalog/*.json`
 
-Each catalog file is a JSON **array** of entries. Every entry shares `enabled`, `name` and `descriptionLines` (supports `&`-color codes); the rest depends on the catalog. Set `enabled: false` to hide an entry without deleting it. Entries with missing required fields are skipped with a warning in the server log.
+Catalogs come in two forms:
+- **Flat catalogs** (`kit-gadgets.json`, `armor.json`) - a single JSON **array** of entries.
+- **Manifest-backed catalogs** (`kits.json` + `kits/*.json`, `primary-weapons.json` + `primary-weapons/*.json`, `secondary-weapons.json` + `secondary-weapons/*.json`, `attachments.json` + `attachments/*.json`, `equipment.json` + `equipment/*.json`, `locations.json` + `locations/*.json`) - a manifest JSON **array** declaring which catalogs are enabled and their menu metadata, paired with one JSON array file per catalog inside the matching subdirectory. Any file inside the subdirectory not listed in the manifest is ignored (logged on load), and invalid or missing entries are skipped with a warning.
 
-**`kits.json`** - `kitId` is the `id` of a kit in `config/guncore/kits.json` (its contents); `variantIds` lists optional kit variants, given with `/guncore kits give <id>`:
+Manifest entry format (`name`, `icon` and `description` are optional, falling back to the formatted catalog id and a chest icon):
+
+```json
+[
+  {
+    "catalog": "lethals",
+    "enabled": true,
+    "name": "Lethals",
+    "icon": "minecraft:tnt",
+    "description": ["&7Explosives and items made to kill"]
+  }
+]
+```
+
+Every catalog entry shares `enabled`, `name` and `descriptionLines` (supports `&`-color codes); the rest depends on the catalog. Set `enabled: false` to hide an entry without deleting it. Entries with missing required fields are skipped with a warning in the server log.
+
+**`catalog/kits.json` & `catalog/kits/*.json`** - kit classes are declared in `catalog/kits.json` (defaults to a single `default` placeholder) and each class's kits live in `catalog/kits/<class>.json`. `kitId` is the `id` of a kit in `config/guncore/kits.json` (its contents); `variantIds` lists optional kit variants, given with `/guncore kits give <id>`:
 
 ```json
 {
   "enabled": true,
   "name": "Hunter",
-  "class": "default",
   "tier": "basic",
   "kitId": "hunter",
   "iconItemId": "minecraft:iron_sword",
@@ -242,9 +253,11 @@ Each catalog file is a JSON **array** of entries. Every entry shares `enabled`, 
   ]
 }
 ```
-`class` is an `id` from `menus/kit_classes.json`; `tier` is one of `basic`, `advanced`, `complex`, `professional`, `forbidden`, `special`.
+`tier` is one of `basic`, `advanced`, `complex`, `professional`, `forbidden`, `special`.
 
-**`main-weapons.json` / `secondary-weapons.json`** - Primary guns go to hotbar slot 1, secondary to slot 2, and ammo is placed in the column above them (regular ammo items above their max stack size are automatically split into multiple stacks). The same gun may be listed in both files. Ammo fields may be omitted for melee weapons.
+**`catalog/primary-weapons.json` & `catalog/primary-weapons/*.json` / `catalog/secondary-weapons.json` & `catalog/secondary-weapons/*.json`** - primary and secondary weapon categories are declared in their respective manifest files (same format as `catalog/equipment.json`: `catalog`, `enabled`, optional `name`, `icon`, `description`) and each category's guns live in `catalog/primary-weapons/<category>.json` or `catalog/secondary-weapons/<category>.json`. Default primary categories: `assault_rifle`, `battle_rifle`, `dmr`, `lmg`, `smg`, `shotgun`, `sniper_rifle`, `special`. Default secondary categories: `pistol`, `melee`, `smg`, `shotgun`, `special`.
+
+Primary guns go to hotbar slot 1, secondary to slot 2, and ammo is placed in the column above them (regular ammo items above their max stack size are automatically split into multiple stacks). The same gun may be listed in both primary and secondary catalogs. Ammo fields may be omitted for melee weapons.
 
 For **Vic's Point Blank** or any mod using regular item registry IDs, use `gunItemId` and `ammoItemId` (with optional `gunNbtData` and `ammoNbtData`):
 
@@ -252,7 +265,6 @@ For **Vic's Point Blank** or any mod using regular item registry IDs, use `gunIt
 {
   "enabled": true,
   "name": "M4A1",
-  "category": "assault_rifle",
   "rarity": "rare",
   "gunItemId": "pointblank:m4a1",
   "ammoItemId": "pointblank:ammo556",
@@ -267,7 +279,6 @@ For **TACZ**, you can use the shorthand `taczGunId` / `taczFireMode` / `taczAmmo
 {
   "enabled": true,
   "name": "Glock 17",
-  "category": "pistol",
   "rarity": "common",
   "taczGunId": "tacz:glock_17",
   "taczFireMode": null,
@@ -276,15 +287,16 @@ For **TACZ**, you can use the shorthand `taczGunId` / `taczFireMode` / `taczAmmo
   "descriptionLines": ["&7The classic pistol"]
 }
 ```
-`category` is an `id` from `menus/gun_categories.json`; `rarity` uses the shared values below.
+`rarity` uses the shared values below.
 
-**`attachments.json`** - weapon attachments. Use `itemId` (with optional `nbtData`) for **Vic's Point Blank** (e.g. `"pointblank:moa"`) or any mod using regular item IDs, or use `taczAttachmentId` as shorthand for **TACZ** attachments (e.g. `"tacz:sight_sro_dot"`). `compatibleWith` (list of gun names) is optional and only shown in the tooltip, the mod doesn't check it:
+**`catalog/attachments.json` & `catalog/attachments/*.json`** - attachment types are declared in `catalog/attachments.json` (same manifest format as `catalog/equipment.json`) and each type's attachments live in `catalog/attachments/<type>.json`. Default types: `sights`, `muzzles`, `foregrips`, `lasers`, `mounts`, `handguards`, `stocks`, `grips`, `receivers`, `conversions`, `magazines`, `skins`, `other`.
+
+Use `itemId` (with optional `nbtData`) for **Vic's Point Blank** (e.g. `"pointblank:moa"`) or any mod using regular item IDs, or use `taczAttachmentId` as shorthand for **TACZ** attachments (e.g. `"tacz:sight_sro_dot"`). `compatibleWith` (list of gun names) is optional and only shown in the tooltip, the mod doesn't check it:
 
 ```json
 {
   "enabled": true,
   "name": "MOA Scope",
-  "type": "sights",
   "rarity": "rare",
   "itemId": "pointblank:moa",
   "compatibleWith": ["M4A1"],
@@ -298,16 +310,17 @@ TACZ shorthand example:
 {
   "enabled": true,
   "name": "SRO Red Dot",
-  "type": "sights",
   "rarity": "uncommon",
   "taczAttachmentId": "tacz:sight_sro_dot",
   "compatibleWith": ["Glock 17"],
   "descriptionLines": ["&7Compact reflex sight for pistols."]
 }
 ```
-`type` is an `id` from `menus/attachment_types.json` (`other` if omitted); `rarity` uses the same values as items, below.
+`rarity` uses the same values as items, below.
 
-**`kit-gadgets.json`, `gadgets.json`, `lethals.json`, `tacticals.json`, `utility.json`, `consumables.json`, `perks.json`** - same item format everywhere: any vanilla or modded item, optionally with `nbtData` (SNBT) and bundled extra items (`additionalItems`):
+**`catalog/equipment.json` & `catalog/equipment/*.json`** - build-a-class equipment catalogs are declared in `catalog/equipment.json` and stored under `catalog/equipment/<catalog>.json`. Default equipment catalogs are `lethals`, `tacticals`, `gadgets`, `utility`, `consumables` and `perks`. You can add your own by creating `catalog/equipment/<name>.json` and adding an entry for it in `catalog/equipment.json`.
+
+**`kit-gadgets.json` and `catalog/equipment/*.json`** - same item format everywhere: any vanilla or modded item, optionally with `nbtData` (SNBT) and bundled extra items (`additionalItems`):
 
 ```json
 {
@@ -340,18 +353,16 @@ TACZ shorthand example:
 }
 ```
 
-**`locations.json`** - named points used by teleport/spawn features, tied to a map:
+**`catalog/locations.json` & `catalog/locations/*.json`** - maps are declared in `catalog/locations.json` (with `catalog`, `enabled`, and optional `name`, `icon`, `description`) and each map's named teleport/spawn points live in `catalog/locations/<map>.json`:
 
 ```json
 {
   "enabled": true,
-  "mapId": "default",
   "name": "Spawn",
   "coordinates": { "x": 0, "y": 80, "z": 0 },
   "descriptionLines": ["&7This is an example location."]
 }
 ```
-`mapId` is an `id` from `menus/maps.json`.
 
 ## Equipment modes
 
@@ -362,24 +373,23 @@ Switch with `/game equipment <kits|builder>` (ops, not during a round). `/menu` 
 
 ### Build-a-class presets
 
-`menus/build_a_class.json` defines the equipment slots of the builder menu. Each preset lists as many slots as you need. The Equipment menu shows them in preset order and adds pages as needed. Slots 1-7 start in hotbar columns 3-9. Slots 8-14 start one row above in the same columns, and the pattern repeats through the top inventory row. Slots 29 and up use free inventory space. Slot types:
+`menus/equipment_slots.json` defines the equipment slots of the builder menu. Each preset lists as many slots as you need. The Equipment menu shows them in preset order and adds pages as needed. Slots 1-7 start in hotbar columns 3-9. Slots 8-14 start one row above in the same columns, and the pattern repeats through the top inventory row. Slots 29 and up use free inventory space. Slot types:
 
-- `single` - one catalog, e.g. `"catalog": "lethals"`. Shown as "Lethals".
-- `multiple` - several catalogs combined into one list, e.g. `"catalog": ["utility", "consumables"]`. Shown as "Multi-equipment".
-- `flex` - all equipment catalogs combined. Shown as "Flex equipment".
-- `items` - a button giving a fixed list of `items` at once, e.g. the base items every class starts with. Items use the catalog item format without `rarity` and `additionalItems`. They follow the same placement rules as selected items. Pressing it again replaces the items it gave before. Shown as "Items".
+- `catalog` - one or more equipment catalogs from `catalog/equipment.json`, e.g. `"catalogs": ["lethals"]` or `"catalogs": ["utility", "consumables"]`. Single-catalog slots inherit their default name, icon and description from `catalog/equipment.json`; multi-catalog slots default to "Multi-equipment" with a chest icon.
+- `flex` - all enabled equipment catalogs combined. Shown as "Flex equipment" with an ender chest icon.
+- `items` - a button giving a fixed list of `items` at once, e.g. the base items every class starts with. Items use the catalog item format without `rarity` and `additionalItems`. They follow the same placement rules as selected items. Pressing it again replaces the items it gave before. Shown as "Items" with a diamond icon.
 
-Catalogs are `lethals`, `tacticals`, `gadgets`, `utility`, `consumables` and `perks` (the catalog file names). Combined lists are sorted by rarity, and every item shows the equipment type it comes from (e.g. "Lethal") above its rarity. An optional `name` replaces the generated name, e.g. `"name": "Grenades"` for a `multiple` slot of lethals and tacticals. An optional `description` (a string or a list of lines, color codes allowed) likewise replaces the generated description of the slot button; the max and hotbar slot lines are always shown. Slots with the same name get numbered ("Utility 1", "Utility 2"). Every slot can also set `max` - how many items can be selected in it (`1` by default). Clicking an item selects it and clicking it again deselects it; the "Deselect" button removes everything selected in the slot. In a full slot with a max of 1 a new pick replaces the old one, a full slot with a higher max has to be freed first. Slots sharing a column stack from bottom to top in preset order. Each slot starts at its configured row or above the preceding slot's stacks, whichever is higher. The menu places each pick followed by its additional items, then moves to the next pick. Overflow uses the first free inventory slot, scanning storage before the hotbar. If the starting cell contains an unrelated stack, that stack moves to a free cell. Changing a lower slot refits the existing stacks from higher slots in that column. If the grant cannot fit, the menu warns you and rejects it. Restore processes slots in preset order. Deselecting removes only the stacks handed out for that pick, so the same item selected in another slot or picked up elsewhere stays. Invalid slots are skipped with a warning in the server log.
+Catalog ids come from `catalog/equipment.json` (by default `lethals`, `tacticals`, `gadgets`, `utility`, `consumables` and `perks`, plus any custom catalogs you declare). Combined lists are sorted by rarity, and every item shows the display name of the catalog it comes from above its rarity. Optional per-slot `name`, `icon` (item registry id, falling back to a chest icon if unknown) and `description` (a string or a list of lines, color codes allowed) override the defaults for any slot type; the max and hotbar slot lines are always shown. Slots with the same name get numbered ("Utility 1", "Utility 2"). Every slot can also set `max` - how many items can be selected in it (`1` by default). Clicking an item selects it and clicking it again deselects it; the "Deselect" button removes everything selected in the slot. In a full slot with a max of 1 a new pick replaces the old one, a full slot with a higher max has to be freed first. Slots sharing a column stack from bottom to top in preset order. Each slot starts at its configured row or above the preceding slot's stacks, whichever is higher. The menu places each pick followed by its additional items, then moves to the next pick. Overflow uses the first free inventory slot, scanning storage before the hotbar. If the starting cell contains an unrelated stack, that stack moves to a free cell. Changing a lower slot refits the existing stacks from higher slots in that column. If the grant cannot fit, the menu warns you and rejects it. Restore processes slots in preset order. Deselecting removes only the stacks handed out for that pick, so the same item selected in another slot or picked up elsewhere stays. Invalid slots are skipped with a warning in the server log.
 
 ```json
 {
   "default": [
-    { "type": "single", "catalog": "lethals" },
-    { "type": "single", "catalog": "tacticals" },
-    { "type": "single", "catalog": "gadgets" },
-    { "type": "single", "catalog": "utility" },
-    { "type": "single", "catalog": "utility" },
-    { "type": "single", "catalog": "consumables" },
+    { "type": "catalog", "catalogs": ["lethals"] },
+    { "type": "catalog", "catalogs": ["tacticals"] },
+    { "type": "catalog", "catalogs": ["gadgets"] },
+    { "type": "catalog", "catalogs": ["utility"] },
+    { "type": "catalog", "catalogs": ["utility"] },
+    { "type": "catalog", "catalogs": ["consumables"] },
     {
       "name": "Base items",
       "type": "items",
@@ -390,16 +400,22 @@ Catalogs are `lethals`, `tacticals`, `gadgets`, `utility`, `consumables` and `pe
     }
   ],
   "flexible": [
-    { "type": "single", "catalog": "lethals" },
-    { "type": "multiple", "catalog": ["utility", "consumables"], "max": 2 },
+    { "type": "catalog", "catalogs": ["lethals"] },
+    { "type": "catalog", "catalogs": ["utility", "consumables"], "max": 2 },
     { "type": "flex" },
     { "type": "flex" },
-    { "type": "multiple", "catalog": ["lethals", "tacticals"], "name": "Grenades", "description": "Anything that can be thrown" }
+    {
+      "type": "catalog",
+      "catalogs": ["lethals", "tacticals"],
+      "name": "Grenades",
+      "icon": "minecraft:fire_charge",
+      "description": "Anything that can be thrown"
+    }
   ]
 }
 ```
 
-The active preset is `equipment.buildPreset` in `settings.json`, also selectable in Menu -> Settings -> Equipment. Switching presets resets every player's selection and isn't allowed during a round. Unless `equipment.allowSameEquipment` is enabled, an item can't be selected in two slots at once. Items count as the same only if they come from the same catalog: an item with the same name in `utility.json` and `consumables.json` is two different items.
+The active preset is `equipment.buildPreset` in `settings.json`, also selectable in Menu -> Settings -> Equipment. Switching presets resets every player's selection and isn't allowed during a round. Unless `equipment.allowSameEquipment` is enabled, the same item can't be selected in two slots at once (what counts as the same item is configured via `sameItemDetection` in `config.json`). Duplicate items across catalogs within a single slot are controlled separately by `allowSameItemsInSlot` in `config.json`.
 
 Every selection list has a "Deselect" button left of "Select random" in the top row: it removes that pick and frees its rarity score. Deselecting a kit empties the kit's slots and gives back the selected weapons, gadget and attachments.
 
@@ -407,7 +423,7 @@ Equipment can't be changed while a round is running (paused and not-started roun
 
 ### Attachments
 
-Both modes have an **Attachments** button (kits: Weapons -> between primary and secondary; builder: next to the armor button). Attachments are grouped by type (`menus/attachment_types.json`). Unlike other equipment, several can be selected at once: click an attachment to select it, click it again to deselect it. Each attachment can be selected only once, up to `equipment.maxAttachments` in total. Every attachment costs rarity score like any other pick. Selected attachments go into the first free inventory slot (main inventory before the hotbar) and are given back by "Restore selection" and when a kit is equipped.
+Both modes have an **Attachments** button (kits: Weapons -> between primary and secondary; builder: next to the armor button). Attachments are grouped by type (`catalog/attachments.json`). Unlike other equipment, several can be selected at once: click an attachment to select it, click it again to deselect it. Each attachment can be selected only once, up to `equipment.maxAttachments` in total. Every attachment costs rarity score like any other pick. Selected attachments go into the first free inventory slot (main inventory before the hotbar) and are given back by "Restore selection" and when a kit is equipped.
 
 ### Rarity Score system
 

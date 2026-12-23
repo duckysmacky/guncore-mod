@@ -1,0 +1,101 @@
+[
+  {
+    "enabled": true,
+    "name": "Glock 17",
+    "rarity": "common",
+    "taczGunId": "tacz:glock_17",
+    "taczAmmoId": "nitrogen:9x39",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "P250",
+    "rarity": "common",
+    "taczGunId": "lradd:p250",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "M1911",
+    "rarity": "common",
+    "taczGunId": "tacz:m1911",
+    "taczAmmoId": "tacz:45acp",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "CZ75",
+    "rarity": "uncommon",
+    "taczGunId": "tacz:cz75",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "P320 Doctor",
+    "rarity": "rare",
+    "taczGunId": "lrl:p320_doctor",
+    "taczAmmoId": "tacz:45acp",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "B93R",
+    "rarity": "rare",
+    "taczGunId": "tacz:b93r",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX Pulse",
+    "rarity": "rare",
+    "taczGunId": "emxarms:emx_pulse",
+    "taczAmmoId": "emxarms:402x31",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "P-2 Peacemaker",
+    "rarity": "rare",
+    "taczGunId": "helldiver2:p2_peacemaker",
+    "taczAmmoId": "helldiver2:pistol_normal",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "X26",
+    "rarity": "epic",
+    "taczGunId": "fallout:x26",
+    "taczAmmoId": "lradd:fusion_cell",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Deagle Golden",
+    "rarity": "epic",
+    "taczGunId": "tacz:deagle_golden",
+    "taczAmmoId": "tacz:357mag",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Uhhhh",
+    "rarity": "legendary",
+    "taczGunId": "helldiver2:authorized_gun",
+    "taczAmmoId": "helldiver2:pistol_normal",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  }
+]

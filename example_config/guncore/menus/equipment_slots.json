@@ -1,0 +1,80 @@
+{
+  "default": [
+    {
+      "type": "catalog",
+      "catalogs": [
+        "lethals"
+      ]
+    },
+    {
+      "type": "catalog",
+      "catalogs": [
+        "tacticals"
+      ]
+    },
+    {
+      "type": "catalog",
+      "catalogs": [
+        "gadgets"
+      ]
+    },
+    {
+      "type": "catalog",
+      "catalogs": [
+        "utility"
+      ]
+    },
+    {
+      "type": "catalog",
+      "catalogs": [
+        "utility"
+      ]
+    },
+    {
+      "type": "catalog",
+      "catalogs": [
+        "consumables"
+      ]
+    },
+    {
+      "type": "catalog",
+      "catalogs": [
+        "perks"
+      ]
+    }
+  ],
+  "flexible": [
+    {
+      "type": "catalog",
+      "catalogs": [
+        "lethals"
+      ]
+    },
+    {
+      "type": "catalog",
+      "catalogs": [
+        "utility",
+        "consumables"
+      ],
+      "max": 2
+    },
+    {
+      "type": "flex"
+    },
+    {
+      "type": "flex"
+    },
+    {
+      "type": "catalog",
+      "catalogs": [
+        "lethals",
+        "tacticals"
+      ],
+      "name": "Grenades",
+      "icon": "minecraft:fire_charge",
+      "description": [
+        "Anything that can be thrown"
+      ]
+    }
+  ]
+}

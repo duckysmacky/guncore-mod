@@ -1,0 +1,11 @@
+[
+  {
+    "enabled": true,
+    "name": "Nitro 505",
+    "rarity": "legendary",
+    "taczGunId": "lradd:nitro_505",
+    "taczAmmoId": "lradd:arrow",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  }
+]

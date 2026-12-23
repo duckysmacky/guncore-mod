@@ -1,0 +1,110 @@
+[
+  {
+    "enabled": true,
+    "name": "M870",
+    "rarity": "common",
+    "taczGunId": "tacz:m870",
+    "taczAmmoId": "tacz:12g",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "DB Long",
+    "rarity": "uncommon",
+    "taczGunId": "tacz:db_long",
+    "taczAmmoId": "tacz:12g",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "SASG-12",
+    "rarity": "uncommon",
+    "taczGunId": "gz:sasg_12",
+    "taczAmmoId": "tacz:12g",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "AA12",
+    "rarity": "rare",
+    "taczGunId": "tacz:aa12",
+    "taczAmmoId": "tacz:12g",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "MAG-7",
+    "rarity": "rare",
+    "taczGunId": "lradd:mag7",
+    "taczAmmoId": "tacz:12g",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX Draftsman",
+    "rarity": "epic",
+    "taczGunId": "emxarms:emx_draftsman",
+    "taczAmmoId": "emxarms:x16sg",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "SG-225 Breaker",
+    "rarity": "epic",
+    "taczGunId": "helldiver2:sg225_breaker",
+    "taczAmmoId": "helldiver2:shotgun_normal",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "DB Long Super",
+    "rarity": "legendary",
+    "taczGunId": "lrl:db_long_super",
+    "taczAmmoId": "tacz:12g",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX Enforcer",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_enforcer",
+    "taczAmmoId": "emxarms:x16sg",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX SC Graves",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_scgraves",
+    "taczAmmoId": "emxarms:x16sg",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Cargo Terminal",
+    "rarity": "mythic",
+    "taczGunId": "gz:cargo_terminal",
+    "taczAmmoId": "tacz:12g",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "SG-225IE Breaker",
+    "rarity": "mythic",
+    "taczGunId": "helldiver2:sg225ie_breaker",
+    "taczAmmoId": "helldiver2:shotgun_normal",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  }
+]

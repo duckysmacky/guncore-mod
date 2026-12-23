@@ -1,0 +1,38 @@
+[
+  {
+    "enabled": true,
+    "name": "SR-2M",
+    "rarity": "uncommon",
+    "taczGunId": "nitrogen:sr_2m",
+    "taczAmmoId": "nitrogen:9x21",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Uzi",
+    "rarity": "uncommon",
+    "taczGunId": "tacz:uzi",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "P-19 Redeemer",
+    "rarity": "rare",
+    "taczGunId": "helldiver2:p19_redeemer",
+    "taczAmmoId": "helldiver2:pistol_normal",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Nailgun",
+    "rarity": "epic",
+    "taczGunId": "lradd:nailgun",
+    "taczAmmoId": "lradd:nail",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  }
+]

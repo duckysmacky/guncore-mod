@@ -1,0 +1,101 @@
+[
+  {
+    "enabled": true,
+    "name": "Classic RPK-74",
+    "rarity": "common",
+    "taczGunId": "gz:classic_rpk74",
+    "taczAmmoId": "tacz:762x39",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "M249",
+    "rarity": "common",
+    "taczGunId": "tacz:m249",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Black Market RPK-74",
+    "rarity": "uncommon",
+    "taczGunId": "gz:black_market_rpk74",
+    "taczAmmoId": "tacz:762x39",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "T81 LMG",
+    "rarity": "uncommon",
+    "taczGunId": "gz:t81lmg",
+    "taczAmmoId": "tacz:762x39",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "MG42",
+    "rarity": "rare",
+    "taczGunId": "lradd:mg42",
+    "taczAmmoId": "tacz:308",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Ultimax 100",
+    "rarity": "rare",
+    "taczGunId": "lradd:ultimax100",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX MK951 LMG",
+    "rarity": "epic",
+    "taczGunId": "emxarms:emx_mk951lmg",
+    "taczAmmoId": "emxarms:339x57",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX MG57",
+    "rarity": "epic",
+    "taczGunId": "emxarms:emx_mg57",
+    "taczAmmoId": "emxarms:339x57",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX MG90",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_mg90",
+    "taczAmmoId": "emxarms:410x57ap",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX SF7B",
+    "rarity": "mythic",
+    "taczGunId": "emxarms:emx_sf7b",
+    "taczAmmoId": "emxarms:1045x103belt",
+    "ammoItemAmount": 300,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Minigun",
+    "rarity": "mythic",
+    "taczGunId": "tacz:minigun",
+    "taczAmmoId": "tacz:308",
+    "ammoItemAmount": 1200,
+    "descriptionLines": []
+  }
+]

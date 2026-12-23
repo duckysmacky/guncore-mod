@@ -1,0 +1,11 @@
+[
+  {
+    "enabled": true,
+    "name": "DB-2",
+    "rarity": "rare",
+    "taczGunId": "tacz:db_short",
+    "taczAmmoId": "tacz:12g",
+    "ammoItemAmount": 180,
+    "descriptionLines": []
+  }
+]

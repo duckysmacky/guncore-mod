@@ -1,0 +1,56 @@
+[
+  {
+    "catalog": "assault_rifle",
+    "enabled": true,
+    "name": "Assault Rifles",
+    "icon": "minecraft:iron_sword"
+  },
+  {
+    "catalog": "battle_rifle",
+    "enabled": true,
+    "name": "Battle Rifles",
+    "icon": "minecraft:diamond_sword"
+  },
+  {
+    "catalog": "dmr",
+    "enabled": true,
+    "name": "DMRs",
+    "icon": "minecraft:arrow"
+  },
+  {
+    "catalog": "lmg",
+    "enabled": true,
+    "name": "LMGs",
+    "icon": "minecraft:anvil"
+  },
+  {
+    "catalog": "smg",
+    "enabled": true,
+    "name": "SMGs",
+    "icon": "minecraft:stone_sword"
+  },
+  {
+    "catalog": "shotgun",
+    "enabled": true,
+    "name": "Shotguns",
+    "icon": "minecraft:fire_charge"
+  },
+  {
+    "catalog": "sniper_rifle",
+    "enabled": true,
+    "name": "Sniper Rifles",
+    "icon": "minecraft:bow"
+  },
+  {
+    "catalog": "pistol",
+    "enabled": true,
+    "name": "Pistols",
+    "icon": "minecraft:wooden_sword"
+  },
+  {
+    "catalog": "special",
+    "enabled": true,
+    "name": "Special Weapons",
+    "icon": "minecraft:tnt"
+  }
+]

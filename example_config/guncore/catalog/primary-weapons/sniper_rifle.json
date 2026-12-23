@@ -1,0 +1,56 @@
+[
+  {
+    "enabled": true,
+    "name": "M700",
+    "rarity": "common",
+    "taczGunId": "tacz:m700",
+    "taczAmmoId": "tacz:30_06",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "AI AWP Asiimov",
+    "rarity": "rare",
+    "taczGunId": "lrl:ai_awp_asiimov",
+    "taczAmmoId": "tacz:338",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Springfield 1873",
+    "rarity": "legendary",
+    "taczGunId": "tacz:springfield1873",
+    "taczAmmoId": "tacz:45_70",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": false,
+    "name": "Gauss Rifle",
+    "rarity": "mythic",
+    "taczGunId": "fallout:gauss_rifle",
+    "taczAmmoId": "fallout:2mm_ec",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "M95",
+    "rarity": "mythic",
+    "taczGunId": "tacz:m95",
+    "taczAmmoId": "tacz:50bmg",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX PMG90",
+    "rarity": "mythic",
+    "taczGunId": "emxarms:emx_pmg90",
+    "taczAmmoId": "emxarms:1045x103",
+    "ammoItemAmount": 60,
+    "descriptionLines": []
+  }
+]

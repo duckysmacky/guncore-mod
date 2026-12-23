@@ -1,0 +1,74 @@
+[
+  {
+    "enabled": true,
+    "name": "MK14",
+    "rarity": "common",
+    "taczGunId": "tacz:mk14",
+    "taczAmmoId": "tacz:308",
+    "ammoItemAmount": 120,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "T81SR",
+    "rarity": "uncommon",
+    "taczGunId": "gz:t81sr",
+    "taczAmmoId": "tacz:762x39",
+    "ammoItemAmount": 120,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Classic M1A",
+    "rarity": "uncommon",
+    "taczGunId": "gz:classic_m1a",
+    "taczAmmoId": "tacz:308",
+    "ammoItemAmount": 120,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "SPR15HB",
+    "rarity": "rare",
+    "taczGunId": "tacz:spr15hb",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 120,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Black Market T81SR",
+    "rarity": "rare",
+    "taczGunId": "gz:black_market_t81sr",
+    "taczAmmoId": "tacz:762x39",
+    "ammoItemAmount": 120,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "R63 Diligence",
+    "rarity": "epic",
+    "taczGunId": "helldiver2:r63_diligence",
+    "taczAmmoId": "helldiver2:rifle_normal",
+    "ammoItemAmount": 120,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "R63CS Diligence",
+    "rarity": "epic",
+    "taczGunId": "helldiver2:r63cs_diligence",
+    "taczAmmoId": "helldiver2:rifle_ap",
+    "ammoItemAmount": 120,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "JAR-5 Dominator",
+    "rarity": "mythic",
+    "taczGunId": "helldiver2:jar5_dominator",
+    "taczAmmoId": "helldiver2:explode_ap",
+    "ammoItemAmount": 120,
+    "descriptionLines": []
+  }
+]

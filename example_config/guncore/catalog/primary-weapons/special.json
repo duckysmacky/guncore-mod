@@ -1,0 +1,38 @@
+[
+  {
+    "enabled": true,
+    "name": "RPG-7",
+    "rarity": "epic",
+    "taczGunId": "tacz:rpg7",
+    "taczAmmoId": "tacz:rpg_rocket",
+    "ammoItemAmount": 16,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Throwing Knife",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_tknife",
+    "taczAmmoId": "emxarms:emx_tediore",
+    "ammoItemAmount": 100,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "M202",
+    "rarity": "mythic",
+    "taczGunId": "lradd:m202",
+    "taczAmmoId": "tacz:rpg_rocket",
+    "ammoItemAmount": 24,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "r-36 Eruptor",
+    "rarity": "mythic",
+    "taczGunId": "helldiver2:r36_eruptor",
+    "taczAmmoId": "helldiver2:ap_explode",
+    "ammoItemAmount": 24,
+    "descriptionLines": []
+  }
+]

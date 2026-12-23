@@ -1,3 +1,5 @@
 {
-  "kitsOverrideInventory": false
+  "kitsOverrideInventory": false,
+  "sameItemDetection": "item",
+  "allowSameItemsInSlot": false
 }

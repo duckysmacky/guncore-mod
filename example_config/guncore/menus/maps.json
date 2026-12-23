@@ -1,9 +1,0 @@
-[
-  {
-    "enabled": true,
-    "id": "other",
-    "name": "Other",
-    "iconItemId": "minecraft:grass_block",
-    "descriptionLines": []
-  }
-]

@@ -1,14 +1,11 @@
 [
   {
+    "catalog": "default",
     "enabled": true,
-    "name": "Hunter",
-    "class": "default",
-    "tier": "basic",
-    "kitId": "hunter",
-    "iconItemId": "minecraft:iron_sword",
-    "variantIds": [],
-    "descriptionLines": [
-      "&7A starter kit with leather armor and food."
+    "name": "Default Class",
+    "icon": "minecraft:iron_chestplate",
+    "description": [
+      "&7This is an example kit class"
     ]
   }
 ]

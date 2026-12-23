@@ -1,0 +1,182 @@
+[
+  {
+    "enabled": true,
+    "name": "UMP45",
+    "rarity": "common",
+    "taczGunId": "tacz:ump45",
+    "taczAmmoId": "tacz:45acp",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "PP-19",
+    "rarity": "common",
+    "taczGunId": "lradd:pp19",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "P90",
+    "rarity": "common",
+    "taczGunId": "lradd:p90",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "SMG45",
+    "rarity": "common",
+    "taczGunId": "lradd:smg45",
+    "taczAmmoId": "tacz:45acp",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "HK MP5A5",
+    "rarity": "common",
+    "taczGunId": "tacz:hk_mp5a5",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "MP5ST",
+    "rarity": "uncommon",
+    "taczGunId": "gz:mp5st",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "MP5A2",
+    "rarity": "uncommon",
+    "taczGunId": "gz:mp5a2",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Navy MP5N",
+    "rarity": "uncommon",
+    "taczGunId": "gz:navy_mp5n",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "PP-19-01",
+    "rarity": "uncommon",
+    "taczGunId": "gz:pp19_01",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "T5 SMG",
+    "rarity": "rare",
+    "taczGunId": "gz:t5smg",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Tactical PP-19-01",
+    "rarity": "rare",
+    "taczGunId": "gz:tactical_pp19_01",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "1st Vector 45 ACP",
+    "rarity": "rare",
+    "taczGunId": "gz:1st_vector45acp",
+    "taczAmmoId": "tacz:45acp",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "AUG 9mm",
+    "rarity": "rare",
+    "taczGunId": "gz:aug_9mm",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "P90",
+    "rarity": "epic",
+    "taczGunId": "tacz:p90",
+    "taczAmmoId": "tacz:57x28",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "CAR Zero",
+    "rarity": "epic",
+    "taczGunId": "ttf:car_zero",
+    "taczAmmoId": "tacz:9mm",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX Expel32 SE",
+    "rarity": "epic",
+    "taczGunId": "emxarms:emx_expel32se",
+    "taczAmmoId": "emxarms:402x31",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "SMG-37 Defender",
+    "rarity": "epic",
+    "taczGunId": "helldiver2:smg37_defender",
+    "taczAmmoId": "helldiver2:pistol_normal",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Vector 45",
+    "rarity": "legendary",
+    "taczGunId": "tacz:vector45",
+    "taczAmmoId": "tacz:45acp",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX UMX32",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_umx32",
+    "taczAmmoId": "emxarms:402x31",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "EMX Expel32",
+    "rarity": "legendary",
+    "taczGunId": "emxarms:emx_expel32",
+    "taczAmmoId": "emxarms:402x31fmj",
+    "ammoItemAmount": 400,
+    "descriptionLines": []
+  }
+]

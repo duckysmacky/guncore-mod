@@ -1,15 +1,8 @@
 [
   {
-    "mapId": "other",
-    "coordinates": {
-      "x": 0,
-      "y": 80,
-      "z": 0
-    },
+    "catalog": "other",
     "enabled": true,
-    "name": "Spawn",
-    "descriptionLines": [
-      "&7This is an example location."
-    ]
+    "name": "Other",
+    "icon": "minecraft:grass_block"
   }
 ]

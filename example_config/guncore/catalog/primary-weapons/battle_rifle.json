@@ -1,0 +1,101 @@
+[
+  {
+    "enabled": true,
+    "name": "HK G3",
+    "rarity": "common",
+    "taczGunId": "tacz:hk_g3",
+    "taczAmmoId": "tacz:308",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "SCAR-H",
+    "rarity": "common",
+    "taczGunId": "tacz:scar_h",
+    "taczAmmoId": "tacz:308",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "SG 553",
+    "rarity": "uncommon",
+    "taczGunId": "lradd:sg553",
+    "taczAmmoId": "tacz:762x39",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "SA58",
+    "rarity": "uncommon",
+    "taczGunId": "lradd:sa58",
+    "taczAmmoId": "tacz:308",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "XM8",
+    "rarity": "rare",
+    "taczGunId": "lradd:xm8",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "ASH-12 Pity",
+    "rarity": "rare",
+    "taczGunId": "lrl:ash12_pity",
+    "taczAmmoId": "tacz:556x45",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "NGSW-R Pity",
+    "rarity": "rare",
+    "taczGunId": "lrl:ngsw_r_pity",
+    "taczAmmoId": "tacz:68x51fury",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "MDR 308 Dawn",
+    "rarity": "epic",
+    "taczGunId": "lrl:mdr_308_dawn",
+    "taczAmmoId": "tacz:308",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "AS Val",
+    "rarity": "epic",
+    "taczGunId": "nitrogen:as_val",
+    "taczAmmoId": "nitrogen:9x39",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "AR-23 Liberator",
+    "rarity": "legendary",
+    "taczGunId": "helldiver2:ar23_liberator",
+    "taczAmmoId": "helldiver2:rifle_normal",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "AR-23C Liberator",
+    "rarity": "mythic",
+    "taczGunId": "helldiver2:ar23c_liberator",
+    "taczAmmoId": "helldiver2:rifle_normal",
+    "ammoItemAmount": 200,
+    "descriptionLines": []
+  }
+]
