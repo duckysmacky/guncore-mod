@@ -14,6 +14,7 @@ import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 import net.minecraftforge.fml.relauncher.Side;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Objects;
 
 /** Sends the server's {@code config.json} ({@link ModConfig}) to clients */
 public class SyncModConfigPacket implements IMessage {
@@ -50,7 +51,9 @@ public class SyncModConfigPacket implements IMessage {
                     ModConfig updated = ModConfig.withDefaults(GSON.fromJson(message.json, ModConfig.class));
                     ConfigManager.instance().setModConfig(updated);
 
-                    if (previous.sameItemDetection != updated.sameItemDetection) {
+                    boolean rebuildMenu = previous.sameItemDetection != updated.sameItemDetection
+                        || !Objects.equals(previous.allowSameItemsInSlot, updated.allowSameItemsInSlot);
+                    if (rebuildMenu) {
                         MenuManager.instance().refreshMenu();
                         GuiScreen screen = Minecraft.getMinecraft().currentScreen;
                         if (screen instanceof MenuGui) ((MenuGui) screen).refresh();

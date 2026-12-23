@@ -3,6 +3,7 @@ package io.github.duckysmacky.guncore.server.game;
 import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.BuildSlot;
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
+import io.github.duckysmacky.guncore.common.config.ModConfig;
 import io.github.duckysmacky.guncore.common.config.SameItemDetection;
 import io.github.duckysmacky.guncore.common.config.Settings;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogEntry;
@@ -284,6 +285,7 @@ public final class EquipmentController {
                 replaced = picks.get(0);
             }
 
+            if (isDuplicateInSlot(player, type, picks, replaced, pick)) return;
             if (isDuplicate(player, type, pick)) return;
             if (exceedsLimits(player, replaced != null ? replaced.item.getRarity() : null, item.getRarity())) return;
 
@@ -305,6 +307,27 @@ public final class EquipmentController {
 
     private static String countOf(List<EquipmentManager.Pick> picks, int max) {
         return max > 1 ? String.format(" &7(%d/%d)", picks.size(), max) : "";
+    }
+
+    /** Rejects a matching item already selected in the same slot (e.g. from another catalog in a multi-catalog slot) */
+    private static boolean isDuplicateInSlot(
+        EntityPlayerMP player,
+        EquipmentType type,
+        List<EquipmentManager.Pick> picks,
+        EquipmentManager.Pick replaced,
+        EquipmentManager.Pick pick
+    ) {
+        ModConfig modConfig = ConfigManager.instance().getModConfig();
+        if (modConfig.allowSameItemsInSlot) return false;
+
+        SameItemDetection detection = modConfig.sameItemDetection;
+        boolean exists = picks.stream()
+            .filter(p -> p != replaced)
+            .anyMatch(p -> detection.matches(p.catalog, p.item, pick.catalog, pick.item));
+        if (!exists) return false;
+
+        deny(player, slotTag(type) + "&cAlready selected in this slot");
+        return true;
     }
 
     /** Rejects an item already selected in another equipment slot, unless the same equipment is allowed */

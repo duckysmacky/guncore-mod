@@ -158,6 +158,7 @@ Options for how the mod itself behaves (as opposed to `settings.json`, which def
   - `name` - same entry `name` (case-insensitive, ignores catalog)
   - `exact` - full match on `name`, `rarity`, `itemId`, `itemAmount`, `damage`, `nbtData` and `additionalItems` (ignores catalog)
   - `catalog` - same catalog and entry `name` (items in different catalogs are always treated as distinct)
+- `allowSameItemsInSlot` - whether matching items (according to `sameItemDetection`) from multiple catalogs in the same build-a-class slot are shown and selectable together. When `false` (default), each slot's menu keeps only the first matching entry in `catalogs` order and blocks selecting duplicates within the same slot.
 
 ### `kits.json`
 
@@ -367,7 +368,7 @@ Catalog ids come from `catalog/equipment.json` (by default `lethals`, `tacticals
 }
 ```
 
-The active preset is `equipment.buildPreset` in `settings.json`, also selectable in Menu -> Settings -> Equipment. Switching presets resets every player's selection and isn't allowed during a round. Unless `equipment.allowSameEquipment` is enabled, the same item can't be selected in two slots at once (what counts as the same item is configured via `sameItemDetection` in `config.json`).
+The active preset is `equipment.buildPreset` in `settings.json`, also selectable in Menu -> Settings -> Equipment. Switching presets resets every player's selection and isn't allowed during a round. Unless `equipment.allowSameEquipment` is enabled, the same item can't be selected in two slots at once (what counts as the same item is configured via `sameItemDetection` in `config.json`). Duplicate items across catalogs within a single slot are controlled separately by `allowSameItemsInSlot` in `config.json`.
 
 Every selection list has a "Deselect" button left of "Select random" in the top row: it removes that pick and frees its rarity score. Deselecting a kit empties the kit's slots and gives back the selected weapons, gadget and attachments.
 

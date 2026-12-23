@@ -7,6 +7,8 @@ import io.github.duckysmacky.guncore.client.gui.menu.entries.ActionEntry;
 import io.github.duckysmacky.guncore.client.gui.menu.entries.RarityScoreEntry;
 import io.github.duckysmacky.guncore.common.config.BuildSlot;
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
+import io.github.duckysmacky.guncore.common.config.ModConfig;
+import io.github.duckysmacky.guncore.common.config.SameItemDetection;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
 import io.github.duckysmacky.guncore.common.config.catalog.EquippableEntry;
@@ -26,7 +28,9 @@ import net.minecraftforge.common.util.Constants;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.function.BiConsumer;
 
 /**
@@ -63,12 +67,18 @@ public class BuildSelectionMenuPage extends DynamicMenu {
     }
 
     private static List<Option> loadEquipmentOptions(List<String> catalogs) {
+        ModConfig modConfig = ConfigManager.instance().getModConfig();
+        boolean deduplicate = !modConfig.allowSameItemsInSlot;
+        SameItemDetection detection = modConfig.sameItemDetection;
+        Set<Object> seen = deduplicate ? new HashSet<>() : null;
+
         List<Option> options = new ArrayList<>();
         for (String catalog : catalogs) {
             String label = BuildSlot.displayOf(catalog);
             for (ItemEntry entry : ConfigManager.instance().getEquipmentCatalogManager().getCatalog(catalog)) {
-                if (ClientGameInfo.instance().isAllowed(entry.getRarity()))
-                    options.add(new Option(catalog, label, entry));
+                if (!ClientGameInfo.instance().isAllowed(entry.getRarity())) continue;
+                if (deduplicate && !seen.add(detection.keyOf(catalog, entry))) continue;
+                options.add(new Option(catalog, label, entry));
             }
         }
         return options;
