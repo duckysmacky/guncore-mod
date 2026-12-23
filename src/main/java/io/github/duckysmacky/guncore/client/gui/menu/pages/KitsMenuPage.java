@@ -1,17 +1,16 @@
 package io.github.duckysmacky.guncore.client.gui.menu.pages;
 
-import io.github.duckysmacky.guncore.client.gui.menu.entries.RarityScoreEntry;
 import io.github.duckysmacky.guncore.client.game.ClientGameInfo;
-import io.github.duckysmacky.guncore.common.config.ConfigManager;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionEntry;
-import io.github.duckysmacky.guncore.client.gui.menu.entries.ActionEntry;
 import io.github.duckysmacky.guncore.client.gui.menu.BaseMenu;
 import io.github.duckysmacky.guncore.client.gui.menu.DynamicMenu;
+import io.github.duckysmacky.guncore.client.gui.menu.entries.ActionEntry;
+import io.github.duckysmacky.guncore.client.gui.menu.entries.RarityScoreEntry;
+import io.github.duckysmacky.guncore.common.config.ConfigManager;
 import io.github.duckysmacky.guncore.common.config.catalog.kits.KitEntry;
+import io.github.duckysmacky.guncore.common.config.registry.CatalogManifestEntry;
 import io.github.duckysmacky.guncore.common.network.PacketHandler;
-import io.github.duckysmacky.guncore.common.network.packets.EquipmentActionPacket;
 import io.github.duckysmacky.guncore.common.network.packets.EquipKitPacket;
+import io.github.duckysmacky.guncore.common.network.packets.EquipmentActionPacket;
 import net.minecraft.entity.player.EntityPlayer;
 
 import java.util.Comparator;
@@ -20,11 +19,10 @@ import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
 
 public class KitsMenuPage extends DynamicMenu {
-    public KitsMenuPage(BaseMenu parent, MenuSectionEntry kitClass) {
-        super(kitClass.getName(), parent, 5, 9);
+    public KitsMenuPage(BaseMenu parent, CatalogManifestEntry kitClass) {
+        super(kitClass.getDisplayName(), parent, 5, 9);
 
-        List<KitEntry> kits = ConfigManager.instance().getCatalogManager().<KitEntry>getCatalog(CatalogType.KITS).stream()
-            .filter(kit -> kit.getKitClass().equals(kitClass.getId()))
+        List<KitEntry> kits = ConfigManager.instance().getKitCatalogManager().getCatalog(kitClass.getCatalog()).stream()
             .filter(kit -> ClientGameInfo.instance().isAllowed(kit.getRarity()))
             .sorted(Comparator.comparingInt(kit -> kit.getTier().sortOrder))
             .collect(Collectors.toList());

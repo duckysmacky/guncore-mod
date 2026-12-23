@@ -2,7 +2,6 @@ package io.github.duckysmacky.guncore.common.config.catalog;
 
 import io.github.duckysmacky.guncore.common.config.catalog.armor.ArmorEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.items.ItemEntry;
-import io.github.duckysmacky.guncore.common.config.catalog.kits.KitEntry;
 
 import io.github.duckysmacky.guncore.common.config.registry.RegistryEntry;
 import io.github.duckysmacky.guncore.common.config.registry.RegistryType;
@@ -12,7 +11,6 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public enum CatalogType implements RegistryType {
-    KITS("kits.json", KitEntry.class, KitEntry::createExample),
     KIT_GADGETS("kit-gadgets.json", ItemEntry.class, ItemEntry::createExample),
     ARMOR("armor.json", ArmorEntry.class, ArmorEntry::createExample);
 

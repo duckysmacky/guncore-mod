@@ -1,10 +1,9 @@
 package io.github.duckysmacky.guncore.common.network.packets;
 
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
 import io.github.duckysmacky.guncore.common.config.catalog.kits.KitEntry;
-import io.github.duckysmacky.guncore.server.game.EquipmentController;
 import io.github.duckysmacky.guncore.common.network.PacketHandler;
+import io.github.duckysmacky.guncore.server.game.EquipmentController;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraftforge.fml.common.FMLCommonHandler;
@@ -41,7 +40,7 @@ public class EquipKitPacket implements IMessage {
                 FMLCommonHandler.instance().getWorldThread(context.netHandler).addScheduledTask(() -> {
                     EntityPlayerMP player = context.getServerHandler().player;
 
-                    ConfigManager.instance().getCatalogManager().<KitEntry>findEntry(CatalogType.KITS, message.kitName)
+                    ConfigManager.instance().getKitCatalogManager().findEntry(message.kitName)
                         .ifPresent(kit -> EquipmentController.equipKit(player, kit));
 
                     PacketHandler.instance().sendTo(new ReopenMenuPacket(), player);

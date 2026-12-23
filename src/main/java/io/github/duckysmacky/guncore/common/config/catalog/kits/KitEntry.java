@@ -1,6 +1,5 @@
 package io.github.duckysmacky.guncore.common.config.catalog.kits;
 
-import com.google.gson.annotations.SerializedName;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.Rarity;
 import io.github.duckysmacky.guncore.common.util.ItemFinder;
@@ -12,14 +11,13 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
 import net.minecraft.util.text.TextFormatting;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
 public class KitEntry extends CatalogEntry {
-    @SerializedName("class")
-    private final String class_;
     private final KitTier tier;
     private final String kitId;
     private final String iconItemId;
@@ -28,7 +26,6 @@ public class KitEntry extends CatalogEntry {
     public KitEntry(
         boolean enabled,
         String name,
-        String class_,
         KitTier tier,
         String kitId,
         String iconItemId,
@@ -36,7 +33,6 @@ public class KitEntry extends CatalogEntry {
         List<String> descriptionLines
     ) {
         super(enabled, name + " Kit", descriptionLines);
-        this.class_ = Objects.requireNonNull(class_);
         this.tier = Objects.requireNonNull(tier);
         this.kitId = Objects.requireNonNull(kitId);
         this.iconItemId = Objects.requireNonNull(iconItemId);
@@ -45,9 +41,8 @@ public class KitEntry extends CatalogEntry {
 
     public static KitEntry createExample() {
         return new KitEntry(
-          true,
-          "Hunter",
-            "default",
+            true,
+            "Hunter",
             KitTier.BASIC,
             "hunter",
             "minecraft:iron_sword",
@@ -59,9 +54,14 @@ public class KitEntry extends CatalogEntry {
         );
     }
 
-    /** Id of a {@code KIT_CLASSES} menu section */
-    public String getKitClass() {
-        return class_;
+    @Override
+    public List<String> getProblems() {
+        List<String> problems = new ArrayList<>();
+        if (name == null || name.trim().isEmpty()) problems.add("missing 'name'");
+        if (tier == null) problems.add("missing 'tier'");
+        if (kitId == null || kitId.trim().isEmpty()) problems.add("missing 'kitId'");
+        if (iconItemId == null || iconItemId.trim().isEmpty()) problems.add("missing 'iconItemId'");
+        return problems;
     }
 
     public KitTier getTier() {
@@ -88,7 +88,7 @@ public class KitEntry extends CatalogEntry {
 
         NBTTagList loreList = new NBTTagList();
 
-        if (!descriptionLines.isEmpty()) {
+        if (descriptionLines != null && !descriptionLines.isEmpty()) {
             for (String line : descriptionLines) {
                 String coloredLine = TextUtils.translateColorCodes(line);
                 loreList.appendTag(new NBTTagString(coloredLine));
@@ -96,7 +96,7 @@ public class KitEntry extends CatalogEntry {
             loreList.appendTag(new NBTTagString(""));
         }
 
-        if (!variantIds.isEmpty()) {
+        if (variantIds != null && !variantIds.isEmpty()) {
             loreList.appendTag(new NBTTagString(TextFormatting.GREEN + "Variants:"));
             for (String variantId : variantIds) {
                 String line = TextFormatting.WHITE + "- " + variantId;

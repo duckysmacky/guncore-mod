@@ -122,10 +122,10 @@ config/guncore/
 ├── kits.json               # kit contents (also edited with /guncore kits)
 ├── stats.db                # player profiles (SQLite, written by the mod, see "Player profiles")
 ├── menus/
-│   ├── kit_classes.json        # kit classes shown in the kits menu
 │   └── equipment_slots.json    # build-a-class presets: the equipment slots of the builder menu
 └── catalog/
-    ├── kits.json               # kit-based: loadout kits shown in the menu
+    ├── kits.json               # kit-based: manifest declaring kit classes
+    ├── kits/                   # one JSON kit catalog per class in kits.json
     ├── kit-gadgets.json        # kit-based: gadgets
     ├── primary-weapons.json    # both modes: manifest declaring primary weapon categories
     ├── primary-weapons/        # one JSON gun catalog per category in primary-weapons.json
@@ -203,32 +203,34 @@ Created with defaults on first start and rewritten whenever a setting is changed
 - `world.itemCleanup` / `world.itemCleanupIntervalSec` - whether all dropped items are removed automatically (`false` by default) and how often, in seconds (`30` by default).
 - `world.gamerules` - gamerules (`true`/`false`). Applied to the world on server start and on `/guncore config_reload`. `keepInventory` is always forced to `true` and is not configurable.
 
-### `menus/*.json`
-
-Sections the menus group catalog entries by: attachment types (`attachment_types.json`) and kit classes (`kit_classes.json`). Each file is a JSON **array**; the menu shows sections in file order, centered, and hides sections without any catalog entries. Catalog entries reference a section by its `id` (`type` for attachments, `class` for kits). `iconItemId` is any item registry name, `name` is the display name and `descriptionLines` the tooltip (`&`-color codes):
-
-```json
-{
-  "enabled": true,
-  "id": "assault_rifle",
-  "name": "Assault Rifles",
-  "iconItemId": "minecraft:iron_sword",
-  "descriptionLines": ["&7Versatile automatic rifles"]
-}
-```
-Default attachment types: `sights`, `muzzles`, `foregrips`, `lasers`, `mounts`, `handguards`, `stocks`, `grips`, `receivers`, `conversions`, `magazines`, `skins`, `other`. Kit classes default to a single `default` placeholder - replace it with your own.
-
 ### `catalog/*.json`
 
-Each catalog file is a JSON **array** of entries. Every entry shares `enabled`, `name` and `descriptionLines` (supports `&`-color codes); the rest depends on the catalog. Set `enabled: false` to hide an entry without deleting it.
+Catalogs come in two forms:
+- **Flat catalogs** (`kit-gadgets.json`, `armor.json`) - a single JSON **array** of entries.
+- **Manifest-backed catalogs** (`kits.json` + `kits/*.json`, `primary-weapons.json` + `primary-weapons/*.json`, `secondary-weapons.json` + `secondary-weapons/*.json`, `attachments.json` + `attachments/*.json`, `equipment.json` + `equipment/*.json`, `locations.json` + `locations/*.json`) - a manifest JSON **array** declaring which catalogs are enabled and their menu metadata, paired with one JSON array file per catalog inside the matching subdirectory. Any file inside the subdirectory not listed in the manifest is ignored (logged on load), and invalid or missing entries are skipped with a warning.
 
-**`kits.json`** - `kitId` is the `id` of a kit in `config/guncore/kits.json` (its contents); `variantIds` lists optional kit variants, given with `/guncore kits give <id>`:
+Manifest entry format (`name`, `icon` and `description` are optional, falling back to the formatted catalog id and a chest icon):
+
+```json
+[
+  {
+    "catalog": "lethals",
+    "enabled": true,
+    "name": "Lethals",
+    "icon": "minecraft:tnt",
+    "description": ["&7Explosives and items made to kill"]
+  }
+]
+```
+
+Every catalog entry shares `enabled`, `name` and `descriptionLines` (supports `&`-color codes); the rest depends on the catalog. Set `enabled: false` to hide an entry without deleting it.
+
+**`catalog/kits.json` & `catalog/kits/*.json`** - kit classes are declared in `catalog/kits.json` (defaults to a single `default` placeholder) and each class's kits live in `catalog/kits/<class>.json`. `kitId` is the `id` of a kit in `config/guncore/kits.json` (its contents); `variantIds` lists optional kit variants, given with `/guncore kits give <id>`:
 
 ```json
 {
   "enabled": true,
   "name": "Hunter",
-  "class": "assault",
   "tier": "basic",
   "kitId": "hunter",
   "iconItemId": "minecraft:iron_sword",
@@ -238,7 +240,7 @@ Each catalog file is a JSON **array** of entries. Every entry shares `enabled`, 
   ]
 }
 ```
-`class` is an `id` from `menus/kit_classes.json`; `tier` is one of `basic`, `advanced`, `complex`, `professional`, `forbidden`, `special`.
+`tier` is one of `basic`, `advanced`, `complex`, `professional`, `forbidden`, `special`.
 
 **`catalog/primary-weapons.json` & `catalog/primary-weapons/*.json` / `catalog/secondary-weapons.json` & `catalog/secondary-weapons/*.json`** - primary and secondary weapon categories are declared in their respective manifest files (same format as `catalog/equipment.json`: `catalog`, `enabled`, optional `name`, `icon`, `description`) and each category's guns live in `catalog/primary-weapons/<category>.json` or `catalog/secondary-weapons/<category>.json`. Default primary categories: `assault_rifle`, `battle_rifle`, `dmr`, `lmg`, `smg`, `shotgun`, `sniper_rifle`, `special`. Default secondary categories: `pistol`, `melee`, `smg`, `shotgun`, `special`.
 
@@ -275,21 +277,7 @@ Optional `ammoNbtData` applies SNBT to the issued ammo stack. For a 30-round Mod
 ```
 `rarity` uses the same values as items, below.
 
-**`catalog/equipment.json` & `catalog/equipment/*.json`** - build-a-class equipment catalogs are declared in `catalog/equipment.json` and stored as individual item files under `catalog/equipment/<catalog>.json`. Any file in `catalog/equipment/` not listed in `equipment.json` is ignored (logged on load), and invalid or missing catalog files are skipped with a warning. `name`, `icon` and `description` are optional metadata used as defaults for menu slots (falling back to the formatted catalog id and a chest icon):
-
-```json
-[
-  {
-    "catalog": "lethals",
-    "enabled": true,
-    "name": "Lethals",
-    "icon": "minecraft:tnt",
-    "description": ["&7Explosives and items made to kill"]
-  }
-]
-```
-
-Default equipment catalogs are `lethals`, `tacticals`, `gadgets`, `utility` and `consumables`. You can add your own by creating `catalog/equipment/<name>.json` and adding an entry for it in `catalog/equipment.json`.
+**`catalog/equipment.json` & `catalog/equipment/*.json`** - build-a-class equipment catalogs are declared in `catalog/equipment.json` and stored under `catalog/equipment/<catalog>.json`. Default equipment catalogs are `lethals`, `tacticals`, `gadgets`, `utility` and `consumables`. You can add your own by creating `catalog/equipment/<name>.json` and adding an entry for it in `catalog/equipment.json`.
 
 **`kit-gadgets.json` and `catalog/equipment/*.json`** - same item format everywhere: any item (vanilla or modded), optionally with `damage` (metadata), `nbtData` (SNBT) and bundled extra items (max 3 are placed):
 
