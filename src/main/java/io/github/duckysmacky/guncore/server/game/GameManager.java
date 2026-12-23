@@ -1,5 +1,6 @@
 package io.github.duckysmacky.guncore.server.game;
 
+import io.github.duckysmacky.guncore.common.util.Permissions;
 import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.BuildSlot;
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
@@ -396,8 +397,15 @@ public class GameManager {
     }
 
     public void joinTeam(ServerPlayer player, Team team) {
-        if (getGameMode() == GameMode.FFA)
+        if (getGameMode() == GameMode.FFA) {
+            // only operators change the game mode
+            if (!Permissions.isOperator(player)) {
+                player.sendSystemMessage(Component.literal("There are no teams in Free for all").withStyle(ChatFormatting.RED));
+                return;
+            }
+
             setGameMode(GameMode.TDM);
+        }
 
         ensureVanillaTeams();
         switchTeamTo(player.getUUID(), team);

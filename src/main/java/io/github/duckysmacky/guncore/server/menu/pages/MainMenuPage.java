@@ -61,6 +61,6 @@ public class MainMenuPage extends StaticMenuPage {
                 .addLoreLine("&7Adjust different settings")
                 .getItemStack(),
             new SettingsMenuPage(this)
-        ), 1, 8);
+        ).operatorOnly(), 1, 8);
     }
 }

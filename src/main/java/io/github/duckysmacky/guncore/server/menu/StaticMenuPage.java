@@ -1,5 +1,6 @@
 package io.github.duckysmacky.guncore.server.menu;
 
+import io.github.duckysmacky.guncore.common.util.Permissions;
 import io.github.duckysmacky.guncore.common.game.ServerSoundPlayer;
 import io.github.duckysmacky.guncore.server.menu.entries.MenuEntry;
 import net.minecraft.server.level.ServerPlayer;
@@ -51,7 +52,9 @@ public abstract class StaticMenuPage extends BaseMenuPage {
     @Override
     public void handleClick(int slot, ServerPlayer player) {
         if (entries.containsKey(slot) && isVisible(slot)) {
-            entries.get(slot).onClick(player);
+            MenuEntry entry = entries.get(slot);
+            if (!entry.isOperatorOnly() || Permissions.requireOperator(player))
+                entry.onClick(player);
         } else if (parent != null && slot == getBackButtonSlot()) {
             ServerSoundPlayer.playFor(player, SoundEvents.UI_BUTTON_CLICK.get(), 1f, 1f);
             openParent(player);

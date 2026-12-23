@@ -22,7 +22,7 @@ public class GameMenuPage extends StaticMenuPage {
                 .addLoreLine("&7Set the game mode to Free For All")
                 .getItemStack(),
             p -> GameManager.instance().setGameMode(GameMode.FFA)
-        ), 1, 1);
+        ).operatorOnly(), 1, 1);
 
         addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Items.SHIELD))
@@ -30,7 +30,7 @@ public class GameMenuPage extends StaticMenuPage {
                 .addLoreLine("&7Set the game mode to Team Deathmatch")
                 .getItemStack(),
             p -> GameManager.instance().setGameMode(GameMode.TDM)
-        ), 1, 2);
+        ).operatorOnly(), 1, 2);
 
         addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Items.GOLDEN_CHESTPLATE))
@@ -39,7 +39,7 @@ public class GameMenuPage extends StaticMenuPage {
                 .addLoreLine("&7Set the game mode to Hostage Rescue")
                 .getItemStack(),
             p -> GameManager.instance().setGameMode(GameMode.HOSTAGE)
-        ), 1, 3);
+        ).operatorOnly(), 1, 3);
 
         addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Items.CLOCK))
@@ -49,7 +49,7 @@ public class GameMenuPage extends StaticMenuPage {
                 .addLoreLine("&7The player/team with the most kills is considered to be the winner")
                 .getItemStack(),
             p -> GameManager.instance().setGameModeVariant(GameMode.Variant.TIME)
-        ), 1, 5);
+        ).operatorOnly(), 1, 5);
 
         addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Items.APPLE))
@@ -59,7 +59,7 @@ public class GameMenuPage extends StaticMenuPage {
                 .addLoreLine("&7The only player/team left alive is considered to be the winner")
                 .getItemStack(),
             p -> GameManager.instance().setGameModeVariant(GameMode.Variant.LIVES)
-        ), 1, 6);
+        ).operatorOnly(), 1, 6);
 
         addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Items.IRON_SWORD))
@@ -69,7 +69,7 @@ public class GameMenuPage extends StaticMenuPage {
                 .addLoreLine("&7The player/team to reach the kill target is considered to be the winner")
                 .getItemStack(),
             p -> GameManager.instance().setGameModeVariant(GameMode.Variant.KILLS)
-        ), 1, 7);
+        ).operatorOnly(), 1, 7);
 
         addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Blocks.RED_WOOL))
@@ -117,7 +117,7 @@ public class GameMenuPage extends StaticMenuPage {
                 .addLoreLine("&7Start a new round")
                 .getItemStack(),
             p -> GameManager.instance().startRound()
-        ), 5, 2);
+        ).operatorOnly(), 5, 2);
 
         addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Items.GOLD_NUGGET))
@@ -125,7 +125,7 @@ public class GameMenuPage extends StaticMenuPage {
                 .addLoreLine("&7Toggle round pause")
                 .getItemStack(),
             p -> GameManager.instance().toggleRoundPause()
-        ), 5, 3);
+        ).operatorOnly(), 5, 3);
 
         addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Items.BRICK))
@@ -133,7 +133,7 @@ public class GameMenuPage extends StaticMenuPage {
                 .addLoreLine("&7End (finish) the current round")
                 .getItemStack(),
             p -> GameManager.instance().endRound()
-        ), 5, 4);
+        ).operatorOnly(), 5, 4);
 
         addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Blocks.BARRIER))
@@ -141,7 +141,7 @@ public class GameMenuPage extends StaticMenuPage {
                 .addLoreLine("&7Reset the round")
                 .getItemStack(),
             p -> GameManager.instance().resetRound()
-        ), 5, 5);
+        ).operatorOnly(), 5, 5);
 
         addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Items.CLAY_BALL))
@@ -152,7 +152,7 @@ public class GameMenuPage extends StaticMenuPage {
                 CommandExecutor.execute("clear @a");
                 CommandExecutor.execute("gamemode spectator @a");
             }
-        ), 6, 3);
+        ).operatorOnly(), 6, 3);
 
         addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Blocks.BEDROCK))
@@ -161,7 +161,7 @@ public class GameMenuPage extends StaticMenuPage {
                 .addLoreLine("&7Puts them in survival mode and places bedrock underneath")
                 .getItemStack(),
             p -> p.server.getPlayerList().getPlayers().forEach(GameManager.instance()::setSpawnpoint)
-        ), 6, 5);
+        ).operatorOnly(), 6, 5);
 
         addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Items.SPECTRAL_ARROW))
@@ -169,7 +169,7 @@ public class GameMenuPage extends StaticMenuPage {
                 .addLoreLine("&7Give everyone glowing for 1 second")
                 .getItemStack(),
             p -> CommandExecutor.execute("effect give @a minecraft:glowing 1 0 true")
-        ), 7, 2);
+        ).operatorOnly(), 7, 2);
 
         addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Items.SPECTRAL_ARROW))
@@ -177,7 +177,7 @@ public class GameMenuPage extends StaticMenuPage {
                 .addLoreLine("&7Give everyone glowing for 5 seconds")
                 .getItemStack(),
             p -> CommandExecutor.execute("effect give @a minecraft:glowing 5 0 true")
-        ), 7, 3);
+        ).operatorOnly(), 7, 3);
 
         addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Items.ELYTRA))
@@ -185,7 +185,7 @@ public class GameMenuPage extends StaticMenuPage {
                 .addLoreLine("&7Give everyone levitation for 10 seconds")
                 .getItemStack(),
             p -> CommandExecutor.execute("effect give @a minecraft:levitation 10 0 true")
-        ), 7, 4);
+        ).operatorOnly(), 7, 4);
 
         addEntry(new ActionEntry(
             new ItemStackCustomizer(new ItemStack(Items.POISONOUS_POTATO))
@@ -193,6 +193,6 @@ public class GameMenuPage extends StaticMenuPage {
                 .addLoreLine("&7Leave everyone at 1 HP")
                 .getItemStack(),
             p -> CommandExecutor.execute("effect give @a minecraft:poison infinite 255 true")
-        ), 7, 5);
+        ).operatorOnly(), 7, 5);
     }
 }
