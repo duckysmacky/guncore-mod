@@ -133,11 +133,13 @@ config/guncore/
     ├── primary-weapons.json    # both modes: primary guns + ammo (item IDs of your weapon mod)
     ├── secondary-weapons.json  # both modes: secondary guns + ammo
     ├── attachments.json        # both modes: weapon attachments (several can be selected)
-    ├── lethals.json            # build-a-class: explosives and other killing tools
-    ├── tacticals.json          # build-a-class: debuff / utility grenades
-    ├── gadgets.json            # build-a-class: main special item (movement, deployables, mythic vouchers)
-    ├── utility.json            # build-a-class: helpful items
-    ├── consumables.json        # build-a-class: healing, food, blocks, single-use items
+    ├── equipment.json          # build-a-class: manifest declaring enabled equipment catalogs and metadata
+    ├── equipment/              # build-a-class: one JSON item catalog per entry in equipment.json
+    │   ├── lethals.json        # default: explosives and other killing tools
+    │   ├── tacticals.json      # default: debuff / utility grenades
+    │   ├── gadgets.json        # default: main special item (movement, deployables, mythic vouchers)
+    │   ├── utility.json        # default: helpful items
+    │   └── consumables.json    # default: healing, food, blocks, single-use items
     ├── armor.json              # build-a-class: full armor sets
     └── locations.json          # named teleport/spawn points per map
 ```
@@ -269,7 +271,23 @@ Optional `ammoNbtData` applies SNBT to the issued ammo stack. For a 30-round Mod
 ```
 `type` is an `id` from `menus/attachment_types.json` (`other` if omitted); `rarity` uses the same values as items, below.
 
-**`kit-gadgets.json`, `gadgets.json`, `lethals.json`, `tacticals.json`, `utility.json`, `consumables.json`** - same item format everywhere: any item (vanilla or modded), optionally with `damage` (metadata), `nbtData` (SNBT) and bundled extra items (max 3 are placed):
+**`catalog/equipment.json` & `catalog/equipment/*.json`** - build-a-class equipment catalogs are declared in `catalog/equipment.json` and stored as individual item files under `catalog/equipment/<catalog>.json`. Any file in `catalog/equipment/` not listed in `equipment.json` is ignored (logged on load), and invalid or missing catalog files are skipped with a warning. `name`, `icon` and `description` are optional metadata used as defaults for menu slots (falling back to the formatted catalog id and a chest icon):
+
+```json
+[
+  {
+    "catalog": "lethals",
+    "enabled": true,
+    "name": "Lethals",
+    "icon": "minecraft:tnt",
+    "description": ["&7Explosives and items made to kill"]
+  }
+]
+```
+
+Default equipment catalogs are `lethals`, `tacticals`, `gadgets`, `utility` and `consumables`. You can add your own by creating `catalog/equipment/<name>.json` and adding an entry for it in `catalog/equipment.json`.
+
+**`kit-gadgets.json` and `catalog/equipment/*.json`** - same item format everywhere: any item (vanilla or modded), optionally with `damage` (metadata), `nbtData` (SNBT) and bundled extra items (max 3 are placed):
 
 ```json
 {

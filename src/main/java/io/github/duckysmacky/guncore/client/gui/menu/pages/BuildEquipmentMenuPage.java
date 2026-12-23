@@ -5,7 +5,6 @@ import io.github.duckysmacky.guncore.client.gui.menu.BaseMenu;
 import io.github.duckysmacky.guncore.client.gui.menu.StaticMenu;
 import io.github.duckysmacky.guncore.client.gui.menu.entries.ActionEntry;
 import io.github.duckysmacky.guncore.client.gui.menu.entries.SubpageEntry;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
 import io.github.duckysmacky.guncore.common.game.EquipmentType;
 import io.github.duckysmacky.guncore.common.network.PacketHandler;
 import io.github.duckysmacky.guncore.common.network.packets.EquipmentActionPacket;
@@ -13,8 +12,6 @@ import io.github.duckysmacky.guncore.common.util.ItemStackCustomizer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
-
-import java.util.Collections;
 
 /** Main build-a-class menu. */
 public class BuildEquipmentMenuPage extends StaticMenu {
@@ -50,7 +47,7 @@ public class BuildEquipmentMenuPage extends StaticMenu {
                 .setName("&f&l" + EquipmentType.ARMOR.display)
                 .addLoreLine("&7Pick a set of armor")
                 .getItemStack(),
-            new BuildSelectionMenuPage(this, EquipmentType.ARMOR, EquipmentType.ARMOR.display, Collections.singletonList(CatalogType.ARMOR), 1)
+            BuildSelectionMenuPage.armor(this)
         ), WEAPON_ROW, 6);
 
         addEntry(new ActionEntry(

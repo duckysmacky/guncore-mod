@@ -259,7 +259,7 @@ public class GameManager {
     /**
      * Sends the game info and settings to every client; also called right after a setting changes
      */
-    private void syncToClients() {
+    public void syncToClients() {
         Map<UUID, Team> playerTeams = new HashMap<>();
         playerStats.keySet().forEach(uuid -> playerTeams.put(uuid, getPlayerTeam(uuid)));
 

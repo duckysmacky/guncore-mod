@@ -3,7 +3,9 @@ package io.github.duckysmacky.guncore.common.config;
 import com.google.gson.Gson;
 import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogManager;
+import io.github.duckysmacky.guncore.common.config.catalog.EquipmentCatalogManager;
 import io.github.duckysmacky.guncore.common.config.menus.MenuSectionManager;
+import io.github.duckysmacky.guncore.common.config.registry.ManifestRegistry;
 import io.github.duckysmacky.guncore.common.config.registry.Registry;
 import io.github.duckysmacky.guncore.common.network.PacketHandler;
 import io.github.duckysmacky.guncore.common.network.packets.LoadConfigPacket;
@@ -11,6 +13,7 @@ import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.common.Loader;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -23,8 +26,10 @@ public class ConfigManager {
     private final Gson gson;
     private final MenuSectionManager menuSectionManager;
     private final CatalogManager catalogManager;
+    private final EquipmentCatalogManager equipmentCatalogManager;
     /** Load order: registries referencing other registries' ids come after them */
     private final List<Registry<?>> registries;
+    private final List<ManifestRegistry<?>> manifestRegistries;
     private Settings settings;
     private ModConfig modConfig;
     private Map<String, List<BuildSlot>> buildPresets;
@@ -33,7 +38,9 @@ public class ConfigManager {
         this.gson = new Gson();
         this.menuSectionManager = new MenuSectionManager();
         this.catalogManager = new CatalogManager();
+        this.equipmentCatalogManager = new EquipmentCatalogManager();
         this.registries = Arrays.asList(menuSectionManager, catalogManager);
+        this.manifestRegistries = Collections.singletonList(equipmentCatalogManager);
         this.settings = Settings.createDefault();
         this.modConfig = ModConfig.createDefault();
         this.buildPresets = BuildSlot.createDefault();
@@ -51,6 +58,7 @@ public class ConfigManager {
         // not getSide(): an integrated server runs in a client JVM, which would make it ask itself for the config forever
         if (FMLCommonHandler.instance().getMinecraftServerInstance() != null) {
             registries.forEach(Registry::syncWithClients);
+            manifestRegistries.forEach(ManifestRegistry::syncWithClients);
         } else {
             GuncoreMod.LOGGER.info(String.format("[%s] Requesting config from server", ID));
             PacketHandler.instance().sendToServer(new LoadConfigPacket());
@@ -77,7 +85,10 @@ public class ConfigManager {
             loader.writeJSON(MOD_CONFIG_FILE, modConfig);
         }
 
-        buildPresets = BuildSlot.parse(loader.readJSON(BuildSlot.FILE, () -> BuildSlot.toJson(BuildSlot.createDefault())));
+        buildPresets = BuildSlot.parse(
+            loader.readJSON(BuildSlot.FILE, () -> BuildSlot.toJson(BuildSlot.createDefault())),
+            equipmentCatalogManager
+        );
         if (!buildPresets.containsKey(settings.equipment.buildPreset)) {
             String fallback = buildPresets.containsKey(BuildSlot.DEFAULT_PRESET) ? BuildSlot.DEFAULT_PRESET : buildPresets.keySet().iterator().next();
             GuncoreMod.LOGGER.warn("[{}] Unknown build preset '{}' in '{}', using '{}'", ID, settings.equipment.buildPreset, SETTINGS_FILE, fallback);
@@ -98,11 +109,22 @@ public class ConfigManager {
         return catalogManager;
     }
 
+    public EquipmentCatalogManager getEquipmentCatalogManager() {
+        return equipmentCatalogManager;
+    }
+
     public Registry<?> getRegistry(String id) {
         return registries.stream()
             .filter(registry -> registry.getId().equals(id))
             .findFirst()
             .orElseThrow(() -> new IllegalArgumentException("Unknown config registry: " + id));
+    }
+
+    public ManifestRegistry<?> getManifestRegistry(String id) {
+        return manifestRegistries.stream()
+            .filter(registry -> registry.getId().equals(id))
+            .findFirst()
+            .orElseThrow(() -> new IllegalArgumentException("Unknown manifest registry: " + id));
     }
 
     public Settings getSettings() {

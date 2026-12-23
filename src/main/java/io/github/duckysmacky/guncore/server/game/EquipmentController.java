@@ -4,7 +4,6 @@ import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.BuildSlot;
 import io.github.duckysmacky.guncore.common.config.Settings;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogEntry;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
 import io.github.duckysmacky.guncore.common.config.catalog.EquippableEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.Rarity;
 import io.github.duckysmacky.guncore.common.config.catalog.armor.ArmorEntry;
@@ -239,7 +238,7 @@ public final class EquipmentController {
     }
 
     /** Armor replaces the selected set, equipment slot items are toggled */
-    public static void equipBuildItem(EntityPlayerMP player, EquipmentType type, CatalogType catalog, CatalogEntry entry) {
+    public static void equipBuildItem(EntityPlayerMP player, EquipmentType type, String catalog, CatalogEntry entry) {
         if (isLocked(player) || isWrongMode(player, EquipmentMode.BUILDER)) return;
 
         if (type.equipmentIndex() >= 0) {

@@ -3,7 +3,6 @@ package io.github.duckysmacky.guncore.common.network.packets;
 import io.github.duckysmacky.guncore.client.game.ClientGameInfo;
 import io.github.duckysmacky.guncore.common.config.BuildSlot;
 import io.github.duckysmacky.guncore.common.config.Settings;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
 import io.github.duckysmacky.guncore.common.config.catalog.items.BaseItemEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.Rarity;
 import io.github.duckysmacky.guncore.common.game.EquipmentMode;
@@ -145,7 +144,7 @@ public class SyncGameInfoPacket implements IMessage {
         buildLayout.forEach(slot -> {
             buf.writeInt(slot.kind.ordinal());
             buf.writeInt(slot.catalogs.size());
-            slot.catalogs.forEach(catalog -> buf.writeInt(catalog.ordinal()));
+            slot.catalogs.forEach(catalog -> ByteBufUtils.writeUTF8String(buf, catalog));
             buf.writeInt(slot.max);
             buf.writeBoolean(slot.name != null);
             if (slot.name != null) ByteBufUtils.writeUTF8String(buf, slot.name);
@@ -217,9 +216,9 @@ public class SyncGameInfoPacket implements IMessage {
         for (int i = 0; i < slotCount; i++) {
             BuildSlot.Kind kind = BuildSlot.Kind.values()[buf.readInt()];
             int catalogCount = buf.readInt();
-            List<CatalogType> catalogs = new ArrayList<>();
+            List<String> catalogs = new ArrayList<>();
             for (int j = 0; j < catalogCount; j++)
-                catalogs.add(CatalogType.values()[buf.readInt()]);
+                catalogs.add(ByteBufUtils.readUTF8String(buf));
             int max = buf.readInt();
             String name = buf.readBoolean() ? ByteBufUtils.readUTF8String(buf) : null;
             int lineCount = buf.readInt();

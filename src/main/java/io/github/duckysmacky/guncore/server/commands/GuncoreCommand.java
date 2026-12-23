@@ -93,6 +93,7 @@ public class GuncoreCommand extends CommandBase {
                 ConfigManager.instance().load();
                 KitManager.instance().load();
                 GameManager.applyWorldSettings(server);
+                GameManager.instance().syncToClients();
                 PacketHandler.instance().sendToAll(new RefreshMenuPacket());
                 sender.sendMessage(new TextComponentString(TextUtils.translateColorCodes("&aGuncore config reloaded")));
                 break;
