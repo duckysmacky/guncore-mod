@@ -6,7 +6,7 @@
 ![Forge](https://img.shields.io/badge/Loader-Forge-orange)
 [![Version](https://img.shields.io/github/v/release/duckysmacky/guncore-mod?include_prereleases&label=version)](https://github.com/duckysmacky/guncore-mod/releases)
 [![CurseForge](https://img.shields.io/badge/CurseForge-Guncore-F16436?logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/guncore)
-[![Modrinth](https://img.shields.io/badge/Modrinth-Guncore-00AF5C?logo=modrinth)](https://modrinth.com/mod/guncore)
+[![Modrinth](https://img.shields.io/modrinth/dt/guncore?logo=modrinth&label=Modrinth&color=00AF5C)](https://modrinth.com/mod/guncore)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
 Guncore is a Forge mod adding a game-control layer for gun PVP servers. It adds no guns or items: it manages the game around the ones from your other mods, referenced by item ID.
