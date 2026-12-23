@@ -10,6 +10,7 @@ import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.ConfigLoader;
 import io.github.duckysmacky.guncore.common.network.PacketHandler;
 import io.github.duckysmacky.guncore.common.network.packets.SyncManifestRegistryPacket;
+import io.github.duckysmacky.guncore.common.util.ItemFinder;
 import net.minecraftforge.fml.common.Loader;
 
 import java.util.ArrayList;
@@ -261,6 +262,9 @@ public class ManifestRegistry<E extends RegistryEntry> {
         if (iconElement != null) {
             if (iconElement.isJsonPrimitive() && iconElement.getAsJsonPrimitive().isString() && !iconElement.getAsString().trim().isEmpty()) {
                 icon = iconElement.getAsString().trim();
+                if (ItemFinder.findItemStack(icon).isEmpty()) {
+                    GuncoreMod.LOGGER.warn("[{}] Catalog '{}' in '{}' has unknown icon item '{}', falling back to chest icon", ID, catalog, manifestFile, icon);
+                }
             } else {
                 GuncoreMod.LOGGER.warn("[{}] Catalog '{}' in '{}' has invalid 'icon', using default icon", ID, catalog, manifestFile);
             }

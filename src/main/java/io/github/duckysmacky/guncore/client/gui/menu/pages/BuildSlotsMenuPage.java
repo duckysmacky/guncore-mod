@@ -10,6 +10,7 @@ import io.github.duckysmacky.guncore.common.config.ConfigManager;
 import io.github.duckysmacky.guncore.common.config.registry.CatalogManifestEntry;
 import io.github.duckysmacky.guncore.common.game.EquipmentType;
 import io.github.duckysmacky.guncore.common.network.packets.EquipmentActionPacket;
+import io.github.duckysmacky.guncore.common.util.ItemFinder;
 import io.github.duckysmacky.guncore.common.util.ItemStackCustomizer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -47,7 +48,7 @@ public class BuildSlotsMenuPage extends DynamicMenu {
     }
 
     private void addItemsSlot(EquipmentType type, BuildSlot slot, String name) {
-        ItemStackCustomizer icon = new ItemStackCustomizer(new ItemStack(Items.DIAMOND))
+        ItemStackCustomizer icon = new ItemStackCustomizer(iconOf(slot))
             .setName("&f&l" + name);
         if (slot.description != null) {
             slot.description.forEach(line -> icon.addLoreLine("&7" + line));
@@ -83,6 +84,11 @@ public class BuildSlotsMenuPage extends DynamicMenu {
     }
 
     private static ItemStack iconOf(BuildSlot slot) {
+        if (slot.icon != null) {
+            ItemStack custom = ItemFinder.findItemStack(slot.icon);
+            return custom.isEmpty() ? new ItemStack(Blocks.CHEST) : custom;
+        }
+        if (slot.kind == BuildSlot.Kind.ITEMS) return new ItemStack(Items.DIAMOND);
         if (slot.kind == BuildSlot.Kind.FLEX) return new ItemStack(Blocks.ENDER_CHEST);
         if (slot.catalogs.size() == 1) {
             CatalogManifestEntry manifest = ConfigManager.instance().getEquipmentCatalogManager().getManifest(slot.catalogs.get(0));

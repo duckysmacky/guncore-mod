@@ -148,6 +148,8 @@ public class SyncGameInfoPacket implements IMessage {
             buf.writeInt(slot.max);
             buf.writeBoolean(slot.name != null);
             if (slot.name != null) ByteBufUtils.writeUTF8String(buf, slot.name);
+            buf.writeBoolean(slot.icon != null);
+            if (slot.icon != null) ByteBufUtils.writeUTF8String(buf, slot.icon);
             buf.writeInt(slot.description == null ? -1 : slot.description.size());
             if (slot.description != null) slot.description.forEach(line -> ByteBufUtils.writeUTF8String(buf, line));
             buf.writeInt(slot.items.size());
@@ -221,6 +223,7 @@ public class SyncGameInfoPacket implements IMessage {
                 catalogs.add(ByteBufUtils.readUTF8String(buf));
             int max = buf.readInt();
             String name = buf.readBoolean() ? ByteBufUtils.readUTF8String(buf) : null;
+            String icon = buf.readBoolean() ? ByteBufUtils.readUTF8String(buf) : null;
             int lineCount = buf.readInt();
             List<String> description = lineCount < 0 ? null : new ArrayList<>();
             for (int j = 0; j < lineCount; j++)
@@ -229,7 +232,7 @@ public class SyncGameInfoPacket implements IMessage {
             List<BaseItemEntry> items = new ArrayList<>();
             for (int j = 0; j < itemCount; j++)
                 items.add(new BaseItemEntry(true, ByteBufUtils.readUTF8String(buf), ByteBufUtils.readUTF8String(buf), buf.readInt()));
-            buildLayout.add(new BuildSlot(kind, catalogs, max, name, description, items));
+            buildLayout.add(new BuildSlot(kind, catalogs, max, name, icon, description, items));
         }
         allowSameEquipment = buf.readBoolean();
 

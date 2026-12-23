@@ -125,7 +125,7 @@ config/guncore/
 │   ├── gun_categories.json     # weapon categories shown in the weapon menus
 │   ├── attachment_types.json   # attachment types shown in the attachments menu
 │   ├── kit_classes.json        # kit classes shown in the kits menu
-│   ├── build_a_class.json      # build-a-class presets: the equipment slots of the builder menu
+│   ├── equipment_slots.json    # build-a-class presets: the equipment slots of the builder menu
 │   └── maps.json               # maps shown in the locations menu
 └── catalog/
     ├── kits.json               # kit-based: loadout kits shown in the menu
@@ -195,7 +195,7 @@ Created with defaults on first start and rewritten whenever a setting is changed
 - `equipment.maxAttachments` - how many attachments a player can select (`3` by default). Editable in Menu -> Settings -> Equipment.
 - `equipment.loadoutSystem` (`flexible` or `rarity_score`) - updated by `/game loadout_system`.
 - `equipment.rarityPreset` / `equipment.rarityPresets` - the selected and all available rarity score presets, see [Rarity Score system](#rarity-score-system).
-- `equipment.buildPreset` - the selected preset from `menus/build_a_class.json` (`default` by default), see [Build-a-class presets](#build-a-class-presets). Selected in Menu -> Settings -> Equipment (builder mode only).
+- `equipment.buildPreset` - the selected preset from `menus/equipment_slots.json` (`default` by default), see [Build-a-class presets](#build-a-class-presets). Selected in Menu -> Settings -> Equipment (builder mode only).
 - `equipment.allowSameEquipment` - whether the same item (from the same catalog) can be selected in several build-a-class slots (`false` by default), updated by `/game same_equipment` and the toggle in Menu -> Settings -> Equipment.
 - `world.itemPickup` - whether players can pick up items (`true` by default).
 - `world.itemCleanup` / `world.itemCleanupIntervalSec` - whether all dropped items are removed automatically (`false` by default) and how often, in seconds (`30` by default).
@@ -330,24 +330,23 @@ Switch with `/game equipment <kits|builder>` (ops, not during a round). `/menu` 
 
 ### Build-a-class presets
 
-`menus/build_a_class.json` defines the equipment slots of the builder menu. Each preset lists as many slots as you need. The Equipment menu shows them in preset order and adds pages as needed. Slots 1-7 start in hotbar columns 3-9. Slots 8-14 start one row above in the same columns, and the pattern repeats through the top inventory row. Slots 29 and up use free inventory space. Slot types:
+`menus/equipment_slots.json` defines the equipment slots of the builder menu. Each preset lists as many slots as you need. The Equipment menu shows them in preset order and adds pages as needed. Slots 1-7 start in hotbar columns 3-9. Slots 8-14 start one row above in the same columns, and the pattern repeats through the top inventory row. Slots 29 and up use free inventory space. Slot types:
 
-- `single` - one catalog, e.g. `"catalog": "lethals"`. Shown as "Lethals".
-- `multiple` - several catalogs combined into one list, e.g. `"catalog": ["utility", "consumables"]`. Shown as "Multi-equipment".
-- `flex` - all equipment catalogs combined. Shown as "Flex equipment".
-- `items` - a button giving a fixed list of `items` at once, e.g. the base items every class starts with. Items use the catalog item format without `rarity` and `additionalItems`. They follow the same placement rules as selected items. Pressing it again replaces the items it gave before. Shown as "Items".
+- `catalog` - one or more equipment catalogs from `catalog/equipment.json`, e.g. `"catalogs": ["lethals"]` or `"catalogs": ["utility", "consumables"]`. Single-catalog slots inherit their default name, icon and description from `catalog/equipment.json`; multi-catalog slots default to "Multi-equipment" with a chest icon.
+- `flex` - all enabled equipment catalogs combined. Shown as "Flex equipment" with an ender chest icon.
+- `items` - a button giving a fixed list of `items` at once, e.g. the base items every class starts with. Items use the catalog item format without `rarity` and `additionalItems`. They follow the same placement rules as selected items. Pressing it again replaces the items it gave before. Shown as "Items" with a diamond icon.
 
-Catalogs are `lethals`, `tacticals`, `gadgets`, `utility` and `consumables` (the catalog file names). Combined lists are sorted by rarity, and every item shows the equipment type it comes from (e.g. "Lethal") above its rarity. An optional `name` replaces the generated name, e.g. `"name": "Grenades"` for a `multiple` slot of lethals and tacticals. An optional `description` (a string or a list of lines, color codes allowed) likewise replaces the generated description of the slot button; the max and hotbar slot lines are always shown. Slots with the same name get numbered ("Utility 1", "Utility 2"). Every slot can also set `max` - how many items can be selected in it (`1` by default). Clicking an item selects it and clicking it again deselects it; the "Deselect" button removes everything selected in the slot. In a full slot with a max of 1 a new pick replaces the old one, a full slot with a higher max has to be freed first. Slots sharing a column stack from bottom to top in preset order. Each slot starts at its configured row or above the preceding slot's stacks, whichever is higher. The menu places each pick followed by its additional items, then moves to the next pick. Overflow uses the first free inventory slot, scanning storage before the hotbar. If the starting cell contains an unrelated stack, that stack moves to a free cell. Changing a lower slot refits the existing stacks from higher slots in that column. If the grant cannot fit, the menu warns you and rejects it. Restore processes slots in preset order. Deselecting removes only the stacks handed out for that pick, so the same item selected in another slot or picked up elsewhere stays. Invalid slots are skipped with a warning in the server log.
+Catalog ids come from `catalog/equipment.json` (by default `lethals`, `tacticals`, `gadgets`, `utility` and `consumables`, plus any custom catalogs you declare). Combined lists are sorted by rarity, and every item shows the display name of the catalog it comes from above its rarity. Optional per-slot `name`, `icon` (item registry id, falling back to a chest icon if unknown) and `description` (a string or a list of lines, color codes allowed) override the defaults for any slot type; the max and hotbar slot lines are always shown. Slots with the same name get numbered ("Utility 1", "Utility 2"). Every slot can also set `max` - how many items can be selected in it (`1` by default). Clicking an item selects it and clicking it again deselects it; the "Deselect" button removes everything selected in the slot. In a full slot with a max of 1 a new pick replaces the old one, a full slot with a higher max has to be freed first. Slots sharing a column stack from bottom to top in preset order. Each slot starts at its configured row or above the preceding slot's stacks, whichever is higher. The menu places each pick followed by its additional items, then moves to the next pick. Overflow uses the first free inventory slot, scanning storage before the hotbar. If the starting cell contains an unrelated stack, that stack moves to a free cell. Changing a lower slot refits the existing stacks from higher slots in that column. If the grant cannot fit, the menu warns you and rejects it. Restore processes slots in preset order. Deselecting removes only the stacks handed out for that pick, so the same item selected in another slot or picked up elsewhere stays. Invalid slots are skipped with a warning in the server log.
 
 ```json
 {
   "default": [
-    { "type": "single", "catalog": "lethals" },
-    { "type": "single", "catalog": "tacticals" },
-    { "type": "single", "catalog": "gadgets" },
-    { "type": "single", "catalog": "utility" },
-    { "type": "single", "catalog": "utility" },
-    { "type": "single", "catalog": "consumables" },
+    { "type": "catalog", "catalogs": ["lethals"] },
+    { "type": "catalog", "catalogs": ["tacticals"] },
+    { "type": "catalog", "catalogs": ["gadgets"] },
+    { "type": "catalog", "catalogs": ["utility"] },
+    { "type": "catalog", "catalogs": ["utility"] },
+    { "type": "catalog", "catalogs": ["consumables"] },
     {
       "name": "Base items",
       "type": "items",
@@ -358,11 +357,17 @@ Catalogs are `lethals`, `tacticals`, `gadgets`, `utility` and `consumables` (the
     }
   ],
   "flexible": [
-    { "type": "single", "catalog": "lethals" },
-    { "type": "multiple", "catalog": ["utility", "consumables"], "max": 2 },
+    { "type": "catalog", "catalogs": ["lethals"] },
+    { "type": "catalog", "catalogs": ["utility", "consumables"], "max": 2 },
     { "type": "flex" },
     { "type": "flex" },
-    { "type": "multiple", "catalog": ["lethals", "tacticals"], "name": "Grenades", "description": "Anything that can be thrown" }
+    {
+      "type": "catalog",
+      "catalogs": ["lethals", "tacticals"],
+      "name": "Grenades",
+      "icon": "minecraft:fire_charge",
+      "description": "Anything that can be thrown"
+    }
   ]
 }
 ```
