@@ -1,0 +1,62 @@
+[
+  {
+    "enabled": true,
+    "name": "Spawn",
+    "coordinates": {
+      "x": 42,
+      "y": 95,
+      "z": 25
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Grocery Store",
+    "coordinates": {
+      "x": -360,
+      "y": 60,
+      "z": 144
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Sandstone Tower",
+    "coordinates": {
+      "x": -75,
+      "y": 105,
+      "z": 115
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Plaza",
+    "coordinates": {
+      "x": -90,
+      "y": 95,
+      "z": -125
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Brick Complex 1",
+    "coordinates": {
+      "x": -115,
+      "y": 80,
+      "z": -225
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Brick Complex 2",
+    "coordinates": {
+      "x": -110,
+      "y": 90,
+      "z": -330
+    },
+    "descriptionLines": []
+  }
+]

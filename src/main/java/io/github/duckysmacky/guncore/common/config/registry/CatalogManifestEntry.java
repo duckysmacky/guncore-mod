@@ -1,6 +1,7 @@
 package io.github.duckysmacky.guncore.common.config.registry;
 
 import io.github.duckysmacky.guncore.common.util.ItemFinder;
+import io.github.duckysmacky.guncore.common.util.ItemStackCustomizer;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
@@ -55,6 +56,12 @@ public class CatalogManifestEntry {
     public ItemStack getIconStack() {
         ItemStack stack = icon != null ? ItemFinder.findItemStack(icon) : ItemStack.EMPTY;
         return stack.isEmpty() ? new ItemStack(Blocks.CHEST) : stack;
+    }
+
+    public ItemStack getMenuIcon() {
+        ItemStackCustomizer item = new ItemStackCustomizer(getIconStack()).setName("&f&l" + getDisplayName());
+        description.forEach(item::addLoreLine);
+        return item.getItemStack();
     }
 
     public List<String> getDescription() {

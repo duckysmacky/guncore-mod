@@ -211,10 +211,39 @@ public class ManifestRegistry<E extends RegistryEntry> {
         return entries.getOrDefault(normalize(catalogId), Collections.emptyList());
     }
 
+    public List<E> getAllEntries() {
+        List<E> all = new ArrayList<>();
+        entries.values().forEach(all::addAll);
+        return all;
+    }
+
     public Optional<E> findEntry(String catalogId, String name) {
         return getCatalog(catalogId).stream()
             .filter(entry -> entry.getName().equals(name))
             .findFirst();
+    }
+
+    /**
+     * Server only: adds an entry to the end of a declared catalog's file (disabled entries are kept) and syncs the
+     * registry with clients. Anything in the file that the entry class does not model is lost on rewrite.
+     */
+    public void appendEntry(String catalogId, E entry) {
+        CatalogManifestEntry manifest = getManifest(catalogId);
+        if (manifest == null) throw new IllegalArgumentException("Unknown or disabled catalog: " + catalogId);
+
+        ConfigLoader loader = new ConfigLoader(Loader.instance().getConfigDir());
+        String path = directory + manifest.getCatalog() + ".json";
+        String json = loader.readExistingJSON(path);
+
+        List<E> all = new ArrayList<>();
+        if (json != null) {
+            E[] existing = gson.fromJson(json, TypeToken.getArray(entryClass).getType());
+            if (existing != null) Collections.addAll(all, existing);
+        }
+        all.add(entry);
+
+        loader.writeJSON(path, all);
+        syncWithClients();
     }
 
     private CatalogManifestEntry parseManifestEntry(int number, JsonElement element) {

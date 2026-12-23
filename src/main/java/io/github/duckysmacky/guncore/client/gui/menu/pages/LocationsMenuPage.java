@@ -1,30 +1,26 @@
 package io.github.duckysmacky.guncore.client.gui.menu.pages;
 
-import io.github.duckysmacky.guncore.common.config.ConfigManager;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionEntry;
-import io.github.duckysmacky.guncore.common.config.catalog.locations.LocationEntry;
-import io.github.duckysmacky.guncore.common.game.CommandExecutor;
-import io.github.duckysmacky.guncore.common.game.ServerSoundPlayer;
-import io.github.duckysmacky.guncore.client.gui.menu.entries.ActionEntry;
 import io.github.duckysmacky.guncore.client.gui.menu.BaseMenu;
 import io.github.duckysmacky.guncore.client.gui.menu.DynamicMenu;
+import io.github.duckysmacky.guncore.client.gui.menu.entries.ActionEntry;
+import io.github.duckysmacky.guncore.common.config.ConfigManager;
+import io.github.duckysmacky.guncore.common.config.catalog.locations.LocationEntry;
+import io.github.duckysmacky.guncore.common.config.registry.CatalogManifestEntry;
+import io.github.duckysmacky.guncore.common.game.CommandExecutor;
+import io.github.duckysmacky.guncore.common.game.ServerSoundPlayer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.util.text.TextComponentString;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class LocationsMenuPage extends DynamicMenu {
-    public LocationsMenuPage(BaseMenu parent, MenuSectionEntry map) {
-        super(map.getName(), parent, 9, 9);
+    public LocationsMenuPage(BaseMenu parent, CatalogManifestEntry map) {
+        super(map.getDisplayName(), parent, 9, 9);
 
-        List<LocationEntry> locations = ConfigManager.instance().getCatalogManager().<LocationEntry>getCatalog(CatalogType.LOCATIONS).stream()
-            .filter(location -> location.getMap().equals(map.getId()))
-            .collect(Collectors.toList());
+        List<LocationEntry> locations = ConfigManager.instance().getLocationCatalogManager().getCatalog(map.getCatalog());
 
-        locations.forEach(location -> addEntry(new ActionEntry(location.getIconItem(), player -> teleport(player, location))));
+        locations.forEach(location -> addEntry(new ActionEntry(location.getIconItem(map.getDisplayName()), player -> teleport(player, location))));
         setRandomEntry("&7Teleport to a random location on this map", locations, LocationsMenuPage::teleport);
     }
 

@@ -1,11 +1,10 @@
 package io.github.duckysmacky.guncore.server.commands;
 
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
+import io.github.duckysmacky.guncore.common.config.catalog.LocationCatalogManager;
 import io.github.duckysmacky.guncore.common.config.catalog.locations.LocationEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.locations.LocationEntry.LocationCoordinates;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionEntry;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionType;
+import io.github.duckysmacky.guncore.common.config.registry.CatalogManifestEntry;
 import io.github.duckysmacky.guncore.common.network.PacketHandler;
 import io.github.duckysmacky.guncore.common.network.packets.RefreshMenuPacket;
 import io.github.duckysmacky.guncore.common.util.TextUtils;
@@ -132,10 +131,7 @@ public class GuncoreCommand extends CommandBase {
         if (!args[0].equalsIgnoreCase("location")) return Collections.emptyList();
         if (args.length == 2) return getListOfStringsMatchingLastWord(args, "add");
         if (args.length == 3 && args[1].equalsIgnoreCase("add")) {
-            return getListOfStringsMatchingLastWord(args, ConfigManager.instance().getMenuSectionManager()
-                .getSections(MenuSectionType.MAPS).stream()
-                .map(MenuSectionEntry::getId)
-                .collect(Collectors.toList()));
+            return getListOfStringsMatchingLastWord(args, ConfigManager.instance().getLocationCatalogManager().getCatalogIds());
         }
         return Collections.emptyList();
     }
@@ -151,11 +147,14 @@ public class GuncoreCommand extends CommandBase {
         String map = tokens.get(2);
         String name = tokens.get(3);
 
-        if (!ConfigManager.instance().getMenuSectionManager().findSection(MenuSectionType.MAPS, map).isPresent()) {
+        LocationCatalogManager locationManager = ConfigManager.instance().getLocationCatalogManager();
+        CatalogManifestEntry manifest = locationManager.getManifest(map);
+        if (manifest == null) {
+            if (locationManager.isDisabled(map)) throw new CommandException("Map '" + map + "' is disabled");
             throw new CommandException("Unknown map '" + map + "'");
         }
-        if (ConfigManager.instance().getCatalogManager().findEntry(CatalogType.LOCATIONS, name).isPresent()) {
-            throw new CommandException("A location named '" + name + "' already exists");
+        if (locationManager.findEntry(manifest.getCatalog(), name).isPresent()) {
+            throw new CommandException("A location named '" + name + "' already exists on map '" + manifest.getCatalog() + "'");
         }
 
         BlockPos pos;
@@ -168,13 +167,13 @@ public class GuncoreCommand extends CommandBase {
         }
 
         LocationEntry entry = new LocationEntry(
-            true, map, name, new LocationCoordinates(pos.getX(), pos.getY(), pos.getZ()), Collections.emptyList()
+            true, name, new LocationCoordinates(pos.getX(), pos.getY(), pos.getZ()), Collections.emptyList()
         );
-        ConfigManager.instance().getCatalogManager().appendEntry(CatalogType.LOCATIONS, entry);
+        locationManager.appendEntry(manifest.getCatalog(), entry);
         PacketHandler.instance().sendToAll(new RefreshMenuPacket());
 
         sender.sendMessage(new TextComponentString(TextUtils.translateColorCodes(String.format(
-            "&aAdded location '%s' on map '%s' at (%d, %d, %d)", name, map, pos.getX(), pos.getY(), pos.getZ()
+            "&aAdded location '%s' on map '%s' at (%d, %d, %d)", name, manifest.getCatalog(), pos.getX(), pos.getY(), pos.getZ()
         ))));
     }
 

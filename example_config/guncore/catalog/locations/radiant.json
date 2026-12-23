@@ -1,0 +1,132 @@
+[
+  {
+    "enabled": true,
+    "name": "Spawn",
+    "coordinates": {
+      "x": 1780,
+      "y": 123,
+      "z": 198
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Bank Tower Complex",
+    "coordinates": {
+      "x": 1570,
+      "y": 105,
+      "z": 60
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Skyscraper",
+    "coordinates": {
+      "x": 1620,
+      "y": 260,
+      "z": 200
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Terracotta Tower",
+    "coordinates": {
+      "x": 1650,
+      "y": 200,
+      "z": -20
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Chorus Complex",
+    "coordinates": {
+      "x": 1740,
+      "y": 115,
+      "z": 70
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Museum",
+    "coordinates": {
+      "x": 1830,
+      "y": 105,
+      "z": 70
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Apartment Towers",
+    "coordinates": {
+      "x": 1830,
+      "y": 110,
+      "z": -30
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Opposing Towers",
+    "coordinates": {
+      "x": 2030,
+      "y": 95,
+      "z": -20
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Embassy",
+    "coordinates": {
+      "x": 1970,
+      "y": 120,
+      "z": -20
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Housing Complex",
+    "coordinates": {
+      "x": 1900,
+      "y": 110,
+      "z": 90
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Quartz Heights",
+    "coordinates": {
+      "x": 1990,
+      "y": 140,
+      "z": 130
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Police station",
+    "coordinates": {
+      "x": 1990,
+      "y": 100,
+      "z": 260
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Court",
+    "coordinates": {
+      "x": 1900,
+      "y": 100,
+      "z": 300
+    },
+    "descriptionLines": []
+  }
+]

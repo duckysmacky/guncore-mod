@@ -5,7 +5,6 @@ import io.github.duckysmacky.guncore.common.config.catalog.attachments.Attachmen
 import io.github.duckysmacky.guncore.common.config.catalog.guns.GunEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.items.ItemEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.kits.KitEntry;
-import io.github.duckysmacky.guncore.common.config.catalog.locations.LocationEntry;
 
 import io.github.duckysmacky.guncore.common.config.registry.RegistryEntry;
 import io.github.duckysmacky.guncore.common.config.registry.RegistryType;
@@ -20,7 +19,6 @@ public enum CatalogType implements RegistryType {
     PRIMARY_WEAPONS("primary-weapons.json", GunEntry.class, GunEntry::createExample),
     SECONDARY_WEAPONS("secondary-weapons.json", GunEntry.class, GunEntry::createExample),
     ARMOR("armor.json", ArmorEntry.class, ArmorEntry::createExample),
-    LOCATIONS("locations.json", LocationEntry.class, LocationEntry::createExample),
     ATTACHMENTS("attachments.json", AttachmentEntry.class, AttachmentEntry::createExample);
 
     public final String jsonFile;

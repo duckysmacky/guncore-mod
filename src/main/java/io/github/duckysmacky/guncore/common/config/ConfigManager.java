@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogManager;
 import io.github.duckysmacky.guncore.common.config.catalog.EquipmentCatalogManager;
+import io.github.duckysmacky.guncore.common.config.catalog.LocationCatalogManager;
 import io.github.duckysmacky.guncore.common.config.menus.MenuSectionManager;
 import io.github.duckysmacky.guncore.common.config.registry.ManifestRegistry;
 import io.github.duckysmacky.guncore.common.config.registry.Registry;
@@ -13,7 +14,6 @@ import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.common.Loader;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -27,6 +27,7 @@ public class ConfigManager {
     private final MenuSectionManager menuSectionManager;
     private final CatalogManager catalogManager;
     private final EquipmentCatalogManager equipmentCatalogManager;
+    private final LocationCatalogManager locationCatalogManager;
     /** Load order: registries referencing other registries' ids come after them */
     private final List<Registry<?>> registries;
     private final List<ManifestRegistry<?>> manifestRegistries;
@@ -39,8 +40,9 @@ public class ConfigManager {
         this.menuSectionManager = new MenuSectionManager();
         this.catalogManager = new CatalogManager();
         this.equipmentCatalogManager = new EquipmentCatalogManager();
+        this.locationCatalogManager = new LocationCatalogManager();
         this.registries = Arrays.asList(menuSectionManager, catalogManager);
-        this.manifestRegistries = Collections.singletonList(equipmentCatalogManager);
+        this.manifestRegistries = Arrays.asList(equipmentCatalogManager, locationCatalogManager);
         this.settings = Settings.createDefault();
         this.modConfig = ModConfig.createDefault();
         this.buildPresets = BuildSlot.createDefault();
@@ -111,6 +113,10 @@ public class ConfigManager {
 
     public EquipmentCatalogManager getEquipmentCatalogManager() {
         return equipmentCatalogManager;
+    }
+
+    public LocationCatalogManager getLocationCatalogManager() {
+        return locationCatalogManager;
     }
 
     public Registry<?> getRegistry(String id) {

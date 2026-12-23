@@ -75,13 +75,6 @@ public class MenuSectionEntry implements RegistryEntry {
         ));
     }
 
-    public static List<MenuSectionEntry> defaultMaps() {
-        return Collections.singletonList(new MenuSectionEntry(
-            true, "default", "Default Map", "minecraft:grass",
-            Collections.singletonList("&7This is an example map")
-        ));
-    }
-
     @Override
     public boolean isEnabled() {
         return enabled;

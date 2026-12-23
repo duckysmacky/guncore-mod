@@ -1,0 +1,112 @@
+[
+  {
+    "enabled": true,
+    "name": "Spawn",
+    "coordinates": {
+      "x": -44,
+      "y": 249,
+      "z": 216
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Plaza",
+    "coordinates": {
+      "x": -150,
+      "y": 160,
+      "z": 230
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Stone Twin Apartments",
+    "coordinates": {
+      "x": -70,
+      "y": 120,
+      "z": 230
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Triple Gray Towers",
+    "coordinates": {
+      "x": -130,
+      "y": 140,
+      "z": -40
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Hospital Complex",
+    "coordinates": {
+      "x": -130,
+      "y": 120,
+      "z": 20
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "White house",
+    "coordinates": {
+      "x": 50,
+      "y": 100,
+      "z": 140
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Tall Gray Apartment",
+    "coordinates": {
+      "x": 90,
+      "y": 190,
+      "z": 230
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "RD Hotel",
+    "coordinates": {
+      "x": -70,
+      "y": 130,
+      "z": -470
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "MC Skyscraper",
+    "coordinates": {
+      "x": 0,
+      "y": 210,
+      "z": -450
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Double Brick Towers",
+    "coordinates": {
+      "x": 100,
+      "y": 120,
+      "z": -280
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Large Neighbourhood",
+    "coordinates": {
+      "x": 80,
+      "y": 100,
+      "z": -150
+    },
+    "descriptionLines": []
+  }
+]

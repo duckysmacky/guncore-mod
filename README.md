@@ -67,7 +67,7 @@ Guncore has no weapon mod dependency. Guns and ammo are plain item registry IDs 
 
 - `/menu` - opens the equipment/game GUI
 - `/guncore config_reload` - (ops) reloads config from disk without a restart and refreshes every player's menu
-- `/guncore location add <map> <name> [<x> <y> <z>]` - (ops) adds an entry to `locations.json` and refreshes the menus. Uses your position when no coordinates are given (`~` works). Wrap a name with spaces in double quotes, e.g. `"Main Spawn"`. The command rewrites the whole file, so anything in it that is not a regular location field (e.g. unknown keys) is dropped
+- `/guncore location add <map> <name> [<x> <y> <z>]` - (ops) adds an entry to `catalog/locations/<map>.json` and refreshes the menus. Uses your position when no coordinates are given (`~` works). Wrap a name with spaces in double quotes, e.g. `"Main Spawn"`. The command rewrites that map's file, so anything in it that is not a regular location field (e.g. unknown keys) is dropped
 - `/guncore kits save <id>` - (ops) saves your inventory (main, armor, offhand) as a kit in `kits.json`, replacing a kit with the same id. Empty slots are not saved
 - `/guncore kits list` - (ops) lists all kit ids
 - `/guncore kits give <id> [player]` - (ops) gives a kit to you or the given player (see [`kits.json`](#kitsjson))
@@ -125,8 +125,7 @@ config/guncore/
 │   ├── gun_categories.json     # weapon categories shown in the weapon menus
 │   ├── attachment_types.json   # attachment types shown in the attachments menu
 │   ├── kit_classes.json        # kit classes shown in the kits menu
-│   ├── equipment_slots.json    # build-a-class presets: the equipment slots of the builder menu
-│   └── maps.json               # maps shown in the locations menu
+│   └── equipment_slots.json    # build-a-class presets: the equipment slots of the builder menu
 └── catalog/
     ├── kits.json               # kit-based: loadout kits shown in the menu
     ├── kit-gadgets.json        # kit-based: gadgets
@@ -141,7 +140,9 @@ config/guncore/
     │   ├── utility.json        # default: helpful items
     │   └── consumables.json    # default: healing, food, blocks, single-use items
     ├── armor.json              # build-a-class: full armor sets
-    └── locations.json          # named teleport/spawn points per map
+    ├── locations.json          # manifest declaring maps (id, name, icon, description)
+    └── locations/              # one JSON location list per map in locations.json
+        └── default.json        # default: example map locations
 ```
 
 Edit the JSON, then run `/guncore config_reload` (or restart) - the server re-reads the files and pushes the updated menus and catalog to every connected client, no client-side files or restarts needed.
@@ -203,7 +204,7 @@ Created with defaults on first start and rewritten whenever a setting is changed
 
 ### `menus/*.json`
 
-Sections the menus group catalog entries by: gun categories (`gun_categories.json`), attachment types (`attachment_types.json`), kit classes (`kit_classes.json`) and maps (`maps.json`). Each file is a JSON **array**; the menu shows sections in file order, centered, and hides sections without any catalog entries. Catalog entries reference a section by its `id` (`category` for guns, `type` for attachments, `class` for kits, `mapId` for locations). `iconItemId` is any item registry name, `name` is the display name and `descriptionLines` the tooltip (`&`-color codes):
+Sections the menus group catalog entries by: gun categories (`gun_categories.json`), attachment types (`attachment_types.json`) and kit classes (`kit_classes.json`). Each file is a JSON **array**; the menu shows sections in file order, centered, and hides sections without any catalog entries. Catalog entries reference a section by its `id` (`category` for guns, `type` for attachments, `class` for kits). `iconItemId` is any item registry name, `name` is the display name and `descriptionLines` the tooltip (`&`-color codes):
 
 ```json
 {
@@ -214,7 +215,7 @@ Sections the menus group catalog entries by: gun categories (`gun_categories.jso
   "descriptionLines": ["&7Versatile automatic rifles"]
 }
 ```
-Default gun categories: `assault_rifle`, `battle_rifle`, `dmr`, `lmg`, `smg`, `shotgun`, `sniper_rifle`, `pistol`, `melee`, `special`. Default attachment types: `sights`, `muzzles`, `foregrips`, `lasers`, `mounts`, `handguards`, `stocks`, `grips`, `receivers`, `conversions`, `magazines`, `skins`, `other`. Kit classes and maps default to a single `default` placeholder - replace them with your own.
+Default gun categories: `assault_rifle`, `battle_rifle`, `dmr`, `lmg`, `smg`, `shotgun`, `sniper_rifle`, `pistol`, `melee`, `special`. Default attachment types: `sights`, `muzzles`, `foregrips`, `lasers`, `mounts`, `handguards`, `stocks`, `grips`, `receivers`, `conversions`, `magazines`, `skins`, `other`. Kit classes default to a single `default` placeholder - replace it with your own.
 
 ### `catalog/*.json`
 
@@ -308,18 +309,16 @@ Default equipment catalogs are `lethals`, `tacticals`, `gadgets`, `utility` and 
 
 **`armor.json`** - a set of armor pieces (any piece may be omitted): `helmetItemId`, `chestplateItemId`, `leggingsItemId`, `bootsItemId`, plus `name`, `rarity`, `descriptionLines`.
 
-**`locations.json`** - named points used by teleport/spawn features, tied to a map:
+**`catalog/locations.json` & `catalog/locations/*.json`** - maps are declared in `catalog/locations.json` (with `catalog`, `enabled`, and optional `name`, `icon`, `description`) and each map's named teleport/spawn points live in `catalog/locations/<map>.json`:
 
 ```json
 {
   "enabled": true,
-  "mapId": "newport",
   "name": "Spawn",
   "coordinates": { "x": 0, "y": 80, "z": 0 },
   "descriptionLines": ["&7The main spawn point of the city."]
 }
 ```
-`mapId` is an `id` from `menus/maps.json`.
 
 ## Equipment modes
 

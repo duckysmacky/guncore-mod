@@ -1,0 +1,152 @@
+[
+  {
+    "enabled": true,
+    "name": "Spawn",
+    "coordinates": {
+      "x": -392,
+      "y": 34,
+      "z": -290
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Riverside Town",
+    "coordinates": {
+      "x": -800,
+      "y": 80,
+      "z": -400
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Canal Dockage",
+    "coordinates": {
+      "x": -650,
+      "y": 80,
+      "z": -550
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "HQ",
+    "coordinates": {
+      "x": -760,
+      "y": 260,
+      "z": 130
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Church",
+    "coordinates": {
+      "x": -1100,
+      "y": 100,
+      "z": 425
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Construction Cite",
+    "coordinates": {
+      "x": -1350,
+      "y": 100,
+      "z": 575
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Power Plant",
+    "coordinates": {
+      "x": -1200,
+      "y": 100,
+      "z": 275
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Industrial Zone",
+    "coordinates": {
+      "x": -1400,
+      "y": 100,
+      "z": 400
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Panel District",
+    "coordinates": {
+      "x": -1050,
+      "y": 80,
+      "z": -225
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Panel District 2",
+    "coordinates": {
+      "x": -1160,
+      "y": 80,
+      "z": -90
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Ferris Wheel",
+    "coordinates": {
+      "x": -970,
+      "y": 100,
+      "z": -10
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "White House",
+    "coordinates": {
+      "x": -835,
+      "y": 60,
+      "z": -25
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Smokey Suburbs",
+    "coordinates": {
+      "x": -850,
+      "y": 80,
+      "z": 250
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Central Station",
+    "coordinates": {
+      "x": -950,
+      "y": 80,
+      "z": 125
+    },
+    "descriptionLines": []
+  },
+  {
+    "enabled": true,
+    "name": "Brick Town",
+    "coordinates": {
+      "x": -900,
+      "y": 80,
+      "z": 425
+    },
+    "descriptionLines": []
+  }
+]
