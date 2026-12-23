@@ -27,6 +27,12 @@ between them blindly.
 - `mods/` (weapon mod jars), `run/` and `server_config/` (copy of the live server's `config/guncore`) are 
 local-only; `run/` and `server_config/` are gitignored.
 
+## Releases
+
+Each version branch releases on its own: bump `mod_version`, add a `## vX.Y.Z` section to `CHANGELOG.md`, tag
+`vX.Y.Z-<minecraft version>`. The tag's workflow publishes to CurseForge and Modrinth and drafts a GitHub release
+without a jar.
+
 ## Architecture
 
 Single mod, source split by side under `io.github.duckysmacky.guncore`:
