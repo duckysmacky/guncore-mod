@@ -1,15 +1,14 @@
 package io.github.duckysmacky.guncore.client.gui.menu.pages;
 
-import io.github.duckysmacky.guncore.client.gui.menu.entries.RarityScoreEntry;
 import io.github.duckysmacky.guncore.client.game.ClientGameInfo;
 import io.github.duckysmacky.guncore.client.gui.menu.BaseMenu;
 import io.github.duckysmacky.guncore.client.gui.menu.DynamicMenu;
+import io.github.duckysmacky.guncore.client.gui.menu.entries.RarityScoreEntry;
 import io.github.duckysmacky.guncore.client.gui.menu.entries.SubpageEntry;
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
+import io.github.duckysmacky.guncore.common.config.catalog.WeaponCatalogManager;
 import io.github.duckysmacky.guncore.common.config.catalog.guns.GunEntry;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionEntry;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionType;
+import io.github.duckysmacky.guncore.common.config.registry.CatalogManifestEntry;
 import io.github.duckysmacky.guncore.common.game.EquipmentType;
 import io.github.duckysmacky.guncore.common.network.packets.EquipmentActionPacket;
 
@@ -24,18 +23,16 @@ public class WeaponCategoriesMenuPage extends DynamicMenu {
     public WeaponCategoriesMenuPage(BaseMenu parent, boolean secondary) {
         super(secondary ? "Secondary Weapons" : "Primary Weapons", parent, 4, 9, true);
 
-        CatalogType type = secondary ? CatalogType.SECONDARY_WEAPONS : CatalogType.PRIMARY_WEAPONS;
-        List<GunEntry> guns = ConfigManager.instance().getCatalogManager().getCatalog(type);
+        WeaponCatalogManager weaponManager = ConfigManager.instance().getWeaponsCatalogManager(secondary);
 
-        for (MenuSectionEntry category : ConfigManager.instance().getMenuSectionManager().getSections(MenuSectionType.GUN_CATEGORIES)) {
-            List<GunEntry> categoryGuns = guns.stream()
-                .filter(gun -> gun.getCategory().equals(category.getId()))
+        for (CatalogManifestEntry category : weaponManager.getManifests()) {
+            List<GunEntry> categoryGuns = weaponManager.getCatalog(category.getCatalog()).stream()
                 .filter(gun -> ClientGameInfo.instance().isAllowed(gun.getRarity()))
                 .collect(Collectors.toList());
             if (categoryGuns.isEmpty()) continue;
 
             shownGuns.addAll(categoryGuns);
-            addEntry(new SubpageEntry(category.getIcon(), new GunsMenuPage(this, secondary, category)));
+            addEntry(new SubpageEntry(category.getMenuIcon(), new GunsMenuPage(this, secondary, category)));
         }
 
         setCenterEntry(new RarityScoreEntry());

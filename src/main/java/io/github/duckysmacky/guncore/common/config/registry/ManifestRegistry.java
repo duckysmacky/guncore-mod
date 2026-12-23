@@ -223,6 +223,15 @@ public class ManifestRegistry<E extends RegistryEntry> {
             .findFirst();
     }
 
+    public Optional<E> findEntry(String name) {
+        for (List<E> list : entries.values()) {
+            for (E entry : list) {
+                if (entry.getName().equals(name)) return Optional.of(entry);
+            }
+        }
+        return Optional.empty();
+    }
+
     /**
      * Server only: adds an entry to the end of a declared catalog's file (disabled entries are kept) and syncs the
      * registry with clients. Anything in the file that the entry class does not model is lost on rewrite.

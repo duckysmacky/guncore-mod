@@ -1,18 +1,17 @@
 package io.github.duckysmacky.guncore.client.gui.menu.pages;
 
-import io.github.duckysmacky.guncore.client.gui.menu.entries.RarityScoreEntry;
 import io.github.duckysmacky.guncore.client.game.ClientGameInfo;
-import io.github.duckysmacky.guncore.common.config.ConfigManager;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
-import io.github.duckysmacky.guncore.common.config.menus.MenuSectionEntry;
-import io.github.duckysmacky.guncore.client.gui.menu.entries.ActionEntry;
-import io.github.duckysmacky.guncore.client.gui.menu.DynamicMenu;
 import io.github.duckysmacky.guncore.client.gui.menu.BaseMenu;
+import io.github.duckysmacky.guncore.client.gui.menu.DynamicMenu;
+import io.github.duckysmacky.guncore.client.gui.menu.entries.ActionEntry;
+import io.github.duckysmacky.guncore.client.gui.menu.entries.RarityScoreEntry;
+import io.github.duckysmacky.guncore.common.config.ConfigManager;
 import io.github.duckysmacky.guncore.common.config.catalog.guns.GunEntry;
-import io.github.duckysmacky.guncore.common.network.PacketHandler;
+import io.github.duckysmacky.guncore.common.config.registry.CatalogManifestEntry;
 import io.github.duckysmacky.guncore.common.game.EquipmentType;
-import io.github.duckysmacky.guncore.common.network.packets.EquipmentActionPacket;
+import io.github.duckysmacky.guncore.common.network.PacketHandler;
 import io.github.duckysmacky.guncore.common.network.packets.EquipGunPacket;
+import io.github.duckysmacky.guncore.common.network.packets.EquipmentActionPacket;
 import net.minecraft.entity.player.EntityPlayer;
 
 import java.util.Comparator;
@@ -21,11 +20,10 @@ import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
 
 public class GunsMenuPage extends DynamicMenu {
-    public GunsMenuPage(BaseMenu parent, boolean secondary, MenuSectionEntry gunCategory) {
-        super(gunCategory.getName(), parent, 6, 9);
+    public GunsMenuPage(BaseMenu parent, boolean secondary, CatalogManifestEntry gunCategory) {
+        super(gunCategory.getDisplayName(), parent, 6, 9);
 
-        List<GunEntry> guns = ConfigManager.instance().getCatalogManager().<GunEntry>getCatalog(secondary ? CatalogType.SECONDARY_WEAPONS : CatalogType.PRIMARY_WEAPONS).stream()
-            .filter(gun -> gun.getCategory().equals(gunCategory.getId()))
+        List<GunEntry> guns = ConfigManager.instance().getWeaponsCatalogManager(secondary).getCatalog(gunCategory.getCatalog()).stream()
             .filter(gun -> ClientGameInfo.instance().isAllowed(gun.getRarity()))
             .sorted(Comparator.comparingInt(gun -> gun.getRarity().sortOrder))
             .collect(Collectors.toList());

@@ -12,12 +12,12 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
 import net.minecraft.util.text.TextFormatting;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
 public class GunEntry extends CatalogEntry implements EquippableEntry {
-    private final String category;
     private final Rarity rarity;
     private final String gunItemId;
     private final String ammoItemId;
@@ -27,7 +27,6 @@ public class GunEntry extends CatalogEntry implements EquippableEntry {
     public GunEntry(
         boolean enabled,
         String name,
-        String category,
         Rarity rarity,
         String gunItemId,
         String ammoItemId,
@@ -35,7 +34,6 @@ public class GunEntry extends CatalogEntry implements EquippableEntry {
         List<String> descriptionLines
     ) {
         super(enabled, name, descriptionLines);
-        this.category = Objects.requireNonNull(category);
         this.rarity = Objects.requireNonNull(rarity);
         this.gunItemId = Objects.requireNonNull(gunItemId);
         this.ammoItemId = Objects.requireNonNull(ammoItemId);
@@ -46,7 +44,6 @@ public class GunEntry extends CatalogEntry implements EquippableEntry {
         return new GunEntry(
             true,
             "Bow",
-            "assault_rifle",
             Rarity.COMMON,
             "minecraft:bow",
             "minecraft:arrow",
@@ -57,6 +54,16 @@ public class GunEntry extends CatalogEntry implements EquippableEntry {
                 "&7This is an example gun."
             )
         );
+    }
+
+    @Override
+    public List<String> getProblems() {
+        List<String> problems = new ArrayList<>();
+        if (name == null || name.trim().isEmpty()) problems.add("missing 'name'");
+        if (rarity == null) problems.add("missing 'rarity'");
+        if (gunItemId == null || gunItemId.trim().isEmpty()) problems.add("missing 'gunItemId'");
+        if (ammoItemId == null || ammoItemId.trim().isEmpty()) problems.add("missing 'ammoItemId'");
+        return problems;
     }
 
     public ItemStack getGunItemStack() {
@@ -71,7 +78,7 @@ public class GunEntry extends CatalogEntry implements EquippableEntry {
 
         NBTTagList loreList = new NBTTagList();
 
-        if (!descriptionLines.isEmpty()) {
+        if (descriptionLines != null && !descriptionLines.isEmpty()) {
             for (String line : descriptionLines) {
                 String coloredLine = TextUtils.translateColorCodes(line);
                 loreList.appendTag(new NBTTagString(coloredLine));
@@ -108,11 +115,6 @@ public class GunEntry extends CatalogEntry implements EquippableEntry {
 
     public String getAmmoItemId() {
         return ammoItemId;
-    }
-
-    /** Id of a {@code GUN_CATEGORIES} menu section */
-    public String getCategory() {
-        return category;
     }
 
     @Override

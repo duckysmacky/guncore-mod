@@ -35,21 +35,6 @@ public class MenuSectionEntry implements RegistryEntry {
         return new MenuSectionEntry(true, id, name, iconItemId, Collections.emptyList());
     }
 
-    public static List<MenuSectionEntry> defaultGunCategories() {
-        return Arrays.asList(
-            of("assault_rifle", "Assault Rifles", "minecraft:iron_sword"),
-            of("battle_rifle", "Battle Rifles", "minecraft:diamond_sword"),
-            of("dmr", "DMRs", "minecraft:arrow"),
-            of("lmg", "LMGs", "minecraft:anvil"),
-            of("smg", "SMGs", "minecraft:stone_sword"),
-            of("shotgun", "Shotguns", "minecraft:fire_charge"),
-            of("sniper_rifle", "Sniper Rifles", "minecraft:bow"),
-            of("pistol", "Pistols", "minecraft:wooden_sword"),
-            of("melee", "Melee Weapons", "minecraft:iron_axe"),
-            of("special", "Special Weapons", "minecraft:tnt")
-        );
-    }
-
     public static List<MenuSectionEntry> defaultAttachmentTypes() {
         return Arrays.asList(
             of("sights", "Sights", "minecraft:ender_eye"),

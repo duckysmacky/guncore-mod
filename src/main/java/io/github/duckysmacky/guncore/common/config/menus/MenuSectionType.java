@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public enum MenuSectionType implements RegistryType {
-    GUN_CATEGORIES("gun_categories.json", MenuSectionEntry::defaultGunCategories),
     KIT_CLASSES("kit_classes.json", MenuSectionEntry::defaultKitClasses),
     ATTACHMENT_TYPES("attachment_types.json", MenuSectionEntry::defaultAttachmentTypes);
 

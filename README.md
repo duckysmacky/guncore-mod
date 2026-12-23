@@ -61,7 +61,7 @@ None required. Kits are handled by Guncore itself (see [`kits.json`](#kitsjson))
 
 ### Weapon mod (optional)
 
-Guncore has no weapon mod dependency. Guns and ammo are plain item registry IDs in `primary-weapons.json` / `secondary-weapons.json`, so use any weapon mod and fill in its IDs. The generated example catalog only uses vanilla items (a bow). The examples below use [Vic's Modern Warfare 2.0](https://www.curseforge.com/minecraft/mc-mods/vics-modern-warfare) IDs.
+Guncore has no weapon mod dependency. Guns and ammo are plain item registry IDs in `catalog/primary-weapons/*.json` / `catalog/secondary-weapons/*.json`, so use any weapon mod and fill in its IDs. The generated example catalog only uses vanilla items (a bow). The examples below use [Vic's Modern Warfare 2.0](https://www.curseforge.com/minecraft/mc-mods/vics-modern-warfare) IDs.
 
 ## Commands
 
@@ -122,15 +122,16 @@ config/guncore/
 ├── kits.json               # kit contents (also edited with /guncore kits)
 ├── stats.db                # player profiles (SQLite, written by the mod, see "Player profiles")
 ├── menus/
-│   ├── gun_categories.json     # weapon categories shown in the weapon menus
 │   ├── attachment_types.json   # attachment types shown in the attachments menu
 │   ├── kit_classes.json        # kit classes shown in the kits menu
 │   └── equipment_slots.json    # build-a-class presets: the equipment slots of the builder menu
 └── catalog/
     ├── kits.json               # kit-based: loadout kits shown in the menu
     ├── kit-gadgets.json        # kit-based: gadgets
-    ├── primary-weapons.json    # both modes: primary guns + ammo (item IDs of your weapon mod)
-    ├── secondary-weapons.json  # both modes: secondary guns + ammo
+    ├── primary-weapons.json    # both modes: manifest declaring primary weapon categories
+    ├── primary-weapons/        # one JSON gun catalog per category in primary-weapons.json
+    ├── secondary-weapons.json  # both modes: manifest declaring secondary weapon categories
+    ├── secondary-weapons/      # one JSON gun catalog per category in secondary-weapons.json
     ├── attachments.json        # both modes: weapon attachments (several can be selected)
     ├── equipment.json          # build-a-class: manifest declaring enabled equipment catalogs and metadata
     ├── equipment/              # build-a-class: one JSON item catalog per entry in equipment.json
@@ -204,7 +205,7 @@ Created with defaults on first start and rewritten whenever a setting is changed
 
 ### `menus/*.json`
 
-Sections the menus group catalog entries by: gun categories (`gun_categories.json`), attachment types (`attachment_types.json`) and kit classes (`kit_classes.json`). Each file is a JSON **array**; the menu shows sections in file order, centered, and hides sections without any catalog entries. Catalog entries reference a section by its `id` (`category` for guns, `type` for attachments, `class` for kits). `iconItemId` is any item registry name, `name` is the display name and `descriptionLines` the tooltip (`&`-color codes):
+Sections the menus group catalog entries by: attachment types (`attachment_types.json`) and kit classes (`kit_classes.json`). Each file is a JSON **array**; the menu shows sections in file order, centered, and hides sections without any catalog entries. Catalog entries reference a section by its `id` (`type` for attachments, `class` for kits). `iconItemId` is any item registry name, `name` is the display name and `descriptionLines` the tooltip (`&`-color codes):
 
 ```json
 {
@@ -215,7 +216,7 @@ Sections the menus group catalog entries by: gun categories (`gun_categories.jso
   "descriptionLines": ["&7Versatile automatic rifles"]
 }
 ```
-Default gun categories: `assault_rifle`, `battle_rifle`, `dmr`, `lmg`, `smg`, `shotgun`, `sniper_rifle`, `pistol`, `melee`, `special`. Default attachment types: `sights`, `muzzles`, `foregrips`, `lasers`, `mounts`, `handguards`, `stocks`, `grips`, `receivers`, `conversions`, `magazines`, `skins`, `other`. Kit classes default to a single `default` placeholder - replace it with your own.
+Default attachment types: `sights`, `muzzles`, `foregrips`, `lasers`, `mounts`, `handguards`, `stocks`, `grips`, `receivers`, `conversions`, `magazines`, `skins`, `other`. Kit classes default to a single `default` placeholder - replace it with your own.
 
 ### `catalog/*.json`
 
@@ -239,13 +240,14 @@ Each catalog file is a JSON **array** of entries. Every entry shares `enabled`, 
 ```
 `class` is an `id` from `menus/kit_classes.json`; `tier` is one of `basic`, `advanced`, `complex`, `professional`, `forbidden`, `special`.
 
-**`primary-weapons.json` / `secondary-weapons.json`** - `gunItemId`/`ammoItemId` are item registry names from your weapon mod. Primary guns go to hotbar slot 1, secondary to slot 2, the ammo is placed above them. The same gun may be listed in both files:
+**`catalog/primary-weapons.json` & `catalog/primary-weapons/*.json` / `catalog/secondary-weapons.json` & `catalog/secondary-weapons/*.json`** - primary and secondary weapon categories are declared in their respective manifest files (same format as `catalog/equipment.json`: `catalog`, `enabled`, optional `name`, `icon`, `description`) and each category's guns live in `catalog/primary-weapons/<category>.json` or `catalog/secondary-weapons/<category>.json`. Default primary categories: `assault_rifle`, `battle_rifle`, `dmr`, `lmg`, `smg`, `shotgun`, `sniper_rifle`, `special`. Default secondary categories: `pistol`, `melee`, `smg`, `shotgun`, `special`.
+
+`gunItemId`/`ammoItemId` are item registry names from your weapon mod. Primary guns go to hotbar slot 1, secondary to slot 2, the ammo is placed above them. The same gun may be listed in both primary and secondary catalogs:
 
 ```json
 {
   "enabled": true,
   "name": "M4A1",
-  "category": "assault_rifle",
   "rarity": "rare",
   "gunItemId": "vicsmodernwarfare:m4a1",
   "ammoItemId": "vicsmodernwarfare:ammo_556x45",
@@ -253,7 +255,7 @@ Each catalog file is a JSON **array** of entries. Every entry shares `enabled`, 
   "descriptionLines": ["&7A reliable, all-purpose assault rifle."]
 }
 ```
-`category` is an `id` from `menus/gun_categories.json`; `rarity` uses the same values as items, below.
+`rarity` uses the same values as items, below.
 
 Optional `ammoNbtData` applies SNBT to the issued ammo stack. For a 30-round Modern Warfare Cubed magazine, use `"ammoNbtData": "{Ammo:30}"`.
 

@@ -1,10 +1,9 @@
 package io.github.duckysmacky.guncore.common.network.packets;
 
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
-import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
 import io.github.duckysmacky.guncore.common.config.catalog.guns.GunEntry;
-import io.github.duckysmacky.guncore.server.game.EquipmentController;
 import io.github.duckysmacky.guncore.common.network.PacketHandler;
+import io.github.duckysmacky.guncore.server.game.EquipmentController;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraftforge.fml.common.FMLCommonHandler;
@@ -43,9 +42,8 @@ public class EquipGunPacket implements IMessage {
             if (context.side == Side.SERVER) {
                 FMLCommonHandler.instance().getWorldThread(context.netHandler).addScheduledTask(() -> {
                     EntityPlayerMP player = context.getServerHandler().player;
-                    CatalogType type = message.secondary ? CatalogType.SECONDARY_WEAPONS : CatalogType.PRIMARY_WEAPONS;
 
-                    ConfigManager.instance().getCatalogManager().<GunEntry>findEntry(type, message.gunName)
+                    ConfigManager.instance().getWeaponsCatalogManager(message.secondary).findEntry(message.gunName)
                         .ifPresent(gun -> EquipmentController.equipGun(player, gun, message.secondary));
 
                     PacketHandler.instance().sendTo(new ReopenMenuPacket(), player);

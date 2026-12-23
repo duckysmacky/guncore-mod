@@ -5,6 +5,7 @@ import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogManager;
 import io.github.duckysmacky.guncore.common.config.catalog.EquipmentCatalogManager;
 import io.github.duckysmacky.guncore.common.config.catalog.LocationCatalogManager;
+import io.github.duckysmacky.guncore.common.config.catalog.WeaponCatalogManager;
 import io.github.duckysmacky.guncore.common.config.menus.MenuSectionManager;
 import io.github.duckysmacky.guncore.common.config.registry.ManifestRegistry;
 import io.github.duckysmacky.guncore.common.config.registry.Registry;
@@ -28,6 +29,8 @@ public class ConfigManager {
     private final CatalogManager catalogManager;
     private final EquipmentCatalogManager equipmentCatalogManager;
     private final LocationCatalogManager locationCatalogManager;
+    private final WeaponCatalogManager primaryWeaponsCatalogManager;
+    private final WeaponCatalogManager secondaryWeaponsCatalogManager;
     /** Load order: registries referencing other registries' ids come after them */
     private final List<Registry<?>> registries;
     private final List<ManifestRegistry<?>> manifestRegistries;
@@ -41,8 +44,15 @@ public class ConfigManager {
         this.catalogManager = new CatalogManager();
         this.equipmentCatalogManager = new EquipmentCatalogManager();
         this.locationCatalogManager = new LocationCatalogManager();
+        this.primaryWeaponsCatalogManager = WeaponCatalogManager.primary();
+        this.secondaryWeaponsCatalogManager = WeaponCatalogManager.secondary();
         this.registries = Arrays.asList(menuSectionManager, catalogManager);
-        this.manifestRegistries = Arrays.asList(equipmentCatalogManager, locationCatalogManager);
+        this.manifestRegistries = Arrays.asList(
+            equipmentCatalogManager,
+            locationCatalogManager,
+            primaryWeaponsCatalogManager,
+            secondaryWeaponsCatalogManager
+        );
         this.settings = Settings.createDefault();
         this.modConfig = ModConfig.createDefault();
         this.buildPresets = BuildSlot.createDefault();
@@ -117,6 +127,10 @@ public class ConfigManager {
 
     public LocationCatalogManager getLocationCatalogManager() {
         return locationCatalogManager;
+    }
+
+    public WeaponCatalogManager getWeaponsCatalogManager(boolean secondary) {
+        return secondary ? secondaryWeaponsCatalogManager : primaryWeaponsCatalogManager;
     }
 
     public Registry<?> getRegistry(String id) {
