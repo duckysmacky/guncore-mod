@@ -2,6 +2,9 @@ package io.github.duckysmacky.guncore.server.game;
 
 import io.github.duckysmacky.guncore.GuncoreMod;
 import io.github.duckysmacky.guncore.common.config.BuildSlot;
+import io.github.duckysmacky.guncore.common.config.ConfigManager;
+import io.github.duckysmacky.guncore.common.config.ModConfig;
+import io.github.duckysmacky.guncore.common.config.SameItemDetection;
 import io.github.duckysmacky.guncore.common.config.Settings;
 import io.github.duckysmacky.guncore.common.config.catalog.Rarity;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.*;
@@ -268,6 +271,7 @@ public final class EquipmentController {
                 replaced = picks.get(0);
             }
 
+            if (isDuplicateInSlot(player, type, picks, replaced, pick)) return;
             if (isDuplicate(player, type, pick)) return;
             if (exceedsLimits(player, replaced != null ? replaced.item.getRarity() : null, item.getRarity())) return;
 
@@ -291,13 +295,35 @@ public final class EquipmentController {
         return max > 1 ? String.format(" &7(%d/%d)", picks.size(), max) : "";
     }
 
-    /** Rejects an item of a catalog already selected in another equipment slot, unless the same equipment is allowed */
+    /** Rejects a matching item already selected in the same slot (e.g. from another catalog in a multi-catalog slot) */
+    private static boolean isDuplicateInSlot(
+        ServerPlayer player,
+        EquipmentType type,
+        List<EquipmentManager.Pick> picks,
+        EquipmentManager.Pick replaced,
+        EquipmentManager.Pick pick
+    ) {
+        ModConfig modConfig = ConfigManager.instance().getModConfig();
+        if (modConfig.allowSameItemsInSlot) return false;
+
+        SameItemDetection detection = modConfig.sameItemDetection;
+        boolean exists = picks.stream()
+            .filter(p -> p != replaced)
+            .anyMatch(p -> detection.matches(p.catalog, p.item, pick.catalog, pick.item));
+        if (!exists) return false;
+
+        deny(player, slotTag(type) + "&cAlready selected in this slot");
+        return true;
+    }
+
+    /** Rejects an item already selected in another equipment slot, unless the same equipment is allowed */
     private static boolean isDuplicate(ServerPlayer player, EquipmentType type, EquipmentManager.Pick pick) {
         if (GameManager.instance().isAllowSameEquipment()) return false;
 
+        SameItemDetection detection = ConfigManager.instance().getModConfig().sameItemDetection;
         Optional<EquipmentType> other = EquipmentManager.instance().getEquipment(player).getAllPicks().entrySet().stream()
             .filter(picks -> !type.equals(picks.getKey()))
-            .filter(picks -> picks.getValue().stream().anyMatch(p -> p.id().equals(pick.id())))
+            .filter(picks -> picks.getValue().stream().anyMatch(p -> detection.matches(p.catalog, p.item, pick.catalog, pick.item)))
             .map(Map.Entry::getKey)
             .findFirst();
         if (other.isEmpty()) return false;

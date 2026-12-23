@@ -2,6 +2,8 @@ package io.github.duckysmacky.guncore.server.menu.pages.dynamic;
 
 import io.github.duckysmacky.guncore.common.config.BuildSlot;
 import io.github.duckysmacky.guncore.common.config.ConfigManager;
+import io.github.duckysmacky.guncore.common.config.ModConfig;
+import io.github.duckysmacky.guncore.common.config.SameItemDetection;
 import io.github.duckysmacky.guncore.common.config.catalog.CatalogType;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.CatalogEntry;
 import io.github.duckysmacky.guncore.common.config.catalog.entries.EquippableEntry;
@@ -47,16 +49,25 @@ public class BuildSelectionMenuPage extends DynamicMenuPage {
     }
 
     public static BuildSelectionMenuPage equipment(BaseMenuPage parent, EquipmentType type, String name, List<String> catalogs, int max) {
+        return new BuildSelectionMenuPage(parent, type, name, loadEquipmentOptions(catalogs), max, catalogs.size() > 1);
+    }
+
+    private static List<Option> loadEquipmentOptions(List<String> catalogs) {
+        ModConfig modConfig = ConfigManager.instance().getModConfig();
+        boolean deduplicate = !modConfig.allowSameItemsInSlot;
+        SameItemDetection detection = modConfig.sameItemDetection;
+        Set<Object> seen = deduplicate ? new HashSet<>() : null;
+
         List<Option> options = new ArrayList<>();
         for (String catalog : catalogs) {
             String label = BuildSlot.displayOf(catalog);
             for (ItemEntry entry : ConfigManager.instance().getEquipmentCatalogManager().getCatalog(catalog)) {
-                if (GameManager.instance().isAllowed(entry.getRarity())) {
-                    options.add(new Option(catalog, label, entry));
-                }
+                if (!GameManager.instance().isAllowed(entry.getRarity())) continue;
+                if (deduplicate && !seen.add(detection.keyOf(catalog, entry))) continue;
+                options.add(new Option(catalog, label, entry));
             }
         }
-        return new BuildSelectionMenuPage(parent, type, name, options, max, catalogs.size() > 1);
+        return options;
     }
 
     private BuildSelectionMenuPage(

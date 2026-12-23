@@ -66,8 +66,16 @@ public class ItemEntry extends CatalogEntry implements EquippableEntry {
         return rarity;
     }
 
+    public String getItemId() {
+        return itemId;
+    }
+
     public int getItemAmount() {
         return Math.max(itemAmount, 1);
+    }
+
+    public String getNbtData() {
+        return nbtData;
     }
 
     public List<AdditionalItem> getAdditionalItems() {

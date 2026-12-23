@@ -7,10 +7,16 @@ package io.github.duckysmacky.guncore.common.config;
 public class ModConfig {
     /** Giving a kit clears the whole inventory first, instead of only overwriting the kit's slots */
     public Boolean kitsOverrideInventory;
+    /** How equipment items are compared when checking for duplicates */
+    public SameItemDetection sameItemDetection;
+    /** Whether matching items from several catalogs in the same slot are shown and selectable together */
+    public Boolean allowSameItemsInSlot;
 
     public static ModConfig createDefault() {
         ModConfig config = new ModConfig();
         config.kitsOverrideInventory = false;
+        config.sameItemDetection = SameItemDetection.ITEM;
+        config.allowSameItemsInSlot = false;
         return config;
     }
 
@@ -20,6 +26,8 @@ public class ModConfig {
         if (config == null) return defaults;
 
         if (config.kitsOverrideInventory != null) defaults.kitsOverrideInventory = config.kitsOverrideInventory;
+        if (config.sameItemDetection != null) defaults.sameItemDetection = config.sameItemDetection;
+        if (config.allowSameItemsInSlot != null) defaults.allowSameItemsInSlot = config.allowSameItemsInSlot;
 
         return defaults;
     }
