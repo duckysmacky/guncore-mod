@@ -20,7 +20,7 @@ public class KitsMenuPage extends DynamicMenuPage {
 
         List<KitEntry> kits = ConfigManager.instance().getKitCatalogManager().getCatalog(kitClass.getCatalog()).stream()
             .filter(kit -> GameManager.instance().isAllowed(kit.getRarity()))
-            .sorted(Comparator.comparingInt(kit -> kit.getTier().sortOrder))
+            .sorted(Comparator.comparingInt(kit -> kit.getRarity().sortOrder))
             .toList();
 
         kits.forEach(kit -> addEntry(new ActionEntry(
